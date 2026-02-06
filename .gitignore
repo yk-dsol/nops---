@@ -6,3 +6,6 @@
 # ログファイル
 *.log
 
+# bin配下および単体のダミーソース配下を除外
+bin/
+src/jp/co/ntt_f/ops/client/monitoring/dummy2/
