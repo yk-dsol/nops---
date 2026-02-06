@@ -4,321 +4,292 @@
     // 詳細情報は次を確認してください: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
         {
             "type": "java",
-            "name": "Launch TestMergedTable",
-            "request": "launch",
-            "mainClass": "jp.co.test.TestMergedTable",
-            "projectName": "nops_c7ff8bf6"
-        },
-        {
-            "type": "java",
-            "name": "Launch SortableTableSample",
-            "request": "launch",
-            "mainClass": "jp.co.test.SortableTableSample",
-            "projectName": "nops_c7ff8bf6"
-        },
-        {
-            "type": "java",
-            "name": "Launch FiveColumnTableSample",
-            "request": "launch",
-            "mainClass": "jp.co.test.FiveColumnTableSample",
-            "projectName": "nops_c7ff8bf6"
-        },
-        {
-            "type": "java",
-            "name": "Launch Current File",
+            "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementServerHealthCheckChangeRmiClient",
+            "name": "MeasurementServerHealthCheckChangeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MeasurementServerHealthCheckChangeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementServerHealthCheckResumeRmiClient",
+            "name": "MeasurementServerHealthCheckResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MeasurementServerHealthCheckResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementServerHealthCheckSuspendRmiClient",
+            "name": "MeasurementServerHealthCheckSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MeasurementServerHealthCheckSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationServerHealthCheckChangeRmiClient",
+            "name": "MediationServerHealthCheckChangeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MediationServerHealthCheckChangeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationServerHealthCheckResumeRmiClient",
+            "name": "MediationServerHealthCheckResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MediationServerHealthCheckResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationServerHealthCheckSuspendRmiClient",
+            "name": "MediationServerHealthCheckSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MediationServerHealthCheckSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringServerHealthCheckChangeRmiClient",
+            "name": "MonitoringServerHealthCheckChangeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MonitoringServerHealthCheckChangeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringServerHealthCheckResumeRmiClient",
+            "name": "MonitoringServerHealthCheckResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MonitoringServerHealthCheckResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringServerHealthCheckSuspendRmiClient",
+            "name": "MonitoringServerHealthCheckSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.MonitoringServerHealthCheckSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch OperationServerHealthCheckChangeRmiClient",
+            "name": "OperationServerHealthCheckChangeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.OperationServerHealthCheckChangeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch OperationServerHealthCheckResumeRmiClient",
+            "name": "OperationServerHealthCheckResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.OperationServerHealthCheckResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch OperationServerHealthCheckSuspendRmiClient",
+            "name": "OperationServerHealthCheckSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.OperationServerHealthCheckSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishServerHealthCheckChangeRmiClient",
+            "name": "PublishServerHealthCheckChangeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.PublishServerHealthCheckChangeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishServerHealthCheckResumeRmiClient",
+            "name": "PublishServerHealthCheckResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.PublishServerHealthCheckResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishServerHealthCheckSuspendRmiClient",
+            "name": "PublishServerHealthCheckSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.healthcheck.PublishServerHealthCheckSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationShutdownRmiClient",
+            "name": "MediationShutdownRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.msgrcpt.MediationShutdownRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementOutBoundRmiClient",
+            "name": "MeasurementOutBoundRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.outbound.MeasurementOutBoundRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationOutBoundRmiClient",
+            "name": "MediationOutBoundRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.outbound.MediationOutBoundRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringOutBoundRmiClient",
+            "name": "MonitoringOutBoundRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.outbound.MonitoringOutBoundRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch OperationOutBoundRmiClient",
+            "name": "OperationOutBoundRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.outbound.OperationOutBoundRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishOutBoundRmiClient",
+            "name": "PublishOutBoundRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.outbound.PublishOutBoundRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishReconnectRmiClient",
+            "name": "PublishReconnectRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.reconnect.PublishReconnectRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementStationedPathResumeRmiClient",
+            "name": "MeasurementStationedPathResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MeasurementStationedPathResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementStationedPathSuspendRmiClient",
+            "name": "MeasurementStationedPathSuspendRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MeasurementStationedPathSuspendRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringStationedPathResumeForRecoveryRmiClient",
+            "name": "MonitoringStationedPathResumeForRecoveryRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MonitoringStationedPathResumeForRecoveryRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringStationedPathResumeRmiClient",
+            "name": "MonitoringStationedPathResumeRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MonitoringStationedPathResumeRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringStationedPathSuspendDownstreamRmiClient",
+            "name": "MonitoringStationedPathSuspendDownstreamRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MonitoringStationedPathSuspendDownstreamRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringStationedPathSuspendForRecoveryRmiClient",
+            "name": "MonitoringStationedPathSuspendForRecoveryRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MonitoringStationedPathSuspendForRecoveryRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringStationedPathSuspendUpstreamRmiClient",
+            "name": "MonitoringStationedPathSuspendUpstreamRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.stationedpath.MonitoringStationedPathSuspendUpstreamRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MeasurementSwitchbackRmiClient",
+            "name": "MeasurementSwitchbackRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.MeasurementSwitchbackRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MediationSwitchbackRmiClient",
+            "name": "MediationSwitchbackRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.MediationSwitchbackRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringRecoveryRmiClient",
+            "name": "MonitoringRecoveryRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.MonitoringRecoveryRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringSwitchbackImitatorRmiClient",
+            "name": "MonitoringSwitchbackImitatorRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.MonitoringSwitchbackImitatorRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch MonitoringSwitchbackRmiClient",
+            "name": "MonitoringSwitchbackRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.MonitoringSwitchbackRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch OperationSwitchbackRmiClient",
+            "name": "OperationSwitchbackRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.OperationSwitchbackRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch PublishSwitchbackRmiClient",
+            "name": "PublishSwitchbackRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.switchback.PublishSwitchbackRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch ThreadRmiClient",
+            "name": "ThreadRmiClient",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.base.services.rmi.client.thread.ThreadRmiClient",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch ClientMainProcess",
+            "name": "ClientMainProcess",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.client.base.control.ClientMainProcess",
-            "projectName": "nops_c7ff8bf6",
+            "projectName": "nops_c44b4c77",
             "vmArgs": "-Xms512M -Xmx512M -Dswing.noxp=FALSE -Draspberry.home=C:/raspberry -Dops.consolelog=C:/raspberry/kshome/aplog -Djava.library.path=C:/raspberry/kshome/lib -Dorg.jawin.hardlib=jawin.dll -XX:+PrintFlagsFinal -verbose:jni"
         },
         {
             "type": "java",
-            "name": "Launch MediationServer",
+            "name": "MediationServer",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.mediation.base.services.control.MediationServer",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         },
         {
             "type": "java",
-            "name": "Launch SwitchSiteClientMainProcess",
+            "name": "SwitchSiteClientMainProcess",
             "request": "launch",
             "mainClass": "jp.co.ntt_f.ops.switchsiteclient.base.control.SwitchSiteClientMainProcess",
-            "projectName": "nops_c7ff8bf6"
-        },
-        {
-            "type": "java",
-            "name": "Launch Test",
-            "request": "launch",
-            "mainClass": "Test",
-            "projectName": "nops_c7ff8bf6"
+            "projectName": "nops_c44b4c77"
         }
     ]
 }
