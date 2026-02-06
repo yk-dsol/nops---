@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE notification-config SYSTEM "dtds/NotificationConfig.dtd">
+<notification-config>
+    <message-scenario message-id="JC0001">
+        <scenario-id>PublishServerConnect</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.monitoring.notification.base.publishserverconnect.NotificationJC0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.monitoring.notification.base.publishserverconnect.NotificationJC0001ResponseHandler</response-handler>
+    </message-scenario>
+</notification-config>

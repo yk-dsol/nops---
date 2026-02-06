@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-project SYSTEM "dtds/scenario-project.dtd">
+<scenario-project>
+<project-name>SystemAlarmTest</project-name>
+<scenario id="SystemAlarmTest">
+<display-name>システム警報試験シナリオ</display-name>
+<description>システム警報試験のビジネスシナリオ</description>
+<initializer-node>
+<node id="I">
+<display-name>I</display-name>
+<position x="249" y="50"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestInitializer.java</source-file>
+</node>
+<decision-point-id id="DP1"/>
+</initializer-node>
+<finalizer-node>
+<node id="F">
+<display-name>F</display-name>
+<position x="249" y="415"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestFinalizer.java</source-file>
+</node>
+</finalizer-node>
+<processor-node>
+<node id="P1">
+<display-name>P1</display-name>
+<position x="70" y="236"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestP1Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P4">
+<display-name>P4</display-name>
+<position x="413" y="232"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestP4Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P3">
+<display-name>P3</display-name>
+<position x="297" y="233"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestP3Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P2">
+<display-name>P2</display-name>
+<position x="184" y="235"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestP2Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<decision-point-node>
+<node id="DP1">
+<display-name>DP1</display-name>
+<position x="249" y="124"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestDP1DecisionPoint.java</source-file>
+</node>
+<branch>
+<return-code>3</return-code>
+<processor-id id="P4"/>
+</branch>
+<branch>
+<return-code>2</return-code>
+<processor-id id="P3"/>
+</branch>
+<branch>
+<return-code>1</return-code>
+<processor-id id="P2"/>
+</branch>
+<branch>
+<return-code>0</return-code>
+<processor-id id="P1"/>
+</branch>
+</decision-point-node>
+<scenario-fault>
+<fault id="SFH">
+<display-name>SFH</display-name>
+<position x="40" y="20"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/SystemAlarmTestScenarioFaultHandler.java</source-file>
+</fault>
+</scenario-fault>
+<package-name>jp.co.ntt_f.ops.operation.bizscenario.test.systemalarmtest.systemalarmtest</package-name>
+<type>remote</type>
+<jndi-look-up-name>java:comp/env/ejb/SystemAlarmTestEJB</jndi-look-up-name>
+<manage-transaction>
+<type>Bean</type>
+</manage-transaction>
+</scenario>
+<last-number>
+<last-processor-number>8</last-processor-number>
+<last-decision-point-number>1</last-decision-point-number>
+<last-transaction-number>0</last-transaction-number>
+<last-node-fault-number>0</last-node-fault-number>
+<last-relationship-number>0</last-relationship-number>
+<last-async-processor-number>0</last-async-processor-number>
+</last-number>
+<source-output-directory>../../../../../../../nops_src</source-output-directory>
+</scenario-project>

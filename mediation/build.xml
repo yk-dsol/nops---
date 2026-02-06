@@ -1,0 +1,1796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="si" default="seinou_east" basedir="../.">
+
+    <!-- Set properties -->
+    <property environment="env"/>
+    <property name="build" value="../../work" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes"/>
+    <property name="raspberry_home" value="${env.RASPBERRY_HOME}" />
+    <property name="rb_home" value="${env.RASPBERRY_HOME}" />
+    <property name="app_name" value="MediationServer" />
+    <property name="node_name" value="mediation" />
+    <property name="seinou_east_dist" value="../../dist/seinou_east/" />
+    <property name="syougai_west_dist" value="../../dist/syougai_west/" />
+    <property name="commercial_east_dist" value="../../dist/commercial/east" />
+    <property name="commercial_west_dist" value="../../dist/commercial/west" />
+
+    <!-- Set properties for Inspection Server -->
+    <property name="seinou_east_server1" value="10.229.10.65" />
+    <property name="seinou_east_server2" value="10.229.10.66" />
+    <property name="seinou_east_server3" value="10.229.10.67" />
+    <property name="seinou_east_server5" value="10.229.10.68" />
+    <property name="seinou_east_server6" value="10.229.10.69" />
+    <property name="seinou_east_server7" value="10.229.10.70" />
+    <property name="seinou_east_server4" value="10.229.10.75" />
+    <property name="seinou_east_server8" value="10.229.10.76" />
+    <property name="seinou_east_si_dir" value="si/seinou_east" />
+    <property name="si_common_dir" value="si" />
+    <property name="syougai_west_server9" value="10.229.10.71" />
+    <property name="syougai_west_server10" value="10.229.10.72" />
+    <property name="syougai_west_server11" value="10.229.10.77" />
+    <property name="syougai_west_server12" value="10.229.10.78" />
+    <property name="syougai_west_si_dir" value="si/syougai_west" />
+
+
+    <!-- Set properties for Commercial Server -->
+    <property name="commercial_east_dir" value="commercial/east" />
+    <property name="commercial_west_dir" value="commercial/west" />
+    <property name="commercial_common_dir" value="commercial" />
+    <property name="east_server01" value="10.4.22.65" />
+    <property name="east_server02" value="10.4.22.66" />
+    <property name="east_server03" value="10.4.22.67" />
+    <property name="east_server04" value="10.4.22.73" />
+    <property name="east_server05" value="10.4.22.68" />
+    <property name="east_server06" value="10.4.22.69" />
+    <property name="east_server07" value="10.4.22.70" />
+    <property name="east_server08" value="10.4.22.74" />
+    <property name="west_server01" value="10.4.86.65" />
+    <property name="west_server02" value="10.4.86.66" />
+    <property name="west_server03" value="10.4.86.67" />
+    <property name="west_server04" value="10.4.86.73" />
+    <property name="west_server05" value="10.4.86.68" />
+    <property name="west_server06" value="10.4.86.69" />
+    <property name="west_server07" value="10.4.86.70" />
+    <property name="west_server08" value="10.4.86.74" />
+
+    <!-- Set classpath -->
+    <path id="project.classpath">
+        <fileset dir="./lib">
+            <include name="*.jar" />
+        </fileset>
+    </path>
+
+    <!-- Clean up -->
+    <target name="clean">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+    </target>
+
+    <!-- Prepare to build -->
+    <target name="init" depends="clean">
+        <echo>RASPBERRY_HOME = ${env.RASPBERRY_HOME}</echo>
+
+        <tstamp/>
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+
+    </target>
+
+    <!-- Compile required source files  -->
+    <target name="compile" depends="init">
+        <javac
+            srcdir="${src}"
+            destdir="${classes}"
+            encoding="MS932"
+            debug="on"
+            source="1.5"
+            target="1.5"
+        >
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/**" />
+            <include name="jp/co/ntt_f/ops/common/**" />
+            <include name="jp/co/ntt_f/ops/message/eis/**" />
+            <include name="jp/co/ntt_f/ops/mediation/**" />
+            <include name="jp/co/ntt_f/ops/snmp/**" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceController.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerInitFin.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerParameters.java" />
+        </javac>
+        <rmic includes="jp/co/ntt_f/ops/base/**/*RMI.class
+                       ,jp/co/ntt_f/ops/mediation/base/**/*RMI.class"
+              excludes="jp/co/ntt_f/ops/base/**/I*RMI.class
+                       ,jp/co/ntt_f/ops/mediation/base/**/I*RMI.class"
+              base="${classes}">
+            <classpath refid="project.classpath"/>
+        </rmic>
+    </target>
+
+    <!-- ops_base -->
+    <target name="ops_base" depends="compile">
+        <delete file="${build}/jar/ops_base.jar"/>
+        <jar jarfile="${build}/jar/ops_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/**"
+             excludes="jp/co/ntt_f/ops/base/services/rmi/client/**"/>
+    </target>
+
+    <!-- ops_base_rmi_client -->
+    <target name="ops_base_rmi_client" depends="compile">
+        <delete file="${build}/jar/ops_base_rmi_client.jar"/>
+        <jar jarfile="${build}/jar/ops_base_rmi_client.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/services/rmi/client/**
+                      ,jp/co/ntt_f/ops/base/**/*RMI_Skel.class
+                      ,jp/co/ntt_f/ops/mediation/base/**/*RMI_Skel.class"/>
+    </target>
+
+    <!-- ops_common -->
+    <target name="ops_common" depends="compile">
+        <delete file="${build}/jar/ops_common.jar"/>
+        <jar jarfile="${build}/jar/ops_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/common/**" />
+    </target>
+
+    <!-- ops_message_eis -->
+    <target name="ops_message_eis" depends="compile">
+        <delete file="${build}/jar/ops_message_eis.jar"/>
+        <jar jarfile="${build}/jar/ops_message_eis.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/eis/**" />
+    </target>
+
+    <!-- ops_mediation_base  -->
+    <target name="ops_mediation_base" depends="compile">
+        <delete file="${build}/jar/ops_mediation_base.jar"/>
+        <jar jarfile="${build}/jar/ops_mediation_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/mediation/base/**" />
+    </target>
+
+    <!-- ops_mediation_bizcomponent  -->
+    <target name="ops_mediation_bizcomponent" depends="compile">
+        <delete file="${build}/jar/ops_mediation_bizcomponent.jar"/>
+        <jar jarfile="${build}/jar/ops_mediation_bizcomponent.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/mediation/bizcomponent/**" />
+    </target>
+
+    <!-- ops_mediation_common  -->
+    <target name="ops_mediation_common" depends="compile">
+        <delete file="${build}/jar/ops_mediation_common.jar"/>
+        <jar jarfile="${build}/jar/ops_mediation_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/mediation/common/**" />
+    </target>
+
+    <!-- ops_snmp_base  -->
+    <target name="ops_snmp_base" depends="compile">
+        <delete file="${build}/jar/ops_snmp_base.jar"/>
+        <jar jarfile="${build}/jar/ops_snmp_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/snmp/base/**" />
+    </target>
+
+    <!-- ops_snmp_bizcomponent  -->
+    <target name="ops_snmp_bizcomponent" depends="compile">
+        <delete file="${build}/jar/ops_snmp_bizcomponent.jar"/>
+        <jar jarfile="${build}/jar/ops_snmp_bizcomponent.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/snmp/bizcomponent/**" />
+    </target>
+
+    <!-- ops_snmp_common  -->
+    <target name="ops_snmp_common" depends="compile">
+        <delete file="${build}/jar/ops_snmp_common.jar"/>
+        <jar jarfile="${build}/jar/ops_snmp_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/snmp/common/**" />
+    </target>
+
+    <!-- jar -->
+    <target name="jar" depends="ops_base
+                                ,ops_base_rmi_client
+                                ,ops_common
+                                ,ops_message_eis
+                                ,ops_mediation_base
+                                ,ops_mediation_bizcomponent
+                                ,ops_mediation_common
+                                ,ops_snmp_base
+                                ,ops_snmp_bizcomponent
+                                ,ops_snmp_common
+                                " />
+
+    <!-- copy file for seinou_east check enviroment -->
+    <target name="seinou_east" depends="jar">
+    <!-- for #1server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server1}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server1}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server1}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #2server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server2}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server2}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server2}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #3server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server3}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server3}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server3}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #5server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server5}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server5}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server5}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #6server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server2}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server6}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server6}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #7server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server7}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server7}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server7}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #4server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server4}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}">
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}">
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server4}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+
+
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server4}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #8server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server8}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}">
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}">
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server8}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+
+
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server8}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    </target>
+
+
+    <!-- copy file for syougai_west check1 enviroment -->
+    <target name="syougai_west" depends="jar">
+    <!-- for #9server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server9}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}" overwrite="yes" >
+            <!-- ip specific config -->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server9}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server9}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+    <!-- for #10server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server10}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}" overwrite="yes" >
+            <!-- ip specific config -->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server10}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${syougai_west_dist}/${syougai_west_server10}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+
+
+      <!-- for #11server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server11}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+          <!-- general common config -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}/${app_name}" overwrite="yes">
+              <fileset dir="common" >
+                    <include name="config/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}" overwrite="yes" >
+              <!-- app common config -->
+              <fileset dir="${node_name}/config" >
+                <include name="${app_name}/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}" overwrite="yes" >
+              <!-- env specific config (ex:outbound)-->
+              <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+                <include name="Mediation*/**" />
+                <exclude name="MediationOutboundMeasurement/**" />
+                <exclude name="MediationOutboundOperation/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}" overwrite="yes" >
+              <!-- ip specific config -->
+              <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server11}" >
+                <include name="**" />
+              </fileset>
+          </copy>
+          <!-- rmi client lib -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}/${app_name}/rmi/lib" overwrite="yes">
+              <fileset dir="${build}/jar">
+                  <include name="ops_base_rmi_client.jar" />
+              </fileset>
+              <fileset dir="./lib">
+                  <include name="wlclient.jar" />
+                  <include name="ops_base_rmi_stub.jar" />
+                  <include name="log4j.jar" />
+              </fileset>
+          </copy>
+          <!-- jar and lib -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server11}/${app_name}/lib"  overwrite="yes">
+              <fileset dir="${build}/jar">
+                  <include name="*.jar" />
+                  <exclude name="ops_base_rmi_client.jar" />
+              </fileset>
+              <fileset dir="./lib">
+                  <include name="concurrent.jar" />
+                  <include name="connector-api.jar" />
+                  <include name="ojdbc7_g.jar" />
+                  <include name="AdventNetSnmp.jar" />
+                  <include name="AdventNetLogging.jar" />
+              </fileset>
+          </copy>
+
+      <!-- for #12server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server12}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+          <!-- general common config -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}/${app_name}" overwrite="yes">
+              <fileset dir="common" >
+                    <include name="config/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}" overwrite="yes" >
+              <!-- app common config -->
+              <fileset dir="${node_name}/config" >
+                <include name="${app_name}/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}" overwrite="yes" >
+              <!-- env specific config (ex:outbound)-->
+              <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+                <include name="Mediation*/**" />
+                <exclude name="MediationOutboundMeasurement/**" />
+                <exclude name="MediationOutboundOperation/**" />
+              </fileset>
+          </copy>
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}" overwrite="yes" >
+              <!-- ip specific config -->
+              <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server12}" >
+                <include name="**" />
+              </fileset>
+          </copy>
+          <!-- rmi client lib -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}/${app_name}/rmi/lib" overwrite="yes">
+              <fileset dir="${build}/jar">
+                  <include name="ops_base_rmi_client.jar" />
+              </fileset>
+              <fileset dir="./lib">
+                  <include name="wlclient.jar" />
+                  <include name="ops_base_rmi_stub.jar" />
+                  <include name="log4j.jar" />
+              </fileset>
+          </copy>
+          <!-- jar and lib -->
+          <copy todir="${syougai_west_dist}/${syougai_west_server12}/${app_name}/lib"  overwrite="yes">
+              <fileset dir="${build}/jar">
+                  <include name="*.jar" />
+                  <exclude name="ops_base_rmi_client.jar" />
+              </fileset>
+              <fileset dir="./lib">
+                  <include name="concurrent.jar" />
+                  <include name="connector-api.jar" />
+                  <include name="ojdbc7_g.jar" />
+                  <include name="AdventNetSnmp.jar" />
+                  <include name="AdventNetLogging.jar" />
+              </fileset>
+          </copy>
+
+    </target>
+
+
+    <!-- copy file for commercial check enviroment -->
+    <target name="commercial" depends="jar">
+    <!-- for East #01server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server01}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server01}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server01}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server01}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server01}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server01}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server01}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server02}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server02}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server02}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server02}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server02}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server02}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server02}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server03}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server03}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server03}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server03}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server03}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server03}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server03}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server04}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server04}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server04}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server04}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server04}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server04}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server04}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #05server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server05}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server05}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server05}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server05}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server05}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server05}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server05}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server05}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #06server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server06}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server06}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server06}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server06}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server06}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server06}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server06}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server06}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #07server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server07}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server07}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server07}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server07}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server07}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server07}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server07}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server07}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for East #08server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_east_dist}/${east_server08}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${east_server08}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server08}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server08}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${east_server08}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server08}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_east_dist}/${east_server08}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${east_server08}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #01server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server01}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server01}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server01}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server01}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server01}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server01}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server01}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server02}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server02}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server02}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server02}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server02}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server02}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server02}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server03}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server03}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server03}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server03}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server03}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server03}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server03}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server04}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server04}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server04}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server04}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server04}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server04}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server04}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #05server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server05}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server05}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server05}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server05}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server05}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server05}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server05}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server05}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #06server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server06}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server06}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server06}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server06}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server06}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server06}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server06}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server06}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #07server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server07}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server07}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server07}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server07}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server07}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server07}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server07}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server07}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    <!-- for West #08server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_west_dist}/${west_server08}">
+                <include name="Mediation*/**" />
+            </fileset>
+        </delete>
+        <!-- general common config -->
+        <copy todir="${commercial_west_dist}/${west_server08}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                  <include name="config/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server08}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server08}" overwrite="yes" >
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Mediation*/**" />
+              <exclude name="MediationOutboundMeasurement/**" />
+              <exclude name="MediationOutboundOperation/**" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_west_dist}/${west_server08}" overwrite="yes" >
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server08}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_west_dist}/${west_server08}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- jar and lib -->
+        <copy todir="${commercial_west_dist}/${west_server08}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="concurrent.jar" />
+                <include name="connector-api.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="AdventNetSnmp.jar" />
+                <include name="AdventNetLogging.jar" />
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="all" depends="seinou_east
+                                ,syougai_west
+                                " />
+</project>

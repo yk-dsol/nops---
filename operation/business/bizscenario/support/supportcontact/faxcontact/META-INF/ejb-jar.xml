@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN" "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+<ejb-jar>
+<display-name>FAX送信のシナリオ</display-name>
+<enterprise-beans>
+<session>
+<display-name>FAX送信のシナリオ</display-name>
+<ejb-name>FaxContact</ejb-name>
+<home>jp.co.ntt_f.ops.operation.bizscenario.support.supportcontact.faxcontact.FaxContactHome</home>
+<remote>jp.co.ntt_f.ops.operation.bizscenario.support.supportcontact.faxcontact.FaxContact</remote>
+<ejb-class>jp.co.ntt_f.ops.operation.bizscenario.support.supportcontact.faxcontact.FaxContactBean</ejb-class>
+<session-type>Stateless</session-type>
+<transaction-type>Bean</transaction-type>
+</session>
+</enterprise-beans>
+</ejb-jar>

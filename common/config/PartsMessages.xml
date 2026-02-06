@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messages SYSTEM "dtds/messageTemplates.dtd">
+<messages>
+    <!-- jp.co.nttcom.parts.archive -->
+    <message>
+    <id>parts.archive-001</id>
+    <value>[{0}][{1}: {2}]</value>
+    </message>
+    <message>
+    <id>parts.archive-002</id>
+    <value>[{0}][{1}.gz: Compress completed]</value>
+    </message>
+    <message>
+    <id>parts.archive-003</id>
+    <value>[{0}][Create: {1}]</value>
+    </message>
+    <message>
+    <id>parts.archive-004</id>
+    <value>[{0}][Uncompress: {1}]</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.concurrent -->
+    <message>
+    <id>parts.concurrent-001</id>
+    <value>スレッドプール内の実行中スレッドがチェックされない例外が原因で消滅しました。</value>
+    </message>
+    <message>
+    <id>parts.concurrent-002</id>
+    <value>スレッドプール内のスレッドがチェックされない例外により消滅したため再起動しました。</value>
+    </message>
+    <message>
+    <id>parts.concurrent-003</id>
+    <value>順序制御判定クラスにて関連性判定時にRuntimeExceptionが発生しました。登録された仕事の実行をキャンセルします。({0})</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.control -->
+    <message>
+    <id>parts.control-002</id>
+    <value>タスク制御の起動完了</value>
+    </message>
+    <message>
+    <id>parts.control-003</id>
+    <value>タスク制御の終了完了</value>
+    </message>
+    <message>
+    <id>parts.control-004</id>
+    <value>タスク制御用設定 XML の読み込み完了</value>
+    </message>
+    <message>
+    <id>parts.control-005</id>
+    <value>タスク制御用設定 XML の読み込み失敗({0})</value>
+    </message>
+    <message>
+    <id>parts.control-006</id>
+    <value>タスク制御用設定 XML を解析した結果、タスク情報が存在しない({0})</value>
+    </message>
+    <message>
+    <id>parts.control-009</id>
+    <value>タスク情報の読み込み終了</value>
+    </message>
+    <message>
+    <id>parts.control-012</id>
+    <value>新規タスク情報の再登録完了</value>
+    </message>
+    <message>
+    <id>parts.control-014</id>
+    <value>既存タスク情報(key:{0})を削除</value>
+    </message>
+    <message>
+    <id>parts.control-016</id>
+    <value>新規タスク情報(key:{0})のため無条件に登録完了</value>
+    </message>
+    <message>
+    <id>parts.control-017</id>
+    <value>比較結果：比較元と比較先の TaskInfo は、同一オブジェクト</value>
+    </message>
+    <message>
+    <id>parts.control-018</id>
+    <value>比較結果：比較元と比較先の TaskInfo は、異なるオブジェクト</value>
+    </message>
+    <message>
+    <id>parts.control-019</id>
+    <value>タスク制御機能とタイマー制御機能のタスク情報テーブルにタスク情報(key:{0})を登録完了</value>
+    </message>
+    <message>
+    <id>parts.control-020</id>
+    <value>タスク制御機能とタイマー制御機能のタスク情報テーブルからタスク情報(key:{0})を削除完了</value>
+    </message>
+    <message>
+    <id>parts.control-101</id>
+    <value>ルート要素の取得失敗 のため異常終了({0})</value>
+    </message>
+    <message>
+    <id>parts.control-102</id>
+    <value>timer-task の子供要素 timer タグの取得失敗 のため異常終了({0})</value>
+    </message>
+    <message>
+    <id>parts.control-103</id>
+    <value>ルート要素が timer-task ではない ため異常終了({0})</value>
+    </message>
+    <message>
+    <id>parts.control-105</id>
+    <value>{0} 番目の timer タグで指定された class タグの name 属性値のクラスは java.lang.Class 生成失敗({1})</value>
+    </message>
+    <message>
+    <id>parts.control-106</id>
+    <value>{0} 番目の timer タグで指定された日付情報解析失敗({1})</value>
+    </message>
+    <message>
+    <id>parts.control-107</id>
+    <value>{0} 番目の timer タグで指定された method タグの name 属性値のメソッドは java.lang.reflect.Method 生成失敗({1})</value>
+    </message>
+    <message>
+    <id>parts.control-108</id>
+    <value>{0} 番目の timer タグで指定された必須の値が指定されていないため解析失敗({1})</value>
+    </message>
+    <message>
+    <id>parts.control-202</id>
+    <value>クラス情報が存在しないため異常終了 ({0})</value>
+    </message>
+    <message>
+    <id>parts.control-203</id>
+    <value>クラス {0} 番目 のクラス情報が null のため第 1 ループターン終了 ({1})</value>
+    </message>
+    <message>
+    <id>parts.control-205</id>
+    <value>クラス {0} 番目 の {1} クラスのインスタンスを生成できない ため第 1 ループターン終了 ({2})</value>
+    </message>
+    <message>
+    <id>parts.control-206</id>
+    <value>クラス {0} 番目 のメソッド情報が存在しないため第 1 ループターン終了 ({1})</value>
+    </message>
+    <message>
+    <id>parts.control-207</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 のメソッド情報が null のため第 2 ループターン終了 ({2})</value>
+    </message>
+    <message>
+    <id>parts.control-208</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッドが見つからない ため第 2 ループターン終了 ({4})</value>
+    </message>
+    <message>
+    <id>parts.control-209</id>
+    <value>スレッド実行完了 クラス {0} 番目 - メソッド {1} 番目 {2}.{3} = {4}</value>
+    </message>
+    <message>
+    <id>parts.control-210</id>
+    <value>スレッド実行完了 クラス {0} 番目 - メソッド {1} 番目 {2}.{3} (戻り値なし)</value>
+    </message>
+    <message>
+    <id>parts.control-211</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッド で例外発生のため異常終了 ({4})</value>
+    </message>
+    <message>
+    <id>parts.control-212</id>
+    <value>(run) : クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッド が参照できないため異常終了</value>
+    </message>
+    <message>
+    <id>parts.control-213</id>
+    <value>タスク実行時間の指定が不正 ({0})</value>
+    </message>
+    <message>
+    <id>parts.control-214</id>
+    <value>タスク実行時間の指定方法に誤りがあるためタスク解析失敗 ({0})</value>
+    </message>
+    <message>
+    <id>parts.control-300</id>
+    <value>xmlPathは{0}です。</value>
+    </message>
+    <message>
+    <id>parts.control-301</id>
+    <value>TaskControlのstartTaskControlを実行しました。xmlPathは{0}です。</value>
+    </message>
+    <message>
+    <id>parts.control-302</id>
+    <value>TaskControlのstopTaskControlを実行しました。</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.convert -->
+    <message>
+    <id>parts.convert-001</id>
+    <value>[{0}][{1}]</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.io -->
+    <message>
+    <id>parts.io-001</id>
+    <value>{0}の{1}を{2}しました。</value>
+    </message>
+    <message>
+    <id>parts.io-002</id>
+    <value>プロパティファイル情報:{0}。</value>
+    </message>
+    <message>
+    <id>parts.io-003</id>
+    <value>{0}行の{1}番目データに'?'が存在します。{2}</value>
+    </message>
+    <message>
+    <id>parts.io-005</id>
+    <value>{0}成功しました。</value>
+    </message>
+    <message>
+    <id>parts.io-006</id>
+    <value>{0}失敗しました。</value>
+    </message>
+    <message>
+    <id>parts.io-007</id>
+    <value>{0}が存在しません。{1}</value>
+    </message>
+    <message>
+    <id>parts.io-008</id>
+    <value>{0}。{1}</value>
+    </message>
+    <message>
+    <id>parts.io-009</id>
+    <value>ダウンロードファイルが見つかりません。(Uri:{0}){1}</value>
+    </message>
+    <message>
+    <id>parts.io-010</id>
+    <value>ダウンロードファイル の読み込みに失敗しました。(Uri:{0}){1}</value>
+    </message>
+    <message>
+    <id>parts.io-011</id>
+    <value>ファイルのダウンロード に失敗しました。(Uri:{0}){1}</value>
+    </message>
+    <message>
+    <id>parts.io-012</id>
+    <value>メッセージハンドリング機能パラメータエラー（{0} = {1}){2}</value>
+    </message>
+    <message>
+    <id>parts.io-013</id>
+    <value>{0}。</value>
+    </message>
+    <message>
+    <id>parts.io-014</id>
+    <value>初期処理を完了しました。</value>
+    </message>
+    <message>
+    <id>parts.io-015</id>
+    <value>エラーが発生したため、初期処理を完了できませんでした: {0} ({1})</value>
+    </message>
+    <message>
+    <id>parts.io-016</id>
+    <value>終了処理を完了しました。</value>
+    </message>
+    <message>
+    <id>parts.io-017</id>
+    <value>ファイル {0} からコンフィグレーション情報を読み込みました。</value>
+    </message>
+    <message>
+    <id>parts.io-018</id>
+    <value>ファイル {0} の読み込みに失敗しました。({1})</value>
+    </message>
+    <message>
+    <id>parts.io-019</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) を {1} 秒に設定しました。</value>
+    </message>
+    <message>
+    <id>parts.io-020</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) が指定されていません。既定値 ({1} 秒) に設定します。({2})</value>
+    </message>
+    <message>
+    <id>parts.io-021</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) として {1} は指定できません。既定値 ({2} 秒) に設定します。({3})</value>
+    </message>
+    <message>
+    <id>parts.io-022</id>
+    <value>リスナ {0} を登録しました。ファイル {1} の更新を監視します。</value>
+    </message>
+    <message>
+    <id>parts.io-023</id>
+    <value>リスナ {0} を登録できません。存在しないファイル {1} の更新を監視することはできません。({2})</value>
+    </message>
+    <message>
+    <id>parts.io-024</id>
+    <value>ファイル {0} が時刻 {1} に更新されたことを検出しました。</value>
+    </message>
+    <message>
+    <id>parts.io-025</id>
+    <value>ファイル {0} の最終更新時刻を調べることができませんでした。({1})</value>
+    </message>
+    <message>
+    <id>parts.io-026</id>
+    <!-- 管理者宛メールでの通知用 (parts.xml-013 に対応) -->
+    <value>以下のファイルの最終更新時刻を調べることができませんでした:&#xD;&#xA;{0}&#xD;&#xA;このファイルは削除されたか、アクセスできない可能性があります。&#xD;&#xA;</value>
+    </message>
+
+    <!-- リスナの解除 -->
+    <message>
+    <id>parts.io-027</id>
+    <value>リスナ {0} を解除しました。</value>
+    </message>
+    <message>
+    <id>parts.io-028</id>
+    <value>すべてのリスナを解除しました。</value>
+    </message>
+    <message>
+    <id>parts.io-029</id>
+    <value>リスナ {0} を解除できません。このリスナは登録されていません。({1})</value>
+    </message>
+    <message>
+    <id>parts.io-030</id>
+    <value>指定されたファイル名がRFC2045に準拠していません。(filename：{0}){1}</value>
+    </message>
+    <message>
+    <id>parts.io-033</id>
+    <value>コンフィグレーション情報のキー or 値にnullが設定されているため、スキップします。({0})</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.math -->
+    <message>
+    <id>parts.math-001</id>
+    <value>[{0}][{1}]</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.gui.chart -->
+    <message>
+    <id>parts.gui.chart-001</id>
+    <value>{0}の{1}を{2}しました。</value>
+    </message>
+    <message>
+    <id>parts.gui.chart-002</id>
+    <value>ID:{0}取得。</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.net -->
+    <message>
+    <id>parts.net-001</id>
+    <value>{0} クラス：{1} の {2} 処理に成功しました</value>
+    </message>
+    <message>
+    <id>parts.net-002</id>
+    <value>{0} クラス：{1} 処理で {2} バイトの受信データをスキップしました</value>
+    </message>
+    <message>
+    <id>parts.net-003</id>
+    <value>{0} クラス：設定されたデータ受信バッファの最大サイズを超えたため、緊急通知処理を実行しました</value>
+    </message>
+    <message>
+    <id>parts.net-004</id>
+    <value>[{0}][{1}]</value>
+    </message>
+    <message>
+    <id>parts.net-005</id>
+    <value>[{0}][{1}{2}]</value>
+    </message>
+    <message>
+    <id>parts.net-006</id>
+    <value>サーバの接続受付待機状態にて予想外の割り込みが発生しました。サーバはこれを無視し、待機状態を継続します。</value>
+    </message>
+    <message>
+    <id>parts.net-007</id>
+    <value>サーバは停止しました。</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.security -->
+    <message>
+    <id>parts.security-001</id>
+    <value>{0} クラス：{1} の {2} 処理に成功しました</value>
+    </message>
+    <message>
+    <id>parts.security-002</id>
+    <value>[{0}][{1}]</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.string -->
+    <message>
+    <id>parts.string-001</id>
+    <value>[{0}][{1}]</value>
+    </message>
+
+    <message>
+    <id>parts.string-002</id>
+    <value>[{0}][{1} {2}]</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.time -->
+    <message>
+    <id>parts.time-001</id>
+    <value>(Constructor) : インスタンスを生成</value>
+    </message>
+    <message>
+    <id>parts.time-002</id>
+    <value>(initialize) : タスク情報テーブル監視開始</value>
+    </message>
+    <message>
+    <id>parts.time-003</id>
+    <value>(schedule ITask用) : タスク情報テーブルに {0} クラスのタスク情報を登録</value>
+    </message>
+    <message>
+    <id>parts.time-004</id>
+    <value>(schedule TaskInfo用) : タスク情報テーブルに {0} クラスのタスク情報(key:{1})を登録</value>
+    </message>
+    <message>
+    <id>parts.time-005</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスを削除成功</value>
+    </message>
+    <message>
+    <id>parts.time-006</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスのタスク情報(Key:{1})を削除失敗</value>
+    </message>
+    <message>
+    <id>parts.time-007</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスのタスク情報を削除失敗</value>
+    </message>
+    <message>
+    <id>parts.time-008</id>
+    <value>(threadStart) : {0} クラスのタスク情報(Key:{1})スレッド実行</value>
+    </message>
+    <message>
+    <id>parts.time-009</id>
+    <value>(threadStart) : {0} クラスのタスク情報スレッド実行</value>
+    </message>
+    <message>
+    <id>parts.time-010</id>
+    <value>(run) : タイマー起動({0} ミリ秒間隔で起動中)[ {1}, {2} ]</value>
+    </message>
+    <message>
+    <id>parts.time-011</id>
+    <value>(run) : {0} クラスのタスク情報を再登録完了</value>
+    </message>
+    <message>
+    <id>parts.time-012</id>
+    <value>(run) : タイマー完了({0} ミリ秒間隔で起動中)</value>
+    </message>
+    <message>
+    <id>parts.time-013</id>
+    <value>(init) : TimerTaskData : 生成 period = {0}, date = {1}, execTime = {2}, TaskInfo = {3}</value>
+    </message>
+    <message>
+    <id>parts.time-014</id>
+    <value>(init) : TimerTaskData : (TaskInfo) execedTime = {0}, execedTimeMilli = {1}, execTime = {2}, execTimeMilli = {3}</value>
+    </message>
+    <message>
+    <id>parts.time-015</id>
+    <value>(run) : TimerTaskData : period = [ {0} ], back = [ {1} ], class = [ {2} ]</value>
+    </message>
+    <message>
+    <id>parts.time-016</id>
+    <value>(initialize) : TimerControl 起動</value>
+    </message>
+    <message>
+    <id>parts.time-017</id>
+    <value>(terminate) : TimerControl 終了</value>
+    </message>
+    <message>
+    <id>parts.time-018</id>
+    <value>タイマー制御機能のチェック間隔(period)パラメータに不正な値({0})が設定されています。({1})</value>
+    </message>
+    <message>
+    <id>parts.time-019</id>
+    <value>タスク情報の実行間隔が不正のためスケジュール処理異常終了({0})</value>
+    </message>
+    <message>
+    <id>parts.time-020</id>
+    <value>タスク情報の実行間隔がタイマー制御機能のタスク情報監視間隔より少ないため監視間隔毎に実行します({0})</value>
+    </message>
+    <message>
+    <id>parts.time-021</id>
+    <value>タイマー制御機能初期化処理未実施です。({0})</value>
+    </message>
+    <message>
+    <id>parts.time-022</id>
+    <value>タイマー制御機能を終了します。</value>
+    </message>
+    <message>
+    <id>parts.time-023</id>
+    <value>タイマー制御機能初期化処理未実施です。({0})</value>
+    </message>
+    <message>
+    <id>parts.time-024</id>
+    <value>タイマー制御機能は、デフォルトのチェック間隔設定時間({0}秒)で起動しました。({1})</value>
+    </message>
+    <message>
+    <id>parts.time-025</id>
+    <value>タイマー制御機能は、チェック間隔{0}秒で起動しました。</value>
+    </message>
+    <message>
+    <id>parts.time-026</id>
+    <value>タイマー制御機能は、すでに初期化されています。({0})</value>
+    </message>
+    <message>
+    <id>parts.time-027</id>
+    <value>タイマー制御機能は初期化されていないため、デフォルトのチェック間隔設定時間({0}秒)で起動しました。({1})</value>
+    </message>
+
+    <!-- jp.co.nttcom.parts.xml -->
+    <message>
+    <id>parts.xml-001</id>
+    <value>[{0}][{1}]</value>
+    </message>
+</messages>

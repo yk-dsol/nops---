@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE events SYSTEM "dtds/SystemEvent.dtd">
+<events>
+    <event id="EHAI00">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionUsuallyOperationBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondaryDataSourceDeleteBC
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI90">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionUsuallyOperationBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI01">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionSevereOperationStartBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI02">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondaryDataSourceEntryBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionChangeReceiptBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI03">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionChangeDeliveryBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI04">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionReturnDeliveryBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI05">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.severedestruction.SevereDestructionReturnReceiptBT
+            </class-name>
+        </step>
+    </event>
+    <event id="EHAI10">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.healthcheck.PublishingSwitchOverBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimaryServerChangeBC
+            </class-name>
+            <param>
+                <param-name>SWITCH_OVER_FLG_KEY</param-name>
+                <param-value>true</param-value>
+            </param>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.ServerManageUpdateBT
+            </class-name>
+            <param>
+                <param-name>SVR_JOTAI_FLG_KEY</param-name>
+                <param-value>1</param-value>
+            </param>
+        </step>
+    </event>
+    <event id="EHAI11">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.ServerHostNameGetBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.GekijinFlgGetBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimaryServerChangeBC
+            </class-name>
+            <param>
+                <param-name>SWITCH_OVER_FLG_KEY</param-name>
+                <param-value>false</param-value>
+            </param>
+        </step>
+    </event>
+    <event id="EHAI13">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.reconntomonitoring.ReconnToMonitoringBT
+            </class-name>
+        </step>
+    </event>
+</events>

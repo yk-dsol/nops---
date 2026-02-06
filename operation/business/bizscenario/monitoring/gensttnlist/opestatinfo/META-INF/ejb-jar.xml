@@ -1,0 +1,15 @@
+<!DOCTYPE ejb-jar PUBLIC "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN" "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+<ejb-jar>
+<display-name>設備運転項目数取得シナリオ</display-name>
+<enterprise-beans>
+<session>
+<display-name>設備運転項目数取得シナリオ</display-name>
+<ejb-name>OpeStatInfoGet</ejb-name>
+<home>jp.co.ntt_f.ops.operation.bizscenario.monitoring.gensttnlist.opestatinfo.OpeStatInfoGetHome</home>
+<remote>jp.co.ntt_f.ops.operation.bizscenario.monitoring.gensttnlist.opestatinfo.OpeStatInfoGet</remote>
+<ejb-class>jp.co.ntt_f.ops.operation.bizscenario.monitoring.gensttnlist.opestatinfo.OpeStatInfoGetBean</ejb-class>
+<session-type>Stateless</session-type>
+<transaction-type>Bean</transaction-type>
+</session>
+</enterprise-beans>
+</ejb-jar>

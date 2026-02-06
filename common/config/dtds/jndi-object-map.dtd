@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT jndi-object-map (map*)>
+
+<!ELEMENT map (description?, qualified-name, property-set-name?)>
+<!ATTLIST map
+    common-name ID #REQUIRED
+>
+
+<!ELEMENT description (#PCDATA)>
+
+<!ELEMENT qualified-name (#PCDATA)>
+
+<!ELEMENT property-set-name (#PCDATA)>

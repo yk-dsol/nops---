@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC '-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN' 'http://java.sun.com/dtd/ejb-jar_2_0.dtd'>
+<ejb-jar>
+    <display-name>MonitoringBizScenarioFacadeEJB</display-name>
+    <enterprise-beans>
+        <session>
+            <display-name>MonitoringBizScenarioFacadeEJB</display-name>
+            <ejb-name>MonitoringBizScenarioFacadeEJB</ejb-name>
+            <home>jp.co.nttcom.raspberry.business.runtime.BizScenarioFacadeHome</home>
+            <remote>jp.co.nttcom.raspberry.business.runtime.BizScenarioFacade</remote>
+            <ejb-class>jp.co.nttcom.raspberry.business.runtime.BizScenarioFacadeBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Bean</transaction-type>
+            <ejb-ref>
+                <ejb-ref-name>ejb/PublishServerConnectEJB</ejb-ref-name>
+                <ejb-ref-type>Session</ejb-ref-type>
+                <home>jp/co/ntt_f/ops/monitoring/bizscenario/base/publishserverconnect.PublishServerConnectHome</home>
+                <remote>jp/co/ntt_f/ops/monitoring/bizscenario/base/publishserverconnect.PublishServerConnect</remote>
+                <ejb-link>PublishServerConnect</ejb-link>
+            </ejb-ref>
+            <security-identity>
+                <description></description>
+                <use-caller-identity></use-caller-identity>
+            </security-identity>
+        </session>
+    </enterprise-beans>
+</ejb-jar>

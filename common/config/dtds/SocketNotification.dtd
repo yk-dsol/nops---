@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!ELEMENT socket-notification (ip-address, port, thread-pool?, max-length?, max-waiting-time?)>
+
+<!ELEMENT ip-address (#PCDATA)>
+<!ELEMENT port (#PCDATA)>
+<!ELEMENT thread-pool (thread-pool-size, fetch-times, report-interval?)>
+<!ELEMENT thread-pool-size (#PCDATA)>
+<!ELEMENT fetch-times (#PCDATA)>
+<!ELEMENT report-interval (#PCDATA)>
+<!ELEMENT max-length (#PCDATA)>
+<!ELEMENT max-waiting-time (#PCDATA)>

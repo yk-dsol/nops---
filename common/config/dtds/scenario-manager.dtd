@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT scenario-manager (map*)>
+<!ELEMENT map (description, scenario-name, data-handler-class?, scenario-ejb-name)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT scenario-name (#PCDATA)>
+<!ELEMENT data-handler-class (#PCDATA)>
+<!ELEMENT scenario-ejb-name (#PCDATA)>
+<!ATTLIST map id ID #REQUIRED>

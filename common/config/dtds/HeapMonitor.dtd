@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT heap-monitor (heap-monitor-interval, heap-monitor-threshold)>
+
+<!ELEMENT heap-monitor-interval (#PCDATA)>
+
+<!ELEMENT heap-monitor-threshold (#PCDATA)>

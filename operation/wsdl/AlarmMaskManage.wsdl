@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions  xmlns:wsr="http://www.openuri.org/2002/10/soap/reliability/"
+  xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap12enc="http://www.w3.org/2003/05/soap-encoding"
+  xmlns:s="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://tempuri.org/"
+  xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+  xmlns:conv="http://www.openuri.org/2002/04/wsdl/conversation/"
+  xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+  targetNamespace="http://tempuri.org/">
+ <types>
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.base.message.soap"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.base.message.soap"
+    elementFormDefault="qualified">
+   <xsd:complexType     abstract="true"
+     name="AbstractSoapRequestMessage">
+    <xsd:sequence>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="busyoNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="companyNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="ipAddress"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="opcSbtCd"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="sessIdFrameId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userName"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType     abstract="true"
+     name="AbstractSoapResponseMessage">
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.operation.soap.monitoring"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.operation.soap.monitoring"
+    elementFormDefault="qualified">
+   <xsd:import     namespace="java:jp.co.ntt_f.ops.base.message.soap">
+   </xsd:import>
+   <xsd:import     namespace="java:language_builtins.lang">
+   </xsd:import>
+   <xsd:complexType     name="AlarmMaskSetupReplyBO">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapResponseMessage">
+      <xsd:sequence>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="ipAddress"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="procResult"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="sessIdFrameId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="userId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType     name="AlarmMaskSetupReqBO">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapRequestMessage">
+      <xsd:sequence>
+       <xsd:element         xmlns:tp="java:language_builtins.lang"
+         maxOccurs="1"
+         nillable="true"
+         name="keihoMskId"
+         type="tp:ArrayOfString"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="repeatKeihoMskId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="repeatSotiId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="sguJisiEYMD"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="sguJisiSYMD"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         xmlns:tp="java:language_builtins.lang"
+         maxOccurs="1"
+         nillable="true"
+         name="sotiId"
+         type="tp:ArrayOfString"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="updKind"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema    xmlns:stns="java:language_builtins.lang"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    targetNamespace="java:language_builtins.lang"
+    elementFormDefault="qualified">
+   <xsd:import     namespace="http://schemas.xmlsoap.org/soap/encoding/">
+   </xsd:import>
+   <xsd:complexType     name="ArrayOfString">
+    <xsd:complexContent>
+     <xsd:restriction       xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+       base="soapenc:Array">
+      <xsd:attribute        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        ref="soapenc:arrayType"
+        wsdl:arrayType="xsd:string[]">
+      </xsd:attribute>
+     </xsd:restriction>
+    </xsd:complexContent>
+   </xsd:complexType>
+  </xsd:schema>
+ </types>
+ <message   name="startAlarmMaskManage">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.monitoring"
+    name="req"
+    type="partns:AlarmMaskSetupReqBO">
+  </part>
+ </message>
+ <message   name="startAlarmMaskManageResponse">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.monitoring"
+    name="result"
+    type="partns:AlarmMaskSetupReplyBO">
+  </part>
+ </message>
+ <portType   name="AlarmMaskManageWEBPort">
+  <operation    name="startAlarmMaskManage">
+   <input     message="tns:startAlarmMaskManage">
+   </input>
+   <output     message="tns:startAlarmMaskManageResponse">
+   </output>
+  </operation>
+ </portType>
+ <binding   name="AlarmMaskManageWEBPort"
+   type="tns:AlarmMaskManageWEBPort">
+   <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http" />
+  <operation    name="startAlarmMaskManage">
+    <soap:operation style="rpc" soapAction="" />
+   <input>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </input>
+   <output>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </output>
+  </operation>
+ </binding>
+ <service   name="AlarmMaskManageWEB">
+  <port    name="AlarmMaskManageWEBPort"
+    binding="tns:AlarmMaskManageWEBPort">
+    <soap:address location="http://10.4.23.10:7001/web_services/AlarmMaskManage" />
+  </port>
+ </service>
+</definitions>

@@ -1,0 +1,1140 @@
+package jp.co.ntt_f.ops.client.support.support.supportcontact.telcontactntt;
+
+import java.util.ArrayList;
+
+import jp.co.ntt_f.ops.common.constants.NullValueConstants;
+
+
+/**
+ * <p>[概 要] 電話連絡（ＮＴＴ）の画面間パラメータです。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 田尻 秀信
+ */
+
+public class TelContactNTTCP {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: TelContactNTTCP.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+
+    /**
+     * 最大配列数です。
+     */
+    private static final int MAX_LENGTH = 100;
+
+    /**
+     * 東西OPC識別CDです。
+     */
+    private int opcSbtCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 対応基本IDです。
+     */
+    private long taiouId = NullValueConstants.LONG_NULL;
+
+    /**
+     * 画面IDです。
+     */
+    private String gamenId;
+
+    /**
+     * 連絡先IDです。
+     */
+    private String[] renrakuId;
+
+    /**
+     * 連絡先区分です。
+     */
+    private int[] renrakuKbn;
+
+    /**
+     * 警報IDです。
+     */
+    private long keihoId = NullValueConstants.LONG_NULL;
+
+    /**
+     * ビルIDです。
+     */
+    private String billId;
+
+    /**
+     * 連絡先会社名称です。
+     */
+    private String[] renrakuCompNm;
+
+    /**
+     * 連絡先部署名称です。
+     */
+    private String[] renrakuBumnNm;
+
+    /**
+     * 連絡先相手名称です。
+     */
+    private String[] renrakuAiteNm;
+
+    /**
+     * 電話会社昼間です。
+     */
+    private String[] telCompDay;
+
+    /**
+     * 電話会社夜間です。
+     */
+    private String[] telCompNight;
+
+    /**
+     * 電話携帯です。
+     */
+    private String[] telMobile;
+
+    /**
+     * 電話自宅です。
+     */
+    private String[] telHome;
+
+    /**
+     * 駆付け要請順位です。
+     */
+    private int[] yusenJun;
+
+
+    /**
+     * 添付ファイル数です。
+     */
+    private int tempFileCnt = NullValueConstants.INT_NULL;
+
+    /**
+     * 添付ファイル名称です。
+     */
+    private String tempFileNm;
+
+    /**
+     * 添付ファイルです。
+     */
+    private ArrayList tempFile = new ArrayList();
+
+    /**
+     * XMLファイル内容（通常メール用）です。
+     */
+    private String xmlTextMail = null;
+
+    /**
+     * XMLファイル内容（iモード用）です。
+     */
+    private String xmlTextIMode = null;
+
+    /**
+     * XSLTファイル名（通常メール用）です。
+     */
+    private String xslFileMail = null;
+
+    /**
+     * XSLTファイル名（iモード用）です。
+     */
+    private String xslFileIMode = null;
+
+    /**
+     * ブロック支店ＣＤです。
+     */
+    private int sitenCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 県域支店ＣＤです。
+     */
+    private int eigyoCd = NullValueConstants.INT_NULL;
+
+    /**
+     * サービスセンタＣＤです。
+     */
+    private int scCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 設置フロアＣＤです。
+     */
+    private int floorCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 資産管理会社ＣＤです。
+     */
+    private int sisnkaiCd = NullValueConstants.INT_NULL;
+
+    /**
+     * ビル名称（混在）です。
+     */
+    private String billTaNm = null;
+
+    /**
+     * 設置フロア名称です。
+     */
+    private String floorNm = null;
+
+    /**
+     * 設置フロア名称（混在）です。
+     */
+    private String floorTaNm = null;
+
+    /**
+     * 資産管理会社ＣＤ（装置・混在）です。
+     */
+    private int sisnkaiSotaCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 資産管理会社名称（混在）です。
+     */
+    private String sisnkaiTaNm = null;
+
+    /**
+     * 資産管理事業所ＣＤです。
+     */
+    private int sisnjgshCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 資産管理事業所名称です。
+     */
+    private String sisnjgshNm = null;
+
+    /**
+     * 警報内容名称です。
+     */
+    private String keihouNm = null;
+
+    /**
+     * 警報種別名称です。
+     */
+    private String keihousbtNm = null;
+
+    /**
+     * 対応分類名称です。
+     */
+    private String taioubunruiNm = null;
+
+    /**
+     * 対応装置名称です。
+     */
+    private String taiouSotNm = null;
+
+    /**
+     * 監視装置IDです。
+     */
+    private String sotiId;
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public TelContactNTTCP() {
+        super();
+
+        // 配列の初期化をします。
+        renrakuId = new String[MAX_LENGTH];
+        renrakuKbn = new int[MAX_LENGTH];
+        renrakuCompNm = new String[MAX_LENGTH];
+        renrakuBumnNm = new String[MAX_LENGTH];
+        renrakuAiteNm = new String[MAX_LENGTH];
+        telCompDay = new String[MAX_LENGTH];
+        telCompNight = new String[MAX_LENGTH];
+        telMobile = new String[MAX_LENGTH];
+        telHome = new String[MAX_LENGTH];
+        yusenJun = new int[MAX_LENGTH];
+    }
+
+    /**
+     * <p>[概 要] 東西OPC識別CDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 東西OPC識別CD
+     */
+    public int getOpcSbtCd() {
+        return opcSbtCd;
+    }
+
+    /**
+     * <p>[概 要] 東西OPC識別CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newOpcSbtCd 東西OPC識別CD
+     */
+    public void setOpcSbtCd(int newOpcSbtCd) {
+        this.opcSbtCd = newOpcSbtCd;
+    }
+
+    /**
+     * <p>[概 要] 対応基本IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 対応基本ID
+     */
+    public long getTaiouId() {
+        return taiouId;
+    }
+
+    /**
+     * <p>[概 要] 対応基本IDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTaiouId 対応基本ID
+     */
+    public void setTaiouId(long newTaiouId) {
+        taiouId = newTaiouId;
+    }
+
+    /**
+     * <p>[概 要] 画面IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 画面ID
+     */
+    public String getGamenId() {
+        return gamenId;
+    }
+
+    /**
+     * <p>[概 要] 画面IDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newGamenId 画面ID
+     */
+    public void setGamenId(String newGamenId) {
+        gamenId = newGamenId;
+    }
+
+    /**
+     * <p>[概 要] 連絡先IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 連絡先ID
+     */
+    public String[] getRenrakuId() {
+        return renrakuId;
+    }
+
+    /**
+     * <p>[概 要] 連絡先IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param index 配列の添え字です。
+     * @return 連絡先ID
+     */
+    public String getRenrakuId(int index) {
+        return renrakuId[index];
+    }
+
+    /**
+     * <p>[概 要] 連絡先IDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newRenrakuId 連絡先ID
+     */
+    public void setRenrakuId(String[] newRenrakuId) {
+        renrakuId = newRenrakuId;
+    }
+
+    /**
+     * <p>[概 要] 連絡先区分を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 連絡先区分
+     */
+    public int[] getRenrakuKbn() {
+        return renrakuKbn;
+    }
+
+    /**
+     * <p>[概 要] 連絡先区分を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param index 配列の添え字です。
+     * @return 連絡先区分
+     */
+    public int getRenrakuKbn(int index) {
+        return renrakuKbn[index];
+    }
+
+    /**
+     * <p>[概 要] 連絡先区分を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newRenrakuKbn 連絡先区分
+     */
+    public void setRenrakuKbn(int[] newRenrakuKbn) {
+        renrakuKbn = newRenrakuKbn;
+    }
+
+    /**
+     * <p>[概 要] 警報IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 警報ID
+     */
+    public long getKeihoId() {
+        return keihoId;
+    }
+
+    /**
+     * <p>[概 要] 警報IDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newKeihoId 警報ID
+     */
+    public void setKeihoId(long newKeihoId) {
+        keihoId = newKeihoId;
+    }
+
+    /**
+     * <p>[概 要] ビルIDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ビルID
+     */
+    public String getBillId() {
+        return billId;
+    }
+
+    /**
+     * <p>[概 要] ビルIDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBillId ビルID
+     */
+    public void setBillId(String newBillId) {
+        billId = newBillId;
+    }
+
+    /**
+     * <p>[概 要] 連絡先会社名称を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 連絡先会社名称
+     */
+    public String[] getRenrakuCompNm() {
+        return renrakuCompNm;
+    }
+
+    /**
+     * <p>[概 要] 連絡先会社名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newRenrakuCompNm 連絡先会社名称
+     */
+    public void setRenrakuCompNm(String[] newRenrakuCompNm) {
+        renrakuCompNm = newRenrakuCompNm;
+    }
+
+    /**
+     * <p>[概 要] 連絡先部署名称を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 連絡先部署名称
+     */
+    public String[] getRenrakuBumnNm() {
+        return renrakuBumnNm;
+    }
+
+    /**
+     * <p>[概 要] 連絡先部署名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newRenrakuBumnNm 連絡先部署名称
+     */
+    public void setRenrakuBumnNm(String[] newRenrakuBumnNm) {
+        renrakuBumnNm = newRenrakuBumnNm;
+    }
+
+    /**
+     * <p>[概 要] 連絡先相手名称を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 連絡先相手名称
+     */
+    public String[] getRenrakuAiteNm() {
+        return renrakuAiteNm;
+    }
+
+    /**
+     * <p>[概 要] 連絡先相手名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newRenrakuAiteNm 連絡先相手名称
+     */
+    public void setRenrakuAiteNm(String[] newRenrakuAiteNm) {
+        renrakuAiteNm = newRenrakuAiteNm;
+    }
+
+    /**
+     * <p>[概 要] 電話会社昼間を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 電話会社昼間
+     */
+    public String[] getTelCompDay() {
+        return telCompDay;
+    }
+
+    /**
+     * <p>[概 要] 電話会社昼間を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTelCompDay 電話会社昼間
+     */
+    public void setTelCompDay(String[] newTelCompDay) {
+        telCompDay = newTelCompDay;
+    }
+
+    /**
+     * <p>[概 要] 電話会社夜間を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 電話会社夜間
+     */
+    public String[] getTelCompNight() {
+        return telCompNight;
+    }
+
+    /**
+     * <p>[概 要] 電話会社夜間を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTelCompNight 電話会社夜間
+     */
+    public void setTelCompNight(String[] newTelCompNight) {
+        telCompNight = newTelCompNight;
+    }
+
+    /**
+     * <p>[概 要] 電話携帯を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 電話携帯
+     */
+    public String[] getTelMobile() {
+        return telMobile;
+    }
+
+    /**
+     * <p>[概 要] 電話携帯を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTelMobile 電話携帯
+     */
+    public void setTelMobile(String[] newTelMobile) {
+        telMobile = newTelMobile;
+    }
+
+    /**
+     * <p>[概 要] 電話自宅を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 電話自宅
+     */
+    public String[] getTelHome() {
+        return telHome;
+    }
+
+    /**
+     * <p>[概 要] 電話自宅を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTelHome 電話自宅
+     */
+    public void setTelHome(String[] newTelHome) {
+        telHome = newTelHome;
+    }
+
+    /**
+     * <p>[概 要] 駆付け要請順位を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 駆付け要請順位
+     */
+    public int[] getYusenJun() {
+        return yusenJun;
+    }
+
+    /**
+     * <p>[概 要] 駆付け要請順位を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newYusenJun 駆付け要請順位
+     */
+    public void setYusenJun(int[] newYusenJun) {
+        yusenJun = newYusenJun;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイル数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 添付ファイル数
+     */
+    public int getTempFileCnt() {
+        return tempFileCnt;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイル数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTempFileCnt 添付ファイル数
+     */
+    public void setTempFileCnt(int newTempFileCnt) {
+        tempFileCnt = newTempFileCnt;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイル名称を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 添付ファイル名称
+     */
+    public String getTempFileNm() {
+        return tempFileNm;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイル名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTempFileNm 添付ファイル名称
+     */
+    public void setTempFileNm(String newTempFileNm) {
+        tempFileNm = newTempFileNm;
+    }
+
+    /**
+     * <p>[概 要] XMLファイル内容（通常メール用）を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return XMLファイル内容（通常メール用）
+     */
+    public String getXmlTextMail() {
+        return xmlTextMail;
+    }
+
+    /**
+     * <p>[概 要] XMLファイル内容（通常メール用）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newXmlTextMail XMLファイル内容（通常メール用）
+     */
+    public void setXmlTextMail(String newXmlTextMail) {
+        xmlTextMail = newXmlTextMail;
+    }
+
+    /**
+     * <p>[概 要] XMLファイル内容（iモード用）を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return XMLファイル内容（iモード用）
+     */
+    public String getXmlTextIMode() {
+        return xmlTextIMode;
+    }
+
+    /**
+     * <p>[概 要] XMLファイル内容（iモード用）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newXmlTextIMode XMLファイル内容（iモード用）
+     */
+    public void setXmlTextIMode(String newXmlTextIMode) {
+        xmlTextIMode = newXmlTextIMode;
+    }
+
+    /**
+     * <p>[概 要] XSLTファイル名（通常メール用）を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return XSLTファイル名（通常メール用）
+     */
+    public String getXslFileMail() {
+        return xslFileMail;
+    }
+
+    /**
+     * <p>[概 要] XSLTファイル名（通常メール用）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newXslFileMail XSLTファイル名（通常メール用）
+     */
+    public void setXslFileMail(String newXslFileMail) {
+        xslFileMail = newXslFileMail;
+    }
+
+    /**
+     * <p>[概 要] XSLTファイル名（iモード用）を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return XSLTファイル名（iモード用）
+     */
+    public String getXslFileIMode() {
+        return xslFileIMode;
+    }
+
+    /**
+     * <p>[概 要] XSLTファイル名（iモード用）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newXslFileIMode XSLTファイル名（iモード用）
+     */
+    public void setXslFileIMode(String newXslFileIMode) {
+        xslFileIMode = newXslFileIMode;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 添付ファイル
+     */
+    public ArrayList getTempFile() {
+        return tempFile;
+    }
+
+    /**
+     * <p>[概 要] 添付ファイルを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTempFile 添付ファイル
+     */
+    public void setTempFile(ArrayList newTempFile) {
+        tempFile = newTempFile;
+    }
+
+    /**
+     * <p>[概 要] ビル名称（混在）を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ビル名称（混在）
+     */
+    public String getBillTaNm() {
+        return billTaNm;
+    }
+
+    /**
+     * <p>[概 要] ビル名称（混在）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBillTaNm ビル名称（混在）
+     */
+    public void setBillTaNm(String newBillTaNm) {
+        billTaNm = newBillTaNm;
+    }
+
+    /**
+     * <p>[概 要] 設置フロア名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設置フロア名称
+     */
+    public String getFloorNm() {
+        return floorNm;
+    }
+
+    /**
+     * <p>[概 要] 設置フロア名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newFloorNm 設置フロア名称
+     */
+    public void setFloorNm(String newFloorNm) {
+        floorNm = newFloorNm;
+    }
+
+    /**
+     * <p>[概 要] 設置フロア名称（混在）を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設置フロア名称（混在）
+     */
+    public String getFloorTaNm() {
+        return floorTaNm;
+    }
+
+    /**
+     * <p>[概 要] 設置フロア名称（混在）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newFloorTaNm 設置フロア名称（混在）
+     */
+    public void setFloorTaNm(String newFloorTaNm) {
+        floorTaNm = newFloorTaNm;
+    }
+
+    /**
+     * <p>[概 要] 警報内容名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 警報内容名称
+     */
+    public String getKeihouNm() {
+        return keihouNm;
+    }
+
+    /**
+     * <p>[概 要] 警報内容名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newKeihouNm 警報内容名称
+     */
+    public void setKeihouNm(String newKeihouNm) {
+        keihouNm = newKeihouNm;
+    }
+
+    /**
+     * <p>[概 要] 警報種別名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 警報種別名称
+     */
+    public String getKeihousbtNm() {
+        return keihousbtNm;
+    }
+
+    /**
+     * <p>[概 要] 警報種別名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newKeihousbtNm 警報種別名称
+     */
+    public void setKeihousbtNm(String newKeihousbtNm) {
+        keihousbtNm = newKeihousbtNm;
+    }
+
+    /**
+     * <p>[概 要] 資産管理事業所ＣＤを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理事業所ＣＤ
+     */
+    public int getSisnjgshCd() {
+        return sisnjgshCd;
+    }
+
+    /**
+     * <p>[概 要] 資産管理事業所ＣＤを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnjgshCd 資産管理事業所ＣＤ
+     */
+    public void setSisnjgshCd(int newSisnjgshCd) {
+        sisnjgshCd = newSisnjgshCd;
+    }
+
+    /**
+     * <p>[概 要] 資産管理会社ＣＤ（装置・混在）を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理会社ＣＤ（装置・混在）
+     */
+    public int getSisnkaiSotaCd() {
+        return sisnkaiSotaCd;
+    }
+
+    /**
+     * <p>[概 要] 資産管理会社ＣＤ（装置・混在）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnkaiSotaCd 資産管理会社ＣＤ（装置・混在）
+     */
+    public void setSisnkaiSotaCd(int newSisnkaiSotaCd) {
+        sisnkaiSotaCd = newSisnkaiSotaCd;
+    }
+
+    /**
+     * <p>[概 要] 資産管理会社名称（混在）を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理会社名称（混在）
+     */
+    public String getSisnkaiTaNm() {
+        return sisnkaiTaNm;
+    }
+
+    /**
+     * <p>[概 要] 資産管理会社名称（混在）を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnkaiTaNm 資産管理会社名称（混在）
+     */
+    public void setSisnkaiTaNm(String newSisnkaiTaNm) {
+        sisnkaiTaNm = newSisnkaiTaNm;
+    }
+
+    /**
+     * <p>[概 要] ブロック支店CDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ブロック支店CD
+     */
+    public int getSitenCd() {
+        return sitenCd;
+    }
+
+    /**
+     * <p>[概 要] ブロック支店CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSitenCd ブロック支店CD
+     */
+    public void setSitenCd(int newSitenCd) {
+        sitenCd = newSitenCd;
+    }
+
+    /**
+     * <p>[概 要] 県域支店CDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 県域支店CD
+     */
+    public int getEigyoCd() {
+        return eigyoCd;
+    }
+
+    /**
+     * <p>[概 要] 県域支店CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newEigyoCd 県域支店CD
+     */
+    public void setEigyoCd(int newEigyoCd) {
+        eigyoCd = newEigyoCd;
+    }
+
+    /**
+     * <p>[概 要] サービスセンタCDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return サービスセンタCD
+     */
+    public int getScCd() {
+        return scCd;
+    }
+
+    /**
+     * <p>[概 要] サービスセンタCDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newScCd サービスセンタCD
+     */
+    public void setScCd(int newScCd) {
+        scCd = newScCd;
+    }
+
+    /**
+     * <p>[概 要] 設置フロアCDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設置フロアCD
+     */
+    public int getFloorCd() {
+        return floorCd;
+    }
+
+    /**
+     * <p>[概 要] 設置フロアCDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newFloorCd 設置フロアCD
+     */
+    public void setFloorCd(int newFloorCd) {
+        floorCd = newFloorCd;
+    }
+
+    /**
+     * <p>[概 要] 本オブジェクトの文字列表現を返却します。</p>
+     * <p>[詳 細] クラス内に設定されている情報をダンプします。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 文字列
+     */
+
+    /**
+     * <p>[概 要] 資産管理会社CDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理会社CD
+     */
+    public int getSisnkaiCd() {
+        return sisnkaiCd;
+    }
+
+    /**
+     * <p>[概 要] 資産管理会社CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnkaiCd 資産管理会社CD
+     */
+    public void setSisnkaiCd(int newSisnkaiCd) {
+        sisnkaiCd = newSisnkaiCd;
+    }
+
+    /**
+     * <p>[概 要] 対応分類名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 対応分類名称
+     */
+    public String getTaioubunruiNm() {
+        return taioubunruiNm;
+    }
+
+    /**
+     * <p>[概 要] 対応分類名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTaioubunruiNm 対応分類名称
+     */
+    public void setTaioubunruiNm(String newTaioubunruiNm) {
+        taioubunruiNm = newTaioubunruiNm;
+    }
+
+    /**
+     * <p>[概 要] 対応装置名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 対応装置名称
+     */
+    public String getTaiouSotNm() {
+        return taiouSotNm;
+    }
+
+    /**
+     * <p>[概 要] 対応装置名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newTaiouSotNm 対応装置名称
+     */
+    public void setTaiouSotNm(String newTaiouSotNm) {
+        taiouSotNm = newTaiouSotNm;
+    }
+
+    /**
+     * <p>[概 要] 資産管理事業所名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理事業所名称
+     */
+    public String getSisnjgshNm() {
+        return sisnjgshNm;
+    }
+
+    /**
+     * <p>[概 要] 資産管理事業所名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnjgshNm 資産管理事業所名称
+     */
+    public void setSisnjgshNm(String newSisnjgshNm) {
+        sisnjgshNm = newSisnjgshNm;
+    }
+
+    /**
+     * <p>[概 要] 監視装置IDを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 監視装置ID
+     */
+    public String getSotiId() {
+        return sotiId;
+    }
+
+    /**
+     * <p>[概 要] 監視装置IDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSotiId 監視装置ID
+     */
+    public void setSotiId(String newSotiId) {
+        sotiId = newSotiId;
+    }
+
+    /**
+     * <p>[概 要] 本オブジェクトの文字列表現を返却します。</p>
+     * <p>[詳 細] クラス内に設定されている情報をダンプします。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 文字列
+     */
+    public String toString() {
+
+        StringBuffer sb = new StringBuffer();
+        sb.append(super.toString());
+        sb.append(", opcSbtCd = ");
+        sb.append(opcSbtCd);
+        sb.append(", taiouId = ");
+        sb.append(taiouId);
+        sb.append(", gamenId = ");
+        sb.append(gamenId);
+        sb.append(", renrakuId = ");
+        sb.append(renrakuId);
+        sb.append(", renrakuKbn = ");
+        sb.append(renrakuKbn);
+        sb.append(", keihoId = ");
+        sb.append(keihoId);
+        sb.append(", billId = ");
+        sb.append(billId);
+        sb.append(", renrakuCompNm = ");
+        sb.append(renrakuCompNm);
+        sb.append(", renrakuBumnNm = ");
+        sb.append(renrakuBumnNm);
+        sb.append(", renrakuAiteNm = ");
+        sb.append(renrakuAiteNm);
+        sb.append(", telCompDay = ");
+        sb.append(telCompDay);
+        sb.append(", telCompNight = ");
+        sb.append(telCompNight);
+        sb.append(", telMobile = ");
+        sb.append(telMobile);
+        sb.append(", telHome = ");
+        sb.append(telHome);
+        sb.append(", yusenJun = ");
+        sb.append(yusenJun);
+        sb.append(", sitenCd = ");
+        sb.append(sitenCd);
+        sb.append(", eigyoCd = ");
+        sb.append(eigyoCd);
+        sb.append(", scCd = ");
+        sb.append(scCd);
+        sb.append(", floorCd = ");
+        sb.append(floorCd);
+        sb.append(", sisnkaiCd = ");
+        sb.append(sisnkaiCd);
+        sb.append(", billTaNm = ");
+        sb.append(billTaNm);
+        sb.append(", floorNm = ");
+        sb.append(floorNm);
+        sb.append(", floorTaNm = ");
+        sb.append(floorTaNm);
+        sb.append(", sisnkaiSotaCd = ");
+        sb.append(sisnkaiSotaCd);
+        sb.append(", sisnkaiTaNm = ");
+        sb.append(sisnkaiTaNm);
+        sb.append(", sisnjgshCd = ");
+        sb.append(sisnjgshCd);
+        sb.append(", sisnjgshNm = ");
+        sb.append(sisnjgshNm);
+        sb.append(", keihouNm = ");
+        sb.append(keihouNm);
+        sb.append(", keihousbtNm = ");
+        sb.append(keihousbtNm);
+        sb.append(", taioubunruiNm = ");
+        sb.append(taioubunruiNm);
+        sb.append(", taiouSotNm = ");
+        sb.append(taiouSotNm);
+        sb.append(", sotiId = ");
+        sb.append(sotiId);
+
+        return sb.toString();
+    }
+}
+
+/*
+ * $Log: TelContactNTTCP.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
+ */

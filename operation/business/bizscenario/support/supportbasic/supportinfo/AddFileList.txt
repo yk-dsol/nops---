@@ -1,0 +1,13 @@
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfo.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoDP1DecisionPoint.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoP2Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoP3Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoP4Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoP5Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\supportinfo\SupportInfoScenarioFaultHandler.java

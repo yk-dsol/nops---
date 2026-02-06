@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT persister-config (charset-filter, business-object, datasource, prepared-statement?, table-definition, custom-sql)>
+<!ELEMENT charset-filter EMPTY>
+<!ATTLIST charset-filter
+        isUsed (true | false) #REQUIRED
+>
+<!ELEMENT business-object EMPTY>
+<!ATTLIST business-object
+        class-name CDATA #REQUIRED
+        max CDATA #IMPLIED
+        fetch-size CDATA #IMPLIED
+>
+<!ELEMENT datasource EMPTY>
+<!ATTLIST datasource
+        name CDATA #REQUIRED
+>
+<!ELEMENT prepared-statement EMPTY>
+<!ATTLIST prepared-statement
+        isUsed (true | false) #REQUIRED
+>
+<!ELEMENT table-definition (column-mapping, keys?, sequences?)>
+<!ATTLIST table-definition
+        table-name CDATA #REQUIRED
+        quote-required CDATA #IMPLIED
+>
+<!ELEMENT column-mapping (column+)>
+<!ELEMENT column EMPTY>
+<!ATTLIST column
+        id ID #REQUIRED
+        column-name CDATA #IMPLIED
+        property-name CDATA #IMPLIED
+>
+<!ELEMENT keys EMPTY>
+<!ELEMENT sequences (sequence+)>
+<!ELEMENT sequence EMPTY>
+<!ATTLIST sequence
+        name CDATA #REQUIRED
+        id IDREFS #REQUIRED
+        type (normal | cached) "normal"
+>
+<!ELEMENT custom-sql (sql*)>
+<!ELEMENT sql (direct-sql?, persister-sql?)>
+<!ATTLIST sql
+     name CDATA #REQUIRED
+     used-sql (direct | persister) "persister"
+>
+<!ELEMENT direct-sql (#PCDATA)>
+<!ATTLIST direct-sql
+    value-params CDATA #IMPLIED
+    where-params CDATA #IMPLIED
+>
+<!ELEMENT persister-sql (columns, where-clause?, additional-clause?)>
+<!ELEMENT columns (insert-template | update-template | select-template)?>
+<!ATTLIST columns
+        id IDREFS #IMPLIED
+>
+<!ELEMENT update-template EMPTY>
+<!ATTLIST update-template
+        template CDATA #REQUIRED
+>
+<!ELEMENT insert-template EMPTY>
+<!ATTLIST insert-template
+        template CDATA #REQUIRED
+>
+<!ELEMENT select-template EMPTY>
+<!ATTLIST select-template
+        template CDATA #REQUIRED
+>
+<!ELEMENT where-clause (where-clause-element+)>
+<!ATTLIST where-clause
+        clause-operator (AND | OR) "AND"
+>
+<!ELEMENT where-clause-element (#PCDATA)>
+<!ATTLIST where-clause-element
+        params CDATA #REQUIRED
+>
+<!ELEMENT additional-clause (#PCDATA)>
+<!ATTLIST additional-clause
+        params CDATA #IMPLIED
+>

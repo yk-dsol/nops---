@@ -1,0 +1,107 @@
+package jp.co.ntt_f.ops.base.services.rmi.client.healthcheck;
+
+import java.rmi.Naming;
+import java.rmi.RMISecurityManager;
+
+import jp.co.ntt_f.ops.base.services.rmi.healthcheck.IServerHealthCheckManagerRMI;
+
+/**
+ * <p>[概 要] 通信サーバに対してプライマリサーバ変更要求を送信する
+ *            RMI クライアントです。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 重井 真
+ */
+public final class MediationServerHealthCheckChangeRmiClient
+    extends AbstractHealthCheckChangeRmiClient
+{
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: MediationServerHealthCheckChangeRmiClient.java,v 1.1.1.1 2017/04/26 10:02:11 cvs Exp $";
+
+    /**
+     * 実行機能名です。
+     */
+    private static final String FUNCTION_NAME
+        = "通信サーバ・プライマリサーバ変更機能（クライアント）";
+
+    /**
+     * リモートオブジェクトのバインド名です。
+     */
+    private static final String RMI_BIND_NAME = "MediationServerHealthCheckManager";
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 外部からのインスタンス生成を禁止します。</p>
+     */
+    private MediationServerHealthCheckChangeRmiClient() {
+    }
+
+    /**
+     * <p>[概 要] サーバ間ヘルスチェック機能のリモートオブジェクトを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param ip IP アドレス
+     * @param port ポート番号
+     * @return リモートオブジェクト
+     * @throws Exception 何らかの例外が発生した場合
+     */
+    protected IServerHealthCheckManagerRMI getServerRmiObject(
+        String ip,
+        String port
+    )   throws Exception
+    {
+        System.setSecurityManager(new RMISecurityManager());
+        String name = "rmi://" + ip + ":" + port + "/" + RMI_BIND_NAME;
+        return (IServerHealthCheckManagerRMI)Naming.lookup(name);
+    }
+
+    /**
+     * <p>[概 要] 実行機能名を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 実行機能名
+     */
+    protected String getFunctionName() {
+        return FUNCTION_NAME;
+    }
+
+    /**
+     * <p>[概 要] このクラスの Class オブジェクトを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return このクラスの Class オブジェクト
+     */
+    protected Class getClazz() {
+        return this.getClass();
+    }
+
+    /**
+     * <p>[概 要] 通信サーバに対してプライマリサーバ変更要求を送信します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param argv コマンドライン引数を格納した配列
+     */
+    public static void main(String[] argv) {
+
+        MediationServerHealthCheckChangeRmiClient client
+            = new MediationServerHealthCheckChangeRmiClient();
+
+        client.doMain(argv);
+
+    }
+
+}
+
+/*
+ * $Log: MediationServerHealthCheckChangeRmiClient.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:11  cvs
+ *
+ *
+ */

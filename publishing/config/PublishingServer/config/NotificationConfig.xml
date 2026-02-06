@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE notification-config SYSTEM "dtds/NotificationConfig.dtd">
+<notification-config>
+    <message-scenario message-id="AB0001">
+        <scenario-id>DispMonitorSttnMonitorTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorsttnmonitorterm.NotificationAB0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorsttnmonitorterm.NotificationAB0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0006">
+        <scenario-id>EntryMonitorTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.entrymonitorterm.NotificationAB0006RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.entrymonitorterm.NotificationAB0006ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0008">
+        <scenario-id>SetupTermCompose</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setuptermcompose.NotificationAB0008RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setuptermcompose.NotificationAB0008ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0007">
+        <scenario-id>SetupTermGroup</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setuptermgroup.NotificationAB0007RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setuptermgroup.NotificationAB0007ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0025">
+        <scenario-id>PublishingConnect</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.publishingconnect.NotificationAB0025RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.publishingconnect.NotificationAB0025ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0027">
+        <scenario-id>HealthCheckReply</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.healthcheckreply.NotificationAB0027RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.healthcheckreply.NotificationAB0027ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0028">
+        <scenario-id>PublishingDisconnect</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.publishingdisconnect.NotificationAB0028RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.publishingdisconnect.NotificationAB0028ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AI0001">
+        <scenario-id>MenuIndicator</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.personaluserupd.NotificationAI0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.personaluserupd.NotificationAI0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0002">
+        <scenario-id>SaveMonitorPattern</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.savemonitorpattern.NotificationAB0002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.savemonitorpattern.NotificationAB0002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0003">
+        <scenario-id>DispMonitorArea</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorarea.NotificationAB0003RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorarea.NotificationAB0003ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0004">
+        <scenario-id>DispMonitorAreaSpareTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorareaspareterm.NotificationAB0004RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorareaspareterm.NotificationAB0004ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0005">
+        <scenario-id>DispMonitorEquip</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorequip.NotificationAB0005RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorequip.NotificationAB0005ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0009">
+        <scenario-id>SetupMonitorAreaMonitorTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorareamonitorterm.NotificationAB0009RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorareamonitorterm.NotificationAB0009ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0010">
+        <scenario-id>SetupPpntTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupppntterm.NotificationAB0010RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupppntterm.NotificationAB0010ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0011">
+        <scenario-id>SetupNewEquipMonitor</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupnewequipmonitor.NotificationAB0011RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupnewequipmonitor.NotificationAB0011ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0012">
+        <scenario-id>SetupMonitorPattern</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorpattern.NotificationAB0012RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorpattern.NotificationAB0012ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0014">
+        <scenario-id>DispMonitorSetupSttnCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorsetupsttncustterm.NotificationAB0014RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.dispmonitorsetupsttncustterm.NotificationAB0014ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0015">
+        <scenario-id>EntryCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.entrycustterm.NotificationAB0015RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.entrycustterm.NotificationAB0015ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0016">
+        <scenario-id>SetupMonitorAreaCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorareacustterm.NotificationAB0016RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupmonitorareacustterm.NotificationAB0016ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0017">
+        <scenario-id>SetupOtherCoAsstInfo</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupothercoasstinfo.NotificationAB0017RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupothercoasstinfo.NotificationAB0017ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0018">
+        <scenario-id>SetupOtherCoAsstEng</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupothercoassteng.NotificationAB0018RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.termmanage.setupothercoassteng.NotificationAB0018ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0019">
+        <scenario-id>SetupAlarmConfirmCtrlTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupalarmconfirmctrlterm.NotificationAB0019RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupalarmconfirmctrlterm.NotificationAB0019ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0020">
+        <scenario-id>DispMonitorAreaMesrInfoCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.dispmonitorareamesrinfocustterm.NotificationAB0020RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.dispmonitorareamesrinfocustterm.NotificationAB0020ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0021">
+        <scenario-id>SetupMonitorAreaMesrInfoCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupmonitorareamesrinfocustterm.NotificationAB0021RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupmonitorareamesrinfocustterm.NotificationAB0021ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0022">
+        <scenario-id>SetupAlarmConfirmMesrInfoCustTerm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupalarmconfirmmesrinfocustterm.NotificationAB0022RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.setuptarget.setupalarmconfirmmesrinfocustterm.NotificationAB0022ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AB0023">
+        <scenario-id>SevereDestruction</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.severedestruction.NotificationAB0023RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.publishing.notification.termmanage.alarmpublishing.severedestruction.NotificationAB0023ResponseHandler</response-handler>
+    </message-scenario>
+</notification-config>

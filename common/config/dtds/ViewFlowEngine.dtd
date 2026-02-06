@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!ELEMENT view-flow-engine (unicode-mapping, session-listener)>
+
+<!ELEMENT unicode-mapping (unicode-mapping-enable)>
+<!ELEMENT unicode-mapping-enable (#PCDATA)>
+
+<!ELEMENT session-listener (session-listener-enable, session-listener-name, session-listener-class)>
+<!ELEMENT session-listener-enable (#PCDATA)>
+<!ELEMENT session-listener-name (#PCDATA)>
+<!ELEMENT session-listener-class (#PCDATA)>

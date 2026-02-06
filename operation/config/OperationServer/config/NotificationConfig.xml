@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE notification-config SYSTEM "dtds/NotificationConfig.dtd">
+<notification-config>
+    <message-scenario message-id="BD0201">
+        <scenario-id>RemoteCtrlSetupBS</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.remotectrlsetupbs.NotificationBD0201RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.remotectrlsetupbs.NotificationBD0201ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0601">
+        <scenario-id>CheckInfoDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.checkinfodisp.checkinfodisp.NotificationBC0601RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.checkinfodisp.checkinfodisp.NotificationBC0601ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0401">
+        <scenario-id>OpeStatInfoSetup</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.opestatinfodisp.opestatinfosetup.NotificationBC0401RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.opestatinfodisp.opestatinfosetup.NotificationBC0401ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BD0301">
+        <scenario-id>GeneralEquipRemoteCtrl</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.generalequipremotectrl.NotificationBD0301RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.generalequipremotectrl.NotificationBD0301ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0201">
+        <scenario-id>EquipStatSel</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.equipstatsel.NotificationBC0201RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.equipstatsel.NotificationBC0201ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA17001">
+        <scenario-id>BkupEquipInfo</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.bkupequipinfo.bkupequipinfo.NotificationBA17001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.bkupequipinfo.bkupequipinfo.NotificationBA17001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA14001">
+        <scenario-id>EngManageInfoDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.engmanageinfodisp.engmanageinfodisp.NotificationBA14001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.engmanageinfodisp.engmanageinfodisp.NotificationBA14001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BI0001">
+        <scenario-id>BilSrch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.general.bilsrch.bilsrch.NotificationBI0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.general.bilsrch.bilsrch.NotificationBI0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF4101">
+        <scenario-id>SystemAlarmSetupList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.systemalarmsetuplist.NotificationBF4101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.systemalarmsetuplist.NotificationBF4101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA16001">
+        <scenario-id>AccomInfoDetail</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.accominfodetail.accominfodetail.NotificationBA16001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.accominfodetail.accominfodetail.NotificationBA16001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2101">
+        <scenario-id>CustContactListOfBill</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.custcontactlistofbill.NotificationBF2101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.custcontactlistofbill.NotificationBF2101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA15001">
+        <scenario-id>PowerfailInfoDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailinfodisp.powerfailinfodisp.NotificationBA15001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailinfodisp.powerfailinfodisp.NotificationBA15001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0001">
+        <scenario-id>SupportInfoSearchCondSetupInit</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfosearchcondsetupinit.NotificationBF0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfosearchcondsetupinit.NotificationBF0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2100">
+        <scenario-id>CustContactListOfEquip</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.custcontactlistofequip.NotificationBF2100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.custcontactlistofequip.NotificationBF2100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2102">
+        <scenario-id>NTTFFEContactList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.nttffecontactlist.NotificationBF2102RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.nttffecontactlist.NotificationBF2102ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BK0001">
+        <scenario-id>UtiHonKoseiSrch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.common.notification.utihonkoseisrch.NotificationBK0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.common.notification.utihonkoseisrch.NotificationBK0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0100">
+        <scenario-id>SupportInfoSrchList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfosrchlist.NotificationBF0100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfosrchlist.NotificationBF0100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF4105">
+        <scenario-id>AlarmSetupList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.alarmsetuplist.NotificationBF4105RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.alarmsetuplist.NotificationBF4105ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="AF4106">
+        <scenario-id>AlarmNotice</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.alarmnotice.NotificationAF4106RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.alarmnotice.NotificationAF4106ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF4104">
+        <scenario-id>TermAlarmSetup</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.termalarmsetup.NotificationBF4104RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.termalarmsetup.NotificationBF4104ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0300">
+        <scenario-id>SupportOutofAreaInfoList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportoutofareainfolist.NotificationBF0300RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportoutofareainfolist.NotificationBF0300ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0501">
+        <scenario-id>OpeStatInfoDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.opestatinfodisp.opestatinfodisp.NotificationBC0501RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.opestatinfodisp.opestatinfodisp.NotificationBC0501ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA06001">
+        <scenario-id>FilteringInfo</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.gensttnlist.gensttnlist.NotificationBA06001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.gensttnlist.gensttnlist.NotificationBA06001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA18001">
+        <scenario-id>ManyAlarmMaskList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.manyalarmmasklist.manyalarmmasklist.NotificationBA18001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.manyalarmmasklist.manyalarmmasklist.NotificationBA18001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA19001">
+        <scenario-id>MacroAlarmCondDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.macroalarmconddisp.macroalarmconddisp.NotificationBA19001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.macroalarmconddisp.macroalarmconddisp.NotificationBA19001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA05002">
+        <scenario-id>OpeStatInfoGet</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.gensttnlist.opestatinfo.NotificationBA05002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.gensttnlist.opestatinfo.NotificationBA05002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA02001">
+        <scenario-id>ConfirmAlarmDetail</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.confirmalarm.confirmalarmdetail.NotificationBA02001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.confirmalarm.confirmalarmdetail.NotificationBA02001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA02002">
+        <scenario-id>ManyAlarmMaskSet</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.confirmalarm.manyalarmmaskset.NotificationBA02002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.confirmalarm.manyalarmmaskset.NotificationBA02002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BG1100">
+        <scenario-id>ContactList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.contact.contactlist.contactlist.NotificationBG1100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.contact.contactlist.contactlist.NotificationBG1100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0101">
+        <scenario-id>RegIntMeasDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.regintmeasdisp.NotificationBC0101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.regintmeasdisp.NotificationBC0101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BC0301">
+        <scenario-id>EquipStatCompare</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.equipstatcompare.NotificationBC0301RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.equipinfoget.regintmeasdisp.equipstatcompare.NotificationBC0301ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BE0101">
+        <scenario-id>SystemAlarmTest</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.test.systemalarmtest.systemalarmtest.NotificationBE0101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.test.systemalarmtest.systemalarmtest.NotificationBE0101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0200">
+        <scenario-id>SupportInfoList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfolist.NotificationBF0200RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfolist.NotificationBF0200ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0400">
+        <scenario-id>SupportInfo</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfo.NotificationBF0400RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportinfo.NotificationBF0400ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BD0401">
+        <scenario-id>MACSAirconRemoteCtrl</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.macsairconremotectrl.NotificationBD0401RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.remotectrl.remotectrlsetup.macsairconremotectrl.NotificationBD0401ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF3100">
+        <scenario-id>TroubleCardList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.troublecard.troublecardlist.NotificationBF3100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.troublecard.troublecardlist.NotificationBF3100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF3101">
+        <scenario-id>TroubleCardPublish</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.troublecard.troublecardpublish.NotificationBF3101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.troublecard.troublecardpublish.NotificationBF3101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2103">
+        <scenario-id>EPCContactList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.epccontactlist.NotificationBF2103RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.epccontactlist.NotificationBF2103ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2104">
+        <scenario-id>MakerContactList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.makercontactlist.NotificationBF2104RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.makercontactlist.NotificationBF2104ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2105">
+        <scenario-id>TelContactCust</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactcust.NotificationBF2105RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactcust.NotificationBF2105ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2106">
+        <scenario-id>TelContactEPC</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactepc.NotificationBF2106RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactepc.NotificationBF2106ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2107">
+        <scenario-id>TelContactMaker</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactmaker.NotificationBF2107RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactmaker.NotificationBF2107ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2108">
+        <scenario-id>TelContactNTT</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactntt.NotificationBF2108RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactntt.NotificationBF2108ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2109">
+        <scenario-id>TelContactOther</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactother.NotificationBF2109RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcontactother.NotificationBF2109ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2110">
+        <scenario-id>MailContact</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.mailcontact.NotificationBF2110RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.mailcontact.NotificationBF2110ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2112">
+        <scenario-id>FaxContact</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.faxcontact.NotificationBF2112RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.faxcontact.NotificationBF2112ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2113">
+        <scenario-id>TelCancel</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcancel.NotificationBF2113RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.telcancel.NotificationBF2113ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF4100">
+        <scenario-id>SystemAlarmSetup</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.systemalarmsetup.NotificationBF4100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.alarm.systemalarmsetup.NotificationBF4100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF5100">
+        <scenario-id>MakerOpenSetupList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.makeropen.makeropensetuplist.NotificationBF5100RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.makeropen.makeropensetuplist.NotificationBF5100ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF5101">
+        <scenario-id>AllMakerList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.makeropen.allmakerlist.NotificationBF5101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.makeropen.allmakerlist.NotificationBF5101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BH0001">
+        <scenario-id>EventHistorySrch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorysrch.eventhistorysrch.NotificationBH0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorysrch.eventhistorysrch.NotificationBH0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BH0002">
+        <scenario-id>EventHistoryDisp</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorydisp.eventhistorydisp.NotificationBH0002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorydisp.eventhistorydisp.NotificationBH0002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0401">
+        <scenario-id>RelatedFile</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.relatedfile.NotificationBF0401RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.relatedfile.NotificationBF0401ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0600">
+        <scenario-id>SupportHistoryEntry</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supporthistoryentry.NotificationBF0600RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supporthistoryentry.NotificationBF0600ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0601">
+        <scenario-id>SupportHistoryChg</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supporthistorychg.NotificationBF0601RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supporthistorychg.NotificationBF0601ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0700">
+        <scenario-id>CustSearch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.custsearch.NotificationBF0700RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.custsearch.NotificationBF0700ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0800">
+        <scenario-id>ExbizEquipSrch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.exbizequipsrch.NotificationBF0800RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.exbizequipsrch.NotificationBF0800ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0900">
+        <scenario-id>CoressShareSrch</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.coresssharesrch.NotificationBF0900RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.coresssharesrch.NotificationBF0900ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0503">
+        <scenario-id>SeBlMonitorOutTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seblmonitorouttarget.NotificationBF0503RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seblmonitorouttarget.NotificationBF0503ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0505">
+        <scenario-id>SeExbizMonitorOutTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seexbizmonitorouttarget.NotificationBF0505RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seexbizmonitorouttarget.NotificationBF0505ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0509">
+        <scenario-id>ScBlMonitorOutTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scblmonitorouttarget.NotificationBF0509RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scblmonitorouttarget.NotificationBF0509ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0511">
+        <scenario-id>ScExbizMonitorOutTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scexbizmonitorouttarget.NotificationBF0511RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scexbizmonitorouttarget.NotificationBF0511ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0501">
+        <scenario-id>SeBlExbizMonitorTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seblexbizmonitortarget.NotificationBF0501RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.seblexbizmonitortarget.NotificationBF0501ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0507">
+        <scenario-id>ScBlExbizMonitorTarget</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scblexbizmonitortarget.NotificationBF0507RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.scblexbizmonitortarget.NotificationBF0507ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA01001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA01001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA01001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA03001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA03001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA03001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA05001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA05001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA05001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA07001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA07001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA07001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA09001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA09001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA09001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA11001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA11001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA11001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA16002">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA16002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA16002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA21001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA21001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationBA21001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="IB0001">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationIB0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationIB0001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="IB0002">
+        <scenario-id>EventHistoryManage</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationIB0002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.eventhistory.eventhistorymanage.eventhistorymanage.NotificationIB0002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BK0002">
+        <scenario-id>EndReqAccept</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.common.notification.endreqaccept.NotificationBK0002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.common.notification.endreqaccept.NotificationBK0002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA20001">
+        <scenario-id>SpecifyWorkFlgGet</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.commonitormanage.commonitormanage.NotificationBA20001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.commonitormanage.commonitormanage.NotificationBA20001ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA20002">
+        <scenario-id>OpcDivGet</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.commonitormanage.opcdivget.NotificationBA20002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.commonitormanage.opcdivget.NotificationBA20002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0450">
+        <scenario-id>SupportOpcChange</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportopcchange.NotificationBF0450RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportopcchange.NotificationBF0450ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF2120">
+        <scenario-id>SendFile</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.sendfile.NotificationBF2120RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportcontact.sendfile.NotificationBF2120ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BF0513">
+        <scenario-id>SupportIssueManagement</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportissuemanagement.NotificationBF0513RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.supportbasic.supportissuemanagement.NotificationBF0513ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA21002">
+        <scenario-id>PowerfailErase</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailmonitor.powerfailerase.NotificationBA21002RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailmonitor.powerfailerase.NotificationBA21002ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BA21003">
+        <scenario-id>PowerfailConfirm</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailmonitor.powerfailconfirm.NotificationBA21003RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.monitoring.powerfailmonitor.powerfailconfirm.NotificationBA21003ResponseHandler</response-handler>
+    </message-scenario>
+    <!-- v3_2-35 追加開始 -->
+    <message-scenario message-id="BM0101">
+        <scenario-id>OpeFstActSptList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0101RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0101ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0102">
+        <scenario-id>OpeFstActSptList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0102RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0102ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0103">
+        <scenario-id>OpeFstActSptList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0103RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0103ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0104">
+        <scenario-id>OpeFstActSptList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0104RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0104ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0105">
+        <scenario-id>OpeFstActSptList</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0105RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.opefstactsptlist.NotificationBM0105ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0201">
+        <scenario-id>TaiouNoticeInfoWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0201RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0201ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0202">
+        <scenario-id>TaiouNoticeInfoWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0202RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0202ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0203">
+        <scenario-id>TaiouNoticeInfoWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0203RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.taiounoticeinfowiz.NotificationBM0203ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0204">
+        <scenario-id>KanniThrhldWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0204RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0204ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0205">
+        <scenario-id>KanniThrhldWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0205RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0205ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0206">
+        <scenario-id>KanniThrhldWiz</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0206RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhldwiz.NotificationBM0206ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0801">
+        <scenario-id>NoticeInfoCancel</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.noticeinfo.noticeinfo.NotificationBM0801RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.noticeinfo.noticeinfo.NotificationBM0801ResponseHandler</response-handler>
+    </message-scenario>
+    <message-scenario message-id="BM0802">
+        <scenario-id>KanniThrhldDel</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhld.kannithrhlddel.NotificationBM0802RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.notification.support.operatorfirstactionsupport.kannithrhld.kannithrhlddel.NotificationBM0802ResponseHandler</response-handler>
+    </message-scenario>
+    <!-- v3_2-35 追加終了 -->
+    <!-- III-V1-5-11 追加開始 -->
+    <message-scenario message-id="BZ0001">
+        <scenario-id>SsoBrowserGetOpc</scenario-id>
+        <request-handler>jp.co.ntt_f.ops.operation.common.notification.ssobrowsergetopc.NotificationBZ0001RequestHandler</request-handler>
+        <response-handler>jp.co.ntt_f.ops.operation.common.notification.ssobrowsergetopc.NotificationBZ0001ResponseHandler</response-handler>
+    </message-scenario>
+    <!-- III-V1-5-11 追加終了 -->
+</notification-config>

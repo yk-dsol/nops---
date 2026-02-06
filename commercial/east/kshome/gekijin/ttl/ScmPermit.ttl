@@ -1,0 +1,48 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：ScmPermit.ttl
+; ログイン先　　　：DBサーバ
+; 概要　　　　　　：スキーマ権限有効化処理を行う。
+; 履歴　　　　　　：2005/11/13  CWK2-0058PT 対応 wait処理追加
+;---------------------------------------------------------------------
+include 'include/DBServerInclude.ttl'
+include 'include/Sshutil.ttl'
+
+;---------------------------------------------------
+; DB環境設定
+;---------------------------------------------------
+cmd = '/newops/dbtool/GEKIJIN/upgrant.sh 1'
+
+
+
+; サーバ接続
+connect connectStr
+
+; プロンプト待機
+wait '$'
+
+; ユーザ権限変更
+suStr = 'su - '
+strconcat suStr suName
+sendln suStr
+wait ':'
+sendln suPassword
+
+; プロンプト待機
+;wait SuUserPrompt
+
+wait ':'
+
+sendln cmd
+;wait SuUserPrompt
+wait ':'
+sendln 'exit'
+sendln 'exit'
+
+
+end
+
+
+
+
+

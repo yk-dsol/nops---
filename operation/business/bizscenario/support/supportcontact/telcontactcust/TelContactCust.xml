@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-project SYSTEM "dtds/scenario-project.dtd">
+<scenario-project>
+<project-name>TelContactCust</project-name>
+<scenario id="TelContactCust">
+<display-name>連絡送信（電話連絡お客様）のシナリオ</display-name>
+<description>連絡送信（電話連絡お客様）のシナリオです。</description>
+<initializer-node>
+<node id="I">
+<display-name>I</display-name>
+<position x="249" y="50"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustInitializer.java</source-file>
+</node>
+<decision-point-id id="DP1"/>
+</initializer-node>
+<finalizer-node>
+<node id="F">
+<display-name>F</display-name>
+<position x="249" y="422"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustFinalizer.java</source-file>
+</node>
+</finalizer-node>
+<processor-node>
+<node id="P1">
+<display-name>P1</display-name>
+<position x="46" y="158"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustP1Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P3">
+<display-name>P3</display-name>
+<position x="406" y="137"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustP3Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P2">
+<display-name>P2</display-name>
+<position x="273" y="146"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustP2Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<decision-point-node>
+<node id="DP1">
+<display-name>DP1</display-name>
+<position x="215" y="95"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustDP1DecisionPoint.java</source-file>
+</node>
+<branch>
+<return-code>2</return-code>
+<processor-id id="P3"/>
+</branch>
+<branch>
+<return-code>1</return-code>
+<processor-id id="P2"/>
+</branch>
+<branch>
+<return-code>0</return-code>
+<processor-id id="P1"/>
+</branch>
+</decision-point-node>
+<scenario-fault>
+<fault id="SFH">
+<display-name>SFH</display-name>
+<position x="40" y="20"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/TelContactCustScenarioFaultHandler.java</source-file>
+</fault>
+</scenario-fault>
+<package-name>jp.co.ntt_f.ops.operation.bizscenario.support.supportcontact.telcontactcust</package-name>
+<type>remote</type>
+<jndi-look-up-name>java:comp/env/ejb/TelContactCustEJB</jndi-look-up-name>
+<manage-transaction>
+<type>Bean</type>
+</manage-transaction>
+</scenario>
+<last-number>
+<last-processor-number>3</last-processor-number>
+<last-decision-point-number>1</last-decision-point-number>
+<last-transaction-number>0</last-transaction-number>
+<last-node-fault-number>0</last-node-fault-number>
+<last-relationship-number>0</last-relationship-number>
+<last-async-processor-number>0</last-async-processor-number>
+</last-number>
+<source-output-directory>../../../../../../../nops_support</source-output-directory>
+</scenario-project>

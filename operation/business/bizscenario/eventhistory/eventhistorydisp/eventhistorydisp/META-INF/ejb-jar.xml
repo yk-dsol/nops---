@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN" "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+<ejb-jar>
+<display-name>イベント履歴情報表示のシナリオ</display-name>
+<enterprise-beans>
+<session>
+<display-name>イベント履歴情報表示のシナリオ</display-name>
+<ejb-name>EventHistoryDisp</ejb-name>
+<home>jp.co.ntt_f.ops.operation.bizscenario.eventhistory.eventhistorydisp.eventhistorydisp.EventHistoryDispHome</home>
+<remote>jp.co.ntt_f.ops.operation.bizscenario.eventhistory.eventhistorydisp.eventhistorydisp.EventHistoryDisp</remote>
+<ejb-class>jp.co.ntt_f.ops.operation.bizscenario.eventhistory.eventhistorydisp.eventhistorydisp.EventHistoryDispBean</ejb-class>
+<session-type>Stateless</session-type>
+<transaction-type>Bean</transaction-type>
+</session>
+</enterprise-beans>
+</ejb-jar>

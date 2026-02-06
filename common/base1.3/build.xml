@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="si" default="copy" basedir="../../.">
+
+    <!-- Set Enviroment-->
+    <property environment="env"/>
+    <property name="build" value="../../workbase13" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes"/>
+    <property name="sophialib" value="./../sophia/lib" />
+
+    <!-- Set ClassPath-->
+    <path id="project.classpath">
+        <fileset dir="${sophialib}">
+            <include name="*.jar"/>
+            <include name="*.zip"/>
+        </fileset>
+    </path>
+
+    <!-- Target Of Delete Build Folder -->
+    <target name="clean">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+    </target>
+
+    <!-- Enviroment, Make Directory -->
+    <target name="init" depends="clean">
+        <echo>ANT_HOME = ${env.ANT_HOME}</echo>
+        <echo>JAVA_HOME = ${env.JAVA_HOME}</echo>
+
+        <tstamp/>
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+    </target>
+
+    <!-- compile  -->
+    <target name="compile" depends="init">
+        <javac srcdir="${src}" destdir="${classes}" debug="on" deprecation="on" encoding="MS932" source="1.5" target="1.5">
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/bizcomponent/BusinessComponentContext.java" />
+            <include name="jp/co/ntt_f/ops/base/bizcomponent/EscapeBusinessComponentException.java" />
+            <include name="jp/co/ntt_f/ops/base/message/sophia/AbstractSophiaRequestMessage.java" />
+            <include name="jp/co/ntt_f/ops/base/message/sophia/AbstractSophiaResponseMessage.java" />
+            <include name="jp/co/ntt_f/ops/base/message/sophia/ISophiaMessage.java" />
+            <include name="jp/co/ntt_f/ops/base/services/control/AbstractMainProcess.java" />
+            <include name="jp/co/ntt_f/ops/base/services/control/AdhocConfigMap.java" />
+            <include name="jp/co/ntt_f/ops/base/services/control/AdhocConfigMapInitFin.java" />
+            <include name="jp/co/ntt_f/ops/base/services/control/AdhocConfigMapKeys.java" />
+            <include name="jp/co/ntt_f/ops/base/services/control/ShutdownThread.java" />
+            <include name="jp/co/ntt_f/ops/base/services/initfin/InitFinConfigHandler.java" />
+            <include name="jp/co/ntt_f/ops/base/services/initfin/InitFinConfigLoader.java" />
+            <include name="jp/co/ntt_f/ops/base/services/initfin/InitFinInfo.java" />
+            <include name="jp/co/ntt_f/ops/base/services/initfin/InitFinManager.java" />
+            <include name="jp/co/ntt_f/ops/base/services/initfin/SAXFeatureFlags.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/UnManagedRemoteRegisterInitFin.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/AbstractClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/AbstractColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/AbstractColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/AbstractCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/AbstractExpression.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/BigDecimalColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/BigDecimalColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/BigDecimalCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/BytesColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ColumnInfo.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/DataSourceControllerProxy.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/DataSourceControllerProxyInitFin.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/DBConnection.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/DBUtil.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/HintClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IBindBase.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IChangeableStmtCachePolicy.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IDataSourceController.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/InsertClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IntColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IntColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/IntCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ISelectDataAccessObject.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/LongColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/LongColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/LongCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceController.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerInitFin.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerParameters.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/OrderByClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ParameterInfo.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/SelectClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ShortColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ShortColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/ShortCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/SimpleSQLExecuter.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/SimpleSQLExecuterException.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/StringColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/StringColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/StringCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/TimestampColumnExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/TimestampColumnValuesExpr.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/TimestampCondition.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/UpdateClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/db/WhereClause.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/AbstractLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/ErrorLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/FatalErrorLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/InformationLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/LogType.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/MessageHandlerUtil.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/ServerExecutionLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/log/WarningLogHelper.java" />
+            <include name="jp/co/ntt_f/ops/base/util/misc/StringUtil.java" />
+            <include name="jp/co/ntt_f/ops/common/util/db/AbstractSelectDAO.java" />
+            <include name="jp/co/ntt_f/ops/common/util/db/ResultSetWrap.java" />
+            <include name="jp/co/ntt_f/ops/common/util/csv/**/*.java" />
+            <include name="jp/co/ntt_f/ops/common/constants/**/*.java" />
+        </javac>
+    </target>
+
+    <!-- ops_base_sophia -->
+    <target name="ops_base_sophia" depends="compile">
+        <delete file="${build}/jar/ops_base_sophia.jar"/>
+        <jar jarfile="${build}/jar/ops_base_sophia.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/**" />
+    </target>
+
+    <!-- ops_common_sophia -->
+    <target name="ops_common_sophia" depends="compile">
+        <delete file="${build}/jar/ops_common_sophia.jar"/>
+        <jar jarfile="${build}/jar/ops_common_sophia.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/common/**" />
+    </target>
+
+    <!-- jar -->
+    <target name="jar" depends="ops_base_sophia
+                                ,ops_common_sophia
+                                " />
+
+    <!-- copy -->
+    <target name="copy" depends="jar">
+        <copy file="${build}/jar/ops_base_sophia.jar" todir="${sophialib}" />
+        <copy file="${build}/jar/ops_common_sophia.jar" todir="${sophialib}" />
+    </target>
+
+</project>

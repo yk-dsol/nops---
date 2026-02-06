@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT db-monitor (db-monitor-interval, db-monitor-info*)>
+
+<!ELEMENT db-monitor-interval (#PCDATA)>
+
+<!ELEMENT db-monitor-info (db-monitor-tablename, db-monitor-bo, db-monitor-threshold)>
+
+<!ELEMENT db-monitor-tablename (#PCDATA)>
+
+<!ELEMENT db-monitor-bo (#PCDATA)>
+
+<!ELEMENT db-monitor-threshold (#PCDATA)>

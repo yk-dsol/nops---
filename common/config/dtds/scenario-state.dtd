@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT scenario-state (scenario+)>
+<!ELEMENT scenario (display-name, description, state+)>
+<!ATTLIST scenario
+ id ID #REQUIRED
+>
+<!ELEMENT state (display-name, description?)>
+<!ATTLIST state
+ id CDATA #REQUIRED
+>
+<!ELEMENT display-name (#PCDATA)>
+<!ELEMENT description (#PCDATA)>

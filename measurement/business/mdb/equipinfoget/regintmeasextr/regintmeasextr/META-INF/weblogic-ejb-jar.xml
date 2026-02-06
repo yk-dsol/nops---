@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+
+<weblogic-ejb-jar xmlns="http://xmlns.oracle.com/weblogic/weblogic-ejb-jar" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-ejb-jar  http://xmlns.oracle.com/weblogic/weblogic-ejb-jar/1.6/weblogic-ejb-jar.xsd">
+
+  <weblogic-enterprise-bean>
+    <ejb-name>RegIntMeasExtrMeasAcceptMDB</ejb-name>
+    <message-driven-descriptor>
+      <pool>
+        <max-beans-in-free-pool>32</max-beans-in-free-pool>
+        <initial-beans-in-free-pool>1</initial-beans-in-free-pool>
+      </pool>
+
+      <destination-jndi-name>jms/RegIntMeasExtrMeasAcceptMDBQueue</destination-jndi-name>
+    </message-driven-descriptor>
+    <enable-call-by-reference>True</enable-call-by-reference>
+    <jndi-name>ejb/RegIntMeasExtrMeasAcceptMDB</jndi-name>
+    <dispatch-policy>WorkManager-RegIntMeas</dispatch-policy>
+  </weblogic-enterprise-bean>
+
+  <work-manager>
+    <name>WorkManager-RegIntMeas</name>
+    <min-threads-constraint>
+      <name>MinThreadsConstraint-RegIntMeas</name>
+      <count>32</count>
+    </min-threads-constraint>
+    <max-threads-constraint>
+      <name>MaxThreadsConstraint-RegIntMeas</name>
+      <count>32</count>
+    </max-threads-constraint>
+  </work-manager>
+
+</weblogic-ejb-jar>
+

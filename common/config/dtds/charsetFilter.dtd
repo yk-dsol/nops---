@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!ELEMENT charset-filter (mappable-chars)> 
+<!ELEMENT mappable-chars (mappable*)> 
+<!ELEMENT mappable (char, maps-to)> 
+<!ELEMENT char (#PCDATA)> 
+<!ELEMENT maps-to (#PCDATA)>

@@ -1,0 +1,9 @@
+META-INF\ejb-jar.xml
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTT.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\mailcontactntt\MailContactNTTScenarioFaultHandler.java

@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.1
+Created-By: 1.4.2_05-b04 (Sun Microsystems Inc.)
+Class-Path: APP-INF/lib/log4j-1.2.8.jar APP-INF/lib/rb_common.jar APP-INF/lib/parts.jar APP-INF/lib/rb_presentationlib.jar APP-INF/lib/rb_businesslib.jar APP-INF/lib/weblogic.jar APP-INF/lib/publishing.jar

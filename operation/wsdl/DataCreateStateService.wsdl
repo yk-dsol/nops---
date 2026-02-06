@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions  xmlns:wsr="http://www.openuri.org/2002/10/soap/reliability/"
+  xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap12enc="http://www.w3.org/2003/05/soap-encoding"
+  xmlns:s="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://tempuri.org/"
+  xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+  xmlns:conv="http://www.openuri.org/2002/04/wsdl/conversation/"
+  xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+  targetNamespace="http://tempuri.org/">
+ <types   xmlns="http://schemas.xmlsoap.org/wsdl/"
+   xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+   xmlns:wsr="http://www.openuri.org/2002/10/soap/reliability/"
+   xmlns:soap12enc="http://www.w3.org/2003/05/soap-encoding"
+   xmlns:s="http://www.w3.org/2001/XMLSchema"
+   xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+   xmlns:tns="http://tempuri.org/"
+   xmlns:conv="http://www.openuri.org/2002/04/wsdl/conversation/"
+   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+   xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+   xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.base.message.soap"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.base.message.soap"
+    elementFormDefault="qualified">
+   <xsd:complexType     abstract="true"
+     name="AbstractSoapRequestMessage">
+    <xsd:sequence>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="busyoNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="companyNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="ipAddress"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="opcSbtCd"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="sessIdFrameId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userName"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType     abstract="true"
+     name="AbstractSoapResponseMessage">
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.operation.soap.equip"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.operation.soap.equip"
+    elementFormDefault="qualified">
+   <xsd:import     namespace="http://schemas.xmlsoap.org/soap/encoding/">
+   </xsd:import>
+   <xsd:import     namespace="java:jp.co.ntt_f.ops.base.message.soap">
+   </xsd:import>
+   <xsd:complexType     name="ArrayOfDataCreateStateResponseDetailBO">
+    <xsd:complexContent>
+     <xsd:restriction       xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+       base="soapenc:Array">
+      <xsd:attribute        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        ref="soapenc:arrayType"
+        wsdl:arrayType="stns:DataCreateStateResponseDetailBO[]">
+      </xsd:attribute>
+     </xsd:restriction>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType     name="DataCreateStateRequestBO">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapRequestMessage">
+      <xsd:sequence>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="dataCreateId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType     name="DataCreateStateResponseBO">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapResponseMessage">
+      <xsd:sequence>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="detailBO"
+         type="stns:ArrayOfDataCreateStateResponseDetailBO"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="repeatCount"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="returnCd"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType     name="DataCreateStateResponseDetailBO">
+    <xsd:sequence>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="dataDistingCd"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="dataReflectState"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="dataTargetId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="errorContents"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+ </types>
+ <message   name="reflectProcStatStart">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.equip"
+    name="req"
+    type="partns:DataCreateStateRequestBO">
+  </part>
+ </message>
+ <message   name="reflectProcStatStartResponse">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.equip"
+    name="result"
+    type="partns:DataCreateStateResponseBO">
+  </part>
+ </message>
+ <message   name="getFunctionName">
+ </message>
+ <message   name="getFunctionNameResponse">
+  <part    xmlns:partns="http://www.w3.org/2001/XMLSchema"
+    name="result"
+    type="partns:string">
+  </part>
+ </message>
+ <portType   name="DataCreateStateWEBPort">
+  <operation    name="reflectProcStatStart">
+   <input     message="tns:reflectProcStatStart">
+   </input>
+   <output     message="tns:reflectProcStatStartResponse">
+   </output>
+  </operation>
+  <operation    name="getFunctionName">
+   <input     message="tns:getFunctionName">
+   </input>
+   <output     message="tns:getFunctionNameResponse">
+   </output>
+  </operation>
+ </portType>
+ <binding   name="DataCreateStateWEBPort"
+   type="tns:DataCreateStateWEBPort">
+   <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http" />
+  <operation    name="reflectProcStatStart">
+    <soap:operation style="rpc" soapAction="" />
+   <input>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </input>
+   <output>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </output>
+  </operation>
+  <operation    name="getFunctionName">
+    <soap:operation style="rpc" soapAction="" />
+   <input>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </input>
+   <output>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </output>
+  </operation>
+ </binding>
+ <service   name="DataCreateStateWEB">
+  <port    name="DataCreateStateWEBPort"
+    binding="tns:DataCreateStateWEBPort">
+    <soap:address location="http://10.4.23.10:7001/web_services/DataCreateStateService" />
+  </port>
+ </service>
+</definitions>

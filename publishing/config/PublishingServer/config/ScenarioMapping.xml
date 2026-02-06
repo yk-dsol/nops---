@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-manager SYSTEM "dtds/scenario-manager.dtd">
+<scenario-manager>
+    <map id="DispMonitorSttnMonitorTerm">
+        <description>監視状況表示（監視端末）です。</description>
+        <scenario-name>監視状況表示（監視端末）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorSttnMonitorTermEJB</scenario-ejb-name>
+    </map>
+    <map id="EntryMonitorTerm">
+        <description>監視端末登録です。</description>
+        <scenario-name>監視端末登録</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EntryMonitorTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupTermCompose">
+        <description>端末構成設定です。</description>
+        <scenario-name>端末構成設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupTermComposeEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupTermGroup">
+        <description>端末グループ設定です。</description>
+        <scenario-name>端末グループ設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupTermGroupEJB</scenario-ejb-name>
+    </map>
+    <map id="PublishingConnect">
+        <description>配信接続要求機能</description>
+        <scenario-name>配信接続要求機能</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PublishingConnectEJB</scenario-ejb-name>
+    </map>
+    <map id="HealthCheckReply">
+        <description>ヘルスチェック応答機能</description>
+        <scenario-name>ヘルスチェック応答機能</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/HealthCheckReplyEJB</scenario-ejb-name>
+    </map>
+    <map id="PublishingDisconnect">
+        <description>配信切断要求機能</description>
+        <scenario-name>配信切断要求機能</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PublishingDisconnectEJB</scenario-ejb-name>
+    </map>
+    <map id="MenuIndicator">
+        <description>メニューインジケータです。</description>
+        <scenario-name>メニューインジケータ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MenuIndicatorEJB</scenario-ejb-name>
+    </map>
+    <map id="SaveMonitorPattern">
+        <description>監視パターン保存です。</description>
+        <scenario-name>監視パターン保存</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SaveMonitorPatternEJB</scenario-ejb-name>
+    </map>
+    <map id="DispMonitorArea">
+        <description>監視区域表示です。</description>
+        <scenario-name>監視区域表示</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorAreaEJB</scenario-ejb-name>
+    </map>
+    <map id="DispMonitorAreaSpareTerm">
+        <description>監視区域表示（予備端末）です。</description>
+        <scenario-name>監視区域表示（予備端末）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorAreaSpareTermEJB</scenario-ejb-name>
+    </map>
+    <map id="DispMonitorEquip">
+        <description>監視設備表示です。</description>
+        <scenario-name>監視設備表示</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorEquipEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupMonitorAreaMonitorTerm">
+        <description>監視区域設定（監視端末）です。</description>
+        <scenario-name>監視区域設定（監視端末）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupMonitorAreaMonitorTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupPpntTerm">
+        <description>ピンポイント端末設定です。</description>
+        <scenario-name>ピンポイント端末設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupPpntTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupNewEquipMonitor">
+        <description>新設中設備監視設定です。</description>
+        <scenario-name>新設中設備監視設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupNewEquipMonitorEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupMonitorPattern">
+        <description>監視パターン設定です。</description>
+        <scenario-name>監視パターン設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupMonitorPatternEJB</scenario-ejb-name>
+    </map>
+    <map id="DispMonitorSetupSttnCustTerm">
+        <description>監視設定状況表示（お客様端末）です。</description>
+        <scenario-name>監視設定状況表示（お客様端末）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorSetupSttnCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="EntryCustTerm">
+        <description>お客様端末登録です。</description>
+        <scenario-name>お客様端末登録</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EntryCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupMonitorAreaCustTerm">
+        <description>監視区域設定（お客様端末）です。</description>
+        <scenario-name>監視区域設定（お客様端末）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupMonitorAreaCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupOtherCoAsstInfo">
+        <description>他社資産情報設定です。</description>
+        <scenario-name>他社資産情報設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupOtherCoAsstInfoEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupOtherCoAsstEng">
+        <description>他社資産エンジン解除設定です。</description>
+        <scenario-name>他社資産エンジン解除設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupOtherCoAsstEngEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupAlarmConfirmCtrlTerm">
+        <description>警報確認設定（統制）です。</description>
+        <scenario-name>警報確認設定（統制）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupAlarmConfirmCtrlTermEJB</scenario-ejb-name>
+    </map>
+    <map id="DispMonitorAreaMesrInfoCustTerm">
+        <description>監視区域表示（災対・情報表示・お客様監視）です。</description>
+        <scenario-name>監視区域表示（災対・情報表示・お客様監視）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/DispMonitorAreaMesrInfoCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupMonitorAreaMesrInfoCustTerm">
+        <description>監視区域設定（災対・情報表示・お客様監視）です。</description>
+        <scenario-name>監視区域設定（災対・情報表示・お客様監視）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupMonitorAreaMesrInfoCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SetupAlarmConfirmMesrInfoCustTerm">
+        <description>警報確認設定（災対・情報表示・お客様監視）です。</description>
+        <scenario-name>警報確認設定（災対・情報表示・お客様監視）</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SetupAlarmConfirmMesrInfoCustTermEJB</scenario-ejb-name>
+    </map>
+    <map id="SevereDestruction">
+        <description>激甚フラグを取得します</description>
+        <scenario-name>激甚フラグを取得</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SevereDestructionEJB</scenario-ejb-name>
+    </map>
+</scenario-manager>

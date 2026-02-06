@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="nops" default="seinou_east" basedir="./..">
+    <!-- Set Enviroment-->
+    <property environment="env"/>
+    <property name="build" value="../../work" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes"/>
+    <property name="app_name" value="kshome" />
+    <property name="node_name" value="kshome" />
+    <property name="seinou_east_dist" value="../../dist/seinou_east/" />
+    <property name="seinou_east_si_dir" value="si/seinou_east" />
+    <property name="rb_home" value="${env.RASPBERRY_HOME}" />
+    <property name="commercial_east_dist" value="../../dist/commercial/east" />
+    <property name="commercial_east_dir" value="commercial/east" />
+
+    <!-- Set classpath -->
+    <path id="project.classpath">
+        <fileset dir="./lib">
+            <include name="*.jar" />
+        </fileset>
+        <fileset dir="./sso">
+            <include name="ssowrapper.jar" />
+        </fileset>
+    </path>
+    <!-- Clean up -->
+    <target name="clean">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+    </target>
+
+    <!-- Prepare to build -->
+    <target name="init" depends="clean">
+        <tstamp/>
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+    </target>
+
+    <!-- Compile required source files  -->
+    <target name="compile" depends="init">
+        <javac srcdir="${src}" destdir="${classes}" encoding="MS932" source="1.5" target="1.5"
+            debug="on">
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/**" />
+            <include name="jp/co/ntt_f/ops/common/**" />
+            <include name="jp/co/ntt_f/ops/message/cs/**" />
+            <include name="jp/co/ntt_f/ops/client/**" />
+            <include name="jp/co/ntt_f/ops/switchsiteclient/**" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceController.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerInitFin.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerParameters.java" />
+        </javac>
+    </target>
+
+    <!-- ops_base -->
+    <target name="ops_base" depends="compile">
+        <delete file="${build}/jar/ops_base.jar"/>
+        <jar jarfile="${build}/jar/ops_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/**" />
+    </target>
+
+
+  <!-- ops_common -->
+    <target name="ops_common" depends="compile">
+        <delete file="${build}/jar/ops_common.jar"/>
+        <jar jarfile="${build}/jar/ops_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/common/**" />
+    </target>
+
+    <!-- ops_message_cs -->
+    <target name="ops_message_cs" depends="compile">
+        <delete file="${build}/jar/ops_message_cs.jar"/>
+        <jar jarfile="${build}/jar/ops_message_cs.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/cs/**" />
+    </target>
+
+    <!-- ops_client -->
+    <target name="ops_client" depends="compile">
+        <delete file="${build}/jar/ops_client.jar"/>
+        <jar destfile="${build}/jar/ops_client.jar" basedir="${classes}" includes="jp/co/ntt_f/ops/client/**">
+            <!-- manifest file -->
+            <manifest>
+                <attribute name="Built-By" value="NTT FACILITIES"/>
+                <attribute name="Main-Class" value="jp.co.ntt_f.ops.client.base.control.ClientMainProcess"/>
+                <attribute name="Class-Path" value="jacob.jar jcelements.jar jcfield.jar jctable.jar ops_base.jar ops_common.jar ops_message_cs.jar parts.jar raspberry.jar rb_client.jar log4j.jar ssowrapper.jar jna-4.4.0.jar jna-platform-4.4.0.jar ojdbc7_g.jar ops_severe_rmi_stub.jar wlclient.jar concurrent.jar poi-2.5.1-final-20040804.jar"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- ops_switchsite_client -->
+    <target name="ops_switchsite_client" depends="compile">
+        <delete file="${build}/jar/ops_switchsite_client.jar"/>
+        <jar destfile="${build}/jar/ops_switchsite_client.jar" basedir="${classes}" includes="jp/co/ntt_f/ops/switchsiteclient/**">
+            <!-- manifest file -->
+            <manifest>
+                <attribute name="Built-By" value="NTT FACILITIES"/>
+                <attribute name="Main-Class" value="jp.co.ntt_f.ops.switchsiteclient.base.control.SwitchSiteClientMainProcess"/>
+                <attribute name="Class-Path" value="jcelements.jar jcfield.jar jctable.jar ops_client.jar ops_base.jar ops_common.jar ops_message_cs.jar parts.jar raspberry.jar rb_client.jar log4j.jar ssowrapper.jar jna-4.4.0.jar jna-platform-4.4.0.jar ojdbc7_g.jar ops_severe_rmi_stub.jar wlclient.jar concurrent.jar poi-2.5.1-final-20040804.jar ganymed-ssh2-build210.jar"/>
+            </manifest>
+        </jar>
+    </target>
+
+
+    <!-- jar -->
+    <target name="jar" depends="ops_base
+                                ,ops_common
+                                ,ops_message_cs
+                                ,ops_client
+				,ops_switchsite_client
+                                " />
+
+    <!-- v4-02追加開始 -->
+    <target name="soft">
+        <delete dir="../../dist/soft" />
+        <!-- soft配下設定、但しinstallを含む配下は除く-->
+        <copy todir="../../dist/soft"  overwrite="yes" preservelastmodified="yes">
+            <fileset dir="${node_name}/soft" >
+              <include name="**" />
+              <exclude name="**/install/**" />
+            </fileset>
+        </copy>
+        <!-- soft直下にinstall配下のファイルを設定-->
+        <copy todir="../../dist/soft"  overwrite="yes" preservelastmodified="yes">
+            <fileset dir="${node_name}/soft/install" >
+              <include name="**" />
+            </fileset>
+        </copy>
+    </target>
+    <!-- v4-02追加終了 -->
+
+    <!-- copy file for seinou_east check enviroment -->
+    <!-- v4-02変更行 -->
+    <!-- target name="seinou_east" depends="jar" -->
+    <target name="seinou_east" depends="jar,soft">
+        <delete dir="${seinou_east_dist}/${app_name}" />
+        <copy todir="${seinou_east_dist}/${app_name}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}" >
+              <include name="**" />
+              <exclude name="build.xml" />
+              <exclude name="build_win7.xml" />
+              <!-- v4-02追加開始 -->
+              <exclude name="**/soft/**" />
+              <!-- v4-02追加終了 -->
+              <exclude name="**/patlamp/register_x86.bat" />
+              <exclude name="**/patlamp/unregister_x86.bat" />
+            </fileset>
+            <!-- env specific config -->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${app_name}" >
+              <include name="**" />
+              <exclude name="config/SSOFacade.NET.Config.xml" />
+              <exclude name="config/SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${app_name}/config" overwrite="yes">
+            <fileset dir="common/config" >
+                <exclude name="OutboundHealthCheck.xml" />
+            </fileset>
+        </copy>
+        <!-- CWIII-0380 追加開始 -->
+        <copy todir="${seinou_east_dist}/${app_name}/switchsite/config" overwrite="yes">
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${app_name}/config" >
+                <include name="**" />
+                <exclude name="ClientInitFin.xml" />
+                <exclude name="SevereRegulation.xml" />
+                <exclude name="log4j.properties" />
+                <exclude name="SSOFacade.NET.Config.xml" />
+                <exclude name="SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <copy todir="${seinou_east_dist}/${app_name}/switchsite/config" overwrite="yes">
+            <fileset dir="common/config" >
+                <exclude name="OutboundHealthCheck.xml" />
+            </fileset>
+        </copy>
+        <!-- CWIII-0380 追加終了 -->
+        <!-- jar and lib -->
+        <copy todir="${seinou_east_dist}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="jacob.jar" />
+                <include name="jcelements.jar" />
+                <include name="jcfield.jar" />
+                <include name="jctable.jar" />
+                <include name="log4j.jar" />
+                <include name="ops_base.jar" />
+                <include name="ops_client.jar" />
+                <include name="ops_switchsite_client.jar" />
+                <include name="ops_message_cs.jar" />
+                <include name="parts.jar" />
+                <include name="raspberry.jar" />
+                <include name="rb_client.jar" />
+                <include name="poi-2.5.1-final-20040804.jar" />
+                <include name="ops_severe_rmi_stub.jar" />
+                <include name="wlclient.jar" />
+                <include name="concurrent.jar" />
+                <include name="ganymed-ssh2-build210.jar" />
+            </fileset>
+            <fileset dir="./dll">
+                <include name="jacob-1.14.3-x64.dll" />
+            </fileset>
+            <fileset dir="./sso">
+                <include name="SSOFacade64.NET.dll" />
+                <include name="Interop.Scripting.dll" />
+                <include name="jna-4.4.0.jar" />
+                <include name="jna-platform-4.4.0.jar" />
+                <include name="ssowrapper.jar" />
+            </fileset>
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${app_name}/config" >
+                <include name="SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <!-- Windows10対応 追加行 -->
+        <delete dir="${seinou_east_dist}/${app_name}/gekijin" />
+        <!-- Windows10対応 追加開始 -->
+        <!-- Windows10配下にkshome配下を設定但し、apconfig/dtdとconfig/dtdsを除く-->
+        <delete dir="${seinou_east_dist}/kshome10/${app_name}" />
+        <copy todir="${seinou_east_dist}/kshome10/${app_name}"  overwrite="yes">
+            <fileset dir="${seinou_east_dist}/${app_name}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- kshome10/kshome/lib配下にapconfig配下のdtdを設定する -->
+        <copy todir="${seinou_east_dist}/kshome10/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${seinou_east_dist}/${app_name}/apconfig" >
+              <include name="dtd/**" />
+            </fileset>
+        </copy>
+        <!-- kshome10/kshome/lib配下にconfig配下のdtdsを設定する -->
+        <copy todir="${seinou_east_dist}/kshome10/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${seinou_east_dist}/${app_name}/config" >
+              <include name="dtds/**" />
+            </fileset>
+        </copy>
+        <delete dir="${seinou_east_dist}/${node_name}" />
+        <!-- Windows10対応 追加終了 -->
+    </target>
+
+
+    <!-- copy file for commercial check2 enviroment -->
+    <!-- v4-02変更行 -->
+    <!-- target name="commercial" depends="jar" -->
+    <target name="commercial" depends="jar,soft">
+
+        <!-- EAST_DIST -->
+
+        <delete dir="${commercial_east_dist}/${app_name}" />
+        <copy todir="${commercial_east_dist}/${app_name}" overwrite="yes" >
+            <!-- app common config -->
+            <fileset dir="${node_name}" >
+              <include name="**" />
+              <exclude name="build.xml" />
+              <exclude name="build_win7.xml" />
+              <!-- v4-02追加開始 -->
+              <exclude name="**/soft/**" />
+              <!-- v4-02追加終了 -->
+              <exclude name="**/patlamp/register_x86.bat" />
+              <exclude name="**/patlamp/unregister_x86.bat" />
+            </fileset>
+            <!-- env specific config -->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${app_name}" >
+              <include name="**" />
+              <exclude name="config/SSOFacade.NET.Config.xml" />
+              <exclude name="config/SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <!-- general common config -->
+        <copy todir="${commercial_east_dist}/${app_name}/config" overwrite="yes">
+            <fileset dir="common/config" >
+                <exclude name="OutboundHealthCheck.xml" />
+            </fileset>
+        </copy>
+        <!-- CWIII-0380 追加開始 -->
+        <copy todir="${commercial_east_dist}/${app_name}/switchsite/config" overwrite="yes">
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${app_name}/config" >
+                <include name="**" />
+                <exclude name="ClientInitFin.xml" />
+                <exclude name="SevereRegulation.xml" />
+                <exclude name="log4j.properties" />
+                <exclude name="SSOFacade.NET.Config.xml" />
+                <exclude name="SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <copy todir="${commercial_east_dist}/${app_name}/switchsite/config" overwrite="yes">
+            <fileset dir="common/config" >
+                <exclude name="OutboundHealthCheck.xml" />
+            </fileset>
+        </copy>
+        <!-- CWIII-0380 追加終了 -->
+        <!-- jar and lib -->
+        <copy todir="${commercial_east_dist}/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="jacob.jar" />
+                <include name="jcelements.jar" />
+                <include name="jcfield.jar" />
+                <include name="jctable.jar" />
+                <include name="log4j.jar" />
+                <include name="ops_base.jar" />
+                <include name="ops_client.jar" />
+                <include name="ops_switchsite_client.jar" />
+                <include name="ops_message_cs.jar" />
+                <include name="parts.jar" />
+                <include name="raspberry.jar" />
+                <include name="rb_client.jar" />
+                <include name="poi-2.5.1-final-20040804.jar" />
+                <include name="ops_severe_rmi_stub.jar" />
+                <include name="wlclient.jar" />
+                <include name="concurrent.jar" />
+                <include name="ganymed-ssh2-build210.jar" />
+            </fileset>
+            <fileset dir="./dll">
+                <include name="jacob-1.14.3-x64.dll" />
+            </fileset>
+            <fileset dir="./sso">
+                <include name="SSOFacade64.NET.dll" />
+                <include name="Interop.Scripting.dll" />
+                <include name="jna-4.4.0.jar" />
+                <include name="jna-platform-4.4.0.jar" />
+                <include name="ssowrapper.jar" />
+            </fileset>
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${app_name}/config" >
+                <include name="SSOFacade64.NET.Config.xml" />
+            </fileset>
+        </copy>
+        <!-- Windows10対応 追加開始 -->
+        <!-- Windows10配下にkshome配下を設定但し、apconfig/dtdとconfig/dtdsを除く-->
+        <delete dir="${commercial_east_dist}/kshome10/${app_name}" />
+        <copy todir="${commercial_east_dist}/kshome10/${app_name}"  overwrite="yes">
+            <fileset dir="${commercial_east_dist}/${app_name}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- kshome10/kshome/lib配下にapconfig配下のdtdを設定する -->
+        <copy todir="${commercial_east_dist}/kshome10/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${commercial_east_dist}/${app_name}/apconfig" >
+              <include name="dtd/**" />
+            </fileset>
+        </copy>
+        <!-- kshome10/kshome/lib配下にconfig配下のdtdsを設定する -->
+        <copy todir="${commercial_east_dist}/kshome10/${app_name}/lib"  overwrite="yes">
+            <fileset dir="${commercial_east_dist}/${app_name}/config" >
+              <include name="dtds/**" />
+            </fileset>
+        </copy>
+        <delete dir="${commercial_east_dist}/${node_name}" />
+        <!-- Windows10対応 追加終了 -->
+    </target>
+
+
+    <target name="all" depends="seinou_east" />
+</project>

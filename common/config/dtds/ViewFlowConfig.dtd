@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT view-flow (event+)>
+
+<!ELEMENT event (event-id, button-name?, event-description, scenario-id, scenario-name, scenario-description, requestHandler, primitive-check?, next-pages, error, session-closed?)>
+<!ELEMENT event-id (#PCDATA)>
+<!ELEMENT button-name (#PCDATA)>
+<!ELEMENT event-description (#PCDATA)>
+<!ELEMENT scenario-id (#PCDATA)>
+<!ELEMENT scenario-name (#PCDATA)>
+<!ELEMENT scenario-description (#PCDATA)>
+<!ELEMENT requestHandler (#PCDATA)>
+<!ELEMENT primitive-check (params?, error?, data-restore?)>
+<!ELEMENT proxy-class (#PCDATA)>
+<!ELEMENT next-pages (next-page+)>
+<!ELEMENT error (page, jspBean, responseHandler, jspInclude-infos?)>
+<!ELEMENT session-closed (page, jspBean, responseHandler, jspInclude-infos?)>
+
+<!ELEMENT params (param+)>
+<!ELEMENT next-page (page, jspBean, status, responseHandler, jspInclude-infos?)>
+<!ELEMENT data-restore (#PCDATA)>
+
+<!ELEMENT param (name, description, min-value, max-value, checkMethod, mandatory)>
+<!ELEMENT page (#PCDATA)>
+<!ELEMENT jspBean (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT responseHandler (#PCDATA)>
+<!ELEMENT jspInclude-infos (jspInclude-info+)>
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT min-value (#PCDATA)>
+<!ELEMENT max-value (#PCDATA)>
+<!ELEMENT checkMethod (#PCDATA)>
+<!ELEMENT mandatory (#PCDATA)>
+<!ELEMENT jspInclude-info (jspBean, responseHandler)>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-project SYSTEM "dtds/scenario-project.dtd">
+<scenario-project>
+<project-name>SupportOutofAreaInfoList</project-name>
+<scenario id="SupportOutofAreaInfoList">
+<display-name>監視対象エリア外重要対応情報一覧のシナリオ</display-name>
+<description>監視対象エリア外重要対応情報一覧のシナリオ</description>
+<initializer-node>
+<node id="I">
+<display-name>I</display-name>
+<position x="234" y="49"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListInitializer.java</source-file>
+</node>
+<decision-point-id id="DP1"/>
+</initializer-node>
+<finalizer-node>
+<node id="F">
+<display-name>F</display-name>
+<position x="249" y="422"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListFinalizer.java</source-file>
+</node>
+</finalizer-node>
+<processor-node>
+<node id="P1">
+<display-name>P1</display-name>
+<position x="83" y="228"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListP1Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P4">
+<display-name>P4</display-name>
+<position x="404" y="215"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListP4Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P3">
+<display-name>P3</display-name>
+<position x="289" y="209"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListP3Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P2">
+<display-name>P2</display-name>
+<position x="194" y="214"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListP2Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<decision-point-node>
+<node id="DP1">
+<display-name>DP1</display-name>
+<position x="235" y="136"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListDP1DecisionPoint.java</source-file>
+</node>
+<branch>
+<return-code>3</return-code>
+<processor-id id="P4"/>
+</branch>
+<branch>
+<return-code>2</return-code>
+<processor-id id="P3"/>
+</branch>
+<branch>
+<return-code>1</return-code>
+<processor-id id="P2"/>
+</branch>
+<branch>
+<return-code>0</return-code>
+<processor-id id="P1"/>
+</branch>
+</decision-point-node>
+<scenario-fault>
+<fault id="SFH">
+<display-name>SFH</display-name>
+<position x="40" y="20"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/SupportOutofAreaInfoListScenarioFaultHandler.java</source-file>
+</fault>
+</scenario-fault>
+<package-name>jp.co.ntt_f.ops.operation.bizscenario.support.supportbasic.supportoutofareainfolist</package-name>
+<type>remote</type>
+<jndi-look-up-name>java:comp/env/ejb/SupportOutofAreaInfoListEJB</jndi-look-up-name>
+<manage-transaction>
+<type>Bean</type>
+</manage-transaction>
+</scenario>
+<last-number>
+<last-processor-number>4</last-processor-number>
+<last-decision-point-number>1</last-decision-point-number>
+<last-transaction-number>0</last-transaction-number>
+<last-node-fault-number>0</last-node-fault-number>
+<last-relationship-number>0</last-relationship-number>
+<last-async-processor-number>0</last-async-processor-number>
+</last-number>
+<source-output-directory>../../../../../../../nops_support</source-output-directory>
+</scenario-project>

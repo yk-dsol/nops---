@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT init-fin-def (init-fin*)>
+
+<!ELEMENT init-fin (initializer?, finalizer?)>
+
+<!ELEMENT initializer (initializer-class, param*)>
+
+<!ELEMENT initializer-class (#PCDATA)>
+
+<!ELEMENT finalizer (finalizer-class, param*)>
+
+<!ELEMENT finalizer-class (#PCDATA)>
+
+<!ELEMENT param (param-name, param-value)>
+
+<!ELEMENT param-name (#PCDATA)>
+
+<!ELEMENT param-value (#PCDATA)>

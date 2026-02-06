@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simple-object-cache SYSTEM "dtds/SimpleObjectCache.dtd">
+<!--
+ [概 要] 配信サーバのリスナー設定ファイルです。
+ [詳 細] 特にありません。
+ [備 考] 特にありません。
+ [履 歴] 2005/XX/XX 新規
+         2007/1/16 v2_2-18 停電用メッセージID追加
+         2008/2/6  v3_2-35 アラーム・簡易しきい値配信機能メッセージID追加
+         2020/12/22 III-V2-2 変更。
+ Copyright(c) 2005,2021 NTT FACILITIES. All rights reserved.
+ @author 2005/XX/XX 初版
+ @author 2007/1/16 山田 直樹 v2_2-18 停電用メッセージID追加
+ @author 2008/2/6  宮澤 宇寛 v3_2-35 アラーム・簡易しきい値配信機能メッセージID追加
+ @author 2020/12/22 陳 ろ III-V2-2 変更。
+-->
+<simple-object-cache>
+    <mapping>
+        <search-key>CB0001</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.dispatcher.AlarmDispatcherBT
+        </cached-object>
+    </mapping>
+    <!-- v2_2-18追加開始 -->
+    <mapping>
+        <search-key>CB0002</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.dispatcher.AlarmDispatcherBT
+        </cached-object>
+    </mapping>
+    <!-- v2_2-18追加終了 -->
+    <!-- III-V2-2 追加開始 -->
+    <mapping>
+        <search-key>CB0003</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.termmanage.alarmpublishing.dispatcher.AlarmDispatcherBT
+        </cached-object>
+    </mapping>
+    <!-- III-V2-2 追加終了 -->
+    <mapping>
+        <search-key>CD0101</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.remotectrl.remotectrlsetup.aircontemptsetupvaltrblpublish.AirconTemptSetupValTrblPublishBT
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>CF4102</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.support.alarm.alarmpublish.SupportAlarmPublishBT
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>CL0001</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.datareflect.datareflect.datareflect.datareflectinitLoadrequest.DataReflectInitLoadRequestBT
+        </cached-object>
+    </mapping>
+    <!-- v3_2-35追加開始 -->
+    <mapping>
+        <search-key>CM0001</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.support.operatorfirstactionsupport.NoticeInfoKanniPublish.NoticeInfoKanniPublishBT
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>CM0002</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.publishing.bizcomponent.support.operatorfirstactionsupport.NoticeInfoKanniPublish.NoticeInfoKanniPublishBT
+        </cached-object>
+    </mapping>
+    <!-- v3_2-35追加終了 -->
+</simple-object-cache>

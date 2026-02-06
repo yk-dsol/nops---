@@ -1,0 +1,34 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：RpSt.ttl
+; ログイン先　　　：DBサーバ
+; 概要　　　　　　：レプリケーション開始処理を行う。
+;---------------------------------------------------------------------
+include 'include/DBServerInclude.ttl'
+include 'include/Sshutil.ttl'
+
+;---------------------------------------------------
+; DB環境設定
+;---------------------------------------------------
+cmd = '/newops/dbtool/GEKIJIN/jobrun.sh'
+
+; サーバ接続
+connect connectStr
+
+; プロンプト待機
+wait '$'
+
+; ユーザ権限変更
+suStr = 'su - '
+strconcat suStr suName
+sendln suStr
+sendln suPassword
+
+; プロンプト待機
+wait SuUserPrompt
+
+sendln cmd
+wait SuUserPrompt
+
+sendln 'exit'
+sendln 'exit'

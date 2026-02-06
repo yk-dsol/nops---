@@ -1,0 +1,9 @@
+META-INF\ejb-jar.xml
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactList.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\epccontactlist\EPCContactListScenarioFaultHandler.java

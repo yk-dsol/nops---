@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions  xmlns:wsr="http://www.openuri.org/2002/10/soap/reliability/"
+  xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap12enc="http://www.w3.org/2003/05/soap-encoding"
+  xmlns:s="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://tempuri.org/"
+  xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+  xmlns:conv="http://www.openuri.org/2002/04/wsdl/conversation/"
+  xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+  targetNamespace="http://tempuri.org/">
+ <types>
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.base.message.soap"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    elementFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.base.message.soap">
+   <xsd:complexType     name="AbstractSoapRequestMessage"
+     abstract="true">
+    <xsd:sequence>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="busyoNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="companyNm"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="ipAddress"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="opcSbtCd"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="sessIdFrameId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userId"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+     <xsd:element       maxOccurs="1"
+       nillable="true"
+       name="userName"
+       type="xsd:string"
+       minOccurs="1">
+     </xsd:element>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType     name="AbstractSoapResponseMessage"
+     abstract="true">
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema    xmlns:stns="java:jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    attributeFormDefault="qualified"
+    elementFormDefault="qualified"
+    targetNamespace="java:jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg">
+   <xsd:import     namespace="java:jp.co.ntt_f.ops.base.message.soap">
+   </xsd:import>
+   <xsd:complexType     name="ReqLostJudgeTestInfoChg">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapRequestMessage">
+      <xsd:sequence>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="sotiId"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType     name="ResLostJudgeTestInfoChg">
+    <xsd:complexContent>
+     <xsd:extension       xmlns:tp="java:jp.co.ntt_f.ops.base.message.soap"
+       base="tp:AbstractSoapResponseMessage">
+      <xsd:sequence>
+       <xsd:element         maxOccurs="1"
+         nillable="true"
+         name="stat"
+         type="xsd:string"
+         minOccurs="1">
+       </xsd:element>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+  </xsd:schema>
+ </types>
+ <message   name="lostJudgeTestChgReqAccept">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg"
+    name="req"
+    type="partns:ReqLostJudgeTestInfoChg">
+  </part>
+ </message>
+ <message   name="lostJudgeTestChgReqAcceptResponse">
+  <part    xmlns:partns="java:jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg"
+    name="result"
+    type="partns:ResLostJudgeTestInfoChg">
+  </part>
+ </message>
+ <portType   name="LostJudgeTestInfoWEBPort">
+  <operation    name="lostJudgeTestChgReqAccept">
+   <input     message="tns:lostJudgeTestChgReqAccept">
+   </input>
+   <output     message="tns:lostJudgeTestChgReqAcceptResponse">
+   </output>
+  </operation>
+ </portType>
+ <binding   name="LostJudgeTestInfoWEBPort"
+   type="tns:LostJudgeTestInfoWEBPort">
+   <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http" />
+  <operation    name="lostJudgeTestChgReqAccept">
+    <soap:operation style="rpc" soapAction="" />
+   <input>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </input>
+   <output>
+     <soap:body use="encoded" namespace="http://tempuri.org/" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+   </output>
+  </operation>
+ </binding>
+ <service   name="LostJudgeTestInfoWEB">
+  <port    name="LostJudgeTestInfoWEBPort"
+    binding="tns:LostJudgeTestInfoWEBPort">
+    <soap:address location="http://10.4.23.10:7001/web_services/LostJudgeTestInfo" />
+  </port>
+ </service>
+</definitions>

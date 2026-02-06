@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    SystemEvent.dtd
+
+    Copyright(c) 2004 NTT FACILITIES. All rights reserved.
+
+    システムイベント管理機能の設定ファイルの文書型宣言です。
+
+-->
+<!ELEMENT events (event*)>
+
+<!ELEMENT event (step+)>
+<!ATTLIST event id ID #REQUIRED>
+
+<!ELEMENT step (class-name, param*)>
+<!ATTLIST step exitOnFailure (true|false) "true">
+
+<!ELEMENT class-name (#PCDATA)>
+
+<!ELEMENT param (param-name, param-value)>
+
+<!ELEMENT param-name (#PCDATA)>
+
+<!ELEMENT param-value (#PCDATA)>

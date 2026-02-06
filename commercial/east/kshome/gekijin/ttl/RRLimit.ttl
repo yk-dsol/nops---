@@ -1,0 +1,86 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：RouterLimit.ttl
+; ログイン先　　　：東西中継ルータ
+; 概要　　　　　　：東西中継ルータにてアクセス制限設定を行う。
+
+;---------------------------------------------------------------------
+include 'include/RouterInclude.ttl'
+include 'include/Routerutil.ttl'
+
+;---------------------------------------------------
+; 処理記述
+;---------------------------------------------------
+; 中継ルータ接続
+connect connectStr
+
+; パスワードプロンプト待機
+wait PasswordPrompt
+
+; パスワード入力
+sendln loginPassword
+
+; プロンプト待機
+wait normalPrompt
+
+; 特権変更
+sendln 'en'
+
+; パスワードプロンプト待機
+wait PasswordPrompt
+
+; 特権パスワード入力
+sendln password
+
+; 特権プロンプト待機
+wait enPrompt
+
+; コンフィグモードに変更
+sendln 'conf t'
+; インターフェースモードに変更
+sendln 'interface GigabitEthernet2/45'
+; アクセス設定コマンド発行
+
+sendln 'ip access-group 100 in'
+sendln 'end'
+; 設定セーブコマンド発行
+;sendln 'copy run start'
+sendln 'wr mem'
+
+;sendln 'exit'
+;sendln 'exit'
+sendln 'sh run'
+;
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+sendln ' '
+;
+;sendln
+;sendln 'wr mem'
+
+; ウィンドウクローズ
+sendln 'exit'
+;sendln 'exit'

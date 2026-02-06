@@ -1,0 +1,56 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：SshUtil.ttl
+; 概要　　　　　　：param2を接続先文字列に、param3を:で分割し、スイッチ
+; 　　　　　　　　　ユーザID、スイッチユーザパスワードに設定します。
+;---------------------------------------------------------------------
+; 接続設定
+;connectStr = param2
+;=======================================================
+;---messagebox param2 'PARAM2'
+
+;----/KR=パラメータ部分　EUC時のみしか対応されていないため除去します
+;--strscan param2 '/KR'
+;--separateCnt = result
+;--
+;--strlen param2
+;--param2Length = result
+
+; /KRまでを抽出
+;--strcopy param2 0 separateCnt-1 header
+
+;--strconcat value param2
+;-messagebox value 'header'
+
+; /ssh以降を抽出
+;strcopy param2 separateCnt+1+6 param2Length-separateCnt+1 footer
+;--
+;--strconcat value2 footer
+;messagebox value2 'footer'
+
+;--strconcat connectStr value
+;--strconcat connectStr Term
+;--strconcat connectStr value2
+ connectStr=param2
+
+strreplace connectStr 1 '/KR=EUC' TERM
+
+;messagebox connectStr 'Server:connectStr'
+;=======================================================
+
+suInfoStr = param3
+;
+; セパレータ文字列と分割
+strscan suInfoStr ':'
+separateCnt = result
+
+strlen suInfoStr
+param3Length = result
+;
+; スイッチユーザIDを抽出
+strcopy suInfoStr 0 separateCnt-1 suName
+
+; スイッチユーザパスワードを抽出
+strcopy suInfoStr separateCnt+1 param3Length-separateCnt+1 suPassword
+
+;;suPassword=param3 

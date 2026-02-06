@@ -1,0 +1,12 @@
+META-INF\ejb-jar.xml
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFile.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileDP1DecisionPoint.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileP2Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileP3Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportbasic\relatedfile\RelatedFileScenarioFaultHandler.java

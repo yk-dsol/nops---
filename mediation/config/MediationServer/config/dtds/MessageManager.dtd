@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT msg-mng (Max_message_num, Report-interval, QueueGroup*, idbt-Mapping*)>
+
+<!ELEMENT Max_message_num (#PCDATA)>
+<!ELEMENT Report-interval (#PCDATA)>
+
+<!ELEMENT QueueGroup (thread-size, messageid*)>
+<!ATTLIST QueueGroup name CDATA #REQUIRED>
+<!ELEMENT thread-size (#PCDATA)>
+<!ELEMENT messageid (#PCDATA)>
+
+<!ELEMENT idbt-Mapping (messageid, businesstransactio-class)>
+<!ELEMENT businesstransactio-class (#PCDATA)>

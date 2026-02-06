@@ -1,0 +1,3702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messages SYSTEM "dtds/messageTemplates.dtd">
+<messages>
+    <message>
+        <id>CC01001</id>
+        <value>表示対象の設備が存在しません。別なビル等を選択して下さい。</value>
+    </message>
+    <message>
+        <id>CC01002</id>
+        <value>当該ビルは監視エリア内のビルではないため、定間隔計測情報を表示できません。
+監視エリア内のビルを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CC01003</id>
+        <value>一時記録スナップ情報は、これ以上記録できません。</value>
+    </message>
+    <message>
+        <id>CC01004</id>
+        <value>一時記録スナップ情報が更新されました。
+再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CC01005</id>
+        <value>計測対象の設備が存在しません。</value>
+    </message>
+    <message>
+        <id>CC01006</id>
+        <value>必要な情報が取得できないため起動できません。</value>
+    </message>
+    <message>
+        <id>CC01007</id>
+        <value>バーコード番号に一致する設備は存在しません。バーコード番号を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CC01008</id>
+        <value>当該ビル内に通信異常により計測値が取得できない設備があります。</value>
+    </message>
+    <message>
+        <id>CC01009</id>
+        <value>当該ビル内に業務規制により計測値が取得できない設備があります。</value>
+    </message>
+    <message>
+        <id>CC01010</id>
+        <value>当該ビルがデータ作成で削除された可能性があります。
+ビルを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CC01011</id>
+        <value>設備の東西ＯＰＣ識別が取得できません。ビルまたは設備を選択して実行して下さい。</value>
+    </message>
+    <message>
+        <id>CC01012</id>
+        <value>設備管理システムから必要な情報が取得できません。設備管理システムの状態を確認してください。</value>
+    </message>
+    <message>
+        <id>CC01013</id>
+        <value>業務輻輳中です。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CC01014</id>
+        <value>業務輻輳中のため計測情報表示できません。</value>
+    </message>
+    <message>
+        <id>CC02001</id>
+        <value>これ以上選択できません。</value>
+    </message>
+    <message>
+        <id>CC02003</id>
+        <value>保護対象の一時記録情報件数が上限に達しているため、
+選択できません。</value>
+    </message>
+    <message>
+        <id>CC02004</id>
+        <value>保護対象の停電記録情報件数が上限に達しているため、
+選択できません。</value>
+    </message>
+    <message>
+        <id>CC04001</id>
+        <value>運転状態情報取得対象の設備が存在しません。
+別なビル等を選択して下さい。</value>
+    </message>
+    <message>
+        <id>CC04002</id>
+        <value>設備管理システムからデータが取得できません。
+ビルまたは設備を選択してください。</value>
+    </message>
+    <message>
+        <id>CC04003</id>
+        <value>設備の東西ＯＰＣ識別が取得できません。
+ビルまたは設備を選択してください。</value>
+    </message>
+    <message>
+        <id>CC04004</id>
+        <value>バーコード番号に一致する設備は存在しません。
+バーコード番号を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CC05001</id>
+        <value>当該ビル／設備／運転状態情報項目が
+データ作成で削除された可能性があります。</value>
+    </message>
+    <message>
+        <id>CC05002</id>
+        <value>当該設備に対して複数の運転状態情報を採取中のため、更新に時間がかかっています。</value>
+    </message>
+    <message>
+        <id>CC05003</id>
+        <value>他の機能で処理中のため運転状態情報を取得できません。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CC05004</id>
+        <value>必要な情報が取得できないため起動できません。</value>
+    </message>
+    <message>
+        <id>CC05005</id>
+        <value>当該設備は監視対象設備ではないため、運転状態情報を表示できません。</value>
+    </message>
+    <message>
+        <id>CC05006</id>
+        <value>業務輻輳中です。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CC06001</id>
+        <value>選択された診断情報は、ログインされているユーザでは
+参照権限が無いため表示できません。</value>
+    </message>
+    <message>
+        <id>LC04001</id>
+        <value>同一ビルで重複する定時計測スケジュールが登録・変更されました。</value>
+    </message>
+    <message>
+        <id>LC04002</id>
+        <value>定時計測スケジュールが登録上限値を超えて設定されました。</value>
+    </message>
+    <message>
+        <id>LC04003</id>
+        <value>登録されていない定時計測スケジュールに対して変更・削除しようとしました。</value>
+    </message>
+    <message>
+        <id>LC04004</id>
+        <value>記録完了している定時計測スケジュールを変更しようとしました。</value>
+    </message>
+    <message>
+        <id>LC04005</id>
+        <value>記録中の定時計測スケジュールに対して、計測開始日時を変更しようとしました。</value>
+    </message>
+    <message>
+        <id>LC04006</id>
+        <value>未記録または記録中の定時計測スケジュールに対して、計測終了日時が過去日時を設定されました。</value>
+    </message>
+    <message>
+        <id>LC04007</id>
+        <value>記録完了の定時計測スケジュールに対して、停止要求されました。</value>
+    </message>
+    <message>
+        <id>LC04008</id>
+        <value>記録中の定時計測スケジュールに対して、削除要求されました。</value>
+    </message>
+    <message>
+        <id>LC04009</id>
+        <value>激甚切替・切戻し中のため定時計測が開始できませんでした。</value>
+    </message>
+    <message>
+        <id>LC08001</id>
+        <value>運転状態採取中の設備に対して、ユニット数収集を実行しました。（要求名：{0}　処理結果：{1}）</value>
+    </message>
+    <message>
+        <id>LC07001</id>
+        <value>運転状態採取中の設備に対して、劣化試験スケジュール収集を実行しました。（要求名：{0}　処理結果：{1}）</value>
+    </message>
+    <message>
+        <id>LC13001</id>
+        <value>設備状態管理機能でチェックエラーとなりました。（要求名：{0}　処理結果：{1}）</value>
+    </message>
+    <message>
+        <id>LC14001</id>
+        <value>設備状態管理機能でチェックエラーとなりました。（要求名：{0}　処理結果：{1}）</value>
+    </message>
+    <message>
+        <id>LC01001</id>
+        <value>同一装置、同一端子、同一日時情報のため更新せず破棄しました。（日報情報＝{0}）</value>
+    </message>
+    <message>
+        <id>LC04010</id>
+        <value>定時計測スケジュールが同時実行可能上限数を超えて設定されました。</value>
+    </message>
+    <message>
+        <id>LC09001</id>
+        <value>シリアルチャネル番号が設定されていない装置からＤＩ警報が通知されました。（監視装置ＩＤ：{0}）</value>
+    </message>
+    <message>
+        <id>LC11001</id>
+        <value>リソースビジーのため、定間隔計測情報取得処理でエラーが発生しました。</value>
+    </message>
+    <message>
+        <id>CD01001</id>
+        <value>このアカウント/パスワードでは遠隔制御を起動できませんでした。
+入力情報を確認してください。</value>
+    </message>
+    <message>
+        <id>CD01002</id>
+        <value>このアカウント/パスワードでは遠隔制御を起動できませんでした。
+入力情報を確認してください。</value>
+    </message>
+    <message>
+        <id>CD01003</id>
+        <value>遠隔制御が起動できませんでした。</value>
+    </message>
+    <message>
+        <id>CD01004</id>
+        <value>このアカウント/パスワードには、遠隔制御の実施権限がありません。
+入力情報を確認してください。</value>
+    </message>
+    <message>
+        <id>CD01005</id>
+        <value>このアカウント／パスワードの有効期限が切れています。
+有効期限を確認してください。</value>
+    </message>
+    <message>
+        <id>CD02001</id>
+        <value>制御対象の設備が存在しません。
+別なビルを選択してください。</value>
+    </message>
+    <message>
+        <id>CD02002</id>
+        <value>バーコード番号に一致する設備は存在しません。
+バーコード番号を確認してください。</value>
+    </message>
+    <message>
+        <id>CD02003</id>
+        <value>制御対象の設備が存在しません。
+別なビルを選択してください。</value>
+    </message>
+    <message>
+        <id>CD02004</id>
+        <value>対象設備は遠隔試験／自動遠隔試験実施中のため
+遠隔制御が開始できません。</value>
+    </message>
+    <message>
+        <id>CD02005</id>
+        <value>遠隔制御開始実施の設備が存在しません。</value>
+    </message>
+    <message>
+        <id>CD02006</id>
+        <value>入力したバーコード番号は、制御できない設備です。
+バーコード番号を確認してください。</value>
+    </message>
+    <message>
+        <id>CD02007</id>
+        <value>制御内容を選択してください。</value>
+    </message>
+    <message>
+        <id>CD02008</id>
+        <value>設備管理システムからデータが取得できません。</value>
+    </message>
+    <message>
+        <id>CD02009</id>
+        <value>設備の東西ＯＰＣ識別が取得できません。
+設備を選択して実行して下さい。</value>
+    </message>
+    <message>
+        <id>CD02010</id>
+        <value>一般設備または、ＭＡＣＳ空調の遠隔制御画面を先に閉じてください。</value>
+    </message>
+    <message>
+        <id>CD02011</id>
+        <value>当該設備がデータ作成で、削除された可能性があります。
+設備を確認して下さい</value>
+    </message>
+    <message>
+        <id>CD02012</id>
+        <value>当該ビルは監視エリア内のビルではないため、遠隔制御設定一覧を表示できません。
+監視エリア内のビルを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CD03001</id>
+        <value>制御項目が取得できません。</value>
+    </message>
+    <message>
+        <id>CD03002</id>
+        <value>当該ビルで作業を実施している可能性があります。（{0}）
+遠隔制御を実行しますか？</value>
+    </message>
+    <message>
+        <id>CD03003</id>
+        <value>制御が実行できません。</value>
+    </message>
+    <message>
+        <id>CD03004</id>
+        <value>通信異常のため、計測値を取得できません。</value>
+    </message>
+    <message>
+        <id>CD03005</id>
+        <value>ビル警報表示が取得できません。</value>
+    </message>
+    <message>
+        <id>CD03006</id>
+        <value>計測値が登録されていません。</value>
+    </message>
+    <message>
+        <id>CD03007</id>
+        <value>遠隔制御実施中です。</value>
+    </message>
+    <message>
+        <id>CD03008</id>
+        <value>採取中</value>
+    </message>
+    <message>
+        <id>CD03009</id>
+        <value>手元試験中のため、制御できませんでした。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CD03010</id>
+        <value>業務規制中のため、計測値を取得できません。</value>
+    </message>
+    <message>
+        <id>CD03011</id>
+        <value>遠隔制御実施中です。本当に画面を閉じてもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CD03012</id>
+        <value>当該設備が、{0}のため、制御を実行できません。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CD03013</id>
+        <value>当該設備が、{0}のため制御できませんでした。</value>
+    </message>
+    <message>
+        <id>CD03014</id>
+        <value>制御できませんでした。（{0}）</value>
+    </message>
+    <message>
+        <id>CD03015</id>
+        <value>当該設備がデータ作成で、削除された可能性があります。</value>
+    </message>
+    <message>
+        <id>CD03016</id>
+        <value>当該設備がデータ作成で、削除された可能性があります。
+遠隔制御ができないため、画面を閉じてください。</value>
+    </message>
+    <message>
+        <id>CD03017</id>
+        <value>業務輻輳中のため計測情報表示できません。</value>
+    </message>
+    <message>
+        <id>CD04001</id>
+        <value>当該設備が存在しません。</value>
+    </message>
+    <message>
+        <id>CD04002</id>
+        <value>当該ビルで作業を実施している可能性があります。（{0}）
+遠隔制御を実行しますか？</value>
+    </message>
+    <message>
+        <id>CD04003</id>
+        <value>制御が実行できません。</value>
+    </message>
+    <message>
+        <id>CD04004</id>
+        <value>取得情報がありません。</value>
+    </message>
+    <message>
+        <id>CD04005</id>
+        <value>ＭＡＣＳ空調温度設定値の取得ができません。</value>
+    </message>
+    <message>
+        <id>CD04006</id>
+        <value>制御項目が取得できません。</value>
+    </message>
+    <message>
+        <id>CD04007</id>
+        <value>温度設定値情報が取得できません。</value>
+    </message>
+    <message>
+        <id>CD04008</id>
+        <value>代表点温度が取得できませんでした。</value>
+    </message>
+    <message>
+        <id>CD04009</id>
+        <value>当該設備に対して複数の運転状態情報を採取中のため、
+更新に時間がかかっています。</value>
+    </message>
+    <message>
+        <id>CD04010</id>
+        <value>遠隔制御実施中です。</value>
+    </message>
+    <message>
+        <id>CD04011</id>
+        <value>手元試験中のため、制御できませんでした。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CD04012</id>
+        <value>当該設備が、{0}のため、制御を実行できません。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CD04013</id>
+        <value>表示できない情報を受信しました。</value>
+    </message>
+    <message>
+        <id>CD04014</id>
+        <value>実行待ちの制御項目があります。画面を閉じると中止されますが、よろしいですか？</value>
+    </message>
+    <message>
+        <id>CD04015</id>
+        <value>当該設備に対して、選択している制御は実行できません。</value>
+    </message>
+    <message>
+        <id>CD04016</id>
+        <value>空調温度設定値異常が発生しました。該当設備の状態を確認して下さい。
+　エリア　　　　：{0}
+　県域支店　　　：{1}
+　サービスセンタ：{2}
+　ビル　　　　　：{3}
+　設備名（共有）：{4}
+　設備名（個別）：{5} 
+　号器　　　　　：{6}
+　ゾーン番号　　：{7}</value>
+    </message>
+    <message>
+        <id>CD04017</id>
+        <value>当該設備（ゾーン番号：{0} ユニット番号：{1}）が、
+{2}のため制御設定できません。</value>
+    </message>
+    <message>
+        <id>CD04018</id>
+        <value>当該設備で、{0}</value>
+    </message>
+    <message>
+        <id>CD04019</id>
+        <value>当該設備がデータ作成で、削除された可能性があります。</value>
+    </message>
+    <message>
+        <id>CD04020</id>
+        <value>当該設備がデータ作成で、削除された可能性があります。
+遠隔制御ができないため、画面を閉じてください。</value>
+    </message>
+    <message>
+        <id>CD04021</id>
+        <value>情報取得できません（業務輻輳中）</value>
+    </message>
+    <message>
+        <id>CD04022</id>
+        <value>入力された温度設定値に誤りがあります。
+変更後、再度実行して下さい。（ゾーン：{0}、ユニット番号：{1}）</value>
+    </message>
+    <message>
+        <id>LD02001</id>
+        <value>遠隔制御結果で、{0}そのため、後続の制御依頼を削除しました。</value>
+    </message>
+    <message>
+        <id>LD04001</id>
+        <value>空調温度設定値取得開始要求はすでに行っています。（温度情報グループＩＤ＝{0}）</value>
+    </message>
+    <message>
+        <id>LD04002</id>
+        <value>温度設定値変更が異常となりました（監視装置ＩＤ＝{0}、ゾーン番号＝{1}、ユニット番号={2}）</value>
+    </message>
+    <message>
+        <id>LD04003</id>
+        <value>制御依頼した設備は、設備状態が”遠方”でないため制御できません。（監視装置ＩＤ＝{0}、ゾーン番号＝{1}、ユニット番号={2}）</value>
+    </message>
+    <message>
+        <id>LD04004</id>
+        <value>表示できない形式の運転状態を受信しました。（監視装置ＩＤ＝{0}、受信内容＝{1}）</value>
+    </message>
+    <message>
+        <id>CE01001</id>
+        <value>明細行が選択されていません。</value>
+    </message>
+    <message>
+        <id>CE01002</id>
+        <value>システム警報試験実施対象の設備が存在しません。</value>
+    </message>
+    <message>
+        <id>CE01003</id>
+        <value>対象のサービスセンタ内で警報が発生しています。
+システム警報試験を続行しますか？</value>
+    </message>
+    <message>
+        <id>CE01004</id>
+        <value>試験結果取得タイマ時間が取得できません。</value>
+    </message>
+    <message>
+        <id>CE01005</id>
+        <value>試験結果待ちタイマ時間が取得できません。</value>
+    </message>
+    <message>
+        <id>CE01006</id>
+        <value>システム警報試験が終了しました。</value>
+    </message>
+    <message>
+        <id>CE01007</id>
+        <value>システム警報試験を中止しました。</value>
+    </message>
+    <message>
+        <id>CE01008</id>
+        <value>システム警報試験を一時停止しました。</value>
+    </message>
+    <message>
+        <id>CE01009</id>
+        <value>指定されたブロック支店／県域支店／サービスセンタは
+データ作成により削除された可能性があります。</value>
+    </message>
+    <message>
+        <id>CE01010</id>
+        <value>旧Ｂ系結果確認待ちタイマ時間が取得できません。</value>
+    </message>
+    <message>
+        <id>CE01011</id>
+        <value>日付有効範囲が取得できません。</value>
+    </message>
+    <message>
+        <id>CE01012</id>
+        <value>指定されたセンタ／ビルには情報転送装置が存在しません。
+別なセンタまたはビルを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CE01013</id>
+        <value>TBSE-B情報格納用のフォルダが存在しません。
+{0}</value>
+    </message>
+    <message>
+        <id>CE01014</id>
+        <value>警報通知有りの情報をクリアします。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CE01015</id>
+        <value>日付が有効範囲内ではありません。
+{0}～本日の日付を入力し直して下さい。</value>
+    </message>
+    <message>
+        <id>CE01016</id>
+        <value>激甚切戻しされているため、以降のシステム警報試験は実施できません。</value>
+    </message>
+    <message>
+        <id>LE02001</id>
+        <value>自動遠隔試験対象設備が他の要求実施中のため自動遠隔試験できませんでした。（要求名：{0}　処理結果：{1}）</value>
+    </message>
+    <message>
+        <id>LE02002</id>
+        <value>自動遠隔試験対象設備が取得できないため、自動遠隔試験は実行できませんでした。</value>
+    </message>
+    <message>
+        <id>CF11001</id>
+        <value>該当件数は{0}件です。処理を継続しますか？</value>
+    </message>
+    <message>
+        <id>CF11002</id>
+        <value>対応情報検索条件設定画面は既に起動されています。
+画面を閉じて再度実行してください。</value>
+    </message>
+    <message>
+        <id>CF12001</id>
+        <value>メーカ公開中の対応情報が含まれています。
+対応完了してもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF12002</id>
+        <value>メーカ公開中です。
+対応完了してもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF12003</id>
+        <value>メーカ公開中の対応情報が含まれています。
+削除してもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF12004</id>
+        <value>メーカ公開中です。
+削除してもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF12005</id>
+        <value>対応番号が{0}の対応情報を対応完了に設定できませんでした。</value>
+    </message>
+    <message>
+        <id>CF12006</id>
+        <value>対応番号が{0}の対応情報を再対応に設定できませんでした。</value>
+    </message>
+    <message>
+        <id>CF12007</id>
+        <value>対応番号が{0}の対応情報を更新できませんでした。</value>
+    </message>
+    <message>
+        <id>CF12008</id>
+        <value>対応番号が{0}の対応情報を削除できませんでした。</value>
+    </message>
+    <message>
+        <id>CF15001</id>
+        <value>メーカ公開中です。
+対応完了してもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF15002</id>
+        <value>選択されたファイルのサイズが大きすぎます。
+処理対象の合計ファイルサイズを{0}KByte以下にして下さい。</value>
+    </message>
+    <message>
+        <id>CF15003</id>
+        <value>ファイルサイズが{0}を超えていますが、よろしいですか？
+({1})</value>
+    </message>
+    <message>
+        <id>CF15004</id>
+        <value>ファイル名が長すぎます。
+半角の場合、拡張子を含めて１00文字以内です。</value>
+    </message>
+    <message>
+        <id>CF15005</id>
+        <value>同一発生日で対応完了していない対応情報が既に存在します。再対応に変更することはできません。</value>
+    </message>
+    <message>
+        <id>CF15006</id>
+        <value>{0}件中の{1}件が削除できませんでした。
+削除できなかった対応履歴情報を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF16001</id>
+        <value>関連づけの対象となる対応基本情報が存在しません。</value>
+    </message>
+    <message>
+        <id>CF16002</id>
+        <value>{0}は必須項目です。</value>
+    </message>
+    <message>
+        <id>CF16003</id>
+        <value>{0}は変更不可能です。</value>
+    </message>
+    <message>
+        <id>CF16004</id>
+        <value>監視対象どうし、または、監視対象外どうしでしか変更ができません。</value>
+    </message>
+    <message>
+        <id>CF16006</id>
+        <value>対応履歴登録でエラーとなりました。</value>
+    </message>
+    <message>
+        <id>CF16008</id>
+        <value>設備・号器が変更されたため、設定済みの{0}情報がクリアされました。
+必要により再設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF16009</id>
+        <value>対応情報を新規登録しました。
+（対応番号：{0}）</value>
+    </message>
+    <message>
+        <id>CF16010</id>
+        <value>同一発生日で登録済みの対応情報が存在するため、該当の対応情報に対応履歴追加しました。
+（対応番号：{0}）</value>
+    </message>
+    <message>
+        <id>CF16011</id>
+        <value>同一発生日で対応完了していない対応情報が既に存在します。
+発生日の変更はできません。</value>
+    </message>
+    <message>
+        <id>CF16012</id>
+        <value>対象の警報情報を取得できませんでした。
+警報情報確認後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CF17001</id>
+        <value>{0}は必須項目です。</value>
+    </message>
+    <message>
+        <id>CF21001</id>
+        <value>チェックボックスを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF22001</id>
+        <value>チェックボックスを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF23001</id>
+        <value>チェックボックスを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF23002</id>
+        <value>NTT-F/FE連絡先一覧画面を閉じますか？</value>
+    </message>
+    <message>
+        <id>CF23003</id>
+        <value>駆付者以外は電話連絡送信画面に表示されません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CF24001</id>
+        <value>チェックボックスを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF24002</id>
+        <value>電力会社連絡先一覧画面を閉じますか？</value>
+    </message>
+    <message>
+        <id>CF25001</id>
+        <value>チェックボックスを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF25002</id>
+        <value>メーカ連絡先一覧画面を閉じますか？</value>
+    </message>
+    <message>
+        <id>CF25003</id>
+        <value>受取りパラメータが不足しています。</value>
+    </message>
+    <message>
+        <id>CF25004</id>
+        <value>タイマー値が不正です。
+</value>
+    </message>
+    <message>
+        <id>CF26001</id>
+        <value>連絡先電話がつながりました。</value>
+    </message>
+    <message>
+        <id>CF26002</id>
+        <value>連絡先電話は話中です。</value>
+    </message>
+    <message>
+        <id>CF26003</id>
+        <value>連絡先との通話を切断しました。</value>
+    </message>
+    <message>
+        <id>CF26004</id>
+        <value>連絡相手名、連絡内容を登録しました。</value>
+    </message>
+    <message>
+        <id>CF26005</id>
+        <value>連絡相手名、停電原因、連絡内容を登録しました。</value>
+    </message>
+    <message>
+        <id>CF26006</id>
+        <value>ＦＡＸ送信しました。</value>
+    </message>
+    <message>
+        <id>CF26007</id>
+        <value>ＦＡＸ送信に失敗しました。
+ＣＴＩサーバを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF26008</id>
+        <value>メール送信しました。</value>
+    </message>
+    <message>
+        <id>CF26009</id>
+        <value>メール送信に失敗しました。
+メールサーバを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF26010</id>
+        <value>連絡送信画面を閉じますか？</value>
+    </message>
+    <message>
+        <id>CF26011</id>
+        <value>連絡先会社名が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26012</id>
+        <value>連絡先部署名が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26013</id>
+        <value>連絡相手先名が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26014</id>
+        <value>連絡元会社名称が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26015</id>
+        <value>連絡元部署が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26016</id>
+        <value>連絡者名が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26017</id>
+        <value>連絡方法が選択されていません。</value>
+    </message>
+    <message>
+        <id>CF26018</id>
+        <value>連絡相手名が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26019</id>
+        <value>連絡内容が入力されていません。</value>
+    </message>
+    <message>
+        <id>CF26020</id>
+        <value>ファイルの容量がオーバーしました。</value>
+    </message>
+    <message>
+        <id>CF26021</id>
+        <value>メールアドレス：{0}に誤りがあります。</value>
+    </message>
+    <message>
+        <id>CF26022</id>
+        <value>複数連絡先にチェックが付いています。</value>
+    </message>
+    <message>
+        <id>CF26023</id>
+        <value>スライドがチェックされていません。</value>
+    </message>
+    <message>
+        <id>CF26024</id>
+        <value>発信エラーです。</value>
+    </message>
+    <message>
+        <id>CF26025</id>
+        <value>切断エラーです。</value>
+    </message>
+    <message>
+        <id>CF26026</id>
+        <value>発信処理が行われていません。</value>
+    </message>
+    <message>
+        <id>CF26027</id>
+        <value>発信キャンセルに失敗しました。</value>
+    </message>
+    <message>
+        <id>CF26028</id>
+        <value>キャンセルをしました。</value>
+    </message>
+    <message>
+        <id>CF26029</id>
+        <value>発信電話機の内線番号が取得できませんでした。
+設定ファイルを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF26031</id>
+        <value>連絡先に電話がつながりました。</value>
+    </message>
+    <message>
+        <id>CF26032</id>
+        <value>連絡先の電話は話中です。
+しばらくしてから再発信して下さい。</value>
+    </message>
+    <message>
+        <id>CF26033</id>
+        <value>指定された電話番号は、現在使用されていません。
+電話番号を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF26034</id>
+        <value>連絡先の電話が応答しません。
+しばらくしてから再発信して下さい。</value>
+    </message>
+    <message>
+        <id>CF26035</id>
+        <value>外線が全て使用中のため発信できません。
+しばらくしてから再発信して下さい。</value>
+    </message>
+    <message>
+        <id>CF26036</id>
+        <value>発信用電話が使用中のため発信できません。
+しばらくしてから再発信して下さい。</value>
+    </message>
+    <message>
+        <id>CF26037</id>
+        <value>発信用電話が応答しないため発信できません。発信用電話を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CF26038</id>
+        <value>発信をキャンセルをしました。</value>
+    </message>
+    <message>
+        <id>CF26039</id>
+        <value>業務APとCTI間のパラメータ不正があります。</value>
+    </message>
+    <message>
+        <id>CF26040</id>
+        <value>CTI内部処理エラーとなりました。
+しばらくしてから再発信して下さい。</value>
+    </message>
+    <message>
+        <id>CF31001</id>
+        <value>関連付けする故障カードを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF31002</id>
+        <value>関連付けを解除する故障カードを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF31003</id>
+        <value>参照／変更する故障カードを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF33001</id>
+        <value>公開対象のメーカを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF33002</id>
+        <value>公開解除のメーカを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF34001</id>
+        <value>よみがな検索を行う際はかな文字で入力して下さい。</value>
+    </message>
+    <message>
+        <id>CF34002</id>
+        <value>公開対象のメーカを選択して下さい。</value>
+    </message>
+    <message>
+        <id>CF41001</id>
+        <value>通知内容は１００文字以下で設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF41002</id>
+        <value>指定条件のシステムアラーム情報はすでに登録されています。</value>
+    </message>
+    <message>
+        <id>CF41003</id>
+        <value>システムアラームの有効期間が重複しています。</value>
+    </message>
+    <message>
+        <id>CF41004</id>
+        <value>システムアラームの有効期間が重複しています。</value>
+    </message>
+    <message>
+        <id>CF41005</id>
+        <value>対応進捗条件の開始／完了を設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF41006</id>
+        <value>アラーム通知間隔の後／毎を設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF41007</id>
+        <value>設定対象１から３のうち一件以上の項目を設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF41008</id>
+        <value>同名のシステムアラームが存在します。</value>
+    </message>
+    <message>
+        <id>CF41009</id>
+        <value>フロアを指定した場合は、設備・号器も指定して下さい。</value>
+    </message>
+    <message>
+        <id>CF41010</id>
+        <value>通知時間は、００時間０１分～２４時間００分の範囲で指定して下さい。</value>
+    </message>
+    <message>
+        <id>CF42001</id>
+        <value>データの削除に失敗しました。（対象サーバ：{0})</value>
+    </message>
+    <message>
+        <id>CF43001</id>
+        <value>通知時間は、００時間０１分～２４時間００分の範囲で指定して下さい。</value>
+    </message>
+    <message>
+        <id>CF43002</id>
+        <value>通知内容に改行は入力できません。</value>
+    </message>
+    <message>
+        <id>CF43003</id>
+        <value>通知時間は、００時間０１分～２４時間００分の範囲で指定して下さい。</value>
+    </message>
+    <message>
+        <id>CF45001</id>
+        <value>指定のアラームはすでに削除されています。</value>
+    </message>
+    <message>
+        <id>CF45002</id>
+        <value>アラーム通知音の鳴動に失敗しました。</value>
+    </message>
+    <message>
+        <id>CF41011</id>
+        <value>有効期間の開始日時が終了日時を超えています。
+設定を変更後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CF15007</id>
+        <value>{0}と同一ファイル名が存在しています。上書きしてもよろしいですか？</value>
+    </message>
+    <message>
+        <id>CF11003</id>
+        <value>発生日時の検索開始日時が終了日時を超えています。
+設定を変更後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CF11004</id>
+        <value>復旧日時の検索開始日時が終了日時を超えています。
+設定を変更後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CF16013</id>
+        <value>発生日時が復旧日時を超えています。
+設定を変更後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CF41012</id>
+        <value>アラーム起動契機は全ての項目を設定して下さい。</value>
+    </message>
+    <message>
+        <id>CF33003</id>
+        <value>メーカ公開の{0}に失敗しました。</value>
+    </message>
+    <message>
+        <id>CF31004</id>
+        <value>故障カードの{0}に失敗しました。</value>
+    </message>
+    <message>
+        <id>CF26041</id>
+        <value>連絡先に{0}が未登録のため、{1}画面が表示できません。</value>
+    </message>
+    <message>
+        <id>CF00001</id>
+        <value>選択数の上限値（{0}件）を超えていますので、選択数を減らしてください。</value>
+    </message>
+    <message>
+        <id>CF11005</id>
+        <value>対応情報検索条件設定画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF00002</id>
+        <value>対応番号が{0}の対応情報のＯＰＣ表示区分を更新できませんでした。</value>
+    </message>
+    <message>
+        <id>CF16014</id>
+        <value>ＢＬ［監視対象外］画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF16015</id>
+        <value>業拡［監視対象外］画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF16016</id>
+        <value>対応情報登録（区分選択）画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF17002</id>
+        <value>対応履歴登録画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF17003</id>
+        <value>対応履歴変更画面は、既に表示中されています。</value>
+    </message>
+    <message>
+        <id>CF00003</id>
+        <value>対応基本情報と対応履歴情報を合わせて {0}件のデータがあります。
+ {1}件を超えているため出力できません。
+出力対象の対応情報を再選択するか、対応情報検索設定にて再検索をしてください。</value>
+    </message>
+    <message>
+        <id>CF15008</id>
+        <value>{0}は保存できませんでした。保存先を指定し直してください。</value>
+    </message>
+    <message>
+        <id>CF15009</id>
+        <value>登録ファイルのサイズが０バイトのファイルは登録できません。</value>
+    </message>
+    <message>
+        <id>CF16017</id>
+        <value>ＢＬ・業拡［監視対象］画面は、既に表示されています。</value>
+    </message>
+    <message>
+        <id>CF31005</id>
+        <value>指定した設備は現用設備でないためFDC設定できません。</value>
+    </message>
+    <message>
+        <id>CF45003</id>
+        <value>アラーム通知画面が{0}件を超えたため、表示中のアラーム通知画面を
+全て閉じるまで新たなアラーム通知画面は表示しません。
+画面表示されないアラーム内容は、表示中のアラーム通知画面から
+「通知履歴表示ボタン」を押下し、アラーム通知履歴ファイルを参照してください。</value>
+    </message>
+    <message>
+        <id>CF45004</id>
+        <value>アラーム通知履歴ファイルを作成できませんでした。</value>
+    </message>
+    <message>
+        <id>CF45005</id>
+        <value>メモ帳の起動に失敗しました。</value>
+    </message>
+    <message>
+        <id>CF45006</id>
+        <value>アラーム通知履歴ファイルのフォルダパス指定がなかった為、
+デフォルトパスに作成します。
+（パス名：{0}）</value>
+    </message>
+    <message>
+        <id>CF45007</id>
+        <value>アラーム通知履歴ファイルに書き込み権限がありません。（ファイル名：{0}）</value>
+    </message>
+    <message>
+        <id>CF16018</id>
+        <value>指定された警報は、既に対応情報が発行されています。
+同一警報で複数の対応情報を発行することはできません。</value>
+    </message>
+    <message>
+        <id>CF16019</id>
+        <value>指定された警報は、既に対応情報が発行されています。
+該当の対応情報をＯＰＣ表示に設定しました。</value>
+    </message>
+    <message>
+        <id>CF00010</id>
+        <value>選択された対応情報のＳＣ引継ぎ状態を再引継ぎに変更します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CF00011</id>
+        <value>選択された対応情報に、削除されている対応情報が含まれています。
+その他の対応情報は、ＳＣ再引継ぎに設定しました。</value>
+    </message>
+    <message>
+        <id>CF00012</id>
+        <value>選択された対応情報に、他の端末により更新中の対応情報が含まれています。
+その他の対応情報は、ＳＣ再引継ぎに設定しました。
+設定できなかった対応情報は、しばらく待って、再度実行してください。</value>
+    </message>
+    <message>
+        <id>CF00013</id>
+        <value>選択された対応情報に、ログインされているユーザでは更新権限が
+無い対応情報が含まれています。
+その他の対応情報は、ＳＣ再引継ぎに設定しました。</value>
+    </message>
+    <message>
+        <id>CF15010</id>
+        <value>当該対応情報は既に削除されています。
+対応情報詳細表示を終了します。</value>
+    </message>
+    <message>
+        <id>CF15015</id>
+        <value>ＳＣ引継ぎ状態を再引継ぎに変更します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CF15016</id>
+        <value>当該対応情報は、他の端末により更新中のため、ＳＣ再引継ぎに
+設定できませんでした。
+しばらく待って、再度実行してください。</value>
+    </message>
+    <message>
+        <id>CF15017</id>
+        <value>当該対応情報は、ログインされているユーザでは更新権限が無いため、
+ＳＣ再引継ぎに設定できません。</value>
+    </message>
+    <message>
+        <id>LF45001</id>
+        <value>アラーム音種別の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>LF46001</id>
+        <value>アラーム通知先の端末が未接続または、起動されていないためアラーム通知できませんでした。(アラーム名称={0})</value>
+    </message>
+    <message>
+        <id>LF15001</id>
+        <value>{0}で更新競合が発生しました。</value>
+    </message>
+    <message>
+        <id>LF15002</id>
+        <value>{0}でインデックスが重複しています。{1}</value>
+    </message>
+    <message>
+        <id>LF16001</id>
+        <value>項目変換に失敗しました。（値：{0}）</value>
+    </message>
+    <message>
+        <id>LF16002</id>
+        <value>{0}ファイルの読み込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>LF45002</id>
+        <value>アラーム通知履歴ファイルを作成できませんでした。</value>
+    </message>
+    <message>
+        <id>LF45003</id>
+        <value>メモ帳の起動に失敗しました。</value>
+    </message>
+    <message>
+        <id>LF45004</id>
+        <value>アラーム通知履歴ファイルのリネームに失敗しました。</value>
+    </message>
+    <message>
+        <id>LF45005</id>
+        <value>アラーム通知履歴ファイルの書き込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>CM07001</id>
+        <value>指定された設備が見つかりません。</value>
+    </message>
+    <message>
+        <id>CM07002</id>
+        <value>指定された設備は業拡設備です。
+簡易しきい値設定の対象外です。</value>
+    </message>
+    <message>
+        <id>CM07003</id>
+        <value>終了予定日時が現在日時を過ぎています。
+設定しなおしてください。</value>
+    </message>
+    <message>
+        <id>CM07004</id>
+        <value>しきい値設定値の内容が不正です。
+整数部８桁、小数部６桁に収まる値を指定してください。</value>
+    </message>
+    <message>
+        <id>CM07005</id>
+        <value>上限値と下限値の値が逆転しています。</value>
+    </message>
+    <message>
+        <id>CM07006</id>
+        <value>簡易しきい値の作成を中止しますか？
+途中まで作成した情報は破棄されます。</value>
+    </message>
+    <message>
+        <id>CM06001</id>
+        <value>条件を括りつける対応分類が削除されています。</value>
+    </message>
+    <message>
+        <id>CM06002</id>
+        <value>条件を括りつけるアラームが削除されています。</value>
+    </message>
+    <message>
+        <id>CM06003</id>
+        <value>対応分類の作成を中止しますか？
+途中まで作成した情報は破棄されます。</value>
+    </message>
+    <message>
+        <id>CM06004</id>
+        <value>アラームの作成を中止しますか？
+途中まで作成した情報は破棄されます。</value>
+    </message>
+    <message>
+        <id>CM01001</id>
+        <value>選択した対応分類を削除します。
+設定条件も同時に削除されます。
+また、一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CM01002</id>
+        <value>選択したアラームを削除します。
+設定条件も同時に削除されます。
+また、一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CM01003</id>
+        <value>選択した簡易しきい値を削除します。
+定間隔計測が実行中の場合、停止されます。
+また、一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CM01004</id>
+        <value>選択した対応分類条件を削除します。
+一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CM01005</id>
+        <value>選択したアラーム設定条件を削除します。
+一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CM01006</id>
+        <value>通常運用中は、他OPCの情報を更新できません。</value>
+    </message>
+    <message>
+        <id>CM03001</id>
+        <value>同一のアラーム設定条件が設定されています。
+変更内容を見直してください。</value>
+    </message>
+    <message>
+        <id>CM03002</id>
+        <value>繰り返し通知間隔は、1分以上で指定してください。</value>
+    </message>
+    <message>
+        <id>CM05001</id>
+        <value>アラーム全体で同一のアラーム条件が他に設定されています。
+移動を行わず終了します。</value>
+    </message>
+    <message>
+        <id>CM08001</id>
+        <value>アラーム通知音の鳴動に失敗しました。</value>
+    </message>
+    <message>
+        <id>LM05001</id>
+        <value>アラームタイマの起動に失敗しました。(アラームＩＤ={0}、警報ＩＤ={1})</value>
+    </message>
+    <message>
+        <id>LM10001</id>
+        <value>アラーム音種別の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CG11001</id>
+        <value>%1連絡先を一件選択して下さい。</value>
+    </message>
+    <message>
+        <id>CH00001</id>
+        <value>取得件数が１０００件を超えました。処理を続行しますか？</value>
+    </message>
+    <message>
+        <id>CH00002</id>
+        <value>画面間パラメータ不整合が起こっています。</value>
+    </message>
+    <message>
+        <id>CH00003</id>
+        <value>イベント履歴検索条件設定画面は、{0}のため既に表示されています。
+新たな画面表示はできません。</value>
+    </message>
+    <message>
+        <id>CH00004</id>
+        <value>イベント履歴検索条件設定画面は、既に表示されています。
+新たな画面表示はできません。</value>
+    </message>
+    <message>
+        <id>CH00005</id>
+        <value>登録情報が選択されていません。
+登録情報選択後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CH00006</id>
+        <value>対応履歴の登録が終了しました。
+成功{0}件、失敗{1}件</value>
+    </message>
+    <message>
+        <id>CH00007</id>
+        <value>該当件数は{0}件です。処理を継続しますか？</value>
+    </message>
+    <message>
+        <id>CH00008</id>
+        <value>選択された登録情報に削除された情報が含まれています。
+削除された情報は登録されませんが、処理を継続しますか？</value>
+    </message>
+    <message>
+        <id>CH00009</id>
+        <value>入力エラー(検索期間)：開始日時が終了日時を超えています。</value>
+    </message>
+    <message>
+        <id>CH00010</id>
+        <value>選択された登録情報が上限値（{0}件）を超えています。選択数を減らして再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CH00011</id>
+        <value>対応履歴登録対象の対応情報と異なるエリア（東日本⇔西日本）の登録情報が選択されているため登録できません。</value>
+    </message>
+    <message>
+        <id>CH00012</id>
+        <value>サーバの空メモリが不足しています。
+検索条件を絞込むか、しばらくしてから再度実行してください。</value>
+    </message>
+    <message>
+        <id>CH00013</id>
+        <value>他端末がイベント履歴機能を実施中です。
+しばらくしてから再度実行してください。</value>
+    </message>
+    <message>
+        <id>CH00014</id>
+        <value>サーバの空メモリが不足しています。</value>
+    </message>
+    <message>
+        <id>LH00001</id>
+        <value>監視サーバ～通信サーバ間で通信異常が発生しました。（通信サーバＩＰ：{0}　ホスト名：{1}　ＭＵＲＥＩＰ：{2}）</value>
+    </message>
+    <message>
+        <id>LH00002</id>
+        <value>サーバの空メモリが不足しています。(空きメモリ：{0}　検索結果件数：{1})</value>
+    </message>
+    <message>
+        <id>LH00003</id>
+        <value>他端末がイベント履歴機能を実施中です。</value>
+    </message>
+    <message>
+        <id>CI01001</id>
+        <value>ユーザ識別情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CI00001</id>
+        <value>ログインＩＤを設定して下さい。</value>
+    </message>
+    <message>
+        <id>CI00002</id>
+        <value>旧パスワードを設定して下さい。</value>
+    </message>
+    <message>
+        <id>CI00003</id>
+        <value>新パスワードを設定して下さい。</value>
+    </message>
+    <message>
+        <id>CI00004</id>
+        <value>文字数等が規定範囲外のため、パスワード更新に失敗しました。</value>
+    </message>
+    <message>
+        <id>CI04001</id>
+        <value>ログインに失敗しました。</value>
+    </message>
+    <message>
+        <id>CI04002</id>
+        <value>ログインＩＤを設定して下さい。</value>
+    </message>
+    <message>
+        <id>CI04003</id>
+        <value>パスワードを設定して下さい。</value>
+    </message>
+    <message>
+        <id>CI01002</id>
+        <value>ログアウトします。よろしいですか？</value>
+    </message>
+    <message>
+        <id>CI01004</id>
+        <value>ログアウト時に異常が発生しました。</value>
+    </message>
+    <message>
+        <id>CI01005</id>
+        <value>選択されたユーザの詳細情報取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CI01006</id>
+        <value>個人識別の登録に失敗しました。</value>
+    </message>
+    <message>
+        <id>CI01007</id>
+        <value>選択された５０音行に該当するユーザは存在しません。</value>
+    </message>
+    <message>
+        <id>CI01008</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切替を開始しました。ログオフして下さい。</value>
+    </message>
+    <message>
+        <id>CI01009</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切替を開始しました。{1}日本エリアの全業務が規制されます。</value>
+    </message>
+    <message>
+        <id>CI01010</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切替が完了しました。{1}日本エリアの全業務が実施可能になりました。</value>
+    </message>
+    <message>
+        <id>CI01011</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切戻を開始しました。ログオフして下さい。</value>
+    </message>
+    <message>
+        <id>CI01012</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切戻を開始しました。{1}日本エリアの一部業務が規制されます。</value>
+    </message>
+    <message>
+        <id>CI01013</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切戻が完了しました。{1}日本エリアの全業務が実施可能になりました。</value>
+    </message>
+    <message>
+        <id>CI01014</id>
+        <value>{0}日本オペレーションセンタにおいて激甚切戻が完了しました。{1}日本エリアの全業務が規制されます。</value>
+    </message>
+    <message>
+        <id>CI01015</id>
+        <value>監視端末管理機能において、監視対象とする
+エリア、ビルが設定されていないため、
+警報表示されません。</value>
+    </message>
+    <message>
+        <id>CI01016</id>
+        <value>監視対象設定機能において、監視対象とする
+エリア、ビルが設定されていないため、
+警報表示されません。</value>
+    </message>
+    <message>
+        <id>CI01017</id>
+        <value>パトランプ・ブザーの制御に失敗しましたので、端末内部ブザー鳴動に切替えます。
+パトランプ・ブザー及び、ＩＦコンバータが故障している可能性がありますので確認して下さい。</value>
+    </message>
+    <message>
+        <id>LI01001</id>
+        <value>認証ＡＰＩでのログアウト処理に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01002</id>
+        <value>内部音源の停止に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01003</id>
+        <value>パトランプ設定ファイルの情報取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01004</id>
+        <value>パトランプ鳴動処理に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01005</id>
+        <value>内部音源の再生に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01006</id>
+        <value>設備管理システムからユーザ一覧情報を取得できませんでした。</value>
+    </message>
+    <message>
+        <id>LI01007</id>
+        <value>設備管理システムからユーザ属性情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI03001</id>
+        <value>パスワード変更に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI02001</id>
+        <value>認証APIでのログイン処理に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01008</id>
+        <value>個人識別の登録に失敗しました。</value>
+    </message>
+    <message>
+        <id>LI01009</id>
+        <value>メモリしきい値を取得できませんでした。リソース監視処理は行いません。</value>
+    </message>
+    <message>
+        <id>LI01010</id>
+        <value>リソース監視間隔を取得できませんでした。リソース監視処理は行いません。</value>
+    </message>
+    <message>
+        <id>LI01011</id>
+        <value>端末メモリ使用状況が逸脱状態になりました。</value>
+    </message>
+    <message>
+        <id>LI01012</id>
+        <value>端末メモリ使用状況が通常状態になりました。</value>
+    </message>
+    <message>
+        <id>CY00001</id>
+        <value>{0}ます。よろしいですか？</value>
+    </message>
+    <message>
+        <id>CY00002</id>
+        <value>{0}が完了しました。
+監視端末のログインを開始してください。</value>
+    </message>
+    <message>
+        <id>CY00003</id>
+        <value>他の統制措置者端末がサイト切替切戻を実行中です。
+サイト切替切戻画面の起動を中止します。
+サイト切替切戻画面を表示している端末は{0}です。</value>
+    </message>
+    <message>
+        <id>CY00004</id>
+        <value>サイト切替切戻画面起動において、システム異常が発生しました。
+システム管理者に連絡してください。</value>
+    </message>
+    <message>
+        <id>CY00005</id>
+        <value>通信異常が発生しました。</value>
+    </message>
+    <message>
+        <id>CY00006</id>
+        <value>通信時に接続タイムアウトが発生しました。
+該当の処理を中止します。</value>
+    </message>
+    <message>
+        <id>CY00007</id>
+        <value>処理中です。しばらくお待ち下さい。</value>
+    </message>
+    <message>
+        <id>CY00008</id>
+        <value>激甚切替／激甚切戻実行に伴い、運用する監視パターンを切替えますか？</value>
+    </message>
+    <message>
+        <id>CY00009</id>
+        <value>{0}が異常終了しました。
+システム管理者に連絡してください。
+エラーが発生した処理項目は以下です。
+{1}</value>
+    </message>
+    <message>
+        <id>CY00010</id>
+        <value>{0}が完了しました。
+監視端末のログインを開始してください。
+一部処理にエラーが発生しているため、システム管理者に連絡してください。
+エラーが発生した処理項目は以下です。
+{1}</value>
+    </message>
+    <message>
+        <id>CY01001</id>
+        <value>-----激甚切替処理開始-----</value>
+    </message>
+    <message>
+        <id>CY01002</id>
+        <value>-----激甚切替処理終了-----</value>
+    </message>
+    <message>
+        <id>CY01003</id>
+        <value>{0} {1} {2} {3} {4} 激甚状態更新処理【切替開始】 {5}</value>
+    </message>
+    <message>
+        <id>CY01004</id>
+        <value>{0} {1} {2} {3} {4} 激甚状態更新処理【切替正常終了】 {5}</value>
+    </message>
+    <message>
+        <id>CY01005</id>
+        <value>激甚状態更新処理【切替異常終了】</value>
+    </message>
+    <message>
+        <id>CY01006</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（ActiveDirectoryサーバ）監視開始処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01007</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替 レプリケーション強制伝播開始処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01008</id>
+        <value>激甚切替 レプリケーション強制伝播開始処理</value>
+    </message>
+    <message>
+        <id>CY01009</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替 Oracle停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01010</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替 スキーマ権限調整処理【有効化】 {5}</value>
+    </message>
+    <message>
+        <id>CY01011</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替 ＤＢデータロード処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01012</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（配信サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01013</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（業務サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01014</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（通信サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01015</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（監視サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01016</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（計測情報収集サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01017</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（ネットワーク管理サーバ）被災センタ 停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01018</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（配信サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01019</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（業務サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01020</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（通信サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01021</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（監視サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01022</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（計測情報収集サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01023</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（配信サーバ）激甚センタ 切替完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01024</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（業務サーバ）激甚センタ 切替完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01025</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（通信サーバ）激甚センタ 切替完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01026</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（監視サーバ）激甚センタ 切替完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01027</id>
+        <value>{0} {1} {2} {3} {4} 激甚切替（計測情報収集サーバ）激甚センタ 切替完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01028</id>
+        <value>激甚切替画面起動において異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01029</id>
+        <value>運用中監視パターン表示において異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01030</id>
+        <value>激甚切替処理中に予期しない異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01031</id>
+        <value>-----激甚切戻処理開始-----</value>
+    </message>
+    <message>
+        <id>CY01032</id>
+        <value>-----激甚切戻処理終了-----</value>
+    </message>
+    <message>
+        <id>CY01033</id>
+        <value>{0} {1} {2} {3} {4} 激甚状態更新処理【切戻開始】 {5}</value>
+    </message>
+    <message>
+        <id>CY01034</id>
+        <value>{0} {1} {2} {3} {4} 激甚状態更新処理【切戻正常終了】 {5}</value>
+    </message>
+    <message>
+        <id>CY01035</id>
+        <value>激甚状態更新処理【切戻異常終了】</value>
+    </message>
+    <message>
+        <id>CY01036</id>
+        <value>{0} {1} {2} {3} {4} 激甚状態更新処理【復旧現用化】 {5}</value>
+    </message>
+    <message>
+        <id>CY01037</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻 スキーマ権限調整処理【無効化】 {5}</value>
+    </message>
+    <message>
+        <id>CY01038</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（システム監視サーバ）監視開始処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01039</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（ネットワーク管理サーバ）監視開始処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01040</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（配信サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01041</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（業務サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01042</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（通信サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01043</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（監視サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01044</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（計測情報収集サーバ）激甚センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01045</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（配信サーバ）復旧センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01046</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（業務サーバ）復旧センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01047</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（通信サーバ）復旧センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01048</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（監視サーバ）復旧センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01049</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（計測情報収集サーバ）復旧センタ 開始要求処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01050</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（配信サーバ）復旧センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01051</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（業務サーバ）復旧センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01052</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（通信サーバ）復旧センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01053</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（監視サーバ）復旧センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01054</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（計測情報収集サーバ）復旧センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01055</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（配信サーバ）激甚センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01056</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（業務サーバ）激甚センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01057</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（通信サーバ）激甚センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01058</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（監視サーバ）激甚センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01059</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（計測情報収集サーバ）激甚センタ 切戻完了通知処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01060</id>
+        <value>{0} {1} {2} {3} {4} 激甚切戻（ActiveDirectoryサーバ）監視停止処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01061</id>
+        <value>激甚切戻 ＤＢデータロード処理</value>
+    </message>
+    <message>
+        <id>CY01062</id>
+        <value>激甚切戻画面起動において異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01063</id>
+        <value>激甚切戻処理中に予期しない異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01064</id>
+        <value>{0} {1} {2} {3} {4} 中継ルータアクセス制限設定処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01065</id>
+        <value>{0} {1} {2} {3} {4} 中継ルータアクセス制限解除処理 {5}</value>
+    </message>
+    <message>
+        <id>CY01066</id>
+        <value>ActiveDirectoryサーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01067</id>
+        <value>計測情報収集サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01068</id>
+        <value>通信サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01069</id>
+        <value>監視サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01070</id>
+        <value>ネットワーク管理サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01071</id>
+        <value>業務サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01072</id>
+        <value>配信サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01073</id>
+        <value>システム監視サーバとの通信中に異常が発生しました({0})</value>
+    </message>
+    <message>
+        <id>CY01074</id>
+        <value>TeraTermに異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01075</id>
+        <value>DBの接続リトライ回数を超えました</value>
+    </message>
+    <message>
+        <id>CY01076</id>
+        <value>DB処理で異常が発生しました</value>
+    </message>
+    <message>
+        <id>CY01077</id>
+        <value>サーバプロパティファイル[server.properties]の設定値に誤りがあります</value>
+    </message>
+    <message>
+        <id>CY01078</id>
+        <value>ルータプロパティファイル[router.properties]の設定値に誤りがあります</value>
+    </message>
+    <message>
+        <id>LY00001</id>
+        <value>サイト切替切戻機能の画面描画を開始します。</value>
+    </message>
+    <message>
+        <id>LY00002</id>
+        <value>サイト切替切戻機能として起動されていません。 設定ファイルを確認してください。</value>
+    </message>
+    <message>
+        <id>LY00003</id>
+        <value>{0}のDBに接続できない為、起動できません。</value>
+    </message>
+    <message>
+        <id>LY00004</id>
+        <value>{0}のDBに接続できませんでした。</value>
+    </message>
+    <message>
+        <id>LY00005</id>
+        <value>{0}の運用中サイトフラグが取得できませんでした。</value>
+    </message>
+    <message>
+        <id>LY00006</id>
+        <value>現用、予備両サイトの運用中サイトフラグが取得できない為、起動できません。</value>
+    </message>
+    <message>
+        <id>LY00007</id>
+        <value>現用サイトと予備サイトの運用中サイトフラグが異なる為、起動できません。 運用中サイトフラグ:現用 = {0}, 予備 = {1}</value>
+    </message>
+    <message>
+        <id>LY00008</id>
+        <value>切替先の運用中サイトフラグが取得できない為、起動できません。  運用中サイトフラグ:現用 = {0}, 予備 = {1}</value>
+    </message>
+    <message>
+        <id>LY00009</id>
+        <value>存在しない運用中サイトフラグが設定されています。 運用中サイトフラグ = {0}</value>
+    </message>
+    <message>
+        <id>LY00010</id>
+        <value>他統制端末にてサイト切替切戻機能が起動中です。 統制端末IPアドレス = {0}</value>
+    </message>
+    <message>
+        <id>LY00011</id>
+        <value>サイト切替切戻機能の排他制御用レコード更新時に例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00012</id>
+        <value>排他制御用レコード更新時の例外ロールバックできませんでした。</value>
+    </message>
+    <message>
+        <id>LY00013</id>
+        <value>{0}のDBコネクションを開放時に例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00014</id>
+        <value>DBログの登録時に例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00015</id>
+        <value>DBログの登録時にロールバックに失敗しました。</value>
+    </message>
+    <message>
+        <id>LY00016</id>
+        <value>{0}でシステム異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00017</id>
+        <value>{0}が成功しました。</value>
+    </message>
+    <message>
+        <id>LY00018</id>
+        <value>{0}が失敗しました。</value>
+    </message>
+    <message>
+        <id>LY00019</id>
+        <value>SSHコネクションが取得できませんでした。{0}</value>
+    </message>
+    <message>
+        <id>LY00020</id>
+        <value>SSH接続のパラメータが不適切です。</value>
+    </message>
+    <message>
+        <id>LY00021</id>
+        <value>コマンドの実行に失敗しました。</value>
+    </message>
+    <message>
+        <id>LY00022</id>
+        <value>コマンド実行時に予期しない例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00023</id>
+        <value>SSHコネクションのリソース開放時に例外が発生しました。 {0}</value>
+    </message>
+    <message>
+        <id>LY00024</id>
+        <value>コマンドを実行しました。 {0}, コマンド = {1}, 実行結果 = {2}</value>
+    </message>
+    <message>
+        <id>LY00025</id>
+        <value>{0}が失敗しました。 IPアドレス ={1}</value>
+    </message>
+    <message>
+        <id>LY00026</id>
+        <value>パラメータの設定誤りです。</value>
+    </message>
+    <message>
+        <id>LY00027</id>
+        <value>対向サイトの簡易しきい値定間隔計測開始処理で例外が発生しました。 サーバホスト = {0}, ポート = {1}</value>
+    </message>
+    <message>
+        <id>LY00028</id>
+        <value>対向サイトの簡易しきい値定間隔計測開始処理で例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00029</id>
+        <value>対向サイトの簡易しきい値定間隔計測開始処理の実行結果の確認処理で例外が発生しました。</value>
+    </message>
+    <message>
+        <id>LY00030</id>
+        <value>対向サイトの簡易しきい値定間隔計測開始処理で確認回数を超えても実行結果が確認できませんでした。</value>
+    </message>
+    <message>
+        <id>LY00031</id>
+        <value>サイト切替切戻機能の画面描画を終了します。</value>
+    </message>
+    <message>
+        <id>LY00032</id>
+        <value>コマンドの実行確認でタイムアウトが発生しました。 {0}</value>
+    </message>
+    <message>
+        <id>LY00033</id>
+        <value>コマンドの実行結果確認でタイムアウトが発生しました。{0}</value>
+    </message>
+    <message>
+        <id>CZ00001</id>
+        <value>入力エラー（必須）：{0}が入力されていません。</value>
+    </message>
+    <message>
+        <id>CZ00002</id>
+        <value>入力エラー（必須）：{0}が選択されていません。</value>
+    </message>
+    <message>
+        <id>CZ00003</id>
+        <value>入力エラー（数字）：{0}が数字ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00004</id>
+        <value>入力エラー（桁数）：{0}は{1}桁で入力して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00005</id>
+        <value>入力エラー（桁数）：{0}は{1}桁以内で入力してください。</value>
+    </message>
+    <message>
+        <id>CZ00006</id>
+        <value>入力エラー（半角）：{0}が半角文字ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00007</id>
+        <value>入力エラー（全角）：{0}が全角文字ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00008</id>
+        <value>入力エラー（英数）：{0}が英数字ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00009</id>
+        <value>入力エラー（範囲）：{0}が{1}～{2}の範囲ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00010</id>
+        <value>入力エラー（範囲）：{0}のFromがToを超えています。</value>
+    </message>
+    <message>
+        <id>CZ00011</id>
+        <value>入力エラー(日付):{0}が暦日ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00012</id>
+        <value>入力エラー(ＴＥＬ)：{0}が電話番号の書式ではありません。入力できる文字は数字または－（ハイホン）です。</value>
+    </message>
+    <message>
+        <id>CZ00013</id>
+        <value>検索条件に一致するデータは存在しません。</value>
+    </message>
+    <message>
+        <id>CZ00014</id>
+        <value>指定されたデータが存在しません。</value>
+    </message>
+    <message>
+        <id>CZ00015</id>
+        <value>{0}が正常終了しました。</value>
+    </message>
+    <message>
+        <id>CZ00016</id>
+        <value>{0}を行います。よろしいですか？</value>
+    </message>
+    <message>
+        <id>CZ00017</id>
+        <value>指定された情報は更新されています。
+最新の情報を取得し、内容を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00018</id>
+        <value>指定されたデータは既に登録されています。</value>
+    </message>
+    <message>
+        <id>CZ00019</id>
+        <value>{0}取得中です。</value>
+    </message>
+    <message>
+        <id>CZ00020</id>
+        <value>{0}を終了します。よろしいですか？</value>
+    </message>
+    <message>
+        <id>CZ00021</id>
+        <value>{0}ファイルの読み込みに失敗しました。
+ファイルを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00022</id>
+        <value>入力エラー(日時)：{0}は未来日時を指定して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00023</id>
+        <value>入力エラー(メール)：{0}がメールアドレスの書式ではありません。</value>
+    </message>
+    <message>
+        <id>CZ00024</id>
+        <value>選択されたファイルは{0}ではありません。
+選択しなおして下さい。</value>
+    </message>
+    <message>
+        <id>CZ00101</id>
+        <value>ＤＢアクセス異常が発生しました。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>CZ00102</id>
+        <value>システム異常が発生しました。</value>
+    </message>
+    <message>
+        <id>CZ00103</id>
+        <value>{0}～{1}間で通信異常が発生しました。</value>
+    </message>
+    <message>
+        <id>CZ00104</id>
+        <value>{0}～{1}間の通信時に接続タイムアウトが発生しました。
+該当の処理を中止します。</value>
+    </message>
+    <message>
+        <id>CZ00105</id>
+        <value>要求された画面が起動できませんでした。</value>
+    </message>
+    <message>
+        <id>CZ00106</id>
+        <value>表示対象のデータは存在しません。</value>
+    </message>
+    <message>
+        <id>CZ00107</id>
+        <value>処理中です。しばらくお待ち下さい。</value>
+    </message>
+    <message>
+        <id>CZ00108</id>
+        <value>ＤＢアクセス異常が発生しました。（DB接続失敗）</value>
+    </message>
+    <message>
+        <id>CZ00109</id>
+        <value>地図情報表示画面が表示できません。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>CZ00110</id>
+        <value>地図情報表示画面の表示初期処理中です。</value>
+    </message>
+    <message>
+        <id>CZ00111</id>
+        <value>地図情報表示画面の表示初期処理中のため、しばらくしてから再度実施して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00112</id>
+        <value>システム異常が発生しました。（ファイル出力エラー）</value>
+    </message>
+    <message>
+        <id>CZ00113</id>
+        <value>要求された画面が表示できません。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>CZ00114</id>
+        <value>タイマー値が不正です。</value>
+    </message>
+    <message>
+        <id>CZ00115</id>
+        <value>帳票印刷処理のためのブラウザの起動に失敗しました。</value>
+    </message>
+    <message>
+        <id>CZ00116</id>
+        <value>サイト切替中のため処理できません。</value>
+    </message>
+    <message>
+        <id>CZ00117</id>
+        <value>指定された画面は既に起動されています。</value>
+    </message>
+    <message>
+        <id>CZ00118</id>
+        <value>入力エラー(日時)：{0}は過去日時を入力して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00119</id>
+        <value>入力エラー(日付):{0}は未来日付を入力してください。</value>
+    </message>
+    <message>
+        <id>CZ00120</id>
+        <value>当該情報は他の端末によって更新中です。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00121</id>
+        <value>要求された情報は既に削除されています。
+最新の情報を取得して下さい。</value>
+    </message>
+    <message>
+        <id>CZ00122</id>
+        <value>内部データ不正が発生しました。
+該当の処理を中止します。</value>
+    </message>
+    <message>
+        <id>CZ00123</id>
+        <value>ＤＢアクセス異常が発生しました。
+【西日本エリア】
+エラーコード：{0}
+エラー内容：{1}</value>
+    </message>
+    <message>
+        <id>CZ00124</id>
+        <value>ＤＢアクセス異常が発生しました。
+【東日本エリア】
+エラーコード：{0}
+エラー内容：{1}</value>
+    </message>
+    <message>
+        <id>CZ00125</id>
+        <value>ＤＢアクセス異常が発生しました。
+【東日本エリア】
+エラーＩＤ：{0}
+エラー内容：{1}
+【西日本エリア】
+エラーＩＤ：{2}
+エラー内容：{3}</value>
+    </message>
+    <message>
+        <id>CZ00126</id>
+        <value>{0}は既に存在します。上書きしますか？</value>
+    </message>
+    <message>
+        <id>CZ00127</id>
+        <value>{0}件の情報があります。
+検索条件の絞込みを行って下さい。</value>
+    </message>
+    <message>
+        <id>CZ00128</id>
+        <value>ＤＢアクセスでタイムアウトが発生しました</value>
+    </message>
+    <message>
+        <id>CZ00129</id>
+        <value>{0}画面は既に表示されています。一度閉じてから開きなおしてください。</value>
+    </message>
+    <message>
+        <id>CZ00130</id>
+        <value>画面表示情報の取得に失敗しました。
+ファイル出力を再実行してください。</value>
+    </message>
+    <message>
+        <id>CZ00131</id>
+        <value>特異情報表示画面がインストールされていないか、その他の異常により起動できません。</value>
+    </message>
+    <!-- III-V1-5-11 追加開始 -->
+    <message>
+        <id>CZ00132</id>
+        <value>東西ＯＰＣ識別ＣＤが取得できませんでした。</value>
+    </message>
+    <!-- III-V1-5-11 追加終了 -->
+    <message>
+        <id>LZ00101</id>
+        <value>ＤＢアクセスエラーが発生しました。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>LZ00102</id>
+        <value>{0}間で通信異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LZ00103</id>
+        <value>{0}間の通信時に接続タイムアウトが発生しました。</value>
+    </message>
+    <message>
+        <id>LZ00104</id>
+        <value>システム異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LZ00105</id>
+        <value>不正な電文を受信しました。</value>
+    </message>
+    <message>
+        <id>LZ00106</id>
+        <value>{0}を開始します。</value>
+    </message>
+    <message>
+        <id>LZ00107</id>
+        <value>{0}が終了しました。</value>
+    </message>
+    <message>
+        <id>LZ00108</id>
+        <value>データが存在しません。（テーブル名：{0}　検索キー：{1}）</value>
+    </message>
+    <message>
+        <id>LZ00109</id>
+        <value>{0}に設定誤りがあります。（設定内容：{1}　テーブル名：{2}　検索キー：{3}）</value>
+    </message>
+    <message>
+        <id>LZ00110</id>
+        <value>DBコネクションのCLOSE処理で異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LZ00111</id>
+        <value>パラメータの設定誤りです。（パラメータ名称：{0}　設定内容：{1}）</value>
+    </message>
+    <message>
+        <id>LZ00112</id>
+        <value>DBコネクションの取得処理で異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LZ00113</id>
+        <value>汎用コードマスタに設定されているタイマ値が不正です。</value>
+    </message>
+    <message>
+        <id>LZ00114</id>
+        <value>運用中のサイトではないため、要求を受付けられませんでした。</value>
+    </message>
+    <message>
+        <id>LZ00115</id>
+        <value>地図情報表示システムの呼び出しに失敗しました。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>LZ00116</id>
+        <value>地図情報表示システムを起動しています。表示されるまでしばらくお待ち下さい。</value>
+    </message>
+    <message>
+        <id>LZ00117</id>
+        <value>地図情報を表示できませんでした。しばらくしてから再度実施して下さい。</value>
+    </message>
+    <message>
+        <id>LZ00118</id>
+        <value>運用中サイトではないため、要求を受け付けられませんでした。</value>
+    </message>
+    <message>
+        <id>LZ00119</id>
+        <value>Ｃｏｍコンポーネント実行エラーです。（エラー番号 = {0}, メッセージ = {1}）</value>
+    </message>
+    <message>
+        <id>LZ00120</id>
+        <value>汎用コードマスタ（{0}）の内容が不正です。</value>
+    </message>
+    <message>
+        <id>LZ00121</id>
+        <value>ＤＢアクセスでタイムアウトが発生しました</value>
+    </message>
+    <message>
+        <id>LZ00122</id>
+        <value>該当MUREが接続されている通信サーバのIPアドレスが取得できません。（センタ接続装置ＩＤ：{0}）</value>
+    </message>
+    <message>
+        <id>LZ00123</id>
+        <value>ＪＭＳＱｕｅｕｅへの格納処理で例外が発生しました。機能名：{0}</value>
+    </message>
+    <message>
+        <id>LZ00124</id>
+        <value>要求された画面が表示できません。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>LZ00125</id>
+        <value>ファイル({0})の読み込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>LZ00126</id>
+        <value>ファイル({0})の書き込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>LZ00127</id>
+        <value>パラメータの設定誤りです。（パラメータ名称：{0}　設定内容：{1}）</value>
+    </message>
+    <!-- III-V1-5-11 追加開始 -->
+    <message>
+        <id>LZ00128</id>
+        <value>東西ＯＰＣ識別ＣＤが取得できませんでした。</value>
+    </message>
+    <message>
+        <id>LZ00129</id>
+        <value>東西OPC識別CD検索要求電文です。（パラメータ設定内容：{0}）</value>
+    </message>
+    <!-- III-V1-5-11 追加終了 -->
+    <!-- CWIII-0944 追加開始-->
+    <message>
+        <id>LZ00999</id>
+        <value>{0}</value>
+    </message>
+    <!-- CWIII-0944 追加終了-->
+    <message>
+        <id>CA00001</id>
+        <value>ビル状況詳細画面は既に起動されています。
+画面を閉じて再度実行してください。</value>
+    </message>
+    <message>
+        <id>CA00002</id>
+        <value>{0}が起動できませんでした。設備監視システムに再ログインしてください。</value>
+    </message>
+    <message>
+        <id>CA01001</id>
+        <value>選択された警報に対して多発警報マスクを設定します。
+よろしいですか？
+（設定された警報は発生中で保持されます。）</value>
+    </message>
+    <message>
+        <id>CA00003</id>
+        <value>選択されたビルは、監視対象設定されていないか、
+警報が発生していない為、ビル状況詳細画面を表示できません。</value>
+    </message>
+    <message>
+        <id>CA01002</id>
+        <value>既に多発警報マスクが設定されています。</value>
+    </message>
+    <message>
+        <id>CA01003</id>
+        <value>当該ビルでは停電警報が既に復旧しています。
+停電情報が取得できません。</value>
+    </message>
+    <message>
+        <id>CA01005</id>
+        <value>既に多発警報マスクが解除されています。</value>
+    </message>
+    <message>
+        <id>CA01011</id>
+        <value>東西OPC識別が取得できませんでした。
+システムを終了します。</value>
+    </message>
+    <message>
+        <id>CA01014</id>
+        <value>マクロ警報条件にデータの不整合があるため画面表示できません。
+マクロ警報条件に設定された警報が削除されていないか確認してください。</value>
+    </message>
+    <message>
+        <id>CA01015</id>
+        <value>激甚・切り替えまたは激甚・切り戻しにより、多発警報マスク解除ができませんでした。</value>
+    </message>
+    <message>
+        <id>CA01016</id>
+        <value>現在初期ロード中のため、多発警報マスクが解除できません。
+初期ロード終了後、再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CA01017</id>
+        <value>現在初期ロード中のため、多発警報マスクが設定できません。
+初期ロード終了後、再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CA01018</id>
+        <value>当該ビルが初期ロード中のため、警報確認が行えませんでした。
+しばらくしてから再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>CA01019</id>
+        <value>選択されたビル[{0}]は、次のいずれかの理由により表示できません。
+・この端末の監視対象外に設定変更された。
+・データ作成により、ビルが削除された。</value>
+    </message>
+    <message>
+        <id>CA01020</id>
+        <value>表示中のビル[{0}]は、次のいずれかの理由により表示できません。
+・この端末の監視対象外に設定変更された。
+・データ作成により、ビルが削除された。</value>
+    </message>
+    <message>
+        <id>CA01021</id>
+        <value>表示可能なビルが存在しないため、ビル状況詳細表示を終了します。</value>
+    </message>
+    <message>
+        <id>CA01022</id>
+        <value>選択されたビルは、停電警報が発生継続している、
+または、停電警報が未確認のため消去できません。</value>
+    </message>
+    <message>
+        <id>LA00001</id>
+        <value>監視対象と設定されていない計測情報の監視上限しきい値逸脱通知を受信しました（検索キー：{0}）</value>
+    </message>
+    <message>
+        <id>LA00002</id>
+        <value>監視対象と設定されていない計測情報の監視下限しきい値逸脱通知を受信しました（検索キー：{0}）</value>
+    </message>
+    <message>
+        <id>LA00003</id>
+        <value>監視対象と設定されていない計測情報の保全上限しきい値逸脱通知を受信しました（検索キー：{0}）</value>
+    </message>
+    <message>
+        <id>LA00004</id>
+        <value>監視対象と設定されていない計測情報の保全下限しきい値逸脱通知を受信しました（検索キー：{0}）</value>
+    </message>
+    <message>
+        <id>LA00005</id>
+        <value>監視収容情報で管理されていないIPアドレスからＴｒａｐを受信しました（Trap送信元ＩＰアドレス：{0}）</value>
+    </message>
+    <message>
+        <id>LA00006</id>
+        <value>SNMP装置のTrapを受信しましたが、同一ビルのREを収容する通信サーバと異なりますのでTrap通知先を確認してください（受信サーバＩＰアドレス：{0}　ＳＮＭＰ装置ＩＰアドレス：{1}）</value>
+    </message>
+    <message>
+        <id>LA00007</id>
+        <value>SiRUと同一ビルに設置される情報転送装置やSNMP装置と同じ監視サーバに収容されるため、SiRUのTrap通知先を変更してください(通信サーバIPアドレス:{0}、SiRU IPアドレスけ{1})</value>
+    </message>
+    <message>
+        <id>LA00008</id>
+        <value>SNMP装置から取得または通知されたオブジェクトが不正です（{0}　SNMP ＩＰアドレス：{1}　ＯＩＤ：{2}）</value>
+    </message>
+    <message>
+        <id>LA00009</id>
+        <value>通信サーバのIPアドレスが取得できないため電文送信できません(検索キー:{0})</value>
+    </message>
+    <message>
+        <id>LA00010</id>
+        <value>警報情報が取得できなかったため、{0}を終了します</value>
+    </message>
+    <message>
+        <id>LA00011</id>
+        <value>業務規制通知電文の規制区分が規制のため{0}を終了します。</value>
+    </message>
+    <message>
+        <id>LA00012</id>
+        <value>センタ接続装置のＲＥ種別ＣＤ（{0}）が処理対象外のため、{1}を終了します。</value>
+    </message>
+    <message>
+        <id>LA00013</id>
+        <value>データベース異常が発生しましたがリトライにより処理を継続しました</value>
+    </message>
+    <message>
+        <id>LA00014</id>
+        <value>データベース異常が発生しました</value>
+    </message>
+    <message>
+        <id>LA00015</id>
+        <value>通信サーバのＩＰアドレスが取得できないため電文送信できません。(監視装置ID={0})</value>
+    </message>
+    <message>
+        <id>LA00016</id>
+        <value>自監視サーバは自タスクが実行するべき監視サーバではないため、当処理を終了します。</value>
+    </message>
+    <message>
+        <id>LA00017</id>
+        <value>通信異常通知された情報転送装置ユニット通信異常のホスト名が不正です。{0}を終了します。</value>
+    </message>
+    <message>
+        <id>LA00018</id>
+        <value>初期情報で通知された情報転送装置ユニット通信異常のホスト名が不正です</value>
+    </message>
+    <message>
+        <id>LA00019</id>
+        <value>ノード間電文送信に失敗しました(送信元:{0}、送信先:{1})</value>
+    </message>
+    <message>
+        <id>LA00020</id>
+        <value>タイムアウト処理の対象処理は完了済みまたは処理中です(今回タイムアウト情報={0}, 正規タイムアウト情報={1})</value>
+    </message>
+    <message>
+        <id>LA00021</id>
+        <value>タイムアウト処理に失敗しました。(処理:{0}、ビル:{1}、タイムアウト情報:{2})</value>
+    </message>
+    <message>
+        <id>LA00022</id>
+        <value>タイマ設定に失敗しました(機能ＩＤ={0}, ビルＩＤ={1})</value>
+    </message>
+    <message>
+        <id>LA00023</id>
+        <value>監視収容情報に登録されていないTrap通知を受信しました（Trap送信元ＩＰアドレス：{0}　ＯＩＤ：{1}）</value>
+    </message>
+    <message>
+        <id>LA00024</id>
+        <value>指定されたビルで警報は発生していません。</value>
+    </message>
+    <message>
+        <id>LA00025</id>
+        <value>通信サーバのＩＰアドレスが取得できないため電文送信できません。(情報転送装置ID={0})</value>
+    </message>
+    <message>
+        <id>LA00026</id>
+        <value>通信サーバのＩＰアドレスが取得できないため電文送信できません。(情報転送装置ユニットID={0})</value>
+    </message>
+    <message>
+        <id>LA00027</id>
+        <value>Ｍ系通信サーバのサーバ情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>LA00028</id>
+        <value>Ｂ系通信サーバのサーバ情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>LA00029</id>
+        <value>監視サーバは、サーバ管理に登録されていないため切替できません</value>
+    </message>
+    <message>
+        <id>LA00030</id>
+        <value>「監視依頼された設備の資産管理組織が取得できませんでした。（{0}{1}）　しばらく待ってから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>LA00031</id>
+        <value>監視サーバで異常が発生したため、監視依頼が継続できませんでした。再実行してください。</value>
+    </message>
+    <message>
+        <id>LA00032</id>
+        <value>監視収容情報取り込み用ワークファイルの削除に失敗しました（ファイル名：{0}）</value>
+    </message>
+    <message>
+        <id>LA00033</id>
+        <value>登録されていないビルの監視依頼を要求されました。しばらく待ってから再実行してください。（ビルID：{0}）</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>設備管理システムデータベースの参照に失敗しました</value>
+    </message>
+    <message>
+        <id>LA01004</id>
+        <value>当該ビルでは停電警報が既に復旧しています。停電情報が取得できません。（検索キー：{0}）</value>
+    </message>
+    <message>
+        <id>LA01006</id>
+        <value>既に多発警報マスクが解除されています。（削除キー：{0}：{1}：{2}：{3}：{4}：{5}：{6}）</value>
+    </message>
+    <message>
+        <id>LA01007</id>
+        <value>激甚・切り替えまたは激甚・切り戻しにより、多発警報マスク解除ができませんでした。</value>
+    </message>
+    <message>
+        <id>LA01008</id>
+        <value>運用中サイト情報を取得できないため、処理を中断しました。</value>
+    </message>
+    <message>
+        <id>LA01009</id>
+        <value>激甚切り替えまたは、切り戻しにより、警報の確認または、消去ができませんでした。</value>
+    </message>
+    <message>
+        <id>LA01010</id>
+        <value>警報履歴が取得できません。（抽出キー 警報内容ＣＤ：{0} 警報種別ＣＤ：{1} 警報識別ＣＤ：{2} 警報識別詳細ＣＤ：{3} 監視装置ＩＤ：{4}）</value>
+    </message>
+    <message>
+        <id>LA01012</id>
+        <value>現在初期ロード中のため、多発警報マスクが解除できません。
+初期ロード終了後、再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>LA01013</id>
+        <value>現在初期ロード中のため、多発警報マスクが設定できません。
+初期ロード終了後、再度実行して下さい。</value>
+    </message>
+    <message>
+        <id>LA00035</id>
+        <value>接続先通信サーバの代替サーバ情報が不正です。サーバ管理テーブルの内容を確認してください。（接続先サーバ管理ID：{0}）</value>
+    </message>
+    <message>
+        <id>LA01019</id>
+        <value>警報確認をサーバに送信しました。</value>
+    </message>
+    <message>
+        <id>LA01020</id>
+        <value>警報確認応答をサーバより受信しました。</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>設備監視システムと設備管理システムの全国共通データのバージョンが不一致です。オペレーションセンタに連絡して、全国共通データの取り込みを依頼してください。</value>
+    </message>
+    <message>
+        <id>LA00036</id>
+        <value>全国共通データの取り込みに失敗しました。データ確認後、設備管理より監視依頼を行い、全国共通データの取り込みを実施してください。
+</value>
+    </message>
+    <message>
+        <id>LA00037</id>
+        <value>{0}</value>
+    </message>
+    <message>
+        <id>LA02038</id>
+        <value>MUREからの電文受信時、電文から電文ＩＤ、またはセンタ接続装置ＩＤが取得できませんでした。</value>
+    </message>
+    <message>
+        <id>LA02039</id>
+        <value>電文ＩＤが電文格納キューグループ検索用ＭＡＰに登録されていません。電文を破棄しました。{0}</value>
+    </message>
+    <message>
+        <id>LA02040</id>
+        <value>電文格納キューが制限値を超えたため電文を破棄しました。{0}{1}</value>
+    </message>
+    <message>
+        <id>LA02041</id>
+        <value>電文ＩＤから各業務へ振り分ける際に、業務処理が取得できませんでした。電文を破棄しました。{0}</value>
+    </message>
+    <message>
+        <id>LA02042</id>
+        <value>電文格納キュー状況{0}{1}</value>
+    </message>
+    <message>
+        <id>LA02043</id>
+        <value>接続中のセンタ接続装置のパス切断に失敗しました。</value>
+    </message>
+    <message>
+        <id>LA02044</id>
+        <value>設定ファイルの読み込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>LA03001</id>
+        <value>検索結果がありません。要求ID：{0}、温度グループID：{1}、ゾーン番号：{2}</value>
+    </message>
+    <message>
+        <id>LA02045</id>
+        <value>ＳＮＭＰ情報要求機能かＳＮＭＰ装置Ｔｒａｐ受信機能から電文振り分け依頼を受け付けた時、電文からSNMP装置ＩＤが取得できませんでした。</value>
+    </message>
+    <message>
+        <id>LA00045</id>
+        <value>通信サーバ切戻しによってMUREの接続状態とDBの警報情報が不一致となっている可能性があります。該当MUREの接続状態及びDBの状態を確認してください。 IPアドレス={0}, センタ接続装置ID={1}</value>
+    </message>
+    <message>
+        <id>LA00046</id>
+        <value>警報消込通知を受信しました。ビルID={0}, 警報数={1}, 確認日時={2}</value>
+    </message>
+    <message>
+        <id>LA01021</id>
+        <value>警報消込通知イベントによる警報キャッシュ更新時に警報キャッシュに存在しない警報が含まれていました。ビルID={0}</value>
+    </message>
+    <message>
+        <id>LA00047</id>
+        <value>イベント通知先の画面が存在しません。画面ID={0}</value>
+    </message>
+    <message>
+        <id>LA04001</id>
+        <value>WJシステムから警報確認（消込）要求を受信しました。{0}</value>
+    </message>
+    <message>
+        <id>CB00001</id>
+        <value>激甚切替中のため、運用中の監視パターンは変更できません。
+激甚切替後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB00002</id>
+        <value>激甚切替中のため、運用中の監視パターンは削除できません。
+激甚切替後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB00003</id>
+        <value>激甚切替中のため、運用中の監視パターンは変更できません。
+激甚切替後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB01001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB01002</id>
+        <value>他の統制措置者端末が監視端末管理機能（監視端末）を使用しているため、設定作業の権限がありません。
+設定作業を行う場合は、しばらくしてから起動して下さい。</value>
+    </message>
+    <message>
+        <id>CB01003</id>
+        <value>監視端末管理機能（監視端末）の設定作業権限を解除できませんでした。
+設定作業権限を解除するため、再度画面を起動、終了して下さい。</value>
+    </message>
+    <message>
+        <id>CB02001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB02002</id>
+        <value>指定した監視パターンは既に使用されています。
+既存の監視パターンを置き換えますか？</value>
+    </message>
+    <message>
+        <id>CB02003</id>
+        <value>監視パターンを登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB02004</id>
+        <value>監視パターン名が入力されていないか、入力された監視パターン名は既に使用されています。
+監視パターン名を変更して下さい。</value>
+    </message>
+    <message>
+        <id>CB02005</id>
+        <value>監視パターンを保存しました。</value>
+    </message>
+    <message>
+        <id>CB02006</id>
+        <value>激甚切替中のため、運用中の監視パターンは変更できません。
+激甚切替後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB03001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB03002</id>
+        <value>該当端末は、端末グループに登録されているか、監視端末起動されているため、監視端末種別変更または削除することができません。
+以上の条件を解除した後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB03003</id>
+        <value>該当端末は、端末グループに登録されているか、監視端末起動されているため、監視端末種別変更または削除することができません。
+以上の条件を解除した後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB03004</id>
+        <value>選択した端末を削除します。
+一度削除すると元に戻すことはできません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB03005</id>
+        <value>選択した監視端末種別を変更します。
+新しい監視端末種別を入力してＯＫボタンを押して下さい。</value>
+    </message>
+    <message>
+        <id>CB03006</id>
+        <value>選択した端末名を変更します。
+新しい端末名を入力してＯＫボタンを押して下さい。</value>
+    </message>
+    <message>
+        <id>CB03007</id>
+        <value>「{0}」端末を削除しました。</value>
+    </message>
+    <message>
+        <id>CB03008</id>
+        <value>端末名を変更しました。</value>
+    </message>
+    <message>
+        <id>CB03009</id>
+        <value>監視端末種別を変更しました。</value>
+    </message>
+    <message>
+        <id>CB03010</id>
+        <value>「{0}」端末を登録しました。</value>
+    </message>
+    <message>
+        <id>CB03011</id>
+        <value>端末を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB03012</id>
+        <value>ＩＰアドレス、端末名が入力されていないか、入力したIPアドレス、端末名は既に使用されています。
+ＩＰアドレス、端末名を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB03013</id>
+        <value>入力したIPアドレスは規定外の値が設定されています。
+ＩＰアドレスを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB03014</id>
+        <value>予備端末は、２台以上登録できません。</value>
+    </message>
+    <message>
+        <id>CB03015</id>
+        <value>選択した端末にはピンポイント端末設定が存在します。
+現在の端末設定を破棄して端末を削除します。
+一度削除すると元に戻すことはできません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB03016</id>
+        <value>選択した予備端末は、監視切替えされている監視区域が存在します。
+切替元の端末に監視区域を戻して、監視端末種別変更または削除することが可能です。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB03017</id>
+        <value>入力されたＩＰアドレスは既に登録されています。
+ＩＰアドレスを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB04001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB04002</id>
+        <value>監視パターン「{0}」で監視区域が設定されているため、端末グループ削除できません。
+該当の監視パターンで監視区域設定を解除した後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB04003</id>
+        <value>選択した端末グループを削除します。
+一度削除すると元に戻すことはできません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB04004</id>
+        <value>端末グループを削除しました。</value>
+    </message>
+    <message>
+        <id>CB05001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB05002</id>
+        <value>監視パターン「（{0}）{1}」で、警報区分が設定されているため、端末グループから端末削除できません。
+該当の監視パターンで警報区分設定を解除した後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB05003</id>
+        <value>端末グループ名が入力されていないか、入力した端末グループ名は既に使用されています。
+端末グループ名を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB05004</id>
+        <value>端末グループを登録しました。</value>
+    </message>
+    <message>
+        <id>CB05005</id>
+        <value>端末グループ内で未選択な警報区分が存在します。全ての警報区分をを選択して登録してください。</value>
+    </message>
+    <message>
+        <id>CB05006</id>
+        <value>端末が１台も追加されていません。
+１台以上追加した後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB05007</id>
+        <value>端末グループを登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB06001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB06002</id>
+        <value>監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB06003</id>
+        <value>監視区域設定を登録しました。</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>現在監視区域は設定されていません</value>
+    </message>
+    <message>
+        <id>CB07001</id>
+        <value>ピンポイント監視設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB07002</id>
+        <value>「{0}」ビルは、他のピンポイント端末で監視設定されています。
+ピンポイント監視設定ビルを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB07003</id>
+        <value>ピンポイント監視設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB07004</id>
+        <value>ピンポイント端末が登録されていません。
+ピンポイント端末登録後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB08001</id>
+        <value>新設中設備監視設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB08002</id>
+        <value>新設中設備監視設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB08003</id>
+        <value>新設中設備が存在しないため、新設中設備監視設定はできません。</value>
+    </message>
+    <message>
+        <id>CB08004</id>
+        <value>激甚切替中または激甚切戻中のため、新設中設備監視設定の登録ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB09001</id>
+        <value>監視パターンを「{0}」に切替えます。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB09002</id>
+        <value>現在運用中の監視パターンは保存されていません。
+運用中の監視パターンを破棄して、「{0}」に切替えます。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB09003</id>
+        <value>選択した監視パターンを削除します。
+一度削除すると元に戻すことができません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB09004</id>
+        <value>選択した監視パターン名を変更します。
+新しい監視パターン名を入力してＯＫボタンを押して下さい。</value>
+    </message>
+    <message>
+        <id>CB09005</id>
+        <value>監視パターンを削除しました。</value>
+    </message>
+    <message>
+        <id>CB09006</id>
+        <value>監視パターン名を変更しました。</value>
+    </message>
+    <message>
+        <id>CB09007</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB09008</id>
+        <value>監視パターンを切替えました。</value>
+    </message>
+    <message>
+        <id>CB09009</id>
+        <value>選択された監視パターンが削除されました。
+監視パターンを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB10001</id>
+        <value>他の統制措置者端末が監視端末管理機能（お客様端末）を使用しているため、設定作業の権限がありません。
+設定作業を行う場合は、しばらくしてから起動して下さい。</value>
+    </message>
+    <message>
+        <id>CB10002</id>
+        <value>監視端末管理機能（お客様端末）の設定作業権限を解除できませんでした。
+設定作業権限を解除するため、再度画面を起動、終了して下さい。</value>
+    </message>
+    <message>
+        <id>CB11001</id>
+        <value>端末を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB11002</id>
+        <value>選択した端末を削除します。
+一度削除すると元に戻すことはできません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB11003</id>
+        <value>選択した端末は監視中です。
+現在の監視設定を破棄して端末を削除します。
+一度削除すると元に戻すことはできません。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB11004</id>
+        <value>選択した端末名を変更します。
+新しい端末名を入力してＯＫボタンを押して下さい。</value>
+    </message>
+    <message>
+        <id>CB11005</id>
+        <value>「{0}」端末を登録しました。</value>
+    </message>
+    <message>
+        <id>CB11006</id>
+        <value>「{0}」端末を削除しました。</value>
+    </message>
+    <message>
+        <id>CB11007</id>
+        <value>端末名を変更しました。</value>
+    </message>
+    <message>
+        <id>CB11008</id>
+        <value>ＩＰアドレス、端末名が入力されていないか、入力したIPアドレス、端末名は既に使用されています。
+ＩＰアドレス、端末名を確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB11009</id>
+        <value>入力したIPアドレスは規定外の値が設定されています。
+ＩＰアドレスを確認して下さい。</value>
+    </message>
+    <message>
+        <id>CB11011</id>
+        <value>激甚切替中または激甚切戻中のため、お客様端末の設定ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB12001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB12002</id>
+        <value>資産管理会社が選択されていません。
+{0}を指定した場合は、資産管理会社を１つ以上選択して下さい。</value>
+    </message>
+    <message>
+        <id>CB12003</id>
+        <value>他社資産情報設定が登録されています。
+他社資産情報設定をクリアして監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB12004</id>
+        <value>監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB12006</id>
+        <value>監視区域設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB12008</id>
+        <value>激甚切替中または激甚切戻中のため、お客様端末の設定ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB12009</id>
+        <value>データ作成が実施されているため、お客様端末の設定ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB13001</id>
+        <value>選択したお客様端末では、全資産管理会社の設備を監視対象としているため、他社資産情報設定はできません。</value>
+    </message>
+    <message>
+        <id>CB13002</id>
+        <value>他社資産情報設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB13003</id>
+        <value>他社資産情報設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB13004</id>
+        <value>激甚切替中または激甚切戻中のため、お客様端末の設定ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB14001</id>
+        <value>指定された資産管理会社の解除対象エンジンが存在しないか、設定情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB14002</id>
+        <value>指定された資産管理会社の解除対象エンジンが存在しません。</value>
+    </message>
+    <message>
+        <id>CB15001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB15002</id>
+        <value>警報確認設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB15003</id>
+        <value>警報確認設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB16001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>現在監視区域は設定されていません。</value>
+    </message>
+    <message>
+        <id>CB17001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB17002</id>
+        <value>資産管理会社が選択されていません。
+{0}を指定した場合は、資産管理会社を１つ以上選択して下さい。</value>
+    </message>
+    <message>
+        <id>CB17003</id>
+        <value>監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB17004</id>
+        <value>監視区域設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB17005</id>
+        <value>激甚切替中または激甚切戻中のため、監視区域設定の登録ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB17006</id>
+        <value>警報確認設定、新設中設備監視設定が登録されています。
+警報確認設定、新設中設備監視設定をクリアして監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB17007</id>
+        <value>警報確認設定が登録されています。
+警報確認設定をクリアして監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB17008</id>
+        <value>新設中設備監視設定が登録されています。
+新設中設備監視設定をクリアして監視区域設定を登録します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB17009</id>
+        <value>データ作成が実施されているため、監視区域設定の登録ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB18001</id>
+        <value>画面表示情報の取得に失敗しました。</value>
+    </message>
+    <message>
+        <id>CB18002</id>
+        <value>資産管理会社が選択されていません。
+{0}を指定した場合は、資産管理会社を１つ以上選択して下さい。</value>
+    </message>
+    <message>
+        <id>CB18003</id>
+        <value>警報確認設定を{0}します。
+よろしいですか？</value>
+    </message>
+    <message>
+        <id>CB18004</id>
+        <value>警報確認設定を登録しました。</value>
+    </message>
+    <message>
+        <id>CB18005</id>
+        <value>激甚切替中または激甚切戻中のため、警報確認設定の登録ができません。
+激甚切替、激甚切戻完了後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB18006</id>
+        <value>データ作成が実施されているため、警報確認設定の登録ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB19001</id>
+        <value>他エリア（東日本←→西日本）の監視区域のみ設定されている
+ため、画面表示されません。（通常運用中）</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>監視端末管理機能において、監視対象とするエリア、ビルが設定されていない為、警報表示されません。</value>
+    </message>
+    <message>
+        <id>CB20001</id>
+        <value>他エリア（東日本←→西日本）の監視区域のみ設定されている
+ため、画面表示されません。（通常運用中）</value>
+    </message>
+    <message>
+        <id>未設定</id>
+        <value>監視端末管理機能において、監視対象とするエリア、ビルが設定されていない為、警報表示されません。</value>
+    </message>
+    <message>
+        <id>CB21001</id>
+        <value>指定されたビルに監視設備が登録されていません。画面起動
+を終了します。</value>
+    </message>
+    <message>
+        <id>CB22001</id>
+        <value>本端末のお客様端末設定が完了していないため、設備監視システムにログインできません。
+お客様端末設定後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB22002</id>
+        <value>本端末のお客様端末設定が完了していないため、設備監視システムにログインできません。
+お客様端末設定後、再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB22003</id>
+        <value>端末通信異常が発生したため、監視端末管理機能の設定作業権限が解除されました。</value>
+    </message>
+    <message>
+        <id>CB22004</id>
+        <value>端末～配信サーバ間の接続ができません。
+監視不能状態。</value>
+    </message>
+    <message>
+        <id>CB23001</id>
+        <value>監視端末通信異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}
+予備端末切替えを行います。</value>
+    </message>
+    <message>
+        <id>CB23002</id>
+        <value>監視端末通信異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}
+予備端末が通信異常のため、予備端末切替えが行えません。</value>
+    </message>
+    <message>
+        <id>CB23003</id>
+        <value>監視端末通信異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}
+予備端末が未登録のため、予備端末切替えが行えません。</value>
+    </message>
+    <message>
+        <id>CB23004</id>
+        <value>予備端末切替えが完了しました。
+端末名：{0}
+ＩＰアドレス：{1}</value>
+    </message>
+    <message>
+        <id>CB23005</id>
+        <value>予備端末切替えで異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}</value>
+    </message>
+    <message>
+        <id>CB23006</id>
+        <value>お客様端末通信異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}</value>
+    </message>
+    <message>
+        <id>CB23007</id>
+        <value>お客様監視端末通信異常が発生しました。
+端末名：{0}
+ＩＰアドレス：{1}</value>
+    </message>
+    <message>
+        <id>CB23008</id>
+        <value>初期ロード中に異常が発生しました。
+設備監視システムに再ログインして下さい。</value>
+    </message>
+    <message>
+        <id>CB24001</id>
+        <value>接続先OPCが異常のため、配信接続できません。</value>
+    </message>
+    <message>
+        <id>CB08005</id>
+        <value>指定されたエリア・県域内には、設定可能な新設中設備が存在しません。</value>
+    </message>
+    <message>
+        <id>CB23009</id>
+        <value>ピンポイント端末[端末名:{0},端末IPアドレス:{1}]
+の通信異常または、異常が発生しました。
+ピンポイント端末で監視していたビルは、当該ビルのエリアを監視する
+監視端末に引き継がれます。</value>
+    </message>
+    <message>
+        <id>CB23010</id>
+        <value>監視エリアを持つ予備端末[端末名:{0}、IPアドレス:{1}]
+の通信異常または、異常が発生しました。
+無監視のエリアが存在するため、早急に監視可能な端末に設定変更してください。</value>
+    </message>
+    <message>
+        <id>CB23011</id>
+        <value>予備端末[端末名:{0}、端末IPアドレス:{1}]
+の通信異常または、異常が発生しました。
+監視端末異常時の予備端末切り替えが実施できないため、
+予備端末を構築してください。</value>
+    </message>
+    <message>
+        <id>CB08006</id>
+        <value>データ作成が実施されているため、新設中設備監視設定ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB11012</id>
+        <value>データ作成が実施されているため、お客様端末名変更ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB11013</id>
+        <value>データ作成が実施されているため、お客様端末削除ができません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB13005</id>
+        <value>データ作成が実施されているため、他社資産情報設定登録端末接続機能が実施できません。
+しばらくしてから再実行して下さい。</value>
+    </message>
+    <message>
+        <id>CB00004</id>
+        <value>同時処理可能数を超過したため、要求が受け付けられませんでした。
+OKボタンを押下後、再度処理を実行してください。
+</value>
+    </message>
+    <message>
+        <id>CB00005</id>
+        <value>同時処理可能数を超過したため、要求が受け付けられませんでした。
+現在、再接続中ですのでこのまましばらくお待ちください。接続完了後、このメッセージは消去されます。</value>
+    </message>
+    <message>
+        <id>LB01001</id>
+        <value>監視サーバから不正な電文を受信しました(電文ID:{0})</value>
+    </message>
+    <message>
+        <id>LB01002</id>
+        <value>端末に情報が配信できませんでした(端末IPアドレス:{0})</value>
+    </message>
+    <message>
+        <id>LB02001</id>
+        <value>配信サーバが起動できませんでした({0}が設定されていません)</value>
+    </message>
+    <message>
+        <id>LB02002</id>
+        <value>配信サーバが起動できませんでした({0}の設定が誤っています)</value>
+    </message>
+    <message>
+        <id>LB02003</id>
+        <value>監視サーバと接続できませんでした</value>
+    </message>
+    <message>
+        <id>LB02004</id>
+        <value>スレッドプールで実行される処理が初期化されていません。</value>
+    </message>
+    <message>
+        <id>LB02005</id>
+        <value>初期ロードスレッドプールの優先順位の大小関係が正しくありません。</value>
+    </message>
+    <message>
+        <id>LB02006</id>
+        <value>監視サーバと接続できませんでした(監視サーバ:{0})</value>
+    </message>
+    <message>
+        <id>LB03001</id>
+        <value>初期ロード要求された、端末{0}が接続されていません。</value>
+    </message>
+    <message>
+        <id>LB03002</id>
+        <value>初期ロード要求された、ビル{0}が存在しません。</value>
+    </message>
+    <message>
+        <id>LB03003</id>
+        <value>初期ロード中の端末{0}が切断されたため、初期ロードを中止します。</value>
+    </message>
+    <message>
+        <id>LB03004</id>
+        <value>初期ロード中に異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LB04001</id>
+        <value>端末配信機能で割り込みが発生しました。</value>
+    </message>
+    <message>
+        <id>LB05001</id>
+        <value>監視サーバ{0}には、既に接続されています。</value>
+    </message>
+    <message>
+        <id>LB05002</id>
+        <value>監視サーバと接続できませんでした(監視サーバ:{0})</value>
+    </message>
+    <message>
+        <id>LB06001</id>
+        <value>端末～配信サーバ間の通信異常発生により、該当端末からの要求を終了しようとしましたが終了できませんでした(終了要求送信異常{0})</value>
+    </message>
+    <message>
+        <id>LB00001</id>
+        <value>同時処理可能数を超過したため、要求が受け付けられませんでした。スレッド名：{0}、機能ID：{1}、同時実行数：{2}</value>
+    </message>
+    <message>
+        <id>CJ01001</id>
+        <value>配信サーバ接続失敗により、設備監視システムにログインできません。</value>
+    </message>
+    <message>
+        <id>CJ01002</id>
+        <value>サイト切替、切戻中のため、通信ビル監視システムを起動できません。しばらくしてから再ログインして下さい。</value>
+    </message>
+    <message>
+        <id>CJ01004</id>
+        <value>激甚切替、切戻中のため、設備監視システムを起動できません。しばらくしてから再ログインして下さい。
+　東OPC激甚状態フラグ：{0}
+　西OPC激甚状態フラグ：{1}</value>
+    </message>
+    <message>
+        <id>CJ01005</id>
+        <value>地図情報表示システムの起動に失敗しました。</value>
+    </message>
+    <message>
+        <id>CJ01006</id>
+        <value>ログインユーザの詳細情報が取得できなかったため、設備監視システムにログインできません。</value>
+    </message>
+    <message>
+        <id>CJ01007</id>
+        <value>自端末のIPアドレスが取得できなかったため、設備監視システムにログインできません。</value>
+    </message>
+    <message>
+        <id>CJ01008</id>
+        <value>設備監視システムにログイン対象外のユーザです。
+ユーザを変更して再ログインして下さい。</value>
+    </message>
+    <message>
+        <id>CJ01009</id>
+        <value>{0}は既に起動されています。
+二重起動することはできません。</value>
+    </message>
+    <message>
+        <id>CJ01010</id>
+        <value>ログアウトに失敗しました。（エラーコード：{0}）</value>
+    </message>
+    <message>
+        <id>CJ01011</id>
+        <value>サイト切替切戻機能にログイン対象外のユーザです。
+ユーザを変更して再ログインして下さい。</value>
+    </message>
+    <message>
+        <id>LJ01001</id>
+        <value>既に接続されているセンタ接続装置が接続要求してきました({0})</value>
+    </message>
+    <message>
+        <id>LJ01002</id>
+        <value>センタ接続装置({0})とのパスが既に切断されているため、受信した電文を破棄しました。電文トレース：{1}</value>
+    </message>
+    <message>
+        <id>LJ01003</id>
+        <value>監視収容情報で管理されていないセンタ接続装置から電文を受信しました。(センタ接続装置IPアドレス:{0}、内容:{1})</value>
+    </message>
+    <message>
+        <id>LJ01004</id>
+        <value>同一IPアドレスのセンタ接続装置が複数監視収容情報に管理されてるため接続できません({0})</value>
+    </message>
+    <message>
+        <id>LJ01005</id>
+        <value>監視収容情報で管理されていないセンタ接続装置が接続されました({0})</value>
+    </message>
+    <message>
+        <id>LJ01006</id>
+        <value>接続可能な監視サーバが存在しないため、起動を中断しました。</value>
+    </message>
+    <message>
+        <id>LJ01007</id>
+        <value>スレッド({0})への割り込みが発生しましたが無視されました。</value>
+    </message>
+    <message>
+        <id>LJ01009</id>
+        <value>常駐パスの接続に失敗しました。{0}秒後に再接続します。</value>
+    </message>
+    <message>
+        <id>LJ01010</id>
+        <value>接続可能な計測情報収集サーバが存在しないため、起動を中断しました。</value>
+    </message>
+    <message>
+        <id>LJ01011</id>
+        <value>常駐パス({0})による電文送受信で異常を検出しました。</value>
+    </message>
+    <message>
+        <id>LJ01012</id>
+        <value>センタ接続装置({0})とのパスが既に切断されているため、受信した電文を破棄しました。</value>
+    </message>
+    <message>
+        <id>LJ01013</id>
+        <value>{0}(サーバ種別：{1})のヘルスチェック先ノードを取得できないため、ヘルスチェックの実行を中断しました。</value>
+    </message>
+    <message>
+        <id>LJ01014</id>
+        <value>激甚状態を取得できないため、引継ぎ処理ができません。</value>
+    </message>
+    <message>
+        <id>LJ01015</id>
+        <value>サーバ引継処理がシステムイベントに定義されていないため、引継ぎ処理ができません。</value>
+    </message>
+    <message>
+        <id>LJ01016</id>
+        <value>サーバ引継処理の実行に失敗したため、引継ぎ処理ができません。</value>
+    </message>
+    <message>
+        <id>LJ01017</id>
+        <value>ヘルスチェック先ノードが自分自身となったため、ヘルスチェックの実行を中断しました。</value>
+    </message>
+    <message>
+        <id>LJ01018</id>
+        <value>{0}のノード異常が発生しました。</value>
+    </message>
+    <message>
+        <id>LJ01019</id>
+        <value>現在のヘルスチェック先ノードは{0}です。</value>
+    </message>
+    <message>
+        <id>LJ01020</id>
+        <value>ヘルスチェック応答タイムアウトのためセンタ接続装置との接続を切断しました。({0})</value>
+    </message>
+    <message>
+        <id>LJ01021</id>
+        <value>非同期遅延要求の設定値に誤りがあります。</value>
+    </message>
+    <message>
+        <id>LJ01022</id>
+        <value>非同期遅延要求(開始)電文を送信しました。({0})</value>
+    </message>
+    <message>
+        <id>LJ01023</id>
+        <value>非同期遅延要求(解除)電文を送信しました。({0})</value>
+    </message>
+    <message>
+        <id>LJ01024</id>
+        <value>ヘルスチェック要求電文の送信に失敗しました。このセンタ接続装置に対するヘルスチェックを終了します。({0})</value>
+    </message>
+    <message>
+        <id>LJ01025</id>
+        <value>センタ接続装置との接続を取得できませんでした。({0})</value>
+    </message>
+    <message>
+        <id>LJ01026</id>
+        <value>電文の配信先に{0}を追加しました。</value>
+    </message>
+    <message>
+        <id>LJ01027</id>
+        <value>電文の配信先から{0}を削除しました。</value>
+    </message>
+    <message>
+        <id>LJ01028</id>
+        <value>既に接続されているセンタ接続装置が接続要求してきました({0})</value>
+    </message>
+    <message>
+        <id>LJ01029</id>
+        <value>設定ファイル({0})の読み込みに失敗しました。設定ファイルに対する変更は反映されません。</value>
+    </message>
+    <message>
+        <id>LJ01030</id>
+        <value>すでに切断されているセンタ接続装置({0})に対する初期情報取得開始要求を検出しました。この要求は無視されます。</value>
+    </message>
+    <message>
+        <id>LJ01031</id>
+        <value>一定時間経過しても初期情報取得終了要求が行われないセンタ接続装置({0})を検出しました。このセンタ接続装置の初期情報取得開始要求は削除されます。</value>
+    </message>
+    <message>
+        <id>LJ02001</id>
+        <value>システムイベント({0})のイベントフローを開始します。</value>
+    </message>
+    <message>
+        <id>LJ02002</id>
+        <value>システムイベント({0})のイベントフローは正常終了しました。</value>
+    </message>
+    <message>
+        <id>LJ02003</id>
+        <value>システムイベント({0})のイベントフローは異常終了しました。</value>
+    </message>
+    <message>
+        <id>LJ03001</id>
+        <value>監視サーバへの切戻電文の送信に失敗しました。</value>
+    </message>
+    <message>
+        <id>LJ03002</id>
+        <value>監視サーバへの復旧電文の送信に失敗しました。</value>
+    </message>
+    <message>
+        <id>LJ03003</id>
+        <value>監視サーバへの常駐パス接続に失敗しました。</value>
+    </message>
+    <message>
+        <id>LJ04001</id>
+        <value>{0}のスケジューラを起動しました。</value>
+    </message>
+    <message>
+        <id>LJ04002</id>
+        <value>{0}のスケジューラを停止しました。</value>
+    </message>
+    <message>
+        <id>LJ04003</id>
+        <value>{0}のタスクを{1}件ロードしました。</value>
+    </message>
+    <message>
+        <id>LJ04004</id>
+        <value>{0}のスケジューラ追加が拒否されました。</value>
+    </message>
+    <message>
+        <id>LJ05001</id>
+        <value>スレッドプールがすでに停止しているため、これ以上{0}を実行することはできません。</value>
+    </message>
+    <message>
+        <id>CJ01012</id>
+        <value>{0}サイトパスの再接続を行うスレッドを、開始前に中断します。</value>
+    </message>
+    <message>
+        <id>CJ01013</id>
+        <value>{0}サイトパスの再接続を行うスレッドを、再接続通知前に中断します。</value>
+    </message>
+    <message>
+        <id>CJ01014</id>
+        <value>{0}サイトパスが{1}秒間無通信のため再接続します。(直近の電文受信時間：{2})</value>
+    </message>
+    <message>
+        <id>CJ01015</id>
+        <value>{0}サイトパスの無通信間隔監視において例外が発生しました。無通信間隔監視を継続します。(直近の電文受信時間：{1} 監視開始時間：{2} 監視キャンセル時間：{3})</value>
+    </message>
+    <message>
+        <id>CJ01016</id>
+        <value>{0}サイトパスの無通信間隔監視において例外が発生しました。無通信間隔監視を継続します。(発生箇所：{1})</value>
+    </message>
+    <message>
+        <id>LJ06001</id>
+        <value>{0}色情報設定ファイルの読み込みに失敗しました。{1}色情報については全て省略値を使用します。</value>
+    </message>
+    <message>
+        <id>LJ06002</id>
+        <value>{0}の色情報が定義されていないため省略値を使用します。</value>
+    </message>
+    <message>
+        <id>LJ06003</id>
+        <value>{0}の色情報に誤りがあるため省略値を使用します。</value>
+    </message>
+    <message>
+        <id>LJ07001</id>
+        <value>画面情報設定ファイル({0})の読み込みに失敗しました。</value>
+    </message>
+    <message>
+        <id>LJ07002</id>
+        <value>画面情報設定ファイル({0})の書き込みに失敗しました。</value>
+    </message>
+</messages>

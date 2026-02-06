@@ -1,0 +1,53 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：OperationAndPublishingServerRaspberryStop2.ttl
+; ログイン先　　　：配信・業務サーバ
+; 概要　　　　　　：配信・業務サーバにログインし、Raspberry停止処理
+; 　　　　　　　　　を行う。
+; 履歴　　　　　　：2005/11/13  CWK2-0058PT 対応 wait処理追加
+;---------------------------------------------------------------------
+include 'include/OperationAndPublishingServerInclude.ttl'
+include 'include/Sshutil.ttl'
+
+;---------------------------------------------------
+; Raspberry環境設定
+;---------------------------------------------------
+; Raspberryインストールディレクトリ
+raspberryDir = '/opt/newops/raspberry/OperationSophiaServer/script/'
+; Raspberry停止コマンド
+; TODO: 停止試験前に修正すること
+;raspberryStopCmd = 'date'
+raspberryStopCmd = './shutdown.sh'
+
+;---------------------------------------------------
+; 処理記述
+;---------------------------------------------------
+; 配信・業務サーバ接続
+connect connectStr
+
+; プロンプト待機
+wait LoginUserPrompt
+
+; ユーザ権限変更
+suStr = 'su - '
+strconcat suStr suName
+sendln suStr
+sendln suPassword
+
+; プロンプト待機
+wait SuUserPrompt
+
+; Raspberryインストールディレクトリ移動
+cdStr = 'cd '
+strconcat cdStr raspberryDir
+sendln cdStr
+wait SuUserPrompt
+
+; Raspberry停止コマンド発行
+sendln raspberryStopCmd
+timeout=30
+wait SuUserPrompt
+
+; ウィンドウクローズ
+sendln 'exit'
+sendln 'exit'

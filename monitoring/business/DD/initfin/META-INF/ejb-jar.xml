@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC '-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN' 'http://java.sun.com/dtd/ejb-jar_2_0.dtd'>
+<ejb-jar>
+    <display-name>MonitoringServerInitFinJAR</display-name>
+    <enterprise-beans>
+        <session>
+            <display-name>MonitoringServerInitFinBean</display-name>
+            <ejb-name>MonitoringServerInitFinBean</ejb-name>
+            <home>jp.co.nttcom.raspberry.services.control.InitFinHome</home>
+            <remote>jp.co.nttcom.raspberry.services.control.InitFin</remote>
+            <ejb-class>jp.co.nttcom.raspberry.services.control.InitFinBean</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Bean</transaction-type>
+            <security-identity>
+                <description></description>
+                <use-caller-identity></use-caller-identity>
+            </security-identity>
+        </session>
+    </enterprise-beans>
+</ejb-jar>

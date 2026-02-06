@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<configurations>
+	<!-- 共通設定 -->
+	<commonSettings>
+		<!-- ログ出力設定 -->
+		<param name="log" value="no">
+			<logLevel value="info"/>
+			<eventLog value="no"/>
+			<logFile path=".\log\SSOFacade64.NET.log"/>
+		</param>
+		<!-- タイムアウト設定 -->
+		<param name="soapTimeout" value="60000"/>
+		<param name="httpTimeout" value="60000"/>
+		<!-- モックアップモード設定 -->
+		<param name="mockupMode" value="no"/>
+		<!-- 認証サーバのコンテンツ設定 -->
+		<serverContents>
+			<!-- C/S端末用ログイン機能用Webサービス -->
+			<content name="loginService" path="/login/services/SSOLoginForMSSOAP"/>
+			<!-- ユーザ情報アクセス機能用Webサービス -->
+			<content name="repositoryService" path="/dsgw/services/SophiaServiceProvider"/>
+			<!-- ブラウザ起動用サーブレット -->
+			<content
+				name="startupBrowserServlet"
+				path="/dsgw/redirect"
+				targetUrlParam="target"
+				accessTicketParam="accessticket"
+			/>
+			<!-- アクセスチケット検証用ダミーコンテント -->
+			<content name="accessTicketVerifing" path="/sso/index.jsp" port="10080"/>
+		</serverContents>
+	</commonSettings>
+	<!-- OPC設定 -->
+	<opcSettings main="east" sub="west">
+		<!-- 東OPC -->
+		<opc name="east">
+			<server url="http://ales1lbv141.in.east.nttfops.com/"/>
+			<proxy host="" port=""/>
+		</opc>
+		<!-- 西OPC -->
+		<opc name="west">
+			<server url="http://alws1lbv141.in.west.nttfops.com/"/>
+			<proxy host="" port=""/>
+		</opc>
+	</opcSettings>
+</configurations>

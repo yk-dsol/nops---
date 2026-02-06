@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE system-connection SYSTEM "dtds/SystemConnection.dtd">
+
+<system-connection>
+    <connect-to>
+        <description>配信サーバへの発呼コネクションに関する定義です。</description>
+        <connection-factory-name>{0}</connection-factory-name>
+
+        <connection-setup>
+            <outbound-connection reconnection-isUsed="false" disconnected-error-logging="false">
+                <connection-type>simple</connection-type>
+                <receipt-time-out>60</receipt-time-out>
+                <managed-connection-class>
+                    jp.co.nttcom.raspberry.integration.systemconnection.outbound.socket.simple.SocketSimpleEisManagedConnection
+                </managed-connection-class>
+                <specific-param>
+                    <param>
+                        <param-name>IP_ADDRESS</param-name>
+                        <param-value>{0}</param-value>
+                    </param>
+                    <param>
+                        <param-name>CONNECTING_PORT</param-name>
+                        <param-value>53002</param-value>
+                    </param>
+                </specific-param>
+            </outbound-connection>
+        </connection-setup>
+
+        <message-definition>
+            <message-creator-class>
+                jp.co.ntt_f.ops.base.services.eis.SimpleNodeMessageCreator
+            </message-creator-class>
+            <message-format>
+                <length-value-offset>0</length-value-offset>
+                <length-value-length include-length-value="true">4</length-value-length>
+            </message-format>
+        </message-definition>
+    </connect-to>
+</system-connection>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="si_cw" default="info" basedir=".">
+
+    <target name="info">
+        <echo>specify target!!</echo>
+    </target>
+
+    <property name="dist" value="./.." />
+
+    <!-- delete zip file -->
+    <target name="clean">
+        <tstamp/>
+        <delete file="../nops.zip" />
+    </target>
+
+    <!-- archive nops_cw project -->
+    <target name="archive" depends="clean">
+        <tstamp/>
+        <zip destfile="${dist}/nops.zip"
+             basedir=".."
+             includes="nops_v4r2/**"
+             excludes="nops_v4r2/build/**"
+        />
+    </target>
+
+    <!-- send to Build Server -->
+    <!-- need jakarta-commons-net jakarta-oro at ANT_HOME/lib -->
+    <target name="send" depends="archive">
+        <tstamp/>
+        <ftp action="del"
+             server="10.229.128.85"
+             userid="build"
+             password="Build123"
+             remotedir="/home/build/nops/repo">
+            <fileset>
+                <include name="nops.zip"/>
+            </fileset>
+        </ftp>
+        <ftp server="10.229.128.85"
+             userid="build"
+             password="Build123"
+             remotedir="/home/build/nops/repo">
+            <fileset dir="..">
+                <include name="nops.zip"/>
+            </fileset>
+        </ftp>
+    </target>
+    <!-- Delete用-->
+    <target name="del">
+        <tstamp/>
+        <delete dir="src" />
+        <mkdir dir="src" />
+        <delete dir="kshome" />
+        <mkdir dir="kshome" />
+        <delete dir="common" />
+        <mkdir dir="common" />
+        <delete dir="measurement" />
+        <mkdir dir="measurement" />
+        <delete dir="mediation" />
+        <mkdir dir="mediation" />
+        <delete dir="monitoring" />
+        <mkdir dir="monitoring" />
+        <delete dir="operation" />
+        <mkdir dir="operation" />
+        <delete dir="publishing" />
+        <mkdir dir="publishing" />
+        <delete dir="si" />
+        <mkdir dir="si" />
+        <delete dir="lib" />
+        <mkdir dir="lib" />
+        <delete dir="sso" />
+        <mkdir dir="sso" />
+        <delete dir="dll" />
+        <mkdir dir="dll" />
+    </target>
+
+    <target name="merge">
+        <tstamp/>
+        <copy todir="src" overwrite="yes">
+            <fileset dir="../nops/src">
+                <include name="**/*.java" />
+            </fileset>
+        </copy>
+        <copy todir="kshome" overwrite="yes">
+            <fileset dir="../nops/kshome">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="common" overwrite="yes">
+            <fileset dir="../nops/common">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="measurement" overwrite="yes">
+            <fileset dir="../nops/measurement">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="mediation" overwrite="yes">
+            <fileset dir="../nops/mediation">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <!--
+        <copy todir="misc" overwrite="yes">
+            <fileset dir="../nops/misc">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        -->
+        <copy todir="monitoring" overwrite="yes">
+            <fileset dir="../nops/monitoring">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="operation" overwrite="yes">
+            <fileset dir="../nops/operation">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="publishing" overwrite="yes">
+            <fileset dir="../nops/publishing">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="si" overwrite="yes">
+            <fileset dir="../nops/si">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+                <exclude name="senri/**" />
+                <exclude name="local/**" />
+            </fileset>
+        </copy>
+        <copy todir="lib" overwrite="yes">
+            <fileset dir="../nops/lib">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="sso" overwrite="yes">
+            <fileset dir="../nops/sso">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="dll" overwrite="yes">
+            <fileset dir="../nops/dll">
+                <exclude name="**/CVS/**" />
+                <exclude name="CVS/**" />
+            </fileset>
+        </copy>
+        <copy todir="." overwrite="yes">
+          <fileset dir="../nops" >
+              <include name=".classpath" />
+          </fileset>
+        </copy>
+    </target>
+    <target name="javadoc">
+        <path id="project.classpath">
+          <fileset dir="./lib">
+            <include name="*.jar"/>
+          </fileset>
+          <fileset dir="./sso">
+            <include name="*.jar"/>
+          </fileset>
+        </path>
+        <property name="javadoc" value="doc/api" />
+        <delete dir="./javadoc" />
+        <mkdir dir="./javadoc" />
+        <javadoc sourcepath="./src"
+                 private="true"
+                 useexternalfile="true"
+                 maxmemory="512M"
+                 author="no"
+                 destdir="./javadoc"
+                 windowtitle="MaRIA API Reference"
+                 doctitle="MaRIA API Reference"
+                 bottom="Copyright(c) 2004,2017 NTT FACILITIES. All rights reserved."
+                 packagenames="jp.*">
+                 <classpath refid="project.classpath"/>
+        </javadoc>
+    </target>
+
+</project>

@@ -1,0 +1,9 @@
+META-INF\ejb-jar.xml
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactList.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\support\supportcontact\nttffecontactlist\NTTFFEContactListScenarioFaultHandler.java

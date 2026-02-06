@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    SimpleObjectCache.dtd
+
+    Copyright(c) 2004 NTT FACILITIES. All rights reserved.
+
+    汎用オブジェクトキャッシュの設定ファイルの文書型宣言です。
+
+-->
+<!ELEMENT simple-object-cache (mapping*)>
+
+<!ELEMENT mapping (search-key, cached-object)>
+
+<!ELEMENT search-key (#PCDATA)>
+
+<!ELEMENT cached-object (#PCDATA)>

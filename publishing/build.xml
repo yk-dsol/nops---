@@ -1,0 +1,1267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="si" default="seinou_east" basedir="../.">
+    <!--
+        Note : You must register following environment variables.
+            1. RASPBERRY_HOME
+            2. BEA_HOME
+            3. WL_HOME
+    -->
+
+    <!-- Set Enviroment-->
+    <property environment="env"/>
+    <property name="build" value="../../work" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes"/>
+    <property name="rb_home" value="${env.RASPBERRY_HOME}" />
+    <property name="deploy_dir" value="${env.BEA_HOME}/user_projects/domains/mydomain/applications" />
+    <property name="app_name" value="PublishingServer" />
+    <property name="node_name" value="publishing" />
+    <property name="config" value="${env.RASPBERRY_HOME}" />
+    <property name="seinou_east_dist" value="../../dist/seinou_east/" />
+    <property name="seinou_east_server1" value="10.229.10.85" />
+    <property name="seinou_east_server1_nm" value="ksdhag51" />
+    <property name="seinou_east_server2" value="10.229.10.86" />
+    <property name="seinou_east_server2_nm" value="ksdhag52" />
+    <property name="seinou_east_server3" value="10.229.10.87" />
+    <property name="seinou_east_server3_nm" value="ksdhag53" />
+    <property name="seinou_east_server4" value="10.229.10.88" />
+    <property name="seinou_east_server4_nm" value="ksdhag54" />
+    <property name="seinou_east_si_dir" value="si/seinou_east" />
+    <property name="syougai_west_dist" value="../../dist/syougai_west" />
+    <property name="syougai_west_server5" value="10.229.10.89" />
+    <property name="syougai_west_server5_nm" value="ksdhag61" />
+    <property name="syougai_west_server6" value="10.229.10.90" />
+    <property name="syougai_west_server6_nm" value="ksdhag62" />
+    <property name="syougai_west_si_dir" value="si/syougai_west" />
+    <property name="commercial_dist" value="../../dist/commercial" />
+    <property name="commercial_east_dir" value="commercial/east" />
+    <property name="commercial_west_dir" value="commercial/west" />
+    <property name="east_server01" value="10.4.23.74" />
+    <property name="east_server02" value="10.4.23.75" />
+    <property name="east_server03" value="10.4.23.76" />
+    <property name="east_server04" value="10.4.23.77" />
+    <property name="west_server01" value="10.4.87.74" />
+    <property name="west_server02" value="10.4.87.75" />
+    <property name="west_server03" value="10.4.87.76" />
+    <property name="west_server04" value="10.4.87.77" />
+
+    <property name="east_server01_nm" value="ksehag51" />
+    <property name="east_server02_nm" value="ksehag52" />
+    <property name="east_server03_nm" value="ksehag53" />
+    <property name="east_server04_nm" value="ksehag54" />
+    <property name="west_server01_nm" value="kswhag51" />
+    <property name="west_server02_nm" value="kswhag52" />
+    <property name="west_server03_nm" value="kswhag53" />
+    <property name="west_server04_nm" value="kswhag54" />
+
+    <property name="P1" value="PublishingInboundPublishing/**" />
+    <property name="P2" value="PublishingServer/**" />
+    <property name="P3" value="PublishingServer.ear" />
+    <property name="P4" value="PublishingInboundHealthCheck/**" />
+    <property name="P5" value="PublishingInboundLoadBalancer/**" />
+
+    <!-- Set ClassPath-->
+    <path id="project.classpath">
+        <fileset dir="./lib">
+            <include name="*.jar"/>
+        </fileset>
+    </path>
+
+    <!-- Target Of Delete Build Folder -->
+    <target name="clean">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${build}/war" />
+        <delete dir="${build}/ear" />
+        <delete dir="${classes}" />
+    </target>
+
+    <!-- Enviroment, Make Directory, Copy Configuration -->
+    <target name="init" depends="clean">
+
+        <echo>BEA_HOME = ${env.BEA_HOME}</echo>
+        <echo>WL_HOME = ${env.WL_HOME}</echo>
+        <echo>RASPBERRY_HOME = ${env.RASPBERRY_HOME}</echo>
+        <echo>ANT_HOME = ${env.ANT_HOME}</echo>
+        <echo>JAVA_HOME = ${env.JAVA_HOME}</echo>
+
+        <tstamp/>
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${build}/war" />
+        <mkdir dir="${build}/ear" />
+        <mkdir dir="${build}/ear/APP-INF/lib" />
+        <mkdir dir="${classes}" />
+    </target>
+
+    <!-- compile  -->
+    <target name="compile" depends="init">
+        <javac srcdir="${src}" destdir="${classes}" debug="on" encoding="MS932" source="1.5" target="1.5">
+          <classpath refid="project.classpath"/>
+          <include name="jp/co/ntt_f/ops/base/**" />
+          <include name="jp/co/ntt_f/ops/common/**" />
+          <include name="jp/co/ntt_f/ops/message/cs/**" />
+          <include name="jp/co/ntt_f/ops/message/eis/**" />
+          <include name="jp/co/ntt_f/ops/publishing/**" />
+          <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceController.java" />
+          <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerInitFin.java" />
+          <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerParameters.java" />
+        </javac>
+    </target>
+
+    <!-- ops_base -->
+    <target name="ops_base" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_base.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/**"
+             excludes="jp/**/holders/**
+              , jp/co/ntt_f/ops/base/services/rmi/client/**" />
+    </target>
+
+    <!-- ops_base_rmi_client -->
+    <target name="ops_base_rmi_client" depends="compile">
+        <delete file="${build}/jar/ops_base_rmi_client.jar"/>
+        <jar jarfile="${build}/jar/ops_base_rmi_client.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/services/rmi/client/**"/>
+    </target>
+
+    <!-- ops_common -->
+    <target name="ops_common" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_common.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/common/**" />
+    </target>
+
+    <!-- ops_message_cs -->
+    <target name="ops_message_cs" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_cs.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_cs.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/cs/**" />
+    </target>
+
+    <!-- ops_message_eis -->
+    <target name="ops_message_eis" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_eis.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_eis.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/eis/**" />
+    </target>
+
+    <!-- ops_message_mdb -->
+    <target name="ops_message_mdb" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_mdb.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_mdb.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/mdb/**" />
+    </target>
+
+    <!-- ops_publishing_base  -->
+    <target name="ops_publishing_base" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_base.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/base/**" />
+    </target>
+
+    <!-- ops_publishing_bizcomponent  -->
+    <target name="ops_publishing_bizcomponent" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_bizcomponent.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_bizcomponent.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/bizcomponent/**" />
+    </target>
+
+    <!-- ops_publishing_common  -->
+    <target name="ops_publishing_common" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_common.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/common/**" />
+    </target>
+
+    <!-- ops_publishing_notification -->
+    <target name="ops_publishing_notification" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_notification.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_notification.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/notification/**" />
+    </target>
+
+    <!-- ops_publishing_rmi -->
+    <target name="ops_publishing_rmi" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_rmi.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_rmi.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/rmi/**" />
+    </target>
+
+    <!-- ops_publishing_util -->
+    <target name="ops_publishing_util" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_publishing_util.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_publishing_util.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/publishing/util/**" />
+    </target>
+
+    <!-- ops_publishing_scenario -->
+    <target name="ops_publishing_scenario" depends="compile">
+<!-- scenario start -->
+        <jar jarfile="${build}/jar/dispmonitorsttnmonitorterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/dispmonitorsttnmonitorterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/dispmonitorsttnmonitorterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/entrymonitorterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/entrymonitorterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/entrymonitorterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setuptermcompose_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setuptermcompose/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setuptermcompose">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setuptermgroup_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setuptermgroup/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setuptermgroup">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/publishingconnect_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/alarmpublishing/publishingconnect/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/alarmpublishing/publishingconnect">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/healthcheckreply_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/alarmpublishing/healthcheckreply/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/alarmpublishing/healthcheckreply">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/publishingdisconnect_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/alarmpublishing/publishingdisconnect/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/alarmpublishing/publishingdisconnect">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/menuindicator_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/alarmpublishing/personaluserupd/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/alarmpublishing/personaluserupd">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/savemonitorpattern_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/savemonitorpattern/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/savemonitorpattern">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/dispmonitorarea_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/dispmonitorarea/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/dispmonitorarea">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/dispmonitorareaspareterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/dispmonitorareaspareterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/dispmonitorareaspareterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/dispmonitorequip_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/dispmonitorequip/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/dispmonitorequip">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupmonitorareamonitorterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupmonitorareamonitorterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupmonitorareamonitorterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupppntterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupppntterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupppntterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupnewequipmonitor_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupnewequipmonitor/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupnewequipmonitor">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupmonitorpattern_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupmonitorpattern/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupmonitorpattern">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/dispmonitorsetupsttncustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/dispmonitorsetupsttncustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/dispmonitorsetupsttncustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/entrycustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/entrycustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/entrycustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupmonitorareacustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupmonitorareacustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupmonitorareacustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupothercoasstinfo_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupothercoasstinfo/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupothercoasstinfo">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupothercoassteng_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/termmanage/setupothercoassteng/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/termmanage/setupothercoassteng">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupalarmconfirmctrlterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/setuptarget/setupalarmconfirmctrlterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/setuptarget/setupalarmconfirmctrlterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/dispmonitorareamesrinfocustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/setuptarget/dispmonitorareamesrinfocustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/setuptarget/dispmonitorareamesrinfocustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupmonitorareamesrinfocustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/setuptarget/setupmonitorareamesrinfocustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/setuptarget/setupmonitorareamesrinfocustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/setupalarmconfirmmesrinfocustterm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/setuptarget/setupalarmconfirmmesrinfocustterm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/setuptarget/setupalarmconfirmmesrinfocustterm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/severedestruction_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/bizscenario/termmanage/alarmpublishing/severedestruction/*.class">
+            <fileset dir="${node_name}/business/bizscenario/termmanage/alarmpublishing/severedestruction">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+<!-- scenario end -->
+    </target>
+    <!-- ops_publishing_mdb -->
+    <target name="ops_publishing_mdb" depends="compile">
+<!-- mdb start -->
+        <jar jarfile="${build}/jar/severedestructionsevereoperation_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/publishing/mdb/termmanage/alarmpublishing/severedestruction/*.class">
+            <fileset dir="${node_name}/business/mdb/termmanage/alarmpublishing/severedestruction">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+<!-- mdb end -->
+    </target>
+    <!-- jar -->
+    <target name="jar" depends="ops_base
+                                ,ops_base_rmi_client
+                                ,ops_common
+                                ,ops_message_cs
+                                ,ops_message_eis
+                                ,ops_message_mdb
+                                ,ops_publishing_base
+                                ,ops_publishing_bizcomponent
+                                ,ops_publishing_common
+                                ,ops_publishing_rmi
+                                ,ops_publishing_util
+                                ,ops_publishing_notification
+                                ,ops_publishing_scenario
+                                ,ops_publishing_mdb
+                                " />
+
+    <!-- war -->
+    <target name="war" depends="jar">
+
+    </target>
+
+    <!-- ear -->
+    <target name="ear" depends="war">
+        <delete file="${build}/ear/${app_name}.ear" />
+        <!-- initfin -->
+        <delete file="${build}/jar/rb_initfin.jar"/>
+        <unjar src="./lib/raspberry.jar" dest="${build}/jar"/>
+        <delete dir="${build}/jar/META-INF"/>
+        <jar
+            destfile="${build}/jar/rb_initfin.jar"
+            basedir="${build}/jar"
+            includes="jp/co/nttcom/raspberry/services/control/*.class"
+            manifest="${node_name}/business/DD/initfin/META-INF/MANIFEST.MF"
+          >
+          <fileset dir="${node_name}/business/DD/initfin">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <delete dir="build/jar/jp"/>
+
+        <!-- facade -->
+        <delete file="${build}/jar/rb_facade.jar"/>
+        <unjar src="./lib/raspberry.jar" dest="${build}/jar"/>
+        <delete dir="${build}/jar/META-INF"/>
+        <jar
+            destfile="${build}/jar/rb_facade.jar"
+            basedir="${build}/jar"
+            includes="jp/co/nttcom/raspberry/business/runtime/*.class"
+            manifest="${node_name}/business/DD/facade/META-INF/MANIFEST.MF"
+          >
+          <fileset dir="${node_name}/business/DD/facade">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <delete dir="build/jar/jp"/>
+
+        <copy todir="${build}/ear/APP-INF/lib">
+            <fileset dir="./lib">
+                <include name="log4j.jar" />
+                <include name="parts.jar" />
+                <include name="raspberry.jar" />
+                <include name="rb_client.jar" />
+                <include name="ojdbc7_g.jar" />
+            </fileset>
+        </copy>
+
+        <ear earfile="${build}/ear/${app_name}.ear"
+             appxml="${node_name}/applicationXML/META-INF/application.xml">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+              <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="${build}/ear">
+                <include name="APP-INF/lib/*.jar"/>
+            </fileset>
+            <fileset dir="${build}/war">
+                <include name="*.war" />
+            </fileset>
+            <fileset dir="${node_name}/applicationXML">
+                <include name="META-INF/weblogic-application.xml" />
+            </fileset>
+        </ear>
+    </target>
+
+    <!-- copy file for seinou_east check enviroment -->
+    <target name="seinou_east" depends="ear">
+        <!-- for #1server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server1_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server1}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!--  for #2server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server2_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server2}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!--  for #3server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server3_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server3}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!--  for #4server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server4_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server4}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+		<mkdir dir="${seinou_east_dist}/tar" />
+
+		<copy tofile="${seinou_east_dist}/${seinou_east_server1_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${seinou_east_dist}/${seinou_east_server2_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${seinou_east_dist}/${seinou_east_server3_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${seinou_east_dist}/${seinou_east_server4_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+
+        <tar destfile = "${seinou_east_dist}/tar/nops_PublishingServer.tar.gz" basedir = "${seinou_east_dist}" compression = "gzip" >
+			<include name = "${seinou_east_server1_nm}/${P1}" />
+			<include name = "${seinou_east_server1_nm}/${P2}" />
+			<include name = "${seinou_east_server1_nm}/${P3}" />
+			<include name = "${seinou_east_server1_nm}/${P4}" />
+			<include name = "${seinou_east_server1_nm}/${P5}" />
+			<include name = "${seinou_east_server1_nm}/version_h.dat" />
+
+			<include name = "${seinou_east_server2_nm}/${P1}" />
+			<include name = "${seinou_east_server2_nm}/${P2}" />
+			<include name = "${seinou_east_server2_nm}/${P3}" />
+			<include name = "${seinou_east_server2_nm}/${P4}" />
+			<include name = "${seinou_east_server2_nm}/${P5}" />
+			<include name = "${seinou_east_server2_nm}/version_h.dat" />
+
+			<include name = "${seinou_east_server3_nm}/${P1}" />
+			<include name = "${seinou_east_server3_nm}/${P2}" />
+			<include name = "${seinou_east_server3_nm}/${P3}" />
+			<include name = "${seinou_east_server3_nm}/${P4}" />
+			<include name = "${seinou_east_server3_nm}/${P5}" />
+			<include name = "${seinou_east_server3_nm}/version_h.dat" />
+
+			<include name = "${seinou_east_server4_nm}/${P1}" />
+			<include name = "${seinou_east_server4_nm}/${P2}" />
+			<include name = "${seinou_east_server4_nm}/${P3}" />
+			<include name = "${seinou_east_server4_nm}/${P4}" />
+			<include name = "${seinou_east_server4_nm}/${P5}" />
+			<include name = "${seinou_east_server4_nm}/version_h.dat" />
+
+			<exclude name = "tar" />
+        </tar>
+
+    </target>
+
+
+    <!-- copy file for syougai_west check1 enviroment -->
+    <target name="syougai_west" depends="ear">
+        <!--  for #5server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server5_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server5}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!--  for #6server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server6_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server6}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+
+		<mkdir dir="${syougai_west_dist}/tar" />
+
+		<copy tofile="${syougai_west_dist}/${syougai_west_server5_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${syougai_west_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${syougai_west_dist}/${syougai_west_server6_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${syougai_west_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+
+        <tar destfile = "${syougai_west_dist}/tar/nops_PublishingServer.tar.gz" basedir = "${syougai_west_dist}" compression = "gzip" >
+			<include name = "${syougai_west_server5_nm}/${P1}" />
+			<include name = "${syougai_west_server5_nm}/${P2}" />
+			<include name = "${syougai_west_server5_nm}/${P3}" />
+			<include name = "${syougai_west_server5_nm}/${P4}" />
+			<include name = "${syougai_west_server5_nm}/${P5}" />
+			<include name = "${syougai_west_server5_nm}/version_h.dat" />
+
+			<include name = "${syougai_west_server6_nm}/${P1}" />
+			<include name = "${syougai_west_server6_nm}/${P2}" />
+			<include name = "${syougai_west_server6_nm}/${P3}" />
+			<include name = "${syougai_west_server6_nm}/${P4}" />
+			<include name = "${syougai_west_server6_nm}/${P5}" />
+			<include name = "${syougai_west_server6_nm}/version_h.dat" />
+
+			<exclude name = "tar" />
+        </tar>
+
+    </target>
+
+
+    <!-- copy file for commercial check enviroment -->
+    <target name="commercial" depends="ear">
+        <!-- for East #1server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server01_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server01_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server01_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server01_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server02_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server02_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server02_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server02_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server03_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server03_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server03_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server03_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server04_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server04_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server04_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server04_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #01server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server01_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server01_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server01_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server01_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server02_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server02_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server02_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server02_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server03_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server03_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server03_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server03_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server04_nm}">
+                <include name="Publishing*/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server04_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Publishing*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server04_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server04_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+
+		<mkdir dir="${commercial_dist}/tar" />
+
+		<copy tofile="${commercial_dist}/${east_server01_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${east_server02_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${east_server03_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${east_server04_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+
+		<copy tofile="${commercial_dist}/${west_server01_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${west_server02_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${west_server03_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+		<copy tofile="${commercial_dist}/${west_server04_nm}/version_h.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+				<include name = "version.dat" />
+            </fileset>
+		</copy>
+
+        <tar destfile = "${commercial_dist}/tar/nops_PublishingServer.tar.gz" basedir = "${commercial_dist}" compression = "gzip" >
+			<include name = "${east_server01_nm}/${P1}" />
+			<include name = "${east_server01_nm}/${P2}" />
+			<include name = "${east_server01_nm}/${P3}" />
+			<include name = "${east_server01_nm}/${P4}" />
+			<include name = "${east_server01_nm}/${P5}" />
+			<include name = "${east_server01_nm}/version_h.dat" />
+
+			<include name = "${east_server02_nm}/${P1}" />
+			<include name = "${east_server02_nm}/${P2}" />
+			<include name = "${east_server02_nm}/${P3}" />
+			<include name = "${east_server02_nm}/${P4}" />
+			<include name = "${east_server02_nm}/${P5}" />
+			<include name = "${east_server02_nm}/version_h.dat" />
+
+			<include name = "${east_server03_nm}/${P1}" />
+			<include name = "${east_server03_nm}/${P2}" />
+			<include name = "${east_server03_nm}/${P3}" />
+			<include name = "${east_server03_nm}/${P4}" />
+			<include name = "${east_server03_nm}/${P5}" />
+			<include name = "${east_server03_nm}/version_h.dat" />
+
+			<include name = "${east_server04_nm}/${P1}" />
+			<include name = "${east_server04_nm}/${P2}" />
+			<include name = "${east_server04_nm}/${P3}" />
+			<include name = "${east_server04_nm}/${P4}" />
+			<include name = "${east_server04_nm}/${P5}" />
+			<include name = "${east_server04_nm}/version_h.dat" />
+
+			<include name = "${west_server01_nm}/${P1}" />
+			<include name = "${west_server01_nm}/${P2}" />
+			<include name = "${west_server01_nm}/${P3}" />
+			<include name = "${west_server01_nm}/${P4}" />
+			<include name = "${west_server01_nm}/${P5}" />
+			<include name = "${west_server01_nm}/version_h.dat" />
+
+			<include name = "${west_server02_nm}/${P1}" />
+			<include name = "${west_server02_nm}/${P2}" />
+			<include name = "${west_server02_nm}/${P3}" />
+			<include name = "${west_server02_nm}/${P4}" />
+			<include name = "${west_server02_nm}/${P5}" />
+			<include name = "${west_server02_nm}/version_h.dat" />
+
+			<include name = "${west_server03_nm}/${P1}" />
+			<include name = "${west_server03_nm}/${P2}" />
+			<include name = "${west_server03_nm}/${P3}" />
+			<include name = "${west_server03_nm}/${P4}" />
+			<include name = "${west_server03_nm}/${P5}" />
+			<include name = "${west_server03_nm}/version_h.dat" />
+
+			<include name = "${west_server04_nm}/${P1}" />
+			<include name = "${west_server04_nm}/${P2}" />
+			<include name = "${west_server04_nm}/${P3}" />
+			<include name = "${west_server04_nm}/${P4}" />
+			<include name = "${west_server04_nm}/${P5}" />
+			<include name = "${west_server04_nm}/version_h.dat" />
+
+			<exclude name = "tar" />
+        </tar>
+
+    </target>
+
+    <target name="all" depends="seinou_east
+                                ,syougai_west
+                                " />
+
+</project>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT scenario-access-statistics (scenario-access-statistics-enable, scenario*)>
+
+<!ELEMENT scenario-access-statistics-enable (#PCDATA)>
+<!ELEMENT scenario (scenario-id, scenario-description)>
+
+<!ELEMENT scenario-id (#PCDATA)>
+<!ELEMENT scenario-description (#PCDATA)>

@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.1
+Created-By: 1.4.2_05-b04 (Sun Microsystems Inc.)
+Implementation-Vendor: NTT COMWARE
+Implementation-Title: Raspberry Base 1.3.6
+Implementation-Version: 1.3.6.1
+Class-Path: APP-INF/lib/log4j-1.2.8.jar APP-INF/lib/rb_common.jar APP-INF/lib/parts.jar

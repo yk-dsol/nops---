@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!ELEMENT scenario-project (project-name, scenario, last-number, source-output-directory?)>  
+<!ELEMENT project-name (#PCDATA)>  
+<!ELEMENT scenario (display-name, description, initializer-node?, finalizer-node?, processor-node*, decision-point-node*, custom-scenario-node?, node-fault*, scenario-fault?, transaction*, async-node*, package-name?, data-handler?, state*, relationship*, type, jndi-look-up-name, manage-transaction?)>  
+<!ATTLIST scenario  
+    id ID #REQUIRED  
+> 
+<!ELEMENT last-number (last-processor-number, last-decision-point-number, last-transaction-number, last-node-fault-number, last-relationship-number, last-async-processor-number?)>  
+<!ELEMENT source-output-directory (#PCDATA)>
+<!ELEMENT initializer-node (node, (finalizer-id | processor-id | decision-point-id | tx-start-id | async-id)?)>  
+<!ELEMENT finalizer-node (node)>  
+<!ELEMENT processor-node (node, (finalizer-id | processor-id | decision-point-id | tx-start-id | tx-end-id | async-id)?)>  
+<!ELEMENT decision-point-node (node, branch*)>  
+<!ELEMENT node (display-name?, description?, position, source-file?, fault-id?, state-id*, node-ref?)>  
+<!ATTLIST node  
+    id ID #REQUIRED  
+> 
+<!ELEMENT branch (return-code, (finalizer-id | processor-id | decision-point-id | tx-start-id | tx-end-id | async-id))>  
+<!ELEMENT custom-scenario-node (node)>
+<!ELEMENT node-fault (fault, node-id*, (finalizer-id | processor-id | decision-point-id | tx-start-id)?)>  
+<!ELEMENT scenario-fault (fault)>  
+<!ELEMENT fault (display-name?, description?, position, source-file?, state-id*, node-ref?)> 
+<!ATTLIST fault  
+    id ID #REQUIRED  
+> 
+<!ELEMENT transaction (tx-start, tx-end, (processor-id | decision-point-id | async-id)?)>  
+<!ATTLIST transaction  
+    id ID #REQUIRED  
+> 
+<!ELEMENT tx-start (position, (processor-id | decision-point-id | async-id)?)>  
+<!ATTLIST tx-start  
+    id ID #REQUIRED  
+> 
+<!ELEMENT tx-end (position, (finalizer-id | processor-id | decision-point-id | tx-start-id | async-id)?)>  
+<!ATTLIST tx-end  
+    id ID #REQUIRED  
+> 
+<!ELEMENT async-node (node, (finalizer-id | processor-id | decision-point-id | tx-start-id | tx-end-id | async-id)?, async-relationship-node?, asynchronous?)>  
+<!ELEMENT async-relationship-node (processor-id | decision-point-id | tx-start-id)>  
+<!ELEMENT asynchronous (processor-id | decision-point-id | tx-start-id | fault-id)*>  
+<!ELEMENT package-name (#PCDATA)>
+<!ELEMENT data-handler (class-name)>  
+<!ELEMENT state (display-name, description?)>  
+<!ATTLIST state  
+    id ID #REQUIRED  
+> 
+<!ELEMENT relationship (source-position, destination-position, relationship-async?)>  
+<!ATTLIST relationship  
+    id ID #REQUIRED  
+> 
+<!ELEMENT manage-transaction (type, attribute?)>  
+<!ELEMENT attribute (#PCDATA)>  
+<!ELEMENT display-name (#PCDATA)>  
+<!ELEMENT description (#PCDATA)>  
+<!ELEMENT source-file (#PCDATA)>  
+<!ELEMENT return-code (#PCDATA)>  
+<!ELEMENT class-name (#PCDATA)>  
+<!ELEMENT relationship-async (#PCDATA)>  
+<!ELEMENT type (#PCDATA)>  
+<!ELEMENT jndi-look-up-name (#PCDATA)>  
+<!ELEMENT last-processor-number (#PCDATA)>  
+<!ELEMENT last-decision-point-number (#PCDATA)>  
+<!ELEMENT last-transaction-number (#PCDATA)>  
+<!ELEMENT last-node-fault-number (#PCDATA)>  
+<!ELEMENT last-relationship-number (#PCDATA)>  
+<!ELEMENT last-async-processor-number (#PCDATA)>  
+<!ELEMENT processor-id EMPTY>  
+<!ATTLIST processor-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT decision-point-id EMPTY>  
+<!ATTLIST decision-point-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT finalizer-id EMPTY>  
+<!ATTLIST finalizer-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT fault-id EMPTY>  
+<!ATTLIST fault-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT tx-start-id EMPTY>  
+<!ATTLIST tx-start-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT tx-end-id EMPTY>  
+<!ATTLIST tx-end-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT async-id EMPTY>  
+<!ATTLIST async-id
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT node-id EMPTY>  
+<!ATTLIST node-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT state-id EMPTY>  
+<!ATTLIST state-id  
+    id IDREF #REQUIRED  
+> 
+<!ELEMENT position EMPTY>  
+<!ATTLIST position  
+    x CDATA #REQUIRED  
+    y CDATA #REQUIRED  
+> 
+<!ELEMENT source-position EMPTY>  
+<!ATTLIST source-position  
+    x CDATA #REQUIRED  
+    y CDATA #REQUIRED  
+> 
+<!ELEMENT destination-position EMPTY>  
+<!ATTLIST destination-position  
+    x CDATA #REQUIRED  
+    y CDATA #REQUIRED  
+>
+<!ELEMENT node-ref (project-file, scenario-id)>  
+<!ELEMENT project-file (#PCDATA)>  
+<!ELEMENT scenario-id (#PCDATA)>  

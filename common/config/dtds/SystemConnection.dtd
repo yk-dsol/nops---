@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT system-connection (connect-to+, connection-event-thread-pools?)>
+
+<!ELEMENT connect-to (description?, (connection-factory-jndi-name | connection-factory-name), connection-setup, message-definition)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT connection-factory-name (#PCDATA)>
+<!ELEMENT connection-factory-jndi-name (#PCDATA)>
+
+<!ELEMENT connection-setup (outbound-connection?, inbound-connection?, health-check?, reconnection?)>
+<!ELEMENT outbound-connection (connection-type, receipt-time-out, managed-connection-class, connecting-process-class?, disconnecting-process-class?, disconnect-completion-class?, specific-param)>
+<!ATTLIST outbound-connection reconnection-isUsed (true | false) #REQUIRED>
+<!ATTLIST outbound-connection disconnected-error-logging (true | false) "true">
+<!ELEMENT inbound-connection (connection-type, receipt-time-out?, inbound-adapter-class, connecting-process-class?, disconnecting-process-class?, disconnect-completion-class?, specific-param, thread-pool?)>
+<!ATTLIST inbound-connection health-check-isUsed (true | false) #REQUIRED>
+<!ATTLIST inbound-connection disconnected-error-logging (true | false) "true">
+<!ATTLIST inbound-connection connection-event-thread-pool-name CDATA #IMPLIED>
+<!ELEMENT connection-type (#PCDATA)>
+<!ELEMENT receipt-time-out (#PCDATA)>
+<!ELEMENT managed-connection-class (#PCDATA)>
+<!ELEMENT connecting-process-class (#PCDATA)>
+<!ELEMENT disconnecting-process-class (#PCDATA)>
+<!ELEMENT disconnect-completion-class (#PCDATA)>
+<!ELEMENT specific-param (param+)>
+<!ELEMENT param (param-name, param-value)>
+<!ELEMENT param-name (#PCDATA)>
+<!ELEMENT param-value (#PCDATA)>
+<!ELEMENT thread-pool (thread-pool-size, fetch-times, report-interval?)>
+<!ELEMENT thread-pool-size (#PCDATA)>
+<!ELEMENT fetch-times (#PCDATA)>
+<!ELEMENT report-interval (#PCDATA)>
+<!ELEMENT inbound-adapter-class (#PCDATA)>
+<!ELEMENT health-check (periodic-check-time, demand, reply?)>
+<!ELEMENT periodic-check-time (#PCDATA)>
+<!ELEMENT demand (message)>
+<!ELEMENT reply (message)>
+<!ELEMENT message (#PCDATA)>
+<!ELEMENT reconnection (retry-times, trial-interval)>
+<!ELEMENT retry-times (#PCDATA)>
+<!ELEMENT trial-interval (#PCDATA)>
+
+<!ELEMENT message-definition (message-creator-class, message-format)>
+<!ELEMENT message-creator-class (#PCDATA)>
+<!ELEMENT message-format (length-value-offset, length-value-length, max-length?)>
+<!ELEMENT length-value-offset (#PCDATA)>
+<!ELEMENT length-value-length (#PCDATA)>
+<!ELEMENT max-length (#PCDATA)>
+<!ATTLIST length-value-length include-length-value (true | false) "false">
+
+<!ELEMENT connection-event-thread-pools (connection-event-thread-pool+, report-interval?)>
+<!ELEMENT connection-event-thread-pool (thread-pool-size, queue-max-size?, connection-event-relator-class)>
+<!ELEMENT queue-max-size (#PCDATA)>
+<!ATTLIST connection-event-thread-pool name CDATA #REQUIRED>
+<!ELEMENT connection-event-relator-class (#PCDATA)>

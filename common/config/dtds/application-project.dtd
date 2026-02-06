@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT application-project (project-name, application-info, scenario-info*)>
+<!ELEMENT project-name (#PCDATA)>
+<!ELEMENT application-info (display-name, description?)>
+<!ATTLIST application-info
+  id ID #REQUIRED
+>
+<!ELEMENT scenario-info (display-name, description, project-file)>
+<!ATTLIST scenario-info
+  id ID #REQUIRED
+>
+<!ELEMENT display-name (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT project-file (#PCDATA)>

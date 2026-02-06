@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preferences SYSTEM "dtds/preferences.dtd">
+<preferences EXTERNAL_XML_VERSION="1.0">
+    <root type="user">
+        <map>
+            <entry key="BACK_WIDGETS" value="#D8D8BF" />
+            <entry key="FORE_WIDGETS" value="#000000" />
+            <entry key="BACK_WIDGETS_FIELD" value="#E9F7FF" />
+            <entry key="BACK_WIDGETS_ENABLEDFIELD" value="#ECE9D8" />
+            <entry key="BACK_WIDGETS_EDITABLEFIELD" value="#BFD8D8" />
+            <entry key="BACK_TABLE_CELL" value="#EFEEB7" />
+            <entry key="BACK_TABLE_COLUMN" value="#CDCDCD" />
+            <entry key="FORE_TABLE_COLUMN" value="#000000" />
+            <!-- III-V1-5-1 追加行 -->
+            <entry key="SWITCH_SITE_BACK_WIDGETS" value="#CC0000" />
+        </map>
+    </root>
+</preferences>

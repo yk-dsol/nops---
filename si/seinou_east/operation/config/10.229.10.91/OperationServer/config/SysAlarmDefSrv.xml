@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preferences SYSTEM "dtds/preferences.dtd">
+<preferences EXTERNAL_XML_VERSION="1.0">
+<root type="system">
+<map>
+<entry key="ip_address" value="10.229.0.10"></entry>
+<entry key="port_no" value="7001"></entry>
+</map>
+</root>
+</preferences>

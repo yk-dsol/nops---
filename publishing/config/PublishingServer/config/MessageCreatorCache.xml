@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simple-object-cache SYSTEM "dtds/SimpleObjectCache.dtd">
+<simple-object-cache>
+    <mapping>
+        <search-key>JB0001</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.message.eis.node.InitialLoadingEisBO
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>JB0003</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.message.eis.node.SpareTermChangeRequestMessageBO
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>JB0004</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.message.eis.node.MessageNoticeEisBO
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>JZ0004</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.message.eis.base.ServerHealthCheckBO
+        </cached-object>
+    </mapping>
+    <mapping>
+        <search-key>JB0005</search-key>
+        <cached-object>
+            jp.co.ntt_f.ops.message.eis.node.ChatteringCancelInfoReqBO
+        </cached-object>
+    </mapping>
+</simple-object-cache>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT initial-context-properties (property-set*)>
+
+<!ELEMENT property-set (property*)>
+<!ATTLIST property-set
+    name ID #REQUIRED
+>
+
+<!ELEMENT property (name, value)>
+
+<!ELEMENT name (#PCDATA)>
+
+<!ELEMENT value (#PCDATA)>

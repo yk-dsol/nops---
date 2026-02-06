@@ -1,0 +1,3033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messages SYSTEM "dtds/messageTemplates.dtd">
+<messages>
+  <!-- jp.co.nttcom.raspberry.common.config -->
+  <!-- コンフィグレーションファイルの読み込み -->
+  <message>
+    <id>raspberry.common.config-001</id>
+    <value>ファイル {0} からコンフィグレーション情報を読み込みました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-002</id>
+    <value>ファイル {0} の読み込みに失敗しました。({1})</value>
+  </message>
+  <!-- パラメータの設定 -->
+  <message>
+    <id>raspberry.common.config-003</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) を {1} 秒に設定しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-004</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) が指定されていません。既定値 ({1} 秒) に設定します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-005</id>
+    <value>ファイルの更新の監視間隔 (パラメータ {0}) として {1} は指定できません。既定値 ({2} 秒) に設定します。({3})</value>
+  </message>
+  <!-- リスナの登録 -->
+  <message>
+    <id>raspberry.common.config-006</id>
+    <value>リスナ {0} を登録しました。ファイル {1} の更新を監視します。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-007</id>
+    <value>リスナ {0} を登録できません。存在しないファイル {1} の更新を監視することはできません。({2})</value>
+  </message>
+  <!-- ファイルの更新の監視 -->
+  <message>
+    <id>raspberry.common.config-008</id>
+    <value>ファイル {0} が時刻 {1} に更新されたことを検出しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-009</id>
+    <value>ファイル {0} の最終更新時刻を調べることができませんでした。({1})</value>
+  </message>
+  <message>
+    <!-- 管理者宛メールでの通知用 (raspberry.common.config-009 に対応) -->
+    <id>raspberry.common.config-010</id>
+    <value>以下のファイルの最終更新時刻を調べることができませんでした:&#xD;&#xA;{0}&#xD;&#xA;このファイルは削除されたか、アクセスできない可能性があります。&#xD;&#xA;</value>
+  </message>
+  <!-- リスナの解除 -->
+  <message>
+    <id>raspberry.common.config-011</id>
+    <value>リスナ {0} を解除しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-012</id>
+    <value>すべてのリスナを解除しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.config-013</id>
+    <value>リスナ {0} を解除できません。このリスナは登録されていません。({1})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.common.connection -->
+  <message>
+    <id>raspberry.common.connection-002</id>
+    <value>パラメータの値が指定されていません。(param:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.common.connection-003</id>
+    <value>シナリオID の値が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.common.connection-004</id>
+    <value>ビジネスシナリオの呼び出しに失敗しました。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.presentaiotn -->
+  <message>
+    <id>raspberry.presentation-002</id>
+    <value>次ページ情報の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-004</id>
+    <value>セッションの取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-005</id>
+    <value>セッションが有効になりました。(Session ID:{0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-006</id>
+    <value>セッションが無効になりました。(Session ID:{0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-007</id>
+    <value>画面遷移定義XML情報の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-008</id>
+    <value>指定のノードの値が設定されていません。(Node:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-009</id>
+    <value>データ型が正しくありません。(Node:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-010</id>
+    <value>指定のノードが見つかりません。(Node:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-011</id>
+    <value>指定のタイプのスコープは見つかりません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-013</id>
+    <value>セッション情報は既に無効化されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-014</id>
+    <value>アプリケーション初期処理に失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-015</id>
+    <value>初期処理失敗による終了処理に失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-016</id>
+    <value>アプリケーション初期処理インスタンスの取得に失敗した為、アプリケーション初期処理を行いませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-017</id>
+    <value>ビューフローエンジン初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-018</id>
+    <value>{0}要求処理にてServletコンテナからHttpServletRequestとHttpServletResponseのどちらか、またはその両方を受け取れませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-019</id>
+    <value>アプリケーション初期/終了処理インスタンスの取得に失敗した為、{0}要求におけるサービスを実行しませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-020</id>
+    <value>初期処理が正常完了していません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-021</id>
+    <value>ビューフローエンジン終了処理が実行されました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-022</id>
+    <value>アプリケーション終了処理に失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-023</id>
+    <value>アプリケーション終了インスタンスの取得に失敗した為、アプリケーション終了処理を行いませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-024</id>
+    <value>イベント({0})の入力チェック情報が取得できませんでした。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-025</id>
+    <value>イベント({0})リクエストハンドラの呼び出しを行いませんでした。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-026</id>
+    <value>返却ビジネスステータス(EventID:{0},Status:{1})に対する次ページ情報がありません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-027</id>
+    <value>ビジネスシナリオ(EventID:{0})からレスポンスデータが取得できませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-028</id>
+    <value>プレゼンテーション層折り返しイベント(EventID:{0})に対する次ページ情報がありません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-029</id>
+    <value>イベント({0})における次ページへのディスパッチに失敗しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-030</id>
+    <value>アクセス制限されたコンテンツへの要求({0})がありました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-031</id>
+    <value>要求({0})からコンテンツを特定できませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-032</id>
+    <value>静的コンテンツアクセス統計収集機能　{0}</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-033</id>
+    <value>クライアントのアカウントが取得できなかった為、guestユーザと認識します。IP Address=({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-034</id>
+    <value>静的コンテンツアクセス情報の格納に失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-035</id>
+    <value>静的コンテンツアクセス統計定義XMLクラスの取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-036</id>
+    <value>URI({0})に対するコンテンツファイルが存在しません。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-037</id>
+    <value>該当イベント情報がありません。EventID=|{0}|({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-038</id>
+    <value>HTTPステータス({0})設定に失敗しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-039</id>
+    <value>ハンドル処理を実行しませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-040</id>
+    <value>指定されたクラス({0})が見つかりません。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-041</id>
+    <value>指定されたクラス({0})または初期化子にアクセスできません。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-042</id>
+    <value>指定されたクラス({0})のインスタンスに失敗しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-043</id>
+    <value>指定されたクラス({0})のstatic初期化子で予想外の例外が発生しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-044</id>
+    <value>指定されたクラス({0})の新規インスタンスを生成するアクセス権がありません。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-045</id>
+    <value>指定されたクラス({0})は依存関係のあるクラスとの互換性が失われています。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-046</id>
+    <value>転送先({0})にて例外が発生しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-047</id>
+    <value>既にレスポンスがコミットされています。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-048</id>
+    <value>指定リソース({0})へのディスパッチに失敗しました。{1}({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-049</id>
+    <value>レスポンスハンドラ({0})のインスタンス化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-050</id>
+    <value>JSPBean({0})のインスタンス化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-051</id>
+    <value>JSPBeanクラス名が取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-052</id>
+    <value>ResponseHandlerクラス名が取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-053</id>
+    <value>エラーページへのディスパッチに失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-054</id>
+    <value>エラーページ情報を取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-055</id>
+    <value>パラメータ({0})のプリミティブチェックをパスします。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-056</id>
+    <value>入力データチェック許容型情報の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-057</id>
+    <value>入力データ(name属性:{0},パラメータ:{1})のチェックにてエラーが発生しました。{2}({3})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-058</id>
+    <value>プリミティブチェック必須項目({0})のデータが送信されてきていません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-059</id>
+    <value>プリミティブチェック必須項目({0})のデータが空です。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-060</id>
+    <value>プリミティブチェック情報name属性値の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-061</id>
+    <value>数値型チェックの最大小有効数を設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-062</id>
+    <value>入力データチェック情報に不明な許容型({0})が設定されています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-063</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最小有効値({2})を整数値解析できません。デフォルト最小有効値にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-064</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最小有効桁数値({2})を整数値解析できません。デフォルト最小有効桁数にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-065</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最大有効値({2})を整数値解析できません。デフォルト最大有効値にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-066</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最大有効桁数値({2})を整数値解析できません。デフォルト最大有効桁数にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-067</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最小有効値({2})を数値解析できません。デフォルト最小有効値にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-068</id>
+    <value>入力データ(name属性:{0})チェック(許容型:{1})で設定されている最大有効値({2})を数値解析できません。デフォルト最大有効値にてチェックを行います。{3}({4})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-069</id>
+    <value>セッションを新規作成します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-070</id>
+    <value>セッションリスナ({0})の取得に失敗したため、デフォルトリスナを登録します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-071</id>
+    <value>セッション・リスナ({0})登録しました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-072</id>
+    <value>セッション新規作成時、セッションリスナの登録は行いませんでした。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-074</id>
+    <value>リクエストのエンコード({0}→{1})に失敗しました。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-075</id>
+    <value>取得するパラメータがありません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-076</id>
+    <value>シミュレーション用DummyProxyを呼び出します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-077</id>
+    <value>シミュレーションビジネスシナリオ呼び出しに失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-078</id>
+    <value>実環境動作用FacadeProxyを呼び出します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-079</id>
+    <value>ビジネスシナリオ呼び出しに失敗しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-082</id>
+    <value>Unicodeマッピング処理にてエラーが発生しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-083</id>
+    <value>例外が発生しました。{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-084</id>
+    <value>Unicodeマッピング機能  {0}</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-085</id>
+    <value>({0}.{1})メソッドの呼び出しに失敗しました。{2}({3})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-086</id>
+    <value>整数値チェックの最大最小有効数を設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-087</id>
+    <value>コンテンツ({0})は統計対象でないため統計要求を行いません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-088</id>
+    <value>コンテンツ種別の取得に失敗したため、コンテンツ拡張子({0})をコンテンツ種別として指定しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-089</id>
+    <value>ロードする画面遷移定義XMLが１つも指定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-090</id>
+    <value>アクセス統計収集機能用の画面遷移定義XMLが指定されていません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-091</id>
+    <value>セッションスコープよりプリミティブエラー画面情報を取得できなかったため、致命的エラー画面へ遷移します({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-092</id>
+    <value>ユーザ定義のテストクラスはありません。デフォルトで動作します。[ビジネスシナリオID：{0}]</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-093</id>
+    <value>ユーザ定義のテストクラスの起動時に{0}が発生しました[Message：{1}]。[ビジネスシナリオID：{2}]</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-094</id>
+    <value>ユーザ定義のテストクラスがAbstractSimDataCreatorをextendsした実装になっていません。[ビジネスシナリオID：{0}]</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-095</id>
+    <value>ユーザ定義のテストクラスを起動します。[ビジネスシナリオID：{0}]</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-096</id>
+    <value>リクエストハンドラ内でデータ詰め替え異常が発生しました。プリミティブチェックエラー画面へ遷移します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-097</id>
+    <value>リクエストハンドラ内のデータ変換処理において復帰不能な異常が発生しました。致命的エラー画面へ遷移します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-098</id>
+    <value>レスポンスハンドラ内のデータ変換処理において復帰不能な異常が発生しました。致命的エラー画面へ遷移します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-099</id>
+    <value>リクエストハンドラ内において例外が発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-100</id>
+    <value>レスポンスハンドラ内において例外が発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation-109</id>
+    <value>Raspberryプレゼンテーション層の初期処理を完了しました。 (バージョン {0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-000</id>
+    <value>は正しく入力されていません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-001</id>
+    <value>は入力されていません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-002</id>
+    <value>はシステムでサポートされていない文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-003</id>
+    <value>の長さが指定範囲外です。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-004</id>
+    <value>は全角以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-005</id>
+    <value>は全角ひらがな以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-006</id>
+    <value>は全角カタカナ以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-007</id>
+    <value>は半角以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-008</id>
+    <value>は半角カタカナが使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-009</id>
+    <value>は半角英字以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-010</id>
+    <value>は半角数字以外の文字が使用されています。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-011</id>
+    <value>は整数ではありません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-012</id>
+    <value>は実数ではありません。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-013</id>
+    <value>の数値が指定範囲外です。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.primitivecheck-014</id>
+    <value>は指定範囲の大小関係が異常です。</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection -->
+  <message>
+    <id>raspberry.integration.systemconnection-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-002</id>
+    <value>XMLの読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-003</id>
+    <value>再接続回数または再接続試行間隔が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-004</id>
+    <value>ヘルスチェックの最大無通信時間が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-005</id>
+    <value>着呼のコネクション管理クラスが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-006</id>
+    <value>発呼のコネクション管理クラスまたは接続処理クラス、切断処理クラスが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-007</id>
+    <value>受信待ちデフォルトタイムアウト時間が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-008</id>
+    <value>個別メッセージ作成クラスが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-009</id>
+    <value>オフセットの長さ、または長さ情報の長さ、または最大メッセージ長が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-010</id>
+    <value>発呼のプロトコル個別情報の設定が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-011</id>
+    <value>着呼のプロトコル個別情報の設定が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-012</id>
+    <value>コネクション設定情報が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-013</id>
+    <value>発呼に関する情報が不正です。({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-014</id>
+    <value>発呼のコネクションタイプが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-015</id>
+    <value>発呼の接続先ホスト名、IPアドレスが設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-016</id>
+    <value>発呼の接続先ポート番号が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-017</id>
+    <value>発呼の接続先IPアドレスまたは接続先ポート番号が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-018</id>
+    <value>発呼のコネクション管理クラスが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-019</id>
+    <value>接続タイプがシンプルの場合、再接続の設定はできません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-020</id>
+    <value>再接続を使用する場合、再接続情報の設定が必要です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-021</id>
+    <value>ヘルスチェックを使用する場合、ヘルスチェック情報の設定が必要です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-022</id>
+    <value>着呼のコネクションタイプが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-023</id>
+    <value>着呼のIPアドレス、ポート番号またはソケット送信最大待機時間が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-024</id>
+    <value>着呼のIPアドレスまたはポート番号が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-025</id>
+    <value>JNDI ({0}) のルックアップに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-026</id>
+    <value>サーバ・EIS間通信機能の初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-027</id>
+    <value>サーバ・EIS間通信機能の終了処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-028</id>
+    <value>ルックアップサービスのオブジェクト({0})を取得しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-029</id>
+    <value>SystemConnectionConfig が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-030</id>
+    <value>ConnectionSetupInfo が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-031</id>
+    <value>OutboundConnectionInfo が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-032</id>
+    <value>コネクションハンドルが取得できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-033</id>
+    <value>コネクションハンドルが使用できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-034</id>
+    <value>このメソッドはサポートされていません。（{0}）</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-035</id>
+    <value>このコネクションはすでに切断されています。（{0}）</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-036</id>
+    <value>配達メッセージの追加に失敗しました。（{0}）</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-037</id>
+    <value>接続パス情報が不正です。（{0}）</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-038</id>
+    <value>InboundConnectionInfo が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-039</id>
+    <value>サーバ・EIS間通信機能の初期処理を開始します。設定ファイルは {0} です。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-040</id>
+    <value>サーバ・EIS間通信機能の終了処理を開始します。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-041</id>
+    <value>サーバ・EIS間通信機能はすでに初期化されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-042</id>
+    <value>サーバ・EIS間通信機能は初期化されていないか、すでに終了しています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-043</id>
+    <value>{0} に対応するオブジェクトが見つかりませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-044</id>
+    <value>{0} に対応するコネクションファクトリの初期化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-045</id>
+    <value>{0} に対応するコネクションファクトリの終了に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-046</id>
+    <value>{0} に該当する接続パス情報が存在しません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-047</id>
+    <value>[{0}] に対応するコネクションがないため切断できませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-048</id>
+    <value>include-length-value 属性に指定された値 "{0}" は不正です。この属性値は "true" または "false" でなければなりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-049</id>
+    <value>発呼情報、着呼情報ともに設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-051</id>
+    <value>スレッドプール数が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-052</id>
+    <value>先読み回数が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-053</id>
+    <value>報告サイクルが不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-054</id>
+    <value>サーバ・EIS間通信機能を実行できません。非管理環境ではライセンスが必要となります。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-055</id>
+    <value>設定ファイルは絶対パス ({0}) ではなく、相対パスで指定しなければなりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-056</id>
+    <value>システムプロパティ raspberry.home を取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-057</id>
+    <value>{0} 番目のコネクションファクトリ名 ({1}) はすでに使用されています。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-058</id>
+    <value>コネクションが存在しないか、すでに切断されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-059</id>
+    <value>コネクションの受付に失敗しました。原因:{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-060</id>
+    <value>コネクション受付処理の起動に失敗しました。原因:{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-061</id>
+    <value>コネクション受付処理の起動に成功しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-062</id>
+    <value>max-length 要素に指定された値 "{0}" は不正です。この値は正の整数でなければなりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-063</id>
+    <value>スレッドプール名 "{0}" は有効な名前ではありません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-064</id>
+    <value>スレッドプール名 "{0}" はすでに使用されています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-065</id>
+    <value>スレッドプールサイズに指定された値 "{0}" は不正です。この値は正の整数でなければなりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-066</id>
+    <value>キューサイズに指定された値 "{0}" はスレッドプールサイズ "{1}" より大きくなければなりません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-067</id>
+    <value>レポート間隔に指定された値 "{0}" は不正です。この値は正の整数でなければなりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-068</id>
+    <value>順序制御判定クラス "{0}" は規定の抽象クラス(AbstractConnectionEventRelator)を継承していません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-069</id>
+    <value>順序制御判定クラス "{0}" が見つかりません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-070</id>
+    <value>順序制御判定クラス "{0}" のインスタンス化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-071</id>
+    <value>コネクションイベント用スレッドプール {0} を生成しました。(スレッドプールサイズ = {1} キューサイズ = {2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-072</id>
+    <value>スレッドプールの設定情報 (&lt;connection-event-thread-pool&gt;) にあるスレッドプール名 {0} は、着呼の設定情報 (&lt;inbound-connection&gt;) から参照されていません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-073</id>
+    <value>スレッドプール {0} の終了待機中に割り込みが発生しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-074</id>
+    <value>スレッドプール {0} を終了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-075</id>
+    <value>スレッドプール名 {0} に該当するスレッドプールが存在しません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-076</id>
+    <value>数値でない値 "{0}" が設定されています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-077</id>
+    <value>[コネクションイベント用スレッドプール名:{0}] [実行中スレッド数:{1}] [追加コネクションイベント数:{2}] [完了コネクションイベント数:{3}] [共通キューのコネクションイベント数:{4}] [個別キューのコネクションイベント数:{5}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-078</id>
+    <value>発呼で接続タイプがシンプルの場合、接続処理、切断処理、切断完了処理の設定は無視されます。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-079</id>
+    <value>出力間隔：{0}秒でコネクションイベント用スレッドプールのレポートを開始します。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-080</id>
+    <value>スレッドプール名 "{0}" の定義がありません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection-081</id>
+    <value>スレッドプール {0} の終了を待機しています (残りコネクションイベント数: {1}) ...</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.inbound -->
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-002</id>
+    <value>コネクション設定情報が異常です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-003</id>
+    <value>コネクションの取得に失敗したため切断処理を起動できませんでした。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-004</id>
+    <value>スレッドの停止中に例外が発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-005</id>
+    <value>接続処理中に蓄積したメッセージの通知に失敗しました。ClientID : {0} MessageID : {1} ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-006</id>
+    <value>接続処理の起動に失敗しました。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-007</id>
+    <value>着呼のコネクション管理オブジェクトが見つかりません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-008</id>
+    <value>着呼の接続処理が完了しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-009</id>
+    <value>着呼の接続処理クラスが見つかりません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-010</id>
+    <value>着呼の切断処理クラスが見つかりません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-011</id>
+    <value>着呼の接続処理クラスのインスタンスが生成できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-012</id>
+    <value>着呼の切断処理クラスのインスタンスが生成できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-013</id>
+    <value>着呼の接続処理クラスが{0}を実装していません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-014</id>
+    <value>着呼の切断処理クラスが{0}を実装していません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-015</id>
+    <value>引数 {0} に指定された値 {1} は不正です。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-016</id>
+    <value>切断処理の起動に失敗しました。({0}) ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-017</id>
+    <value>着呼の切断完了処理クラスが見つかりません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-018</id>
+    <value>着呼の切断完了処理クラスのインスタンスが生成できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-019</id>
+    <value>着呼の切断完了処理クラスが{0}を実装していません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-020</id>
+    <value>コネクションイベント用スレッドプールにコネクションイベントを登録できなかったため、コネクションを切断します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-021</id>
+    <value>切断処理起動中にキャッチされない実行時例外が発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound-022</id>
+    <value>切断完了処理起動中にキャッチされない実行時例外が発生しました。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.inbound.simple -->
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.simple-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.simple-002</id>
+    <value>受信中に例外が発生しました。例外：{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.simple-003</id>
+    <value>受信タイムアウトが発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.simple-004</id>
+    <value>コネクションイベント用スレッドプールが正しく設定されていないため実行できません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.inbound.socket -->
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-002</id>
+    <value>ソケット入出力ストリームの生成ができません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-003</id>
+    <value>コネクションが確立しました。(接続先：IPアドレス = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-004</id>
+    <value>コネクションの確立に失敗しました。(接続先：IPアドレス = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-005</id>
+    <value>コネクションが切断されました。(原因：{0} 接続先：IPアドレス = {1} ポート番号 = {2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-006</id>
+    <value>コネクションを終了します。(原因：{0} 接続先：IPアドレス = {1} ポート番号 = {2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-007</id>
+    <value>ソケット接続が確立されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-008</id>
+    <value>サーバ・EIS間通信機能のスレッドプールを開始しました。(スレッド数 = {0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-009</id>
+    <value>サーバ・EIS間通信機能の稼動中のスレッド数 = {0} (接続先：IPアドレス = {1} ポート番号 = {2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket-010</id>
+    <value>長すぎるメッセージを受信したのでコネクションを切断します。原因:{0} (送信元:IPアドレス={1} ポート={2}) ({3})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.inbound.socket.simple -->
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket.simple-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.inbound.socket.simple-003</id>
+    <value>ポート番号が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.simple-004</id>
+    <value>IPアドレスが設定されていません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.messagedefinition -->
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-002</id>
+    <value>バイト配列型出力ストリームの生成ができません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-003</id>
+    <value>メッセージ生成クラスは規定の抽象クラス(AbstractMessageCreator)を継承していません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-004</id>
+    <value>メッセージ生成クラスにデフォルトコンストラクターが定義されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-005</id>
+    <value>アプリケーション開発者が定義したメッセージ生成クラスは規定外です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-006</id>
+    <value>メッセージ定義情報が設定されていません。({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-007</id>
+    <value>メッセージのフォーマットが不正です。({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.messagedefinition-008</id>
+    <value>メッセージのフォーマット情報が設定されていません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-002</id>
+    <value>コネクションの取得ができません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-003</id>
+    <value>ConnectionManager のオブジェクト が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-004</id>
+    <value>ManagedConnectionFactory のオブジェクトが設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-007</id>
+    <value>発呼に関する接続情報の設定が不正です。({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-008</id>
+    <value>リクエスト情報の設定が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-011</id>
+    <value>SystemConnectionConfig  の設定が規定外です。({0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-012</id>
+    <value>SystemConnectionConfig  が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-013</id>
+    <value>発呼情報が設定されていないので、コネクションを取得できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-015</id>
+    <value>受信中に例外が発生しました。例外：{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-016</id>
+    <value>切断完了処理で実行時例外が発生しました。例外:{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-017</id>
+    <value>発呼の接続処理クラス{0}の生成に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-018</id>
+    <value>発呼の切断処理クラス{0}の生成に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-019</id>
+    <value>発呼の切断完了処理クラス{0}の生成に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-020</id>
+    <value>コネクションが確立されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound-021</id>
+    <value>接続パス情報が存在しません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound.shared -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.shared-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.shared-002</id>
+    <value>受信タイムアウトが発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.shared-003</id>
+    <value>受信中に例外が発生しました。例外：{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.shared-004</id>
+    <value>接続処理の起動に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.shared-005</id>
+    <value>切断処理の起動に失敗しました。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound.simple -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.simple-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.simple-002</id>
+    <value>受信タイムアウトが発生しました。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound.socket -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-002</id>
+    <value>コネクションが確立しました。(接続先：ホスト名 = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-003</id>
+    <value>コネクションが確立しました。(接続先：IPアドレス = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-004</id>
+    <value>コネクションの確立に失敗しました。(接続先：ホスト名 = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-005</id>
+    <value>コネクションの確立に失敗しました。(接続先：IPアドレス = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-006</id>
+    <value>コネクションが切断されました。(接続先：IPアドレス = {0} ポート番号 = {1}) ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-007</id>
+    <value>コネクションを終了します。(原因：{0} 接続先：IPアドレス = {1} ポート番号 = {2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket-008</id>
+    <value>長すぎるメッセージを受信したのでコネクションを切断します。原因:{0} (送信元:IPアドレス={1} ポート={2}) ({3})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound.socket.shared -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.shared-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.shared-002</id>
+    <value>接続先が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.shared-003</id>
+    <value>ポート番号が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.shared-004</id>
+    <value>IPアドレスが設定されていません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.integration.systemconnection.outbound.socket.simple -->
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.simple-001</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.simple-002</id>
+    <value>接続先が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.simple-003</id>
+    <value>ポート番号が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.systemconnection.outbound.socket.simple-004</id>
+    <value>IPアドレスが設定されていません。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.business -->
+  <message>
+    <id>raspberry.business-001</id>
+    <value>{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.business-003</id>
+    <value>Faultで定義された例外が発生しました。[{0}]({1})</value>
+  </message>
+  <message>
+    <id>raspberry.business-005</id>
+    <value>入力した{0}がnullのために値は正しく入力されませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.business-008</id>
+    <value>一致するメソッドが見つからない、あるいは名前が&lt;init&gt;または &lt;clinit&gt;です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-009</id>
+    <value>情報へのアクセスが拒否されました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-010</id>
+    <value>基になるメソッドにアクセスできませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-011</id>
+    <value>実パラメータと仮パラメータの数が異なる、またはラップ解除変換が失敗に終わりました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-012</id>
+    <value>基になるメソッドが例外をスローしました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-013</id>
+    <value>指定されたオブジェクトがnullで、メソッドがインスタンスメソッドでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-014</id>
+    <value>このメソッドによる初期化が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-015</id>
+    <value>新規インスタンスを生成するアクセス権がありません。</value>
+  </message>
+  <message>
+    <id>raspberry.business-016</id>
+    <value>この Class が abstract クラス、インタフェース、配列クラス、プリミティブ型、または void を表す、あるいはインスタンスの生成がほかの理由で失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-017</id>
+    <value>クラスが見つかりませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-018</id>
+    <value>リンケージに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-019</id>
+    <value>シナリオコンテキストかフォルトハンドラが、または両方がnullのために値は正しく入力されませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-020</id>
+    <value>定める名前かオブジェクトが、または両方がnullのために値は正しく入力されませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-026</id>
+    <value>EJB処理でエラーが発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-030</id>
+    <value>マッピングファイルがありませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-031</id>
+    <value>マッピングファイルにアクセスできませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-032</id>
+    <value>マッピングファイルの取得に成功しました。</value>
+  </message>
+  <message>
+    <id>raspberry.business-033</id>
+    <value>キャッシュマネージャーからデータを取得しました。</value>
+  </message>
+  <message>
+    <id>raspberry.business-034</id>
+    <value>キャッシュマネージャーからデータを取得できませんでした。</value>
+  </message>
+  <message>
+    <id>raspberry.business-036</id>
+    <value>ビジネスシナリオエンジンを起動するためにはライセンスが必要です。正しいライセンスが設定されているか確認してください。</value>
+  </message>
+  <message>
+    <id>raspberry.business-037</id>
+    <value>ライセンスチェックが異常終了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.business-038</id>
+    <value>データハンドラ({1})の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-039</id>
+    <value>リクエストオブジェクト({1})の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-040</id>
+    <value>レスポンスオブジェクト({1})の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-041</id>
+    <value>シナリオコンテキストが存在しないため、非同期処理を終了します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-042</id>
+    <value>ユーザトランザクションが存在しないため、非同期処理を終了します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-043</id>
+    <value>非同期処理中に問題が発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-044</id>
+    <value>プロセッサクラスのインスタンス作成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-045</id>
+    <value>ディシジョンポイントクラスのインスタンス作成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-046</id>
+    <value>ノードフォルトクラスのインスタンス作成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-047</id>
+    <value>トランザクションの開始に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-048</id>
+    <value>トランザクションの終了に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-049</id>
+    <value>トランザクションのロールバックに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-050</id>
+    <value>初期ノードが存在しないため非同期処理を終了します。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-051</id>
+    <value>非同期処理の呼び出しに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-052</id>
+    <value>非同期処理のメッセージの受信に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.business-053</id>
+    <value>非同期処理シナリオクラスのインスタンス作成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-002</id>
+    <value>パシスタクラスが初期化されていない可能性があります。init()を行ってください。[{0}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-003</id>
+    <value>CustomSQL({0})が取得できませんでした。[{1}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-004</id>
+    <value>CustomSQL({0})から{1}の取得に失敗しました。[{2}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-005</id>
+    <value>SQL文[{0}]を実行します。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-006</id>
+    <value>DataSource({0})が取得されました。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-007</id>
+    <value>ビジネスオブジェクト({0})の永続化クラスに実装がありません。{1}</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-008</id>
+    <value>キャッシュの数が不正({0})なため、デフォルト値の{1}に設定します。{2}</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-009</id>
+    <value>指定されたシーケンスに対するＩＤ（{0}）が重複していたので、上書きします。{1}</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-011</id>
+    <value>シーケンス番号[{0}]を取得しました。(ビジネスオブジェクト:{1} シーケンス名:{2})[{3}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-012</id>
+    <value>シーケンス番号取得に失敗しました(ビジネスオブジェクト:{0} シーケンス名:{1})[{2}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-013</id>
+    <value>ビジネスオブジェクトの最大件数をFETCHサイズが超えているため、デフォルト値で動作します。[{0}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-014</id>
+    <value>バッチ処理実行中、[{0}]個目のＳＱＬ文でエラーが発生しました。[{1}]</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-015</id>
+    <value>AbstractSequenceGeneratorの実装クラスにgetSequenceメソッドの実装がありません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-016</id>
+    <value>ビジネスオブジェクトと永続化処理クラスのマッピングにPersisterMapping.xmlを使用します。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-017</id>
+    <value>ビジネスオブジェクトと永続化処理クラスをデフォルト（PersisterMapping.xml未使用）でマッピングします。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-018</id>
+    <value>データベースアクセス機能の初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.integration.persistence-019</id>
+    <value>データベースアクセス機能の終了処理が完了しました。</value>
+  </message>
+
+  <!-- raspberry.services.accessstatistics -->
+  <message>
+    <id>raspberry.services.accessstatistics-002</id>
+    <value>静的コンテンツアクセス統計収集機能の初期化処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-003</id>
+    <value>静的コンテンツアクセス統計収集機能の初期化処理で設定ファイル({1})の読み込みが失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-004</id>
+    <value>静的コンテンツアクセス統計収集機能の初期化処理で設定ファイル({1})のタイムスタンプ監視依頼が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-005</id>
+    <value>静的コンテンツアクセス統計収集設定ファイルの読み込みが失敗しました。失敗要因({1})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-006</id>
+    <value>静的コンテンツアクセス統計収集設定情報の更新処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-007</id>
+    <value>静的コンテンツアクセス統計収集設定情報の更新処理が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-008</id>
+    <value>受信したメッセージが異常です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-009</id>
+    <value>受信したメッセージからアクセス統計情報メッセージを取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-010</id>
+    <value>データベースにアクセス統計情報が格納できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-011</id>
+    <value>ビジネスシナリオアクセス統計収集機能の初期化が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-012</id>
+    <value>ビジネスシナリオアクセス統計収集設定ファイルの読み込みが失敗しました。失敗要因({1})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-013</id>
+    <value>ビジネスシナリオアクセス統計収集機能の初期化処理で設定ファイル({1})のタイムスタンプ監視依頼が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-014</id>
+    <value>ビジネスシナリオアクセス統計収集機能の終了処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-015</id>
+    <value>ビジネスシナリオアクセス統計収集設定情報の更新処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-016</id>
+    <value>ビジネスシナリオアクセス統計収集設定情報の更新処理が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-017</id>
+    <value>ビジネスシナリオアクセス統計収集機能の終了処理でタイムスタンプ監視解除に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-018</id>
+    <value>ビジネスシナリオアクセス統計収集機能の設定ファイル（{1}）が見つかりませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-019</id>
+    <value>ビジネスシナリオアクセス統計収集機能の初期化処理で設定ファイル({1})の読み込みが失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-020</id>
+    <value>静的コンテンツアクセス統計収集機能の終了処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-022</id>
+    <value>静的コンテンツアクセス統計収集機能の設定ファイル（{1}）が見つかりませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-024</id>
+    <value>アクセス統計情報メッセージの送信が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-026</id>
+    <value>キューコネクションファクトリ、もしくはキューのルックアップに必要なInitialContextの取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-027</id>
+    <value>キューコネクションファクトリ、もしくはキューのルックアップに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.accessstatistics-028</id>
+    <value>InitialContextのクローズに失敗しました。({0})</value>
+  </message>
+
+  <!-- raspberry.services.messaging -->
+
+  <!-- raspberry.services.lookup -->
+  <message>
+    <id>raspberry.services.lookup-001</id>
+    <value>{0}が見つかりませんでした。({1})</value>
+  </message>
+
+  <!-- raspberry.services.control -->
+  <!-- 初期処理 -->
+  <message>
+    <id>raspberry.services.control-001</id>
+    <value>初期処理を完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.control-002</id>
+    <value>エラーが発生したため、初期処理を完了できませんでした: {0} ({1})</value>
+  </message>
+  <!-- 終了処理 -->
+  <message>
+    <id>raspberry.services.control-003</id>
+    <value>終了処理を完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.control-004</id>
+    <value>エラーが発生したため、終了処理を完了できませんでした: {0} ({1})</value>
+  </message>
+  <!-- メッセージハンドリング機能 -->
+  <message>
+    <id>raspberry.services.control-005</id>
+    <value>メッセージハンドリング機能初期処理完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.control-006</id>
+    <value>メッセージハンドリング機能終了処理開始</value>
+  </message>
+  <message>
+    <id>raspberry.services.control-009</id>
+    <value>Raspberryビジネス層の初期処理を完了しました。 (バージョン {0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.services.monitor -->
+  <!-- ヒープサイズ監視機能 -->
+  <message>
+    <id>raspberry.services.monitor-001</id>
+    <value>ヒープサイズ監視機能:JVMメモリ総容量 = {0}{1}VMメモリ空き容量 = {2}{3}JVMメモリ使用量 = {4}</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-002</id>
+    <value>ヒープサイズ監視機能:警告-JVMメモリの使用率が全体の{0}%です。{1}(JVM全体のメモリサイズは{2}byteです。) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-003</id>
+    <value>ヒープサイズ監視機能:警告-JVMメモリの使用率が全体の{0}%です、早急に対処してください。{1}閾値が{2}%を越えつづけている場合はメールを送信し続けます。{3}(JVM全体のメモリサイズは{4}byteです。)</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-014</id>
+    <value>ヒープサイズ監視機能:設定値が登録されていないので処理を中断します。監視間隔({0})閾値({1}) ({2})</value>
+  </message>
+  <message>
+    <!-- 管理者宛メールでの通知用 (raspberry.services.monitor-014 に対応) -->
+    <id>raspberry.services.monitor-017</id>
+    <value>ヒープサイズ監視機能:設定値が登録されていないので処理を中断します。監視間隔({0})閾値({1})</value>
+  </message>
+  <!-- データベースサイズ監視機能 -->
+  <message>
+    <id>raspberry.services.monitor-021</id>
+    <value>レコード数の監視間隔を {0} 秒に設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-022</id>
+    <value>レコード数の監視間隔が指定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-023</id>
+    <value>レコード数の監視間隔として {0} は指定できません。無視します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-024</id>
+    <value>監視情報を読み込みました (ビジネスオブジェクト名 = {0}, テーブル名 = {1}, 閾値 = {2})。</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-025</id>
+    <value>レコード数の閾値として {0} は指定できません。無視します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-026</id>
+    <value>監視情報が正しくありません (ビジネスオブジェクト名 = {0}, テーブル名 = {1}, 閾値 = {2})。({3})</value>
+  </message>
+  <message>
+    <!-- 管理者宛メールでの通知用 (raspberry.services.monitor-025 に対応) -->
+    <id>raspberry.services.monitor-027</id>
+    <value>監視情報が以下のように設定されていますが、正しくありません。&#xD;&#xA;ビジネスオブジェクト名 = {0}&#xD;&#xA;テーブル名 = {1}&#xD;&#xA;閾値 = {2}&#xD;&#xA;</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-028</id>
+    <value>データベースサイズ監視: 設定されているビジネスオブジェクト {0} が生成できません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-029</id>
+    <value>データベースサイズ監視: データベースにアクセスできませんでした。テーブル: {0} ビジネスオブジェクト: {1} ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-030</id>
+    <value>データベースサイズ監視: データベースにアクセスできませんでした。 ビジネスオブジェクト: {0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-031</id>
+    <value>データベースサイズ監視: テーブル: {0} レコード数: {1}</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-032</id>
+    <value>データベースサイズ監視: ビジネスオブジェクト: {0} レコード数: {1}</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-033</id>
+    <value>データベースサイズ監視: テーブル {0} のレコード数 {1} は設定された閾値 {2} をこえました。({3})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-034</id>
+    <value>データベースサイズ監視機能でテーブル {0} のレコード数を監視していますが、&#xD;&#xA;閾値をこえました。&#xD;&#xA;レコード数: {1}&#xD;&#xA;閾値: {2}&#xD;&#xA;</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-035</id>
+    <value>データベースサイズ監視: ビジネスオブジェクト {0} に関連づけられたテーブルのレコード数 {1} は設定された閾値 {2} をこえました。 ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.services.monitor-036</id>
+    <value>データベースサイズ監視機能でビジネスオブジェクト {0} に関連づけられた&#xD;&#xA;テーブルのレコード数を監視していますが、閾値をこえました。&#xD;&#xA;レコード数: {1}&#xD;&#xA;閾値:       {2}&#xD;&#xA;</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.services.timer -->
+  <message>
+    <id>raspberry.services.timer-001</id>
+    <value>(Constructor) : インスタンスを生成</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-002</id>
+    <value>(initialize) : タスク情報テーブル監視開始</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-003</id>
+    <value>(schedule ITask用) : タスク情報テーブルに {0} クラスのタスク情報を登録</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-004</id>
+    <value>(schedule TaskInfo用) : タスク情報テーブルに {0} クラスのタスク情報(key:{1})を登録</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-005</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスを削除成功</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-006</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスのタスク情報(Key:{1})を削除失敗</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-007</id>
+    <value>(cancel) : タスク情報テーブルから {0} クラスのタスク情報を削除失敗</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-008</id>
+    <value>(threadStart) : {0} クラスのタスク情報(Key:{1})スレッド実行</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-009</id>
+    <value>(threadStart) : {0} クラスのタスク情報スレッド実行</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-010</id>
+    <value>(run) : タイマー起動({0} ミリ秒間隔で起動中)[ {1}, {2} ]</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-011</id>
+    <value>(run) : {0} クラスのタスク情報を再登録完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-012</id>
+    <value>(run) : タイマー完了({0} ミリ秒間隔で起動中)</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-013</id>
+    <value>(init) : TimerTaskData : 生成 period = {0}, date = {1}, execTime = {2}, TaskInfo = {3}</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-014</id>
+    <value>(init) : TimerTaskData : (TaskInfo) execedTime = {0}, execedTimeMilli = {1}, execTime = {2}, execTimeMilli = {3}</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-015</id>
+    <value>(run) : TimerTaskData : period = [ {0} ], back = [ {1} ], class = [ {2} ]</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-016</id>
+    <value>(initialize) : TimerControl 起動</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-017</id>
+    <value>(terminate) : TimerControl 終了</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-018</id>
+    <value>セットされたタスク情報テーブル監視間隔が不正({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-019</id>
+    <value>タスク情報の実行間隔が不正のためスケジュール処理異常終了({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-020</id>
+    <value>タスク情報の実行間隔がタイマー制御機能のタスク情報監視間隔より少ないため監視間隔毎に実行します({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-021</id>
+    <value>タイマー制御機能を起動します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-022</id>
+    <value>タイマー制御機能を終了します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.timer-023</id>
+    <value>タイマー制御機能初期化処理未実施です。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.services.task -->
+  <message>
+    <id>raspberry.services.task-001</id>
+    <value>(Constructor) : のインスタンスを生成</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-002</id>
+    <value>タスク制御の起動完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-003</id>
+    <value>タスク制御の終了完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-004</id>
+    <value>タスク制御用設定 XML の読み込み完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-005</id>
+    <value>タスク制御用設定 XML の読み込み失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-006</id>
+    <value>タスク制御用設定 XML を解析した結果、タスク情報が存在しない({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-007</id>
+    <value>タスク情報テーブルに対し新規にタスク情報を登録開始</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-008</id>
+    <value>タスク情報テーブルに対し既存のタスク情報と新規タスク情報の比較登録を開始</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-009</id>
+    <value>タスク情報の読み込み終了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-010</id>
+    <value>新規タスク情報(key:{0})とキーが一致する既存タスク情報{1}発見</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-011</id>
+    <value>既存タスク情報{0}と新規タスク情報{1}では内容が異なる</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-012</id>
+    <value>新規タスク情報の再登録完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-013</id>
+    <value>既存タスク情報(key:{0})と一致するキーを持った新規タスク情報が存在しない</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-014</id>
+    <value>既存タスク情報(key:{0})を削除</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-015</id>
+    <value>新規タスク情報(key:{0})のため無条件に登録開始</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-016</id>
+    <value>新規タスク情報(key:{0})のため無条件に登録完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-017</id>
+    <value>比較結果：比較元と比較先の TaskInfo は、同一オブジェクト</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-018</id>
+    <value>比較結果：比較元と比較先の TaskInfo は、異なるオブジェクト</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-019</id>
+    <value>タスク制御機能とタイマー制御機能のタスク情報テーブルにタスク情報(key:{0})を登録完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-020</id>
+    <value>タスク制御機能とタイマー制御機能のタスク情報テーブルからタスク情報(key:{0})を削除完了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-021</id>
+    <value>タスク情報が不正</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-101</id>
+    <value>ルート要素の取得失敗 のため異常終了({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-102</id>
+    <value>timer-task の子供要素 timer タグの取得失敗 のため異常終了({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-103</id>
+    <value>ルート要素が timer-task ではない ため異常終了({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-104</id>
+    <value>(create) : TaskInfo {0} 番目生成成功 {1}</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-105</id>
+    <value>{0} 番目の timer タグで指定された class タグの name 属性値のクラスは java.lang.Class 生成失敗({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-106</id>
+    <value>{0} 番目の timer タグで指定された日付情報解析失敗({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-107</id>
+    <value>{0} 番目の timer タグで指定された method タグの name 属性値のメソッドは java.lang.reflect.Method 生成失敗({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-108</id>
+    <value>{0} 番目の timer タグで指定された必須の値が指定されていないため解析失敗({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-201</id>
+    <value>判定タイプは TYPE{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-202</id>
+    <value>クラス情報が存在しないため異常終了 ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-203</id>
+    <value>クラス {0} 番目 のクラス情報が null のため第 1 ループターン終了 ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-205</id>
+    <value>クラス {0} 番目 の {1} クラスのインスタンスを生成できない ため第 1 ループターン終了 ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-206</id>
+    <value>クラス {0} 番目 のメソッド情報が存在しないため第 1 ループターン終了 ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-207</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 のメソッド情報が null のため第 2 ループターン終了 ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-208</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッドが見つからない ため第 2 ループターン終了 ({4})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-209</id>
+    <value>スレッド実行完了 クラス {0} 番目 - メソッド {1} 番目 {2}.{3} = {4}</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-210</id>
+    <value>スレッド実行完了 クラス {0} 番目 - メソッド {1} 番目 {2}.{3} (戻り値なし)</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-211</id>
+    <value>クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッド で例外発生のため異常終了 ({4})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-212</id>
+    <value>(run) : クラス {0} 番目 - メソッド {1} 番目 {2} クラスの {3} メソッド が参照できないため異常終了</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-213</id>
+    <value>タスク実行時間の指定が不正 ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-214</id>
+    <value>タスク実行時間の指定方法に誤りがあるためタスク解析失敗 ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-300</id>
+    <value>xmlPathは{0}です。</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-301</id>
+    <value>TaskControlのstartTaskControlを実行しました。xmlPathは{0}です。</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-302</id>
+    <value>TaskControlのstopTaskControlを実行しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.task-303</id>
+    <value>タスク制御用XMLファイルの更新が通知されました。再読み込みを実行します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-003</id>
+    <value>キャッシュ機能のデータ破棄の実行間隔(HOUSE_KEEPING_INTERVAL)パラメータが未設定です。デフォルトの値({0}秒)に設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-004</id>
+    <value>キャッシュ機能のキャッシュ中に保持する時間(EXPIRE)パラメータが未設定です。デフォルトの値({0}秒)に設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-005</id>
+    <value>キャッシュ機能のキャッシュ可能な最大オブジェクト数(MAX_OBJECTS)パラメータが未設定です。デフォルトの値(無制限)に設定します。</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-006</id>
+    <value>キャッシュ機能のデータ破棄の実行間隔(HOUSE_KEEPING_INTERVAL)パラメータに不正な値({0})が設定されています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-007</id>
+    <value>キャッシュ機能のキャッシュ中に保持する時間(EXPIRE)パラメータに不正な値({0})が設定されています。デフォルトの値({1}秒)に設定します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-008</id>
+    <value>キャッシュ機能のキャッシュ可能な最大オブジェクト数(MAX_OBJECTS)パラメータに不正な値({0})が設定されています。デフォルトの値(無制限)に設定します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-009</id>
+    <value>キャッシュ機能のキャッシュ可能な最大オブジェクト数(MAX_OBJECTS)パラメータに 0 が設定されています。キャッシュ機能は動作しません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-010</id>
+    <value>キャッシュ機能の初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.services.cache-011</id>
+    <value>キャッシュ機能の終了処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-001</id>
+    <value>JavaDocGeneratorのメソッドのパラメータ数({0})が多すぎます。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-002</id>
+    <value>JavaDocGeneratorのtool名が未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-003</id>
+    <value>JavaDocGeneratorのclass名が未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-004</id>
+    <value>JavaDocGeneratorのfield名が未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-005</id>
+    <value>JavaDocGeneratorのmethod名が未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-006</id>
+    <value>JavaDocGeneratorのmessages名が未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-010</id>
+    <value>JavaDocのコメントが設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.common-011</id>
+    <value>JavaDocMessageのID：{0}が見つかりません。({1})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.presentation -->
+  <message>
+    <id>raspberry.tools.presentation-002</id>
+    <value>パラメータの値が指定されていません。(param:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-003</id>
+    <value>シナリオID の値が設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-004</id>
+    <value>シナリオステータスの取得に失敗しました。(scenarioId:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-005</id>
+    <value>指定のノードの値が設定されていません。(Node:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-006</id>
+    <value>指定のノードが見つかりません。(Node:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-007</id>
+    <value>ステータス設定XMLファイルが見つかりません。(File:{0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-008</id>
+    <value>HTMLファイル解析を行います。(File:{0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-009</id>
+    <value>Node({1})にコメントを子ノードとして追加できませんでした。(コメント:{2})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-010</id>
+    <value>終了タグ({1})がありません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-011</id>
+    <value>不整合なタグ({1})があります。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-012</id>
+    <value>タグ({1})のエレメントオブジェクト生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-013</id>
+    <value>Node({1})にタグ({2})を子ノードとして追加できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-014</id>
+    <value>Node({1})にテキストを子ノードとして追加できませんでした。(テキスト:{2})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-015</id>
+    <value>Node({1})の親ノード取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-016</id>
+    <value>SAXパーサーからエラーが通知されました。(エラーメッセージ:{1})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-017</id>
+    <value>SAXパーサーから致命的エラーが通知されました。(エラーメッセージ:{1})({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-018</id>
+    <value>HTML({1})解析のエラーにより、HTMLファイル({2})生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-019</id>
+    <value>HTML({1})解析のエラーにより、画面オブジェクト生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-020</id>
+    <value>HTML({1})解析のエラーにより、JSPBeanファイル({2})生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-021</id>
+    <value>HTML({1})解析のエラーにより、JSPファイル({2})生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-022</id>
+    <value>タグ({1})に追加するテキストが取得できませんでした。変換/解析種別は({2})でした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-023</id>
+    <value>id属性値({1})に半角英数字以外が使用されているか、先頭に数字が入力されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-024</id>
+    <value>id属性値({1})が重複しています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-025</id>
+    <value>name属性値({1})に半角英数字以外が使用されているか、先頭に数字が入力されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-026</id>
+    <value>name属性値({1})が重複しています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-027</id>
+    <value>id属性値({1})はJava言語の識別子に使用されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-028</id>
+    <value>タグ {1} のid属性値 {2} がデータ変動個所として設定されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-029</id>
+    <value>選択したディレクトリ配下に {0} ディレクトリが不足しています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-030</id>
+    <value>選択したディレクトリ配下に {0} ディレクトリが余分に存在しています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.presentation-031</id>
+    <value>遷移情報が削除されました。パレット名={0}, 遷移元HTML={1}, name属性={2}</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.scenario.applicationdefintion -->
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-001</id>
+    <value>ＸＭＬファイル読込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-002</id>
+    <value>シナリオステータス読込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-003</id>
+    <value>シナリオステータス追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-004</id>
+    <value>ＸＭＬファイル書込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-005</id>
+    <value>ＸＭＬファイル作成失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-006</id>
+    <value>シナリオステータス追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-036</id>
+    <value>ＸＭＬファイル保存失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.applicationdefintion-037</id>
+    <value>ＸＭＬファイル作成失敗({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.scenario.common -->
+  <message>
+    <id>raspberry.tools.scenario.common-001</id>
+    <value>ステータス情報追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-002</id>
+    <value>シナリオプロジェクト追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-003</id>
+    <value>ＸＭＬファイル読込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-004</id>
+    <value>ＩＤ登録失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-005</id>
+    <value>数値変換失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-006</id>
+    <value>シナリオプロジェクト追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-007</id>
+    <value>シナリオプロジェクト更新失敗(updateScenarioProject)</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-008</id>
+    <value>ＸＭＬファイル書込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-009</id>
+    <value>ＸＭＬファイル作成失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.common-011</id>
+    <value>ビジネスシナリオプロジェクトＸＭＬファイルに指定されているソース出力先ディレクトリ(相対パス:{1}、解釈された絶対パス:{2})が存在しないため、プロジェクトの読込に失敗しました。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.scenario.scenariodefinition -->
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-001</id>
+    <value>ソースコードを正しくセット出来ない({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-002</id>
+    <value>ソースコードを正しくセット出来ない({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-003</id>
+    <value>ソースコードを正しくセット出来ない({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-005</id>
+    <value>追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-007</id>
+    <value>追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-008</id>
+    <value>削除失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-009</id>
+    <value>ノードIDの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-010</id>
+    <value>ノードIDの削除に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-011</id>
+    <value>追加失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-012</id>
+    <value>IDの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-013</id>
+    <value>IDの削除に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-014</id>
+    <value>ビジネスシナリオプロジェクトＸＭＬファイルの読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-015</id>
+    <value>数値変換に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-016</id>
+    <value>ＸＭＬファイル書込失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-017</id>
+    <value>ＸＭＬファイル作成失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-018</id>
+    <value>プロセッサノードの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-020</id>
+    <value>ディシジョンポイントノードの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-022</id>
+    <value>ノードフォルトの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-024</id>
+    <value>トランザクションの追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-025</id>
+    <value>矢印情報の追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-026</id>
+    <value>ビジネスステータス情報の追加に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-027</id>
+    <value>イニシャライザのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-028</id>
+    <value>ファイナライザのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-029</id>
+    <value>プロセッサのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-030</id>
+    <value>ディシジョンポイントのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-031</id>
+    <value>データハンドラのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-032</id>
+    <value>ノードフォルトのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-033</id>
+    <value>ビジネスシナリオフォルトのソースコード読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-034</id>
+    <value>ソースコードの書込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-039</id>
+    <value>ＸＭＬファイル保存失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-040</id>
+    <value>ＸＭＬファイル作成失敗({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-041</id>
+    <value>ツールを起動するにはライセンスが必要です。正しいライセンスが設定されているか確認してください。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-042</id>
+    <value>ライセンスチェックが異常終了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-043</id>
+    <value>Jarファイル内にテンプレートファイル({0})が見つかりませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-044</id>
+    <value>JavaDocテンプレートファイルにパラメータ({0})のメッセージを挿入する場所が存在しません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-045</id>
+    <value>JavaDocテンプレートファイル({0})の読み込みに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-046</id>
+    <value>Jarファイル({0})の読み込みに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.scenario.scenariodefinition-047</id>
+    <value>非同期プロセッサノードの追加に失敗しました。({0})</value>
+  </message>
+
+  <!-- raspberry.tools.accessstatistics -->
+  <message>
+    <id>raspberry.tools.accessstatistics-001</id>
+    <value>アクセス統計表示ツールを起動しました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatistics-004</id>
+    <value>入力パラメータエラー： ViewFlowContext = {1}　、RequestImpl = {2}。 ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatistics-005</id>
+    <value>入力パラメータエラー： ViewFlowContext = {1} 、JSPBean = {2}。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatistics-006</id>
+    <value>入力パラメータエラー： IResponse = {1}。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatistics-007</id>
+    <value>入力パラメータエラー： ViewFlowContext = {1} 、IResponse = {2} 、JSPBean = {3}。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-002</id>
+    <value>{1}はJava Archiveではなく、ファイルとして扱います。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-003</id>
+    <value>入力パラメータエラー： ViewFlowContext = {1}　、RequestImpl = {2}。 ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-004</id>
+    <value>入力パラメータエラー： ViewFlowContext = {1} 、IResponse = {2} 、JSPBean = {3}。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-005</id>
+    <value>{1}は期待するクラス（{2}、{3}）ではありません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-006</id>
+    <value>{1}は期待するクラス（{2}）ではありません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-007</id>
+    <value>{1}がRequest Scopeに存在しません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-008</id>
+    <value>静的コンテンツを含むアーカイブ情報を指定してください。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-009</id>
+    <value>静的コンテンツアクセス統計収集対象設定機能の初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.accessstatisticsconfiguration-010</id>
+    <value>静的コンテンツアクセス統計収集対象設定機能の終了処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-001</id>
+    <value>Unicodeマッピング機能の初期処理が完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-002</id>
+    <value>Unicodeマッピング機能の初期処理が未実施です。</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-003</id>
+    <value>フィルタ{0}用のコンフィグレーションファイルが存在しないか、不正なため初期化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-004</id>
+    <value>フィルタ情報をマッピングするコンフィグレーションファイルが存在しないため初期化に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-005</id>
+    <value>フィルタ名が設定されていないため、フィルタ情報の取得に失敗しました。</value>
+  </message>
+  <message>
+    <id>raspberry.common.util-006</id>
+    <value>Unicodeマッピング機能の終了処理が完了しました。</value>
+  </message>
+  <!-- jp.co.nttcom.raspberry.presentation.download -->
+  <message>
+    <id>raspberry.presentation.download-001</id>
+    <value>ベースディレクトリが設定されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-002</id>
+    <value>上限サイズ{0}の指定が異なります。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-003</id>
+    <value>callingDummyBusinessScenarioは、trueかfalseを指定してください。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-004</id>
+    <value>ServletコンテナからHttpServletRequestとHttpServletResponseのいずれかもしくは両方を取得できませんでした。({0}) </value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-005</id>
+    <value>リクエストからダウンロードキーを取得できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-006</id>
+    <value>ダウンロードキー{0}に対応するダウンロードファイル情報を取得できませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-007</id>
+    <value>ダミーファイル{0}を作成することができませんでした。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-008</id>
+    <value>ベースディレクトリ{0}に、ダウンロードファイル{1}が存在しません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-009</id>
+    <value>ダウンロードファイル{0}は、ベースディレクトリ{1}の配下ではありません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-010</id>
+    <value>ダウンロードファイルの絶対パス{0}に不正な文字が含まれています。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-011</id>
+    <value>ダウンロードファイルのサイズ{0}バイトは、上限値{1}バイトを超えています。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-012</id>
+    <value>ダウンロードファイル名{0}は、ファイル名には使用できません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-013</id>
+    <value>HTTPステータスコードをクライアントに送信できませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-014</id>
+    <value>ファイルダウンロード機能の初期処理が正常に完了しました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-015</id>
+    <value>セッションが無効です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-016</id>
+    <value>取得した管理Mapが適切なインスタンスです。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-017</id>
+    <value>指定されたダウンロードファイルの相対パスがnullか空文字です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-018</id>
+    <value>ダウンロードキーを取得できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-019</id>
+    <value>セッションが切断されているため、ダウンロードキーを生成できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-020</id>
+    <value>ダウンロードキーを生成するダイジェストアルゴリズム{0}がサポートされていません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-021</id>
+    <value>ダウンロードファイル情報が未設定もしくは相対パスが未設定です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.download-022</id>
+    <value>ダウンロードファイル{0}のダウンロードに失敗しました。({1})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.presentation.tools -->
+  <message>
+    <id>raspberry.presentation.tools-001</id>
+    <value>ビューフローツールを起動します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-002</id>
+    <value>ビューフローツールを終了します。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-003</id>
+    <value>{0} プロジェクトモデルのロードに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-004</id>
+    <value>{0} で定義されるパレット: {1} に存在するシナリオオブジェクトのタイプが不正です。{2} ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-005</id>
+    <value>{0} のパッケージ名が異なるため統合を中止します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-006</id>
+    <value>統合プロジェクトモデルの保存に失敗しました。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-007</id>
+    <value>画面オブジェクト追加処理にて {0} で定義されるイベントID:{1} 同じイベントIDがすでに存在しますのでイベントIDを変更しました:{2} ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-008</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるフォーム名:{1} 同じフォーム名がすでに存在しますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-009</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるイベントID:{1} 同じイベントIDがすでに存在しますのでイベントIDを変更しました:{2} ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-010</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるアンカー名:{1} 同じアンカー名がすでに存在しますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-011</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて {0} で定義されるシナリオID: {1} 同名でプレゼンテーションシナリオ名が既に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-013</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて {0} で定義されるシナリオID: {1} 同じシナリオIDが既に存在しステータス名が同じでないため統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-014</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて {0} で定義されるシナリオID: {1} 同じシナリオIDが既に存在し、ステータス名も同様なので、統合をスキップします。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-015</id>
+    <value>プレゼンテーションシナリオオブジェクトの追加処理にて {0} で定義されるシナリオ名: {1} 同名でビジネスシナリオが既に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-016</id>
+    <value>プレゼンテーションシナリオオブジェクトの追加処理にて {0} で定義されるシナリオ名: {1} 同名でシナリオIDが既に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-017</id>
+    <value>プレゼンテーションシナリオオブジェクトの追加処理にて {0} で定義されるシナリオ名: {1} 同じシナリオ名が既に存在しステータス名が同じでないため統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-018</id>
+    <value>プレゼンテーションシナリオオブジェクトの追加処理にて {0} で定義されるシナリオ名: {1} 同じシナリオ名が既に存在し、ステータス名も同様なので、統合をスキップします。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-019</id>
+    <value>画面オブジェクト更新処理にて {0} で定義される画面オブジェクト: {1} 統合先の同名オブジェクトと等しくなければならないフォーム内容が異常です。統合処理を中止します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-020</id>
+    <value>画面オブジェクト更新処理にて {0} で定義される画面オブジェクト: {1} 統合先の同名オブジェクトと等しくなければならないアンカー名が異なります。統合処理を中止します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-021</id>
+    <value>画面オブジェクト更新処理にて {0} で定義される画面オブジェクト: {1} 統合先の同名オブジェクトと等しくなければならないデータ変動箇所が異なります。統合処理を中止します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-022</id>
+    <value>画面オブジェクト更新処理にて {0} で定義される画面オブジェクト: {1} 統合先の同名オブジェクトと等しくなければならない画面名又はinclude属性が異なります。統合処理を中止します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-023</id>
+    <value>{0} のファイルロックに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-024</id>
+    <value>統合先へのHTMLファイルコピーに失敗しました。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-025</id>
+    <value>{0} で定義されるパレット:{1} の統合をスキップしました。統合先に同名のパレットが既に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-026</id>
+    <value>画面オブジェクト追加処理にて統合先へのHTMLファイルコピーに失敗しました。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-027</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて {0}  で定義されるシナリオ名: {1} 同名のシナリオオブジェクトが既に統合先に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-028</id>
+    <value>選択されたプロジェクトの中に既に開かれているものがあります。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-029</id>
+    <value>統合先のロックに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-030</id>
+    <value>統合先ディレクトリの作成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-031</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるアンカー名:{1} 同じアンカー名がすでに存在しますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-032</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるアンカー名:{1} 同じアンカー名がすでに存在しますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-033</id>
+    <value>統合先が既にロックされています。{0} ({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-034</id>
+    <value>同じプロジェクト内で先に統合されたビジネスシナリオ: {0} が存在しますので、シナリオ統合をスキップしました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-035</id>
+    <value>同じプロジェクト内で先に統合されたプレゼンテーションシナリオ: {0} が存在しますので、シナリオ統合をスキップしました。</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-036</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるフォーム名:{1} 同じフォーム名でイベントIDが異なっているので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-037</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるフォーム名:{1} 同じフォーム内で同じボタン名が存在しますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-038</id>
+    <value>画面オブジェクト更新処理にて {0} で定義されるフォーム名:{1} フォームとボタンが競合していますので統合できません。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-039</id>
+    <value>{0} の画面へのプリミティブチェックエラー設定が異なるため統合を中止します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-040</id>
+    <value>{0} のインクルード先画面への変動箇所設定が異なるため統合を中止します。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-041</id>
+    <value>リクエストハンドラ親クラスが異なっているので統合できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-042</id>
+    <value>レスポンスハンドラ親クラスが異なっているので統合できません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-043</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて、{0} で定義されるシナリオ名: {1}と同名のプレゼンテーションシナリオ名が既に存在します。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.presentation.tools-044</id>
+    <value>ビジネスシナリオオブジェクトの追加処理にて、{0} で定義されるシナリオ名: {1}と同名でシナリオIDが異なるビジネスシナリオオブジェクトが既に存在します。({2})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.license.checker -->
+  <message>
+    <id>raspberry.license.checker-001</id>
+    <value>使用許可情報が存在しないため、認証に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-002</id>
+    <value>使用許可情報ファイルが無効なため、認証に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-003</id>
+    <value>有効期限が切れたため、認証に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-004</id>
+    <value>残使用期間は {0} 日です。</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-005</id>
+    <value>環境変数 RASPBERRY_HOME の取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-006</id>
+    <value>Raspberry正規ユーザ認証に成功しました。</value>
+  </message>
+  <message>
+    <id>raspberry.license.checker-007</id>
+    <value>使用許可情報の解析に失敗しました。使用許可情報ファイルを確認して下さい。({0})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.support -->
+  <message>
+    <id>raspberry.tools.support-001</id>
+    <value>指定されたパス名のファイルは存在しません。 name : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-002</id>
+    <value>指定されたパス名はファイルではありません。name : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-003</id>
+    <value>ファイルパスに重複があります。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-004</id>
+    <value>テキストファイルに記述されているパスの数が1つ以下です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-005</id>
+    <value>指定されたファイルを開くことが出来ませんでした。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-006</id>
+    <value>入出力エラーが発生しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-007</id>
+    <value>XMLファイル読込に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-008</id>
+    <value>シナリオIDが重複しています。  重複しているシナリオID : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-009</id>
+    <value>イベントIDが重複しています。  重複しているイベントID : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-010</id>
+    <value>コマンドライン引数の指定が不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-011</id>
+    <value>XMLファイル生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-012</id>
+    <value>指定されたXMLファイルが不正です。 ファイル名 : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-013</id>
+    <value>ビジネスシナリオマッピングXMLファイルの統合を完了しました。  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-014</id>
+    <value>画面遷移定義XMLの統合を完了しました。  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-015</id>
+    <value>DOMの操作に失敗しました。  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-016</id>
+    <value>フォームとボタンが競合しています。  重複しているイベントID : {1}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-017</id>
+    <value>ボタン名が重複しています。  重複しているイベントID : {1} 重複しているボタン名 : {2}  ({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-018</id>
+    <value>"{0}"配下にあるlogディレクトリ、configディレクトリ、Raspberry情報をアーカイブし、zipファイルを生成します。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-019</id>
+    <value>"{0}"は存在しないため、アーカイブをスキップしました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-020</id>
+    <value>"{0}"はディレクトリ内にファイルが存在しないため、アーカイブをスキップしました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-021</id>
+    <value>"{0}"をアーカイブします。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-022</id>
+    <value>{0}を生成しました。</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-023</id>
+    <value>アーカイブの生成に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.support-024</id>
+    <value>"RASPBERRY_HOME/APP_NAME = {0}"は存在しません。({1})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.services.clientnotification.socket -->
+  <message>
+    <id>raspberry.services.clientnotification.socket-001</id>
+    <value>ファイル {0} からコンフィグレーション情報を読み込みました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-002</id>
+    <value>ファイル {0} の読み込みに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-003</id>
+    <value>ソケット通信用の通信サーバ初期化が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-004</id>
+    <value>ファイル {0} の{1}のパラメータの読み込みに失敗しました。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-005</id>
+    <value>ＣＳ通知機能のサーバポートのバインドに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-006</id>
+    <value>ＣＳ通知機能のアクセプトに失敗しました。(接続先：IPアドレス = {0} ポート番号 = {1})({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-007</id>
+    <value>ＣＳ通知機能にＩＰアドレス{0}、ポート番号{1}から接続されました。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-008</id>
+    <value>ＣＳ通知機能のクローズに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-009</id>
+    <value>ＣＳ通知機能のサーバポートをクローズしました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-010</id>
+    <value>ＣＳ通知機能の接続ポートのクローズに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-011</id>
+    <value>ＣＳ通知機能のセンドに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-012</id>
+    <value>ソケット通信用の通信サーバ終了が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-013</id>
+    <value>ソケット通信用のアクセプト処理が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-014</id>
+    <value>指定された引数は不正です。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-015</id>
+    <value>ソケット接続が確立されていません。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-016</id>
+    <value>ＣＳ通知機能のスレッドプールを開始しました。(スレッド数 = {0})({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-017</id>
+    <value>ＣＳ通知機能の稼動中のスレッド数 = {0} (接続先：IPアドレス = {1} ポート番号 = {2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-018</id>
+    <value>このコネクションはすでに切断されています。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-019</id>
+    <value>コネクションの受付に失敗しました。原因:{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-020</id>
+    <value>コネクション受付処理の起動に失敗しました。原因:{0}({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-021</id>
+    <value>コネクション受付処理の起動に成功しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-022</id>
+    <value>長すぎるオブジェクトを受信したのでコネクションを切断します。原因:{0} (送信元:IPアドレス={1} ポート={2}) ({3})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification.socket-023</id>
+    <value>オブジェクトの受信に失敗したため、コネクションを切断します。原因:{0} (送信元:IPアドレス={1} ポート={2}) ({3})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.services.clientnotification -->
+  <message>
+    <id>raspberry.services.clientnotification-001</id>
+    <value>ファイル {0} からコンフィグレーション情報を読み込みました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-002</id>
+    <value>ファイル {0} の読み込みに失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-003</id>
+    <value>ＣＳ通知機能の通信クライアントに送信が失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-004</id>
+    <value>ＣＳ通知機能のリクエストハンドラ{0}の生成に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-005</id>
+    <value>ＣＳ通知機能のレスポンスハンドラ{0}の生成に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-006</id>
+    <value>ＣＳ通知機能のビジネスシナリオの呼び出しに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-007</id>
+    <value>ＣＳ通知機能のアクセプトに失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-008</id>
+    <value>クライアントID({0})に対応する通知先が存在しません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-009</id>
+    <value>ファイル {0} は存在していません。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-010</id>
+    <value>受信したメッセージの通知中に例外が発生しました。クライアントID = {0}, メッセージ = {1} ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-011</id>
+    <value>引数 {0} に指定された値 {1} は不正です。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-012</id>
+    <value>ＣＳ通知機能のリクエストハンドラ{0}のhandleメソッドの実行に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-013</id>
+    <value>ＣＳ通知機能のレスポンスハンドラ{0}のhandleメソッドの実行に失敗しました。({1})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-014</id>
+    <value>null リファレンスを復元しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-015</id>
+    <value>予期しないオブジェクト ({0}) を復元しました: {1} ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-016</id>
+    <value>切断イベント通知中に例外が発生しました。クライアントID = {0}, 切断要因 = {1} ({2})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-017</id>
+    <value>メッセージIDの取得に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.services.clientnotification-022</id>
+    <value>コネクションを切断します。(クライアントID = {0}, 切断要因 = {1}) ({2})</value>
+  </message>
+
+  <!-- jp.co.nttcom.raspberry.tools.clientnotification -->
+  <message>
+    <id>raspberry.tools.clientnotification-001</id>
+    <value>ビジネスシナリオ呼び出し設定ツールを起動しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.clientnotification-002</id>
+    <value>ビジネスシナリオ呼び出し設定ツールを停止しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.clientnotification-003</id>
+    <value>ビジネスシナリオ呼び出し設定ツールの起動に失敗しました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.clientnotification-004</id>
+    <value>ビジネスシナリオ呼び出し設定ツールの起動に失敗しました。{0}の{1}が異常です。({2})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.clientnotification-005</id>
+    <value>ビジネスシナリオ呼び出し設定ツール起動情報を正常に読み込みました。({0})</value>
+  </message>
+  <message>
+    <id>raspberry.tools.clientnotification-007</id>
+    <value>ビジネスシナリオ呼び出し設定ツールの起動に失敗しました。{0}の{1}が重複しています。({2})</value>
+  </message>
+</messages>

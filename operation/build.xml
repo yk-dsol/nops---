@@ -1,0 +1,2425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="si" default="seinou_east" basedir="../.">
+    <!--
+        Note : You must register following environment variables.
+            1. RASPBERRY_HOME
+            2. BEA_HOME
+            3. WL_HOME
+    -->
+
+    <!-- Set Enviroment-->
+    <property environment="env"/>
+    <property name="build" value="../../work" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes"/>
+    <property name="rb_home" value="${env.RASPBERRY_HOME}" />
+    <property name="deploy_dir" value="${env.BEA_HOME}/user_projects/domains/mydomain/applications" />
+    <property name="app_name" value="OperationServer" />
+    <property name="node_name" value="operation" />
+    <property name="config" value="${env.RASPBERRY_HOME}" />
+    <property name="seinou_east_dist" value="../../dist/seinou_east/" />
+    <property name="seinou_east_server1" value="10.229.10.85" />
+    <property name="seinou_east_server1_nm" value="ksdhag51" />
+    <property name="seinou_east_server2" value="10.229.10.86" />
+    <property name="seinou_east_server2_nm" value="ksdhag52" />
+    <property name="seinou_east_server3" value="10.229.10.87" />
+    <property name="seinou_east_server3_nm" value="ksdhag53" />
+    <property name="seinou_east_server4" value="10.229.10.88" />
+    <property name="seinou_east_server4_nm" value="ksdhag54" />
+    <!-- 20190118 追加開始 -->
+    <property name="seinou_east_server5" value="10.229.10.91" />
+    <property name="seinou_east_server5_nm" value="ksdhag55" />
+    <!-- 20190118 追加終了 -->
+    <property name="seinou_east_si_dir" value="si/seinou_east" />
+    <property name="syougai_west_dist" value="../../dist/syougai_west" />
+    <property name="syougai_west_si_dir" value="si/syougai_west" />
+    <property name="syougai_west_server5" value="10.229.10.89" />
+    <property name="syougai_west_server5_nm" value="ksdhag61" />
+    <property name="syougai_west_server6" value="10.229.10.90" />
+    <property name="syougai_west_server6_nm" value="ksdhag62" />
+    <property name="commercial_dist" value="../../dist/commercial" />
+    <property name="commercial_east_dir" value="commercial/east" />
+    <property name="commercial_west_dir" value="commercial/west" />
+    <property name="east_server01" value="10.4.23.74" />
+    <property name="east_server02" value="10.4.23.75" />
+    <property name="east_server03" value="10.4.23.76" />
+    <property name="east_server04" value="10.4.23.77" />
+    <property name="west_server01" value="10.4.87.74" />
+    <property name="west_server02" value="10.4.87.75" />
+    <property name="west_server03" value="10.4.87.76" />
+    <property name="west_server04" value="10.4.87.77" />
+
+
+    <property name="east_server01_nm" value="ksehag51" />
+    <property name="east_server02_nm" value="ksehag52" />
+    <property name="east_server03_nm" value="ksehag53" />
+    <property name="east_server04_nm" value="ksehag54" />
+
+    <property name="west_server01_nm" value="kswhag51" />
+    <property name="west_server02_nm" value="kswhag52" />
+    <property name="west_server03_nm" value="kswhag53" />
+    <property name="west_server04_nm" value="kswhag54" />
+
+    <!-- 20190621 追加開始 -->
+    <property name="east_server05" value="10.4.23.78" />
+    <property name="east_server05_nm" value="ksehag55" />
+    <!-- 20190621 追加終了 -->
+
+    <property name="O1" value="OperationInboundMediation/**" />
+    <property name="O2" value="OperationServer/**" />
+    <property name="O3" value="OperationSophiaServer/**" />
+    <property name="O4" value="OperationServer.ear" />
+    <property name="O5" value="OperationInboundHealthCheck/**" />
+    <property name="O6" value="OperationInboundLoadBalancer/**" />
+
+    <!-- Set taskdefs -->
+    <!-- wevservice.warを利用していたANTタスク(autotype,source2wsdd)用の宣言 -->
+    <!-- ※従来の実装ではSOAPが利用できない事が分かったため削除  -->
+    <!-- <taskdef name="autotype" classname="weblogic.ant.taskdefs.webservices.javaschema.JavaSchema" />
+    <taskdef name="source2wsdd" classname="weblogic.ant.taskdefs.webservices.autotype.JavaSource2DD" /> -->
+    <!-- WSDLからJAX-RPCの機能を作成する為に必要なANTタスク用の宣言 -->
+    <taskdef name="jwsc" classname="weblogic.wsee.tools.anttasks.JwscTask" />
+    <taskdef name="wsdlc" classname="weblogic.wsee.tools.anttasks.WsdlcTask" />
+  
+
+    <!-- Set ClassPath-->
+    <path id="project.classpath">
+        <fileset dir="./lib">
+            <include name="*.jar"/>
+        </fileset>
+        <fileset dir="./sso">
+            <include name="ssowrapper.jar" />
+        </fileset>
+    </path>
+
+    <!-- Target Of Delete Build Folder -->
+    <target name="clean">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${build}/war" />
+        <delete dir="${build}/ear" />
+        <delete dir="${classes}" />
+    </target>
+
+    <!-- Enviroment, Make Directory, Copy Configuration -->
+    <target name="init" depends="clean">
+
+        <echo>BEA_HOME = ${env.BEA_HOME}</echo>
+        <echo>WL_HOME = ${env.WL_HOME}</echo>
+        <echo>RASPBERRY_HOME = ${env.RASPBERRY_HOME}</echo>
+        <echo>ANT_HOME = ${env.ANT_HOME}</echo>
+        <echo>JAVA_HOME = ${env.JAVA_HOME}</echo>
+
+        <tstamp/>
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${build}/war" />
+        <mkdir dir="${build}/ear" />
+        <mkdir dir="${build}/ear/APP-INF/lib" />
+        <mkdir dir="${classes}" />
+    </target>
+
+    <!-- compile  -->
+    <target name="compile" depends="init">
+        <javac srcdir="${src}" destdir="${classes}" debug="on" encoding="MS932" source="1.5" target="1.5">
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/**" />
+            <include name="jp/co/ntt_f/ops/common/**" />
+            <include name="jp/co/ntt_f/ops/message/cs/**" />
+            <include name="jp/co/ntt_f/ops/message/eis/**" />
+            <include name="jp/co/ntt_f/ops/message/mdb/**" />
+            <include name="jp/co/ntt_f/ops/operation/**" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceController.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerInitFin.java" />
+            <exclude name="jp/co/ntt_f/ops/base/util/db/Oracle11gDataSourceControllerParameters.java" />
+        </javac>
+        <!-- web service -->
+<!-- soap start -->
+      
+        <!-- WEBサービスのwarファイル (ops_operation_soap.war)を作成する為のANTタスク-->
+        <jwsc srcdir="src"
+            destdir="${build}/war" 
+            keepGenerated="yes"
+            srcEncoding="MS932">
+            <module contextPath="web_services" name="ops_operation_soap" >
+                
+                <jws file="/jp/co/ntt_f/ops/operation/soap/monitoring/AlarmMaskManageWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/AlarmMaskManage_wsdl.jar" />
+                <!--
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/ComDataCreateWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/ComDataCreateService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/DataCreateEndWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/DataCreateEndService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/DataCreateStartWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/DataCreateStartService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/DataCreateStateWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/DataCreateStateService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/MonitorDataCreateWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/MonitorDataCreateService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/equip/NormalMonitorWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/NormalMonitorService_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/lostjudgetestinfochg/LostJudgeTestInfoWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/LostJudgeTestInfo_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestAcceptEndWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/RemoteTestEnd_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestStartAcceptWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/RemoteTestStart_wsdl.jar" />
+                <jws file="/jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestStopAcceptWEBPortImpl.java" type="JAXRPC" compiledWsdl="./operation/wsdlc_jar/RemoteTestStop_wsdl.jar" />
+                -->
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/ComDataCreateWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="ComDataCreateService" portName="ComDataCreateWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/DataCreateEndWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="DataCreateEndService" portName="DataCreateEndWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/DataCreateStartWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="DataCreateStartService" portName="DataCreateStartWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/DataCreateStateWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="DataCreateStateService" portName="DataCreateStateWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/MonitorDataCreateWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="MonitorDataCreateService" portName="MonitorDataCreateWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/equip/NormalMonitorWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="NormalMonitorService" portName="NormalMonitorWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/lostjudgetestinfochg/LostJudgeTestInfoWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="LostJudgeTestInfo" portName="LostJudgeTestInfoWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestAcceptEndWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="RemoteTestEnd" portName="RemoteTestAcceptEndWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestStartAcceptWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="RemoteTestStart" portName="RemoteTestStartAcceptWEBPort"/>
+                </jws>
+                <jws file="jp/co/ntt_f/ops/operation/soap/remotetestcollect/RemoteTestStopAcceptWEBPortImpl.java" type="JAXRPC">
+                  <WLHttpTransport contextPath="web_services" serviceUri="RemoteTestStop" portName="RemoteTestStopAcceptWEBPort"/>
+                </jws>
+                
+            </module>
+        </jwsc>
+      
+      <!-- <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg.ReqLostJudgeTestInfoChg
+                    ,jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg.ResLostJudgeTestInfoChg"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+      
+       <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/lostjudgetestinfochg"
+            includes="**/*.java"
+            ext=".java"
+        />
+
+        <source2wsdd
+            javaSource="${classes}/LostJudgeTestInfoWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/LostJudgeTestInfo"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReqBO
+                    ,jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReplyBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/monitoring"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/AlarmMaskManageWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/AlarmMaskManage"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.remotetestcollect.ReqRemoteTestStart
+                    ,jp.co.ntt_f.ops.operation.soap.remotetestcollect.ResRemoteTestStart"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/remotetestcollect"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/RemoteTestStartAcceptWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/RemoteTestStart"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.remotetestcollect.ReqRemoteTestStop
+                    ,jp.co.ntt_f.ops.operation.soap.remotetestcollect.ResRemoteTestStop"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/remotetestcollect"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/RemoteTestStopAcceptWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/RemoteTestStop"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.remotetestcollect.ReqRemoteTestEnd
+                    ,jp.co.ntt_f.ops.operation.soap.remotetestcollect.ResRemoteTestEnd"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/remotetestcollect"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/RemoteTestAcceptEndWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/RemoteTestEnd"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.MonitorDataCreateRequestBO
+,jp.co.ntt_f.ops.operation.soap.equip.MonitorDataCreateRequestDetailBO
+
+                    ,jp.co.ntt_f.ops.operation.soap.equip.MonitorDataCreateResponseBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/MonitorDataCreateWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/MonitorDataCreateService"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.DataCreateStartRequestBO
+,jp.co.ntt_f.ops.operation.soap.equip.DataCreateStartRequestDetailBO
+                    ,jp.co.ntt_f.ops.operation.soap.equip.DataCreateStartResponseBO
+,jp.co.ntt_f.ops.operation.soap.equip.DataCreateStartResponseDetailBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/DataCreateStartWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/DataCreateStartService"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.DataCreateEndRequestBO
+"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/DataCreateEndWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/DataCreateEndService"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.NormalMonitorRequestBO
+,jp.co.ntt_f.ops.operation.soap.equip.NormalMonitorRequestDetailBO
+                    ,jp.co.ntt_f.ops.operation.soap.equip.NormalMonitorResponseBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/NormalMonitorWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/NormalMonitorService"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.DataCreateStateRequestBO
+                    ,jp.co.ntt_f.ops.operation.soap.equip.DataCreateStateResponseBO
+,jp.co.ntt_f.ops.operation.soap.equip.DataCreateStateResponseDetailBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/DataCreateStateWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/DataCreateStateService"
+            mergeWithExistingWS="true"
+        />
+        <autotype
+            javatypes="jp.co.ntt_f.ops.operation.soap.equip.ComDataCreateRequestBO
+                    ,jp.co.ntt_f.ops.operation.soap.equip.ComDataCreateResponseBO"
+            targetNamespace="http://www.bea.com/servers/wls70/samples/examples/webservices/basic/javaclass"
+            packageName="library"
+            overwrite="true"
+            destDir="${classes}"
+        />
+        <native2ascii
+            dest="${classes}"
+            encoding="MS932"
+            src="${src}/jp/co/ntt_f/ops/operation/soap/equip"
+            includes="**/*.java"
+            ext=".java"
+        />
+        <source2wsdd
+            javaSource="${classes}/ComDataCreateWEB.java"
+            ddFile="${node_name}/webXML/web-services.xml"
+            typesInfo="${classes}/types.xml"
+            serviceURI="/ComDataCreateService"
+            mergeWithExistingWS="true"
+        /> -->
+<!-- soap end -->
+    </target>
+
+    <!-- ops_base -->
+    <target name="ops_base" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_base.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/**"
+             excludes="jp/**/holders/**
+                   , jp/co/ntt_f/ops/base/services/rmi/client/**" />
+    </target>
+
+    <!-- ops_base_rmi_client -->
+    <target name="ops_base_rmi_client" depends="compile">
+        <delete file="${build}/jar/ops_base_rmi_client.jar"/>
+        <jar jarfile="${build}/jar/ops_base_rmi_client.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/base/services/rmi/client/**"/>
+    </target>
+
+    <!-- ops_common -->
+    <target name="ops_common" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_common.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/common/**" />
+    </target>
+
+    <!-- ops_message_cs -->
+    <target name="ops_message_cs" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_cs.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_cs.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/cs/**" />
+    </target>
+
+    <!-- ops_message_eis -->
+    <target name="ops_message_eis" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_eis.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_eis.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/eis/**" />
+    </target>
+
+    <!-- ops_message_mdb -->
+    <target name="ops_message_mdb" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_mdb.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_mdb.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/message/mdb/**" />
+    </target>
+
+    <!-- ops_message_soap -->
+    <target name="ops_message_soap" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_soap.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_soap.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/soap/**"
+             excludes="jp/co/ntt_f/ops/operation/soap/**/*.WEB.class"/>
+    </target>
+
+    <!-- ops_message_rest -->
+    <target name="ops_message_rest" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_message_rest.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_message_rest.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/rest/message/**"/>
+    </target>
+
+    <!-- ops_operation_base  -->
+    <target name="ops_operation_base" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_operation_base.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_operation_base.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/base/**" />
+    </target>
+
+    <!-- ops_operation_bizcomponent  -->
+    <target name="ops_operation_bizcomponent" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_operation_bizcomponent.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_operation_bizcomponent.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/bizcomponent/**" />
+    </target>
+
+    <!-- ops_operation_common  -->
+    <target name="ops_operation_common" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_operation_common.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_operation_common.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/common/**" />
+    </target>
+
+    <!-- ops_operation_notification -->
+    <target name="ops_operation_notification" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_operation_notification.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_operation_notification.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/notification/**" />
+    </target>
+
+    <!-- ops_operation_rmi -->
+    <target name="ops_operation_rmi" depends="compile">
+        <delete file="${build}/ear/APP-INF/lib/ops_operation_rmi.jar"/>
+        <jar jarfile="${build}/ear/APP-INF/lib/ops_operation_rmi.jar"
+             basedir="${classes}"
+             includes="jp/co/ntt_f/ops/operation/rmi/**" />
+    </target>
+
+    <!-- ops_operation_scenario -->
+    <target name="ops_operation_scenario" depends="compile">
+<!-- scenario start -->
+        <jar jarfile="${build}/jar/remotectrlsetupbs_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/remotectrl/remotectrlsetup/remotectrlsetupbs/*.class">
+            <fileset dir="${node_name}/business/bizscenario/remotectrl/remotectrlsetup/remotectrlsetupbs">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/checkinfodisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/checkinfodisp/checkinfodisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/checkinfodisp/checkinfodisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/opestatinfosetup_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/opestatinfodisp/opestatinfosetup/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/opestatinfodisp/opestatinfosetup">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/generalequipremotectrl_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/remotectrl/remotectrlsetup/generalequipremotectrl/*.class">
+            <fileset dir="${node_name}/business/bizscenario/remotectrl/remotectrlsetup/generalequipremotectrl">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/equipstatsel_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/regintmeasdisp/equipstatsel/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/regintmeasdisp/equipstatsel">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/bkupequipinfo_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/bkupequipinfo/bkupequipinfo/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/bkupequipinfo/bkupequipinfo">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/engmanageinfodisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/engmanageinfodisp/engmanageinfodisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/engmanageinfodisp/engmanageinfodisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/bilsrch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/general/bilsrch/bilsrch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/general/bilsrch/bilsrch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/systemalarmsetuplist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/alarm/systemalarmsetuplist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/alarm/systemalarmsetuplist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/accominfodetail_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/accominfodetail/accominfodetail/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/accominfodetail/accominfodetail">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/custcontactlistofbill_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/custcontactlistofbill/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/custcontactlistofbill">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/powerfailinfodisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/powerfailinfodisp/powerfailinfodisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/powerfailinfodisp/powerfailinfodisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportinfosearchcondsetupinit_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportinfosearchcondsetupinit/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportinfosearchcondsetupinit">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/custcontactlistofequip_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/custcontactlistofequip/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/custcontactlistofequip">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/nttffecontactlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/nttffecontactlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/nttffecontactlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/utihonkoseisrch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/common/bizscenario/utihonkoseisrch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/utihonkoseisrch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportinfosrchlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportinfosrchlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportinfosrchlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/alarmsetuplist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/alarm/alarmsetuplist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/alarm/alarmsetuplist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/alarmnotice_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/alarm/alarmnotice/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/alarm/alarmnotice">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/termalarmsetup_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/alarm/termalarmsetup/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/alarm/termalarmsetup">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportoutofareainfolist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportoutofareainfolist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportoutofareainfolist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/opestatinfodisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/opestatinfodisp/opestatinfodisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/opestatinfodisp/opestatinfodisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/filteringinfo_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/gensttnlist/gensttnlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/gensttnlist/gensttnlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/manyalarmmasklist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/manyalarmmasklist/manyalarmmasklist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/manyalarmmasklist/manyalarmmasklist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/macroalarmconddisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/macroalarmconddisp/macroalarmconddisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/macroalarmconddisp/macroalarmconddisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/opestatinfoget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/gensttnlist/opestatinfo/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/gensttnlist/opestatinfo">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/confirmalarmdetail_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/confirmalarm/confirmalarmdetail/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/confirmalarm/confirmalarmdetail">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/manyalarmmaskset_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/confirmalarm/manyalarmmaskset/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/confirmalarm/manyalarmmaskset">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/contactlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/contact/contactlist/contactlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/contact/contactlist/contactlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/regintmeasdisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/regintmeasdisp/regintmeasdisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/regintmeasdisp/regintmeasdisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/equipstatcompare_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/equipinfoget/regintmeasdisp/equipstatcompare/*.class">
+            <fileset dir="${node_name}/business/bizscenario/equipinfoget/regintmeasdisp/equipstatcompare">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/systemalarmtest_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/test/systemalarmtest/systemalarmtest/*.class">
+            <fileset dir="${node_name}/business/bizscenario/test/systemalarmtest/systemalarmtest">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportinfolist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportinfolist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportinfolist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportinfo_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportinfo/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportinfo">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/macsairconremotectrl_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/remotectrl/remotectrlsetup/macsairconremotectrl/*.class">
+            <fileset dir="${node_name}/business/bizscenario/remotectrl/remotectrlsetup/macsairconremotectrl">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/troublecardlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/troublecard/troublecardlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/troublecard/troublecardlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/troublecardpublish_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/troublecard/troublecardpublish/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/troublecard/troublecardpublish">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/epccontactlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/epccontactlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/epccontactlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/makercontactlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/makercontactlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/makercontactlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcontactcust_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactcust/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcontactcust">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcontactepc_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactepc/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcontactepc">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcontactmaker_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactmaker/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcontactmaker">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcontactntt_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactntt/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcontactntt">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcontactother_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcontactother/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcontactother">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/mailcontact_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/mailcontact/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/mailcontact">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/faxcontact_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/faxcontact/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/faxcontact">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/telcancel_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/telcancel/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/telcancel">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/systemalarmsetup_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/alarm/systemalarmsetup/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/alarm/systemalarmsetup">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/makeropensetuplist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/makeropen/makeropensetuplist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/makeropen/makeropensetuplist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/allmakerlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/makeropen/allmakerlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/makeropen/allmakerlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/eventhistorysrch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/eventhistory/eventhistorysrch/eventhistorysrch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/eventhistory/eventhistorysrch/eventhistorysrch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/eventhistorydisp_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/eventhistory/eventhistorydisp/eventhistorydisp/*.class">
+            <fileset dir="${node_name}/business/bizscenario/eventhistory/eventhistorydisp/eventhistorydisp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/relatedfile_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/relatedfile/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/relatedfile">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supporthistoryentry_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supporthistoryentry/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supporthistoryentry">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supporthistorychg_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supporthistorychg/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supporthistorychg">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/custsearch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/custsearch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/custsearch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/exbizequipsrch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/exbizequipsrch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/exbizequipsrch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/coresssharesrch_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/coresssharesrch/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/coresssharesrch">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/seblmonitorouttarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seblmonitorouttarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/seblmonitorouttarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/seexbizmonitorouttarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seexbizmonitorouttarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/seexbizmonitorouttarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/scblmonitorouttarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/scblmonitorouttarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/scblmonitorouttarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/scexbizmonitorouttarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/scexbizmonitorouttarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/scexbizmonitorouttarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/seblexbizmonitortarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seblexbizmonitortarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/seblexbizmonitortarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/scblexbizmonitortarget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/scblexbizmonitortarget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/scblexbizmonitortarget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/eventhistorymanage_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/eventhistory/eventhistorymanage/eventhistorymanage/*.class">
+            <fileset dir="${node_name}/business/bizscenario/eventhistory/eventhistorymanage/eventhistorymanage">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/endreqaccept_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/common/bizscenario/endreqaccept/*.class">
+            <fileset dir="${node_name}/business/bizscenario/endreqaccept">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/specifyworkflgget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/commonitormanage/commonitormanage/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/commonitormanage/commonitormanage">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/opcdivget_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/commonitormanage/opcdivget/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/commonitormanage/opcdivget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportopcchange_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportopcchange/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportopcchange">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/sendfile_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportcontact/sendfile/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportcontact/sendfile">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/supportissuemanagement_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/supportissuemanagement/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/supportbasic/supportissuemanagement">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/powerfailerase_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/powerfailmonitor/powerfailerase/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/powerfailmonitor/powerfailerase">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/powerfailconfirm_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/monitoring/powerfailmonitor/powerfailconfirm/*.class">
+            <fileset dir="${node_name}/business/bizscenario/monitoring/powerfailmonitor/powerfailconfirm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <!-- v3_2-35 追加開始 -->
+        <jar jarfile="${build}/jar/opefstactsptlist_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/operatorfirstactionsupport/opefstactsptlist/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/operatorfirstactionsupport/opefstactsptlist">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/taiounoticeinfowiz_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/operatorfirstactionsupport/taiounoticeinfowiz/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/operatorfirstactionsupport/taiounoticeinfowiz">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/kannithrhldwiz_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/operatorfirstactionsupport/kannithrhldwiz/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/operatorfirstactionsupport/kannithrhldwiz">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/noticeinfocancel_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/operatorfirstactionsupport/noticeinfo/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/operatorfirstactionsupport/noticeinfo">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/kannithrhlddel_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/bizscenario/support/operatorfirstactionsupport/kannithrhlddel/*.class">
+            <fileset dir="${node_name}/business/bizscenario/support/operatorfirstactionsupport/kannithrhlddel">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <!-- v3_2-35 追加終了 -->
+        <!-- III-V1-5-11 追加開始 -->
+        <jar jarfile="${build}/jar/ssobrowsergetopc_scenario.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/common/bizscenario/ssobrowsergetopc/*.class">
+            <fileset dir="${node_name}/business/bizscenario/ssobrowsergetopc">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <!-- III-V1-5-11 追加終了 -->
+<!-- scenario end -->
+    </target>
+
+    <!-- ops_operation_mdb -->
+    <target name="ops_operation_mdb" depends="compile">
+<!-- mdb start -->
+        <jar jarfile="${build}/jar/regintmeasstartreqaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/regintmeasreq/regintmeasreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/regintmeasreq/regintmeasreq/regintmeasstartreq">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/regintmeasendreqaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/regintmeasreq/regintmeasreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/regintmeasreq/regintmeasreq/regintmeasendreq">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/reqaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/opestatinfochg/opestatinfochg/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/opestatinfochg/opestatinfochg">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/unittotalcompaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/opestatinfochg/unittotal/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/opestatinfochg/unittotal">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/losttestinfogetcompaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/opestatinfochg/losttestinfoget/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/opestatinfochg/losttestinfoget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/systemalarmtestctrlreqaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/test/systemalarmtest/systemalarmtestctrl/*.class">
+            <fileset dir="${node_name}/business/mdb/test/systemalarmtest/systemalarmtestctrl">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/monitordatacreatebil_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equip/equip/equip/monitorreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equip/equip/equip/monitorreq/bil">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/comdatacreate_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equip/equip/equip/comreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equip/equip/equip/comreq">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/getdatareflect_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equip/equip/equip/fixedgetinforeflect/*.class">
+            <fileset dir="${node_name}/business/mdb/equip/equip/equip/fixedgetinforeflect">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/monitordatacreatere_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equip/equip/equip/monitorreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equip/equip/equip/monitorreq/re">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/monitordatacreatesnmp_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equip/equip/equip/monitorreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equip/equip/equip/monitorreq/snmp">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/remotectrlfuncreqaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/remotectrl/remotectrl/remotectrl/*.class">
+            <fileset dir="${node_name}/business/mdb/remotectrl/remotectrl/remotectrl">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/equipchgnotice_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/equipchgnotice/equipchgnotice/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/equipchgnotice/equipchgnotice">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/endreqmanage_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/regintmeasreq/regintmeasreq/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/regintmeasreq/regintmeasreq/endreqmanage">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/confirmalarmentryorupd_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/monitoring/confirmalarm/confirmalarmdetail/*.class">
+            <fileset dir="${node_name}/business/mdb/monitoring/confirmalarm/confirmalarmdetail">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/powerfailconfirmentryorupd_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/monitoring/powerfailmonitor/powerfailconfirm/*.class">
+            <fileset dir="${node_name}/business/mdb/monitoring/powerfailmonitor/powerfailconfirm">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <jar jarfile="${build}/jar/battmeasinfogetcompaccept_mdb.jar"
+            basedir="${classes}"
+            includes="jp/co/ntt_f/ops/operation/mdb/equipinfoget/opestatinfochg/battmeasinfoget/*.class">
+            <fileset dir="${node_name}/business/mdb/equipinfoget/opestatinfochg/battmeasinfoget">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+<!-- mdb end -->
+    </target>
+
+    <!-- jar -->
+    <target name="jar" depends="ops_base
+                                ,ops_base_rmi_client
+                                ,ops_common
+                                ,ops_message_cs
+                                ,ops_message_eis
+                                ,ops_message_mdb
+                                ,ops_message_soap
+                                ,ops_message_rest
+                                ,ops_operation_base
+                                ,ops_operation_bizcomponent
+                                ,ops_operation_common
+                                ,ops_operation_notification
+                                ,ops_operation_rmi
+                                ,ops_operation_scenario
+                                ,ops_operation_mdb
+                                " />
+
+    <!-- war -->
+    <target name="war" depends="jar">
+        <delete file="${build}/war/ops_operation_rest.war" />
+        <war destfile="${build}/war/ops_operation_rest.war"
+             webxml="${node_name}/webXML/web.xml">
+             <classes dir="${classes}"
+                      includes="jp/co/ntt_f/ops/operation/rest/**"/>
+        </war>
+    </target>
+
+  <!-- 前回使っていたwarファイルの作成用タスク -->
+      <!-- <target name="war" depends="jar">
+          <delete file="${build}/war/ops_operation_soap.war" />
+          <war destfile="${build}/war/ops_operation_soap.war"
+               webxml="${node_name}/webXML/web.xml"
+              >
+              <classes dir="${classes}"
+                       includes="jp/co/ntt_f/ops/operation/soap/**/*WEB.class" />
+              <classes dir="${classes}"
+                       includes="library/**" />
+              <webinf dir="${node_name}/webXML"
+              includes="web-services.xml"/>
+          </war>
+      </target> -->
+
+    <!-- ear -->
+    <!--  <target name="ear" depends="war"> -->
+    <target name="ear" depends="jar,war">
+        <delete file="${build}/ear/${app_name}.ear" />
+        <!-- initfin -->
+        <delete file="${build}/jar/rb_initfin.jar"/>
+        <unjar src="./lib/raspberry.jar" dest="${build}/jar"/>
+        <delete dir="${build}/jar/META-INF"/>
+        <jar
+            destfile="${build}/jar/rb_initfin.jar"
+            basedir="${build}/jar"
+            includes="jp/co/nttcom/raspberry/services/control/*.class"
+            manifest="${node_name}/business/DD/initfin/META-INF/MANIFEST.MF"
+          >
+          <fileset dir="${node_name}/business/DD/initfin">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <delete dir="build/jar/jp"/>
+
+        <!-- facade -->
+        <delete file="${build}/jar/rb_facade.jar"/>
+        <unjar src="./lib/raspberry.jar" dest="${build}/jar"/>
+        <delete dir="${build}/jar/META-INF"/>
+        <jar
+            destfile="${build}/jar/rb_facade.jar"
+            basedir="${build}/jar"
+            includes="jp/co/nttcom/raspberry/business/runtime/*.class"
+            manifest="${node_name}/business/DD/facade/META-INF/MANIFEST.MF"
+          >
+          <fileset dir="${node_name}/business/DD/facade">
+                <include name="META-INF/ejb-jar.xml"/>
+                <include name="META-INF/weblogic-ejb-jar.xml"/>
+            </fileset>
+        </jar>
+        <delete dir="build/jar/jp"/>
+
+        <copy todir="${build}/ear/APP-INF/lib">
+            <fileset dir="./lib">
+              <include name="concurrent.jar" />
+                <include name="log4j.jar" />
+                <include name="mail.jar" />
+                <include name="parts.jar" />
+                <include name="raspberry.jar" />
+                <include name="ops_sophia_operation_rmi_stub.jar" />
+                <include name="ojdbc7_g.jar" />
+                <include name="wls-api.jar" />
+            </fileset>
+        </copy>
+
+        <ear earfile="${build}/ear/${app_name}.ear"
+             appxml="${node_name}/applicationXML/META-INF/application.xml">
+            <fileset dir="${build}/jar">
+                <include name="*.jar" />
+                <exclude name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="${build}/ear">
+                <include name="APP-INF/lib/*.jar"/>
+            </fileset>
+            <fileset dir="${build}/war">
+                <include name="*.war" />
+            </fileset>
+            <fileset dir="">
+                <include name="" />
+            </fileset>
+            <fileset dir="${node_name}/applicationXML">
+                <include name="META-INF/weblogic-application.xml" />
+            </fileset>
+        </ear>
+    </target>
+
+    <!-- copy file for seinou_east check enviroment -->
+    <target name="seinou_east" depends="ear">
+        <!-- for #1server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server1_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server1}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server1_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!--  for #2server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server2_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server2}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server2_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <!--  for #3server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server3_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server3}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server3_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <!--  for #4server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server4_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server4}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${seinou_east_dist}/${seinou_east_server4_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- 20190118 追加開始 -->
+        <!--  for #5server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${seinou_east_dist}/${seinou_east_server5_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${seinou_east_dist}/${seinou_east_server5_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+                <include name="${app_name}/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${seinou_east_si_dir}/${node_name}/config/${seinou_east_server5}" >
+                <include name="**" />
+            </fileset>
+        </copy>
+        <!-- general common config -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server5_nm}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                <include name="config/**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${seinou_east_dist}/${seinou_east_server5_nm}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- 20190118 追加終了 -->
+
+        <mkdir dir="${seinou_east_dist}/tar" />
+
+        <copy tofile="${seinou_east_dist}/${seinou_east_server1_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${seinou_east_dist}/${seinou_east_server2_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${seinou_east_dist}/${seinou_east_server3_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${seinou_east_dist}/${seinou_east_server4_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <!-- 20190118 追加開始 -->
+        <copy tofile="${seinou_east_dist}/${seinou_east_server5_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${seinou_east_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <!-- 20190118 追加終了 -->
+
+        <tar destfile = "${seinou_east_dist}/tar/nops_OperationServer.tar.gz" basedir = "${seinou_east_dist}" compression = "gzip" >
+
+            <include name = "${seinou_east_server1_nm}/${O1}" />
+            <include name = "${seinou_east_server1_nm}/${O2}" />
+            <include name = "${seinou_east_server1_nm}/${O3}" />
+            <include name = "${seinou_east_server1_nm}/${O4}" />
+            <include name = "${seinou_east_server1_nm}/${O5}" />
+            <include name = "${seinou_east_server1_nm}/${O6}" />
+            <include name = "${seinou_east_server1_nm}/version_g.dat" />
+
+            <include name = "${seinou_east_server2_nm}/${O1}" />
+            <include name = "${seinou_east_server2_nm}/${O2}" />
+            <include name = "${seinou_east_server2_nm}/${O3}" />
+            <include name = "${seinou_east_server2_nm}/${O4}" />
+            <include name = "${seinou_east_server2_nm}/${O5}" />
+            <include name = "${seinou_east_server2_nm}/${O6}" />
+            <include name = "${seinou_east_server2_nm}/version_g.dat" />
+
+            <include name = "${seinou_east_server3_nm}/${O1}" />
+            <include name = "${seinou_east_server3_nm}/${O2}" />
+            <include name = "${seinou_east_server3_nm}/${O3}" />
+            <include name = "${seinou_east_server3_nm}/${O4}" />
+            <include name = "${seinou_east_server3_nm}/${O5}" />
+            <include name = "${seinou_east_server3_nm}/${O6}" />
+            <include name = "${seinou_east_server3_nm}/version_g.dat" />
+
+            <include name = "${seinou_east_server4_nm}/${O1}" />
+            <include name = "${seinou_east_server4_nm}/${O2}" />
+            <include name = "${seinou_east_server4_nm}/${O3}" />
+            <include name = "${seinou_east_server4_nm}/${O4}" />
+            <include name = "${seinou_east_server4_nm}/${O5}" />
+            <include name = "${seinou_east_server4_nm}/${O6}" />
+            <include name = "${seinou_east_server4_nm}/version_g.dat" />
+
+            <!-- 20190118 追加開始 -->
+            <include name = "${seinou_east_server5_nm}/${O1}" />
+            <include name = "${seinou_east_server5_nm}/${O2}" />
+            <include name = "${seinou_east_server5_nm}/${O4}" />
+            <include name = "${seinou_east_server5_nm}/${O6}" />
+            <include name = "${seinou_east_server5_nm}/version_g.dat" />
+            <!-- 20190118 追加終了 -->
+
+            <exclude name = "tar" />
+        </tar>
+
+    </target>
+
+
+    <!-- copy file for syougai_west check1 enviroment -->
+    <target name="syougai_west" depends="ear">
+        <!--  for #5server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server5_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server5}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server5_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <!--  for #6server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${syougai_west_dist}/${syougai_west_server6_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}"
+            file = "${build}/ear/${app_name}.ear">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${syougai_west_si_dir}/${node_name}/config/${syougai_west_server6}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${syougai_west_dist}/${syougai_west_server6_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <mkdir dir="${syougai_west_dist}/tar" />
+
+        <copy tofile="${syougai_west_dist}/${syougai_west_server5_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${syougai_west_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${syougai_west_dist}/${syougai_west_server6_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${syougai_west_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+
+        <tar destfile = "${syougai_west_dist}/tar/nops_OperationServer.tar.gz" basedir = "${syougai_west_dist}" compression = "gzip" >
+            <include name = "${syougai_west_server5_nm}/${O1}" />
+            <include name = "${syougai_west_server5_nm}/${O2}" />
+            <include name = "${syougai_west_server5_nm}/${O3}" />
+            <include name = "${syougai_west_server5_nm}/${O4}" />
+            <include name = "${syougai_west_server5_nm}/${O5}" />
+            <include name = "${syougai_west_server5_nm}/${O6}" />
+            <include name = "${syougai_west_server5_nm}/version_g.dat" />
+
+            <include name = "${syougai_west_server6_nm}/${O1}" />
+            <include name = "${syougai_west_server6_nm}/${O2}" />
+            <include name = "${syougai_west_server6_nm}/${O3}" />
+            <include name = "${syougai_west_server6_nm}/${O4}" />
+            <include name = "${syougai_west_server6_nm}/${O5}" />
+            <include name = "${syougai_west_server6_nm}/${O6}" />
+            <include name = "${syougai_west_server6_nm}/version_g.dat" />
+
+            <exclude name = "tar" />
+        </tar>
+
+    </target>
+
+    <!-- copy file for commercial check enviroment -->
+    <target name="commercial" depends="ear">
+        <!-- for East #1server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server01_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server01_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server01_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server01_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server02_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server02_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server02_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server02_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server03_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server03_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server03_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server03_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for East #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server04_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server04_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${east_server04_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${east_server04_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <!-- 20190621 追加開始 -->
+        <!-- for East #05server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${east_server05_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${east_server05_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_east_dir}/${node_name}/config/${east_server05}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+        <!-- general common config -->
+        <copy todir="${commercial_dist}/${east_server05_nm}/${app_name}" overwrite="yes">
+            <fileset dir="common" >
+                <include name="config/**" />
+            </fileset>
+        </copy>
+        <!-- rmi client lib -->
+        <copy todir="${commercial_dist}/${east_server05_nm}/${app_name}/rmi/lib" overwrite="yes">
+            <fileset dir="${build}/jar">
+                <include name="ops_base_rmi_client.jar" />
+            </fileset>
+            <fileset dir="./lib">
+                <include name="wlclient.jar" />
+                <include name="ops_base_rmi_stub.jar" />
+                <include name="log4j.jar" />
+            </fileset>
+        </copy>
+        <!-- 20190621 追加終了 -->
+
+        <!-- for West #01server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server01_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server01_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server01}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server01_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server01_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #02server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server02_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server02_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server02}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server02_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server02_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #03server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server03_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server03_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server03}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server03_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server03_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+        <!-- for West #04server -->
+        <delete includeemptydirs="true" failonerror="false">
+            <fileset dir="${commercial_dist}/${west_server04_nm}">
+                <include name="Operation*/**" />
+                <exclude name="OperationSophiaServer/**" />
+            </fileset>
+        </delete>
+        <copy todir="${commercial_dist}/${west_server04_nm}"
+            file = "${build}/ear/${app_name}.ear" overwrite="yes">
+            <!-- app common config -->
+            <fileset dir="${node_name}/config" >
+              <include name="${app_name}/**" />
+            </fileset>
+            <!-- env specific config (ex:outbound)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config" >
+              <include name="Operation*/**" />
+            </fileset>
+            <!-- ip specific config (ex:inboud)-->
+            <fileset dir="${commercial_west_dir}/${node_name}/config/${west_server04}" >
+              <include name="**" />
+            </fileset>
+        </copy>
+            <!-- general common config -->
+            <copy todir="${commercial_dist}/${west_server04_nm}/${app_name}" overwrite="yes">
+                <fileset dir="common" >
+                      <include name="config/**" />
+                </fileset>
+            </copy>
+            <!-- rmi client lib -->
+            <copy todir="${commercial_dist}/${west_server04_nm}/${app_name}/rmi/lib" overwrite="yes">
+                <fileset dir="${build}/jar">
+                    <include name="ops_base_rmi_client.jar" />
+                </fileset>
+                <fileset dir="./lib">
+                    <include name="wlclient.jar" />
+                    <include name="ops_base_rmi_stub.jar" />
+                    <include name="log4j.jar" />
+                </fileset>
+            </copy>
+
+        <mkdir dir="${commercial_dist}/tar" />
+
+        <copy tofile="${commercial_dist}/${east_server01_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${east_server02_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${east_server03_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${east_server04_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+
+        <!-- 20190621 追加開始 -->
+        <copy tofile="${commercial_dist}/${east_server05_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <!-- 20190621 追加終了 -->
+
+        <copy tofile="${commercial_dist}/${west_server01_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${west_server02_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${west_server03_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+        <copy tofile="${commercial_dist}/${west_server04_nm}/version_g.dat" overwrite="yes">
+            <fileset dir="${commercial_dist}" >
+                <include name = "version.dat" />
+            </fileset>
+        </copy>
+
+        <tar destfile = "${commercial_dist}/tar/nops_OperationServer.tar.gz" basedir = "${commercial_dist}" compression = "gzip" >
+
+            <include name = "${east_server01_nm}/${O1}" />
+            <include name = "${east_server01_nm}/${O2}" />
+            <include name = "${east_server01_nm}/${O3}" />
+            <include name = "${east_server01_nm}/${O4}" />
+            <include name = "${east_server01_nm}/${O5}" />
+            <include name = "${east_server01_nm}/${O6}" />
+            <include name = "${east_server01_nm}/version_g.dat" />
+
+            <include name = "${east_server02_nm}/${O1}" />
+            <include name = "${east_server02_nm}/${O2}" />
+            <include name = "${east_server02_nm}/${O3}" />
+            <include name = "${east_server02_nm}/${O4}" />
+            <include name = "${east_server02_nm}/${O5}" />
+            <include name = "${east_server02_nm}/${O6}" />
+            <include name = "${east_server02_nm}/version_g.dat" />
+
+            <include name = "${east_server03_nm}/${O1}" />
+            <include name = "${east_server03_nm}/${O2}" />
+            <include name = "${east_server03_nm}/${O3}" />
+            <include name = "${east_server03_nm}/${O4}" />
+            <include name = "${east_server03_nm}/${O5}" />
+            <include name = "${east_server03_nm}/${O6}" />
+            <include name = "${east_server03_nm}/version_g.dat" />
+
+            <include name = "${east_server04_nm}/${O1}" />
+            <include name = "${east_server04_nm}/${O2}" />
+            <include name = "${east_server04_nm}/${O3}" />
+            <include name = "${east_server04_nm}/${O4}" />
+            <include name = "${east_server04_nm}/${O5}" />
+            <include name = "${east_server04_nm}/${O6}" />
+            <include name = "${east_server04_nm}/version_g.dat" />
+
+            <!-- 20190621 追加開始 -->
+            <include name = "${east_server05_nm}/${O1}" />
+            <include name = "${east_server05_nm}/${O2}" />
+            <include name = "${east_server05_nm}/${O4}" />
+            <include name = "${east_server05_nm}/${O6}" />
+            <include name = "${east_server05_nm}/version_g.dat" />
+            <!-- 20190621 追加終了 -->
+
+            <include name = "${west_server01_nm}/${O1}" />
+            <include name = "${west_server01_nm}/${O2}" />
+            <include name = "${west_server01_nm}/${O3}" />
+            <include name = "${west_server01_nm}/${O4}" />
+            <include name = "${west_server01_nm}/${O5}" />
+            <include name = "${west_server01_nm}/${O6}" />
+            <include name = "${west_server01_nm}/version_g.dat" />
+
+            <include name = "${west_server02_nm}/${O1}" />
+            <include name = "${west_server02_nm}/${O2}" />
+            <include name = "${west_server02_nm}/${O3}" />
+            <include name = "${west_server02_nm}/${O4}" />
+            <include name = "${west_server02_nm}/${O5}" />
+            <include name = "${west_server02_nm}/${O6}" />
+            <include name = "${west_server02_nm}/version_g.dat" />
+
+            <include name = "${west_server03_nm}/${O1}" />
+            <include name = "${west_server03_nm}/${O2}" />
+            <include name = "${west_server03_nm}/${O3}" />
+            <include name = "${west_server03_nm}/${O4}" />
+            <include name = "${west_server03_nm}/${O5}" />
+            <include name = "${west_server03_nm}/${O6}" />
+            <include name = "${west_server03_nm}/version_g.dat" />
+
+            <include name = "${west_server04_nm}/${O1}" />
+            <include name = "${west_server04_nm}/${O2}" />
+            <include name = "${west_server04_nm}/${O3}" />
+            <include name = "${west_server04_nm}/${O4}" />
+            <include name = "${west_server04_nm}/${O5}" />
+            <include name = "${west_server04_nm}/${O6}" />
+            <include name = "${west_server04_nm}/version_g.dat" />
+
+            <exclude name = "tar" />
+        </tar>
+
+    </target>
+  
+    <!-- WEBサービス用jarファイル作成要Antタスク -->
+    <target name="generate-from-all-wsdl">
+    
+        <!-- AlarmMaskManageのWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/AlarmMaskManage.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.monitoring"
+          type="JAXRPC"/>
+      
+        <!-- 全国共通データ変更要求のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/ComDataCreateService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- データ作成終了通知のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/DataCreateEndService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- データ作成開始要求のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/DataCreateStartService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- データ反映処理状態取得のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/DataCreateStateService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- 劣化判定試験変更要求受付処理のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/LostJudgeTestInfo.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.lostjudgetestinfochg"
+          type="JAXRPC"/>
+      
+        <!-- 監視依頼要求のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/MonitorDataCreateService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- 通常監視依頼要求のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/NormalMonitorService.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.equip"
+          type="JAXRPC"/>
+      
+        <!-- 遠隔試験終了受付処理のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/RemoteTestEnd.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.remotetestcollect"
+          type="JAXRPC"/>
+      
+        <!-- 遠隔試験開始受付処理のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/RemoteTestStart.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.remotetestcollect"
+          type="JAXRPC"/>
+      
+        <!-- 遠隔試験中止受付処理のWEBサービス用jarファイル作成 -->
+        <wsdlc
+          srcWsdl="operation/wsdl/RemoteTestStop.wsdl"
+          destJwsDir="wsdl/build/jar"
+          destImplDir="wsdl/build/src"
+          packageName="jp.co.ntt_f.ops.operation.soap.remotetestcollect"
+          type="JAXRPC"/>
+    
+    </target>
+  
+    <target name="all" depends="seinou_east
+                                ,syougai_west
+                                " />
+
+</project>

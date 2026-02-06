@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-manager SYSTEM "dtds/scenario-manager.dtd">
+<scenario-manager>
+    <map id="RemoteCtrlSetupBS">
+        <description>遠隔制御設定のビジネスシナリオ</description>
+        <scenario-name>遠隔制御設定シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/RemoteCtrlSetupBSEJB</scenario-ejb-name>
+    </map>
+    <map id="CheckInfoDisp">
+        <description>診断情報表示のビジネスシナリオ</description>
+        <scenario-name>診断情報表示シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/CheckInfoDispEJB</scenario-ejb-name>
+    </map>
+    <map id="OpeStatInfoSetup">
+        <description>運転状態情報設定のビジネスシナリオ</description>
+        <scenario-name>運転状態情報設定シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/OpeStatInfoSetupEJB</scenario-ejb-name>
+    </map>
+    <map id="GeneralEquipRemoteCtrl">
+        <description>一般設備遠隔制御のビジネスシナリオ</description>
+        <scenario-name>一般設備遠隔制御シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/GeneralEquipRemoteCtrlEJB</scenario-ejb-name>
+    </map>
+    <map id="EquipStatSel">
+        <description>設備状態選択です。</description>
+        <scenario-name>設備状態選択</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EquipStatSelEJB</scenario-ejb-name>
+    </map>
+    <map id="BkupEquipInfo">
+        <description>Ｂ系装置情報のビジネスシナリオ</description>
+        <scenario-name>Ｂ系装置情報シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/BkupEquipInfoEJB</scenario-ejb-name>
+    </map>
+    <map id="EngManageInfoDisp">
+        <description>ＥＮＧ管理情報のビジネスシナリオ</description>
+        <scenario-name>ＥＮＧ管理情報シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EngManageInfoDispEJB</scenario-ejb-name>
+    </map>
+    <map id="BilSrch">
+        <description>ビル検索のビジネスシナリオ</description>
+        <scenario-name>ビル検索シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/BilSrchEJB</scenario-ejb-name>
+    </map>
+    <map id="SystemAlarmSetupList">
+        <description>システムアラーム設定一覧のシナリオです。</description>
+        <scenario-name>システムアラーム設定一覧</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SystemAlarmSetupListEJB</scenario-ejb-name>
+    </map>
+    <map id="AccomInfoDetail">
+        <description>収容情報詳細です。</description>
+        <scenario-name>収容情報詳細</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/AccomInfoDetailEJB</scenario-ejb-name>
+    </map>
+    <map id="CustContactListOfBill">
+        <description>お客様連絡先一覧（ビル）の初期表示情報を取得します。</description>
+        <scenario-name>お客様連絡先一覧(ビル)情報取得</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/CustContactListOfBillEJB</scenario-ejb-name>
+    </map>
+    <map id="PowerfailInfoDisp">
+        <description>停電情報表示です。</description>
+        <scenario-name>停電情報表示</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PowerfailInfoDispEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportInfoSearchCondSetupInit">
+        <description>対応情報検索条件設定です。</description>
+        <scenario-name>対応情報検索条件設定</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportInfoSearchCondSetupInitEJB</scenario-ejb-name>
+    </map>
+    <map id="CustContactListOfEquip">
+        <description>お客様連絡先一覧（設備）の初期表示情報を取得します。</description>
+        <scenario-name>お客様連絡先一覧(設備)情報取得</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/CustContactListOfEquipEJB</scenario-ejb-name>
+    </map>
+    <map id="NTTFFEContactList">
+        <description>NTTFFE連絡先一覧の初期表示情報を取得します。</description>
+        <scenario-name>NTTFFE連絡先一覧情報取得</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/NTTFFEContactListEJB</scenario-ejb-name>
+    </map>
+    <map id="UtiHonKoseiSrch">
+        <description>内訳本体／構成品検索(共通)のビジネスシナリオです。</description>
+        <scenario-name>内訳本体／構成品検索(共通)</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/UtiHonKoseiSrchEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportInfoSrchList">
+        <description>対応情報検索一覧のシナリオ</description>
+        <scenario-name>対応情報検索一覧のシナリオです</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportInfoSrchListEJB</scenario-ejb-name>
+    </map>
+    <map id="AlarmSetupList">
+        <description>アラーム設定一覧のシナリオ</description>
+        <scenario-name>アラーム設定一覧のシナリオです</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/AlarmSetupListEJB</scenario-ejb-name>
+    </map>
+    <map id="AlarmNotice">
+        <description>アラーム通知(システムアラーム用）のシナリオ</description>
+        <scenario-name>アラーム通知(システムアラーム用）のシナリオです</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/AlarmNoticeEJB</scenario-ejb-name>
+    </map>
+    <map id="TermAlarmSetup">
+        <description>アラーム設定のシナリオ</description>
+        <scenario-name>アラーム設定のシナリオです</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TermAlarmSetupEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportOutofAreaInfoList">
+        <description>監視対象エリア外重要対応情報一覧のシナリオです</description>
+        <scenario-name>監視対象エリア外重要対応情報一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportOutofAreaInfoListEJB</scenario-ejb-name>
+    </map>
+    <map id="OpeStatInfoDisp">
+        <description>運転状態情報表示です。</description>
+        <scenario-name>運転状態情報表示</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/OpeStatInfoDispEJB</scenario-ejb-name>
+    </map>
+    <map id="FilteringInfo">
+        <description>フィルタリング情報のビジネスシナリオ</description>
+        <scenario-name>フィルタリング情報シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/FilteringInfoEJB</scenario-ejb-name>
+    </map>
+    <map id="ManyAlarmMaskList">
+        <description>多発警報マスク一覧のビジネスシナリオです。</description>
+        <scenario-name>多発警報マスク一覧シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ManyAlarmMaskListEJB</scenario-ejb-name>
+    </map>
+    <map id="MacroAlarmCondDisp">
+        <description>マクロ警報条件表示のビジネスシナリオです。</description>
+        <scenario-name>マクロ警報条件表示のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MacroAlarmCondDispEJB</scenario-ejb-name>
+    </map>
+    <map id="OpeStatInfoGet">
+        <description>設備運転項目数取得のシナリオです。</description>
+        <scenario-name>設備運転項目数取得シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/OpeStatInfoGetEJB</scenario-ejb-name>
+    </map>
+    <map id="ConfirmAlarmDetail">
+        <description>警報確認詳細のビジネスシナリオです</description>
+        <scenario-name>警報確認詳細のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ConfirmAlarmDetailEJB</scenario-ejb-name>
+    </map>
+    <map id="ManyAlarmMaskSet">
+        <description>多発警報設定のビジネスシナリオです。</description>
+        <scenario-name>多発警報設定のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ManyAlarmMaskSetEJB</scenario-ejb-name>
+    </map>
+    <map id="ContactList">
+        <description>連絡先一覧のシナリオです。</description>
+        <scenario-name>連絡先一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ContactListEJB</scenario-ejb-name>
+    </map>
+    <map id="RegIntMeasDisp">
+        <description>定間隔計測表示のビジネスシナリオ</description>
+        <scenario-name>定間隔計測表示シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/RegIntMeasDispEJB</scenario-ejb-name>
+    </map>
+    <map id="EquipStatCompare">
+        <description>設備状態比較のビジネスシナリオ</description>
+        <scenario-name>設備状態比較シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EquipStatCompareEJB</scenario-ejb-name>
+    </map>
+    <map id="SystemAlarmTest">
+        <description>システム警報試験のビジネスシナリオ</description>
+        <scenario-name>システム警報試験シナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SystemAlarmTestEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportInfoList">
+        <description>対応情報一覧のシナリオです</description>
+        <scenario-name>対応情報一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportInfoListEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportInfo">
+        <description>対応情報詳細のシナリオです。</description>
+        <scenario-name>対応情報詳細のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportInfoEJB</scenario-ejb-name>
+    </map>
+    <map id="MACSAirconRemoteCtrl">
+        <description>ＭＡＣＳ空調遠隔制御のシナリオです。</description>
+        <scenario-name>ＭＡＣＳ空調遠隔制御のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MACSAirconRemoteCtrlEJB</scenario-ejb-name>
+    </map>
+    <map id="TroubleCardList">
+        <description>故障カード一覧のシナリオです。</description>
+        <scenario-name>故障カード一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TroubleCardListEJB</scenario-ejb-name>
+    </map>
+    <map id="TroubleCardPublish">
+        <description>関連設備一覧のシナリオです。</description>
+        <scenario-name>関連設備一覧</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TroubleCardPublishEJB</scenario-ejb-name>
+    </map>
+    <map id="EPCContactList">
+        <description>電力会社連絡先一覧のシナリオです。</description>
+        <scenario-name>電力会社連絡先一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EPCContactListEJB</scenario-ejb-name>
+    </map>
+    <map id="MakerContactList">
+        <description>メーカ連絡先一覧のシナリオです。</description>
+        <scenario-name>メーカ連絡先一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MakerContactListEJB</scenario-ejb-name>
+    </map>
+    <map id="TelContactCust">
+        <description>連絡送信（電話連絡お客様）のシナリオです。</description>
+        <scenario-name>連絡送信（電話連絡お客様）のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelContactCustEJB</scenario-ejb-name>
+    </map>
+    <map id="TelContactEPC">
+        <description>電話連絡電力のシナリオです。</description>
+        <scenario-name>電話連絡電力のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelContactEPCEJB</scenario-ejb-name>
+    </map>
+    <map id="TelContactMaker">
+        <description>電話連絡メーカのシナリオです。</description>
+        <scenario-name>電話連絡メーカのシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelContactMakerEJB</scenario-ejb-name>
+    </map>
+    <map id="TelContactNTT">
+        <description>電話連絡NTTのシナリオです。</description>
+        <scenario-name>電話連絡NTTのシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelContactNTTEJB</scenario-ejb-name>
+    </map>
+    <map id="TelContactOther">
+        <description>電話連絡その他のシナリオです。</description>
+        <scenario-name>電話連絡その他のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelContactOtherEJB</scenario-ejb-name>
+    </map>
+    <map id="MailContact">
+        <description>メール送信画面のシナリオです。</description>
+        <scenario-name>メール送信画面のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MailContactEJB</scenario-ejb-name>
+    </map>
+    <map id="FaxContact">
+        <description>FAX送信のシナリオです。</description>
+        <scenario-name>FAX送信のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/FaxContactEJB</scenario-ejb-name>
+    </map>
+    <map id="TelCancel">
+        <description>電話キャンセルのシナリオです。</description>
+        <scenario-name>電話キャンセルのシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TelCancelEJB</scenario-ejb-name>
+    </map>
+    <map id="SystemAlarmSetup">
+        <description>システムアラーム設定のシナリオです。</description>
+        <scenario-name>システムアラーム設定のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SystemAlarmSetupEJB</scenario-ejb-name>
+    </map>
+    <map id="MakerOpenSetupList">
+        <description>メーカ公開設定一覧のシナリオです。</description>
+        <scenario-name>メーカ公開設定一覧のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/MakerOpenSetupListEJB</scenario-ejb-name>
+    </map>
+    <map id="AllMakerList">
+        <description>全メーカ検索のシナリオです。</description>
+        <scenario-name>全メーカ検索のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/AllMakerListEJB</scenario-ejb-name>
+    </map>
+    <map id="EventHistorySrch">
+        <description>イベント履歴検索条件設定のシナリオです。</description>
+        <scenario-name>イベント履歴検索条件設定のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EventHistorySrchEJB</scenario-ejb-name>
+    </map>
+    <map id="EventHistoryDisp">
+        <description>イベント履歴情報表示のシナリオです。</description>
+        <scenario-name>イベント履歴情報表示のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EventHistoryDispEJB</scenario-ejb-name>
+    </map>
+    <map id="RelatedFile">
+        <description>関連ファイルのシナリオです。</description>
+        <scenario-name>関連ファイルのシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/RelatedFileEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportHistoryEntry">
+        <description>対応履歴登録のシナリオです。</description>
+        <scenario-name>対応履歴登録のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportHistoryEntryEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportHistoryChg">
+        <description>対応履歴変更のシナリオです。</description>
+        <scenario-name>対応履歴変更のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportHistoryChgEJB</scenario-ejb-name>
+    </map>
+    <map id="CustSearch">
+        <description>お客様検索のシナリオです。</description>
+        <scenario-name>お客様検索のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/CustSearchEJB</scenario-ejb-name>
+    </map>
+    <map id="ExbizEquipSrch">
+        <description>業拡設備検索のシナリオです。</description>
+        <scenario-name>業拡設備検索のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ExbizEquipSrchEJB</scenario-ejb-name>
+    </map>
+    <map id="CoressShareSrch">
+        <description>対応先検索のシナリオです。</description>
+        <scenario-name>対応先検索のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/CoressShareSrchEJB</scenario-ejb-name>
+    </map>
+    <map id="SeBlMonitorOutTarget">
+        <description>対応情報登録(ＢＬ[監視対象外])のシナリオです。</description>
+        <scenario-name>対応情報登録(ＢＬ[監視対象外])のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SeBlMonitorOutTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="SeExbizMonitorOutTarget">
+        <description>対応情報登録(業拡[監視対象外])のシナリオです。</description>
+        <scenario-name>対応情報登録(業拡[監視対象外])のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SeExbizMonitorOutTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="ScBlMonitorOutTarget">
+        <description>対応情報変更(ＢＬ[監視対象外])のシナリオです。</description>
+        <scenario-name>対応情報変更(ＢＬ[監視対象外])のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ScBlMonitorOutTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="ScExbizMonitorOutTarget">
+        <description>対応情報変更(業拡[監視対象外])のシナリオです。</description>
+        <scenario-name>対応情報変更(業拡[監視対象外])のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ScExbizMonitorOutTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="SeBlExbizMonitorTarget">
+        <description>対応情報登録(ＢＬ・業拡[監視対象])のシナリオです。</description>
+        <scenario-name>対応情報登録(ＢＬ・業拡[監視対象])のシナリオ。</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SeBlExbizMonitorTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="ScBlExbizMonitorTarget">
+        <description>対応情報変更(ＢＬ・業拡[監視対象])のシナリオです。</description>
+        <scenario-name>対応情報変更(ＢＬ・業拡[監視対象])のシナリオ。</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/ScBlExbizMonitorTargetEJB</scenario-ejb-name>
+    </map>
+    <map id="EventHistoryManage">
+        <description>イベント履歴管理機能のシナリオです。</description>
+        <scenario-name>イベント履歴管理機能のシナリオ。</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EventHistoryManageEJB</scenario-ejb-name>
+    </map>
+    <map id="EndReqAccept">
+        <description>終了要求受付機能のシナリオです。</description>
+        <scenario-name>終了要求受付機能のシナリオ。</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/EndReqAcceptEJB</scenario-ejb-name>
+    </map>
+    <map id="SpecifyWorkFlgGet">
+        <description>特定作業中状態のビジネスシナリオです。</description>
+        <scenario-name>特定作業中状態のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SpecifyWorkFlgGetEJB</scenario-ejb-name>
+    </map>
+    <map id="OpcDivGet">
+        <description>東西OPC区分取得のビジネスシナリオです。</description>
+        <scenario-name>東西OPC区分取得のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/OpcDivGetEJB</scenario-ejb-name>
+    </map>
+    <map id="SupportOpcChange">
+        <description>OPC表示区分変更機能のビジネスシナリオです。</description>
+        <scenario-name>OPC表示区分変更機能のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportOpcChangeEJB</scenario-ejb-name>
+    </map>
+    <map id="SendFile">
+        <description>関連ファイル容量上限値取得です。</description>
+        <scenario-name>関連ファイル容量上限値取得</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SendFileEJB</scenario-ejb-name>
+    </map>
+     <map id="SupportIssueManagement">
+        <description>対応発行管理のビジネスシナリオです。</description>
+        <scenario-name>対応発行管理のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SupportIssueManagementEJB</scenario-ejb-name>
+    </map>
+    <map id="PowerfailErase">
+        <description>停電消去のビジネスシナリオです</description>
+        <scenario-name>停電消去のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PowerfailEraseEJB</scenario-ejb-name>
+    </map>
+    <map id="PowerfailConfirm">
+        <description>停電確認のビジネスシナリオです</description>
+        <scenario-name>停電確認のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PowerfailConfirmEJB</scenario-ejb-name>
+    </map>
+    <!-- v3_2-35 追加開始 -->
+    <map id="OpeFstActSptList">
+        <description>オペレータ初動サポート一覧ビジネスシナリオです。</description>
+        <scenario-name>オペレータ初動サポート一覧のビジネスシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/OpeFstActSptListEJB</scenario-ejb-name>
+    </map>
+        <map id="TaiouNoticeInfoWiz">
+        <description>対応分類・アラーム作成ウィザードのビジネスシナリオです。</description>
+        <scenario-name>対応分類・アラーム作成ウィザードのビジネスシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/TaiouNoticeInfoWizEJB</scenario-ejb-name>
+    </map>
+    <map id="KanniThrhldWiz">
+        <description>簡易しきい値作成ウィザードのビジネスシナリオです。</description>
+        <scenario-name>簡易しきい値作成ウィザードのビジネスシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/KanniThrhldWizEJB</scenario-ejb-name>
+    </map>
+    <map id="NoticeInfoCancel">
+        <description>アラーム通知解除のビジネスシナリオです。</description>
+        <scenario-name>アラーム通知解除のビジネスシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/NoticeInfoCancelEJB</scenario-ejb-name>
+    </map>
+    <map id="KanniThrhldDel">
+        <description>簡易しきい値通知削除のビジネスシナリオです。</description>
+        <scenario-name>簡易しきい値通知削除のビジネスシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/KanniThrhldDelEJB</scenario-ejb-name>
+    </map>
+    <!-- v3_2-35 追加終了 -->
+    <!-- III-V1-5-11 追加開始 -->
+    <map id="SsoBrowserGetOpc">
+        <description>東西OPC識別CD検索のシナリオです。</description>
+        <scenario-name>東西OPC識別CD検索のシナリオ</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/SsoBrowserGetOpcEJB</scenario-ejb-name>
+    </map>
+    <!-- III-V1-5-11 追加終了 -->
+</scenario-manager>

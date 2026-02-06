@@ -1,0 +1,11 @@
+META-INF\ejb-jar.xml
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrch.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchBean.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchDP1DecisionPoint.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchFinalizer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchHome.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchInitializer.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchP1Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchP2Processor.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchScenario.java
+C:\eclipse\workspace\nops_support\src\jp\co\ntt_f\ops\operation\bizscenario\general\bilsrch\bilsrch\BilSrchScenarioFaultHandler.java

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE socket-notification SYSTEM "dtds/SocketNotification.dtd">
+<socket-notification>
+    <ip-address>10.4.23.76</ip-address>
+    <port>53001</port>
+    <thread-pool>
+        <thread-pool-size>20</thread-pool-size>
+        <fetch-times>10</fetch-times>
+        <report-interval>600</report-interval>
+    </thread-pool>
+    <max-waiting-time>60000</max-waiting-time>
+</socket-notification>

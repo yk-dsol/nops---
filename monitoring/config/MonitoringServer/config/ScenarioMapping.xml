@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-manager SYSTEM "dtds/scenario-manager.dtd">
+<scenario-manager>
+    <map id="PublishServerConnect">
+        <description>配信サーバ常駐パス接続処理です。</description>
+        <scenario-name>配信サーバ常駐パス接続処理</scenario-name>
+        <scenario-ejb-name>java:comp/env/ejb/PublishServerConnectEJB</scenario-ejb-name>
+    </map>
+</scenario-manager>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="si" default="all" basedir="../../.">
+
+    <!-- Set Enviroment-->
+    <property environment="env" />
+    <property name="build" value="../work" />
+    <property name="src" value="src" />
+    <property name="classes" value="${build}/classes" />
+    <property name="dist" value="../dist/rmi/" />
+    <property name="lib" value="lib" />
+
+    <path id="project.classpath">
+        <fileset dir="./lib">
+            <include name="*.jar" />
+        </fileset>
+    </path>
+
+    <taskdef name="rmic" classname="org.apache.tools.ant.taskdefs.Rmic" />
+
+    <!-- supportweb  -->
+    <target name="supportweb">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+
+        <javac srcdir="${src}" destdir="${classes}" debug="on" deprecation="on" encoding="MS932" source="1.5" target="1.5">
+            <include name="jp/co/ntt_f/ops/base/message/AbstractRmiRequestMessage.java" />
+            <include name="jp/co/ntt_f/ops/base/message/AbstractRmiResponseMessage.java" />
+            <include name="jp/co/ntt_f/ops/operation/rmi/**/I*.java" />
+            <include name="jp/co/ntt_f/ops/operation/rmi/**/Req*.java" />
+            <include name="jp/co/ntt_f/ops/operation/rmi/**/Res*.java" />
+            <include name="jp/co/ntt_f/ops/measurement/rmi/**/I*.java" />
+            <include name="jp/co/ntt_f/ops/measurement/rmi/**/Req*.java" />
+            <include name="jp/co/ntt_f/ops/measurement/rmi/**/Res*.java" />
+        </javac>
+
+        <!-- jar -->
+        <delete file="${build}/jar/ops_supportweb_rmi_stub.jar" />
+        <jar jarfile="${build}/jar/ops_supportweb_rmi_stub.jar"
+             basedir="${classes}"
+             includes="**"
+        />
+
+        <!-- copy -->
+        <copy file="${build}/jar/ops_supportweb_rmi_stub.jar" todir="${dist}" />
+    </target>
+
+    <!-- severe  -->
+    <target name="severe">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+
+        <javac srcdir="${src}" destdir="${classes}" debug="on" deprecation="on" encoding="MS932" source="1.5" target="1.5">
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/*BO.java" />
+        </javac>
+
+        <rmic base="${classes}">
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/**/MediationSevere*RMI.class" />
+        </rmic>
+
+        <!-- jar -->
+        <delete file="${build}/jar/ops_severe_rmi_stub.jar"/>
+        <jar jarfile="${build}/jar/ops_severe_rmi_stub.jar" basedir="${classes}">
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/severe/*BO.class" />
+        </jar>
+
+        <!-- copy -->
+        <copy file="${build}/jar/ops_severe_rmi_stub.jar" todir="${dist}" overwrite="yes" />
+    </target>
+
+    <!-- base -->
+    <target name="base">
+        <tstamp/>
+        <delete dir="${build}/jar" />
+        <delete dir="${classes}" />
+        <mkdir dir="${build}/jar" />
+        <mkdir dir="${classes}" />
+
+        <javac srcdir="${src}" destdir="${classes}" debug="on" deprecation="on" encoding="MS932" source="1.5" target="1.5">
+            <classpath refid="project.classpath"/>
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/*BO.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/*BO.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/*BO.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/*BO.java" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/*BO.java" />
+            <include name="jp/co/ntt_f/ops/publishing/base/services/rmi/reconnect/*RMI.java" />
+            <include name="jp/co/ntt_f/ops/publishing/base/services/rmi/reconnect/*BO.java" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/msgrcpt/*RMI.java" />
+        </javac>
+
+        <rmic base="${classes}">
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/MediationSwitchbackManagerRMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/MonitoringSwitchbackManagerRMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/UnManagedServerHealthCheckManagerRMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/MediationThreadRMI.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/MonitoringStationedPathManagerRMI.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/MeasurementStationedPathManagerRMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/UnManagedOutBoundEisApplicationControlRMI.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/msgrcpt/MediationShutdownManagerRMI.class" /> 
+        </rmic>
+
+        <!-- jar -->
+        <delete file="${build}/jar/ops_base_rmi_stub.jar"/>
+        <jar jarfile="${build}/jar/ops_base_rmi_stub.jar" basedir="${classes}">
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/switchback/*BO.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/healthcheck/*BO.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/outbound/*BO.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/base/services/rmi/thread/*BO.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/*RMI_Stub.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/stationedpath/*BO.class" />
+            <include name="jp/co/ntt_f/ops/publishing/base/services/rmi/reconnect/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/publishing/base/services/rmi/reconnect/*BO.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/msgrcpt/I*RMI.class" />
+            <include name="jp/co/ntt_f/ops/mediation/base/services/rmi/msgrcpt/*RMI_Stub.class" />
+        </jar>
+
+        <!-- copy -->
+        <copy file="${build}/jar/ops_base_rmi_stub.jar" todir="${lib}" overwrite="yes" />
+    </target>
+
+    <target name="all" depends="supportweb, severe, base" />
+
+</project>

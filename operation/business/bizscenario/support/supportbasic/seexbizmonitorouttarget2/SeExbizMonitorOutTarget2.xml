@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-project SYSTEM "dtds/scenario-project.dtd">
+<scenario-project>
+<project-name>SeExbizMonitorOutTarget2</project-name>
+<scenario id="SeExbizMonitorOutTarget2">
+<display-name>対応情報登録(業拡[監視対象外])2/2のシナリオ。</display-name>
+<description>対応情報登録(業拡[監視対象外])2/2のシナリオです。</description>
+<initializer-node>
+<node id="I">
+<display-name>I</display-name>
+<position x="249" y="50"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seexbizmonitorouttarget2/SeExbizMonitorOutTarget2Initializer.java</source-file>
+</node>
+<processor-id id="P1"/>
+</initializer-node>
+<finalizer-node>
+<node id="F">
+<display-name>F</display-name>
+<position x="249" y="422"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seexbizmonitorouttarget2/SeExbizMonitorOutTarget2Finalizer.java</source-file>
+</node>
+</finalizer-node>
+<processor-node>
+<node id="P1">
+<display-name>P1</display-name>
+<position x="214" y="158"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seexbizmonitorouttarget2/SeExbizMonitorOutTarget2P1Processor.java</source-file>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<scenario-fault>
+<fault id="SFH">
+<display-name>SFH</display-name>
+<position x="40" y="20"/>
+<source-file>jp/co/ntt_f/ops/operation/bizscenario/support/supportbasic/seexbizmonitorouttarget2/SeExbizMonitorOutTarget2ScenarioFaultHandler.java</source-file>
+</fault>
+</scenario-fault>
+<package-name>jp.co.ntt_f.ops.operation.bizscenario.support.supportbasic.seexbizmonitorouttarget2</package-name>
+<type>remote</type>
+<jndi-look-up-name>java:comp/env/ejb/SeExbizMonitorOutTarget2EJB</jndi-look-up-name>
+<manage-transaction>
+<type>Bean</type>
+</manage-transaction>
+</scenario>
+<last-number>
+<last-processor-number>1</last-processor-number>
+<last-decision-point-number>0</last-decision-point-number>
+<last-transaction-number>0</last-transaction-number>
+<last-node-fault-number>0</last-node-fault-number>
+<last-relationship-number>0</last-relationship-number>
+<last-async-processor-number>0</last-async-processor-number>
+</last-number>
+<source-output-directory>../../../../../../../nops_support</source-output-directory>
+</scenario-project>

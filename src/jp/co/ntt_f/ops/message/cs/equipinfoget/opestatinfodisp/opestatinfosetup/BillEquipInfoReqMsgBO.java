@@ -1,0 +1,193 @@
+package jp.co.ntt_f.ops.message.cs.equipinfoget.opestatinfodisp.opestatinfosetup;
+
+
+
+
+/**
+ * <p>[概 要] ビル設備情報要求電文です。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2 WebLogic8.1J</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 伊藤 正顕
+ */
+public class BillEquipInfoReqMsgBO extends AbstractOpeStatInfoSetupReqMsgBO {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: BillEquipInfoReqMsgBO.java,v 1.1.1.1 2017/04/26 10:02:11 cvs Exp $";
+
+    /**
+     * ビルＩＤです。
+     */
+    private String billId = null;
+
+    /**
+     * ブロック支店ＣＤです。
+     */
+    private int[] sitenCd = null;
+
+    /**
+     * 県域支店ＣＤです。
+     */
+    private int[] eigyoCd = null;
+
+    /**
+     * サービスセンタＣＤです。
+     */
+    private int[] scCd = null;
+
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public BillEquipInfoReqMsgBO() {
+
+        super();
+    }
+
+
+    /**
+     * <p>[概 要] ビルＩＤを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBillId ビルＩＤ
+     */
+    public void setBillId(String newBillId) {
+
+        this.billId = newBillId;
+    }
+
+
+    /**
+     * <p>[概 要] ブロック支店ＣＤを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSitenCd ブロック支店ＣＤ
+     */
+    public void setSitenCd(int[] newSitenCd) {
+
+        this.sitenCd = newSitenCd;
+    }
+
+
+    /**
+     * <p>[概 要] 県域支店ＣＤを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newEigyoCd 県域支店ＣＤ
+     */
+    public void setEigyoCd(int[] newEigyoCd) {
+
+        this.eigyoCd = newEigyoCd;
+    }
+
+
+    /**
+     * <p>[概 要] サービスセンタＣＤを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSCd サービスセンタＣＤ
+     */
+    public void setScCd(int[] newSCd) {
+
+        this.scCd = newSCd;
+    }
+
+    /**
+     * <p>[概 要] ビルＩＤを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ビルＩＤ
+     */
+    public String getBillId() {
+
+        return billId;
+    }
+
+    /**
+     * <p>[概 要] ブロック支店ＣＤを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ブロック支店ＣＤ
+     */
+    public int[] getSitenCd() {
+
+        return sitenCd;
+    }
+
+
+    /**
+     * <p>[概 要] 県域支店ＣＤを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 県域支店ＣＤ
+     */
+    public int[] getEigyoCd() {
+
+        return eigyoCd;
+    }
+
+
+    /**
+     * <p>[概 要] サービスセンタＣＤを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return サービスセンタＣＤ
+     */
+    public int[] getScCd() {
+
+        return scCd;
+    }
+
+
+    /**
+     * <p>[概 要] 本オブジェクトの文字列表現を返却します。</p>
+     * <p>[詳 細] クラス内に設定されている情報をダンプします。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 文字列
+     */
+    public String toString() {
+
+        StringBuffer sb = new StringBuffer();
+        sb.append(super.toString());
+        sb.append(", billId = ");
+        sb.append(billId);
+        if (sitenCd != null) {
+            for (int i = 0; i < sitenCd.length; i++) {
+                sb.append(", sitenCd[" + i + "] = ");
+                sb.append(sitenCd[i]);
+            }
+        } else {
+            sb.append(", sitenCd =" + sitenCd);
+        }
+        if (eigyoCd != null) {
+            for (int i = 0; i < eigyoCd.length; i++) {
+                sb.append(", eigyoCd[" + i + "] = ");
+                sb.append(eigyoCd[i]);
+            }
+        } else {
+            sb.append(", eigyoCd =" + eigyoCd);
+        }
+        if (scCd != null) {
+            for (int i = 0; i < scCd.length; i++) {
+                sb.append(", scCd[" + i + "] = ");
+                sb.append(scCd[i]);
+            }
+        } else {
+            sb.append(", scCd =" + scCd);
+        }
+        return sb.toString();
+    }
+}
+
+/*
+ * $Log: BillEquipInfoReqMsgBO.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:11  cvs
+ *
+ *
+ */

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!ELEMENT notification-config (message-scenario+)>
+
+<!ELEMENT message-scenario (scenario-id, request-handler, response-handler)>
+
+<!ELEMENT scenario-id (#PCDATA)>
+<!ELEMENT request-handler (#PCDATA)>
+<!ELEMENT response-handler (#PCDATA)>
+<!ATTLIST message-scenario message-id ID #REQUIRED>
+

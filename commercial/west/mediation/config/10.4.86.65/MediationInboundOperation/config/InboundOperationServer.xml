@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE system-connection SYSTEM "dtds/SystemConnection.dtd">
+<system-connection>
+    <connect-to>
+        <description>業務サーバからの電文を受信するための定義です</description>
+        <connection-factory-name>InboundOperationServer</connection-factory-name>
+        <connection-setup>
+            <inbound-connection health-check-isUsed="false" disconnected-error-logging="false">
+                <connection-type>simple</connection-type>
+                <inbound-adapter-class>
+                    jp.co.nttcom.raspberry.integration.systemconnection.inbound.socket.simple.SocketSimpleEisInboundAdapter
+                </inbound-adapter-class>
+                <specific-param>
+                    <param>
+                        <param-name>STANDBY_IP_ADDRESS</param-name>
+                        <param-value>10.4.86.65</param-value>
+                    </param>
+                    <param>
+                        <param-name>STANDBY_PORT</param-name>
+                        <param-value>50001</param-value>
+                    </param>
+                    <param>
+                        <param-name>MAX_WAITING_TIME</param-name>
+                        <param-value>3600000</param-value>
+                    </param>
+                </specific-param>
+                <thread-pool>
+                    <thread-pool-size>25</thread-pool-size>
+                    <fetch-times>10</fetch-times>
+                    <report-interval>600</report-interval>
+                </thread-pool>
+            </inbound-connection>
+        </connection-setup>
+        <message-definition>
+            <message-creator-class>
+                jp.co.ntt_f.ops.base.services.eis.SimpleNodeMessageCreator
+            </message-creator-class>
+            <message-format>
+                <length-value-offset>0</length-value-offset>
+                <length-value-length include-length-value="true">4</length-value-length>
+            </message-format>
+        </message-definition>
+    </connect-to>
+</system-connection>

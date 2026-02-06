@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE initial-context-properties SYSTEM "dtds/jndi-initial-context-properties.dtd">
+<initial-context-properties>
+    <!-- J2EE RI -->
+<!--
+    <property-set name="J2EE-RI">
+        <property>
+            <name>java.naming.factory.initial</name>
+            <value>com.sun.enterprise.naming.SerialInitContextFactory</value>
+        </property>
+        <property>
+            <name>java.naming.provider.url</name>
+            <value>iiop://localhost:1050</value>
+        </property>
+        <property>
+            <name>java.naming.security.principal</name>
+            <value>guest</value>
+        </property>
+        <property>
+            <name>java.naming.security.credentials</name>
+            <value>guest123</value>
+        </property>
+    </property-set>
+-->
+
+    <!-- WebLogic Server -->
+<!--
+    <property-set name="weblogic">
+        <property>
+            <name>java.naming.factory.initial</name>
+            <value>weblogic.jndi.WLInitialContextFactory</value>
+        </property>
+        <property>
+            <name>java.naming.provider.url</name>
+            <value>t3://localhost:7001</value>
+        </property>
+        <property>
+            <name>java.naming.security.principal</name>
+            <value>system</value>
+        </property>
+        <property>
+            <name>java.naming.security.credentials</name>
+            <value>raspberry</value>
+        </property>
+    </property-set>
+-->
+
+    <!-- Sun ONE Application Server -->
+    <!-- 注: java.naming.factory.initial と java.naming.provider.url は記述しないでください。 -->
+<!--
+    <property-set name="sun1">
+        <property>
+            <name>java.naming.security.principal</name>
+            <value>admin</value>
+        </property>
+        <property>
+            <name>java.naming.security.credentials</name>
+            <value>raspberry</value>
+        </property>
+    </property-set>
+-->
+
+   <!-- Oracle Application Server -->
+   <!-- 注:  java.naming.provider.urlのApplicationNameはデプロイ時に指定したアプリケーション名を設定して下さい。 -->
+<!--
+    <property-set name="oracle">
+        <property>
+            <name>java.naming.factory.initial</name>
+            <value>com.evermind.server.ApplicationInitialContextFactory</value>
+        </property>
+        <property>
+            <name>java.naming.provider.url</name>
+            <value>ormi://localhost/ApplicationName</value>
+        </property>
+        <property>
+            <name>java.naming.security.principal</name>
+            <value>user</value>
+        </property>
+        <property>
+            <name>java.naming.security.credentials</name>
+            <value>456</value>
+        </property>
+    </property-set>
+-->
+</initial-context-properties>

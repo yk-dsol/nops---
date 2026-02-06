@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE init-fin-def SYSTEM "dtds/InitFin.dtd">
+<init-fin-def>
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.control.MessageHandlingInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.control.MessageHandlingInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.timer.TimerControlInitFin
+            </initializer-class>
+            <param>
+                <param-name>period</param-name>
+                <param-value>600</param-value>
+            </param>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.timer.TimerControlInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.common.config.ConfigFileMonitorInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.common.config.ConfigFileMonitorInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.cache.CacheInitFin
+            </initializer-class>
+            <param>
+                <param-name>MAX_OBJECTS</param-name>
+                <param-value>500</param-value>
+            </param>
+            <param>
+                <param-name>EXPIRE</param-name>
+                <param-value>1200</param-value>
+            </param>
+            <param>
+                <param-name>HOUSE_KEEPING_INTERVAL</param-name>
+                <param-value>1200</param-value>
+            </param>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.cache.CacheInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.lookup.LookupServiceInitFin
+            </initializer-class>
+<!--
+            <param>
+                <param-name>BIZ_SCENARIO_FACADE_EJB</param-name>
+                <param-value></param-value>
+            </param>
+            <param>
+                <param-name>DEFAULT_PROPERTY_SET</param-name>
+                <param-value></param-value>
+            </param>
+-->
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.lookup.LookupServiceInitFin
+            </finalizer-class>
+        </finalizer> 
+    </init-fin>
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.common.util.UnicodeMappingInitFin
+            </initializer-class>
+            <param>
+                <param-name>PARAMETER_PARSER_FILTER_NAME</param-name>
+                <param-value>presentation-filter</param-value>
+            </param>
+            <param>
+                <param-name>XML_CHARSET_FILTER_FILTER_NAME</param-name>
+                <param-value>persister-filter</param-value>
+            </param>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.common.util.UnicodeMappingInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.integration.persistence.PersistenceServiceInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.integration.persistence.PersistenceServiceInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.messaging.RaspberryJMSInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.messaging.RaspberryJMSInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.business.runtime.ScenarioEngineInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.business.runtime.ScenarioEngineInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.accessstatistics.ScenarioAccessStatisticsInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.accessstatistics.ScenarioAccessStatisticsInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.monitor.HeapMonitorInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.monitor.HeapMonitorInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.monitor.DBMonitorInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.monitor.DBMonitorInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.task.TaskControlInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.task.TaskControlInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+<!--
+    注意：処理順を調整するため、SocketCommunicationManagerInitFin の定義については
+          DomainBusinessInitFin.xml で行います。
+-->
+<!--
+    <init-fin>
+        <initializer>
+            <initializer-class>
+                jp.co.nttcom.raspberry.services.clientnotification.socket.SocketCommunicationManagerInitFin
+            </initializer-class>
+        </initializer>
+        <finalizer>
+            <finalizer-class>
+                jp.co.nttcom.raspberry.services.clientnotification.socket.SocketCommunicationManagerInitFin
+            </finalizer-class>
+        </finalizer>
+    </init-fin>
+-->
+
+</init-fin-def>

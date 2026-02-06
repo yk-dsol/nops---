@@ -1,0 +1,86 @@
+package jp.co.ntt_f.ops.message.cs.support.supportcontact.telcancel;
+
+import jp.co.ntt_f.ops.base.message.cs.AbstractCsMessage;
+
+/**
+ * <p>[概 要] 電話キャンセル応答オブジェクトです。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 田尻 秀信
+ */
+public class TelCancelResBO extends AbstractCsMessage {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: TelCancelResBO.java,v 1.1.1.1 2017/04/26 10:02:11 cvs Exp $";
+
+    /**
+     * 結果コードです。
+     */
+    private String kekkaCd = null;
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public TelCancelResBO() {
+        super();
+    }
+
+    /**
+     * <p>[概 要] コピーコンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param requestMessage 対象の電文
+     */
+    public TelCancelResBO(AbstractCsMessage requestMessage) {
+        super(requestMessage);
+    }
+
+    /**
+     * <p>[概 要] 結果コードを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newKekkaCd 結果コード
+     */
+    public void setKekkaCd(String newKekkaCd) {
+        kekkaCd = newKekkaCd;
+    }
+
+    /**
+     * <p>[概 要] 結果コードを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 結果コード
+     */
+    public String getKekkaCd() {
+        return kekkaCd;
+    }
+
+    /**
+     * <p>[概 要] 本オブジェクトの文字列表現を返却します。</p>
+     * <p>[詳 細] クラス内に設定されている情報をダンプします。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 文字列
+     */
+    public String toString() {
+
+        StringBuffer sb = new StringBuffer();
+        sb.append(super.toString());
+        sb.append(", kekkaCd = ");
+        sb.append(kekkaCd);
+        return sb.toString();
+    }
+}
+
+/*
+ * $Log: TelCancelResBO.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:11  cvs
+ *
+ *
+ */

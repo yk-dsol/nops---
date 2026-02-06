@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE system-connection SYSTEM "dtds/SystemConnection.dtd">
+<system-connection>
+    <connect-to>
+        <description>MURE/IMREと電文を送受信するための定義です</description>
+        <connection-factory-name>InboundMure</connection-factory-name>
+        <connection-setup>
+            <inbound-connection health-check-isUsed="false" connection-event-thread-pool-name="MureConnectionEventExecutor">
+                <connection-type>simple</connection-type>
+                <inbound-adapter-class>
+                    jp.co.nttcom.raspberry.integration.systemconnection.inbound.socket.simple.SocketSimpleEisInboundAdapter
+                </inbound-adapter-class>
+                <connecting-process-class>
+                    jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mureimreconnect.mureimreconnect.MUREConnectInitFin
+                </connecting-process-class>
+                <disconnect-completion-class>
+                    jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mureimreconnect.mureimreconnect.MUREConnectInitFin
+                </disconnect-completion-class>
+                <specific-param>
+                    <param>
+                        <param-name>STANDBY_IP_ADDRESS</param-name>
+                        <param-value>10.229.10.66</param-value>
+                    </param>
+                    <param>
+                        <param-name>STANDBY_PORT</param-name>
+                        <param-value>15060</param-value>
+                    </param>
+                    <param>
+                        <param-name>MAX_WAITING_TIME</param-name>
+                        <param-value>3600000</param-value>
+                    </param>
+                </specific-param>
+                <thread-pool>
+                    <thread-pool-size>38</thread-pool-size>
+                    <fetch-times>1</fetch-times>
+                    <report-interval>600</report-interval>
+                </thread-pool>
+            </inbound-connection>
+        </connection-setup>
+        <message-definition>
+            <message-creator-class>
+                jp.co.ntt_f.ops.mediation.base.services.eis.mure.MureMessageCreator
+            </message-creator-class>
+            <message-format>
+                <length-value-offset>0</length-value-offset>
+                <length-value-length include-length-value="true">4</length-value-length>
+            </message-format>
+        </message-definition>
+    </connect-to>
+    <connection-event-thread-pools>
+        <connection-event-thread-pool name="MureConnectionEventExecutor">
+            <thread-pool-size>1</thread-pool-size>
+            <queue-max-size>2147483647</queue-max-size>
+            <connection-event-relator-class>
+                jp.co.ntt_f.ops.mediation.base.services.eis.mure.MureConnectionEventRelator
+            </connection-event-relator-class>
+        </connection-event-thread-pool>
+        <report-interval>600</report-interval>
+    </connection-event-thread-pools>
+</system-connection>

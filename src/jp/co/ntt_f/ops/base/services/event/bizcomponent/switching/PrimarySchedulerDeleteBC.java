@@ -1,0 +1,109 @@
+package jp.co.ntt_f.ops.base.services.event.bizcomponent.switching;
+
+import jp.co.ntt_f.ops.base.bizcomponent.AbstractBusinessComponent;
+import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentContext;
+import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentException;
+import jp.co.ntt_f.ops.base.bizcomponent.EscapeBusinessComponentException;
+import jp.co.ntt_f.ops.base.services.timer.TimerService;
+import jp.co.ntt_f.ops.base.services.timer.TimerServiceException;
+
+/**
+ * <p>[概 要] プライマリスケジューラ削除処理のビジネスコンポーネントです。</p>
+ * <p>[詳 細] コンテキストの設定内容に基づいて、タイマ管理機能に対してプライマリ
+ *            スケジューラの削除を要求します。
+ *            このビジネスコンポーネントが依存するコンテキストの設定内容については
+ *            以下を参照して下さい。</p>
+ * <b>このビジネスコンポーネントが依存するコンテキストの設定内容</b>
+ * <table border="1" width="95%">
+ *     <tr>
+ *         <th width="40%">キー</th>
+ *         <th width="15%">値の型</th>
+ *         <th>値の説明</th>
+ *     </tr>
+ *     <tr>
+ *         <td>IBusinessComponent.HOST_ADDRESS_KEY</td>
+ *         <td>String</td>
+ *         <td>復旧サーバの IP アドレス</td>
+ *     </tr>
+ * </table>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 重井 真
+ */
+public final class PrimarySchedulerDeleteBC extends AbstractBusinessComponent {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: PrimarySchedulerDeleteBC.java,v 1.1.1.1 2017/04/26 10:02:11 cvs Exp $";
+
+    /**
+     * 実行機能名です。
+     */
+    private static final String FUNCTION_NAME = "プライマリスケジューラ削除処理";
+
+    /**
+     * <p>[概 要] コンストラクタです。 </p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public PrimarySchedulerDeleteBC() {
+    }
+
+    /**
+     * <p>[概 要] コンストラクタです。 </p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param context コンテキスト
+     */
+    public PrimarySchedulerDeleteBC(BusinessComponentContext context) {
+        super(context);
+    }
+
+    /**
+     * <p>[概 要] 実行機能名を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 実行機能名
+     */
+    public String getFunctionName() {
+        return FUNCTION_NAME;
+    }
+
+    /**
+     * <p>[概 要] プライマリスケジューラ削除処理を実行します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param context コンテキスト
+     * @throws BusinessComponentException 業務処理の実行に失敗した場合
+     * @throws EscapeBusinessComponentException 業務処理の実行を中止する場合
+     */
+    protected void doMain(BusinessComponentContext context)
+        throws BusinessComponentException, EscapeBusinessComponentException
+    {
+
+        // コンテキストから削除対象となる復旧サーバの IP アドレスを取得する
+        String ipAddress = (String)context.get(HOST_ADDRESS_KEY);
+
+        TimerService timer = TimerService.getInstance();
+
+        // スケジューラの削除については特に拒否されても構わないので
+        // 戻り値の検証は不要とする
+        try {
+            timer.removePrimaryScheduler(ipAddress);
+        } catch (TimerServiceException timerEx) {
+            throw new BusinessComponentException(timerEx.getMessage(), timerEx);
+        }
+
+    }
+
+}
+
+/*
+ * $Log: PrimarySchedulerDeleteBC.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:11  cvs
+ *
+ *
+ */

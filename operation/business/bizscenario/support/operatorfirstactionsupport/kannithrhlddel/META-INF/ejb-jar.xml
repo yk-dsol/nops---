@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ejb-jar PUBLIC "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN" "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+<ejb-jar>
+<display-name>簡易しきい値通知削除のビジネスシナリオ</display-name>
+<enterprise-beans>
+<session>
+<display-name>簡易しきい値通知削除のビジネスシナリオ</display-name>
+<ejb-name>KanniThrhldDel</ejb-name>
+<home>jp.co.ntt_f.ops.operation.bizscenario.support.operatorfirstactionsupport.kannithrhlddel.KanniThrhldDelHome</home>
+<remote>jp.co.ntt_f.ops.operation.bizscenario.support.operatorfirstactionsupport.kannithrhlddel.KanniThrhldDel</remote>
+<ejb-class>jp.co.ntt_f.ops.operation.bizscenario.support.operatorfirstactionsupport.kannithrhlddel.KanniThrhldDelBean</ejb-class>
+<session-type>Stateless</session-type>
+<transaction-type>Bean</transaction-type>
+</session>
+</enterprise-beans>
+</ejb-jar>

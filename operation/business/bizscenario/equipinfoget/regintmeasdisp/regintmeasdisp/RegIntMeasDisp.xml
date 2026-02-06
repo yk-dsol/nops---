@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario-project SYSTEM "dtds/scenario-project.dtd">
+<scenario-project>
+<project-name>RegIntMeasDisp</project-name>
+<scenario id="RegIntMeasDisp">
+<display-name>定間隔計測表示のビジネスシナリオ</display-name>
+<description>定間隔計測表示シナリオ</description>
+<initializer-node>
+<node id="I">
+<display-name>I</display-name>
+<description>定間隔計測表示機能の業務サーバ処理のイニシャライザです。</description>
+<position x="418" y="49"/>
+</node>
+<decision-point-id id="DP1"/>
+</initializer-node>
+<finalizer-node>
+<node id="F">
+<display-name>F</display-name>
+<description>定間隔計測表示機能の業務サーバ処理のファイナライザです。</description>
+<position x="418" y="414"/>
+</node>
+</finalizer-node>
+<processor-node>
+<node id="P1">
+<display-name>画面初期表示処理（メニュー起動）</display-name>
+<description>メニュー起動により定間隔計測表示画面が初期表示するときに呼び出されるプロセッサです。</description>
+<position x="45" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P10">
+<display-name>処理正常終了プロセッサ</display-name>
+<description>処理正常終了プロセッサです。</description>
+<position x="418" y="333"/>
+<state-id id="SUCCESS"/>
+</node>
+<finalizer-id id="F"/>
+</processor-node>
+<processor-node>
+<node id="P9">
+<display-name>画面終了処理</display-name>
+<position x="789" y="250"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P8">
+<display-name>一時記録ボタン押下処理</display-name>
+<position x="697" y="250"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P7">
+<display-name>定間隔計測再表示処理</display-name>
+<description>定間隔計測再表示（端末）機能より非同期で再表示を行うときに呼び出されるプロセッサです。</description>
+<position x="604" y="250"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P6">
+<display-name>実行ボタン押下処理</display-name>
+<description>実行ボタンを押下したときに呼び出されるプロセッサです。</description>
+<position x="511" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P5">
+<display-name>検索ボタン（バーコード番号）押下処理２</display-name>
+<description>検索ボタン（バーコード番号）押下処理１の処理が正常に終了した後に再び端末より呼び出されるプロセッサです。</description>
+<position x="418" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P4">
+<display-name>検索ボタン（バーコード番号）押下処理</display-name>
+<description>定間隔計測表示画面のバーコード番号が正常に入力され検索ボタン（バーコード番号）が押下したときに呼び出されるプロセッサです。</description>
+<position x="325" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P3">
+<display-name>検索ボタン（ビル）押下処理</display-name>
+<description>定間隔計測表示画面の検索ボタン（ビル）から遷移されたビル検索画面よりビルを選択されたときに呼び出されるプロセッサです。</description>
+<position x="232" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<processor-node>
+<node id="P2">
+<display-name>画面初期表示処理（他画面起動）</display-name>
+<description>他画面起動より定間隔計測表示画面が初期表示するときに呼び出されるプロセッサです。</description>
+<position x="139" y="249"/>
+</node>
+<processor-id id="P10"/>
+</processor-node>
+<decision-point-node>
+<node id="DP1">
+<display-name>DP1</display-name>
+<description>定間隔計測表示機能の業務サーバ処理のデシジョンポイントです。</description>
+<position x="418" y="113"/>
+<state-id id="RUNNING"/>
+</node>
+<branch>
+<return-code>9</return-code>
+<processor-id id="P9"/>
+</branch>
+<branch>
+<return-code>8</return-code>
+<processor-id id="P8"/>
+</branch>
+<branch>
+<return-code>7</return-code>
+<processor-id id="P7"/>
+</branch>
+<branch>
+<return-code>6</return-code>
+<processor-id id="P6"/>
+</branch>
+<branch>
+<return-code>5</return-code>
+<processor-id id="P5"/>
+</branch>
+<branch>
+<return-code>4</return-code>
+<processor-id id="P4"/>
+</branch>
+<branch>
+<return-code>3</return-code>
+<processor-id id="P3"/>
+</branch>
+<branch>
+<return-code>2</return-code>
+<processor-id id="P2"/>
+</branch>
+<branch>
+<return-code>1</return-code>
+<processor-id id="P1"/>
+</branch>
+</decision-point-node>
+<scenario-fault>
+<fault id="SFH">
+<display-name>SFH</display-name>
+<description>定間隔計測表示機能の業務サーバ処理のシナリオフォルトハンドラです。</description>
+<position x="40" y="20"/>
+<state-id id="ERROR"/>
+</fault>
+</scenario-fault>
+<package-name>jp.co.ntt_f.ops.operation.bizscenario.equipinfoget.regintmeasdisp.regintmeasdisp</package-name>
+<state id="ERROR">
+<display-name>処理異常</display-name>
+<description>処理に異常が発生したことを表します</description>
+</state>
+<state id="SUCCESS">
+<display-name>処理正常</display-name>
+<description>処理が正常に終了したことを表します</description>
+</state>
+<state id="RUNNING">
+<display-name>処理中</display-name>
+<description>シナリオの処理中であることを表します</description>
+</state>
+<type>remote</type>
+<jndi-look-up-name>java:comp/env/ejb/RegIntMeasDispEJB</jndi-look-up-name>
+<manage-transaction>
+<type>Bean</type>
+</manage-transaction>
+</scenario>
+<last-number>
+<last-processor-number>24</last-processor-number>
+<last-decision-point-number>2</last-decision-point-number>
+<last-transaction-number>0</last-transaction-number>
+<last-node-fault-number>3</last-node-fault-number>
+<last-relationship-number>0</last-relationship-number>
+<last-async-processor-number>1</last-async-processor-number>
+</last-number>
+<source-output-directory>../regintmeasdisp</source-output-directory>
+</scenario-project>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE events SYSTEM "dtds/SystemEvent.dtd">
+<events>
+    <event id="ETSN00">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondarySchedulerDeleteBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondaryDataSourceDeleteBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN90">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.NoOperationBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN01">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondarySchedulerEntryBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.SvreSwitchOverInitRecMakeBT
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN02">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.severe.SecondaryDataSourceEntryBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN03">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.NoOperationBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN04">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.NoOperationBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN05">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.NoOperationBC
+            </class-name>
+        </step>
+    </event>
+    <event id="ETSN10">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.base.switchover.MureCommonInfoSwitchOverBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimarySchedulerEntryBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.SNMPServerChgBT
+            </class-name>
+        </step>
+        <step exitOnFailure="false">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitor.msgctrl.checkinfocollect.CheckInfoCollectInitBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.MURECommTrblNoticeBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimaryServerChangeBC
+            </class-name>
+            <param>
+                <param-name>SWITCH_OVER_FLG_KEY</param-name>
+                <param-value>true</param-value>
+            </param>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.ServerManageUpdateBT
+            </class-name>
+            <param>
+                <param-name>SVR_JOTAI_FLG_KEY</param-name>
+                <param-value>1</param-value>
+            </param>
+        </step>
+    </event>
+    <event id="ETSN11">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.ServerHostNameGetBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.GekijinFlgGetBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.SwitchBackCommBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimarySchedulerDeleteBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.switching.PrimaryServerChangeBC
+            </class-name>
+            <param>
+                <param-name>SWITCH_OVER_FLG_KEY</param-name>
+                <param-value>false</param-value>
+            </param>
+        </step>
+    </event>
+    <event id="ETSN14">
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.base.services.event.bizcomponent.common.GekijinFlgGetBT
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.ComMemDeleteBC
+            </class-name>
+        </step>
+        <step exitOnFailure="true">
+            <class-name>
+                jp.co.ntt_f.ops.mediation.bizcomponent.monitoring.mediationnodetrbl.mediationnodetrbl.InitInfoMsgSendBT
+            </class-name>
+        </step>
+    </event>
+</events>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE application PUBLIC '-//Sun Microsystems, Inc.//DTD J2EE Application 1.3//EN' 'http://java.sun.com/dtd/application_1_3.dtd'>
+<application>
+  <display-name>nops</display-name>
+  <description></description>
+  <module>
+    <ejb>rb_facade.jar</ejb>
+  </module>
+  <module>
+    <ejb>rb_initfin.jar</ejb>
+  </module>
+  
+  <module>
+    <ejb>SeBlExbizMonitorTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SeBlExbizMonitorTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SeBlMonitorOutTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SeBlMonitorOutTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SeExbizMonitorOutTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SeExbizMonitorOutTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScBlExbizMonitorTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScBlExbizMonitorTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScBlMonitorOutTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScBlMonitorOutTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScExbizMonitorOutTarget1_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>ScExbizMonitorOutTarget2_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>AllMakerList_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TermAlarmSetup_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>FaxContact_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TelContactCust_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TelContactEPC_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TelContactMaker_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TelContactNTT_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TelContactOther_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>MailContact_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>MailContactNTT_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>CustContactListOfEquip_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>TroubleCardPublish_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SupportInfoSearchCondSetupInit_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SystemAlarmSetupList_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SupportInfo_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>BilSrch_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>MakerContactList_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>CustSearch_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>CustContactListOfBill_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SupportHistoryEntry_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>SupportHistoryChg_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>EPCContactList_scenario.jar</ejb>
+  </module>
+
+  
+  <module>
+    <ejb>RelatedFile_scenario.jar</ejb>
+  </module>
+
+<!--  
+  <module>
+    <ejb>sample_mdb.jar</ejb>
+  </module>
+-->
+<!--  
+ <module>  
+    <web>  
+      <web-uri>web-services.war</web-uri>  
+      <context-root>web_services</context-root>    
+    </web> 
+  </module>    
+-->       
+</application>

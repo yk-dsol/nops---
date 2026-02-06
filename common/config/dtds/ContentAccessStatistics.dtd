@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT content-access-statistics (content-access-statistics-enable,content-kind-def, content*)>
+<!ELEMENT content-access-statistics-enable (#PCDATA)>
+<!ELEMENT content-kind-def (content-kind*)>
+<!ELEMENT content (content-kind, content-name)>
+<!ELEMENT content-kind (#PCDATA)>
+<!ELEMENT content-name (#PCDATA)>

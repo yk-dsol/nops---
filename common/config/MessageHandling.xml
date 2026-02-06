@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE message-handler-config SYSTEM "dtds/messageHandlerConfig.dtd">
+<message-handler-config>
+    <exception-handling-info nestedStackTrace="true"/>
+    <message-template>
+        <default-template>BaseMessages.xml</default-template>
+        <option-template name="Parts">PartsMessages.xml</option-template>
+        <option-template name="OPS">OpsMessages.xml</option-template>
+        <option-template name="REST">OpsMessages.xml</option-template>
+    </message-template>
+    <adapter-config>
+        <adapter-config-element name="ConfigFile" value="log4j.properties"/>
+        <adapter-config-element name="WatchdogInterval" value="300"/>
+    </adapter-config>
+</message-handler-config>

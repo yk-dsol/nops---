@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE project SYSTEM "ViewFlowProject.dtd"-->
+<!ELEMENT project (project-info, pages, scenarios, palettes, events, create-response-handler-infos?, insert-primitivecheck-error-logic?)>
+<!ELEMENT pages (page*)>
+<!ELEMENT scenarios (scenario*)>
+<!ELEMENT palettes (palette*)>
+<!ELEMENT events (event*)>
+<!ELEMENT create-response-handler-infos (create-response-handler*)>
+<!ELEMENT project-info (package, including-pages-replace-point-setup?, request-handler-superclass?, response-handler-superclass?)>
+<!ELEMENT page (filename, name, forms, anchors, event-refs, links, replace-points)>
+<!ATTLIST page
+        type (including | included | normal) "normal"
+>
+<!ELEMENT forms (form*)>
+<!ELEMENT form (name, input-fields)>
+<!ELEMENT input-fields (input-field*)>
+<!ELEMENT input-field (name, type)>
+<!ELEMENT anchors (name*)>
+<!ELEMENT event-refs (event-ref*)>
+<!ELEMENT event-ref (name, event-id, button-name?)>
+<!ELEMENT links (link*)>
+<!ELEMENT link (name, filename)>
+<!ELEMENT replace-points (replace-point*)>
+<!ELEMENT replace-point (type, name, filename?)>
+<!ELEMENT scenario (scenario-id, name, description, type, states, simulation-state)>
+<!ELEMENT states (state*)>
+<!ELEMENT state (name, description)>
+<!ELEMENT palette (name, page-refs, scenario-refs, event-id-refs, link-refs)>
+<!ELEMENT page-refs (page-ref*)>
+<!ELEMENT page-ref (filename, location-x, location-y)>
+<!ELEMENT scenario-refs (scenario-ref*)>
+<!ELEMENT scenario-ref (scenario-id, location-x, location-y)>
+<!ELEMENT event-id-refs (event-id-ref*)>
+<!ELEMENT event-id-ref (event-id, button-name?)>
+<!ELEMENT link-refs (link-ref*)>
+<!ELEMENT link-ref (filename, name)>
+<!ELEMENT event (event-id, button-name?, name, description, scenario-id, request-handler, primitive-check, next-pages, error, session-closed?)>
+<!ELEMENT primitive-check (params, error?, data-restore?)>
+<!ELEMENT params (param*)>
+<!ELEMENT param (name, description, min-value, max-value, check-method, mandatory)>
+<!ELEMENT error (filename, jsp-bean, response-handler)>
+<!ELEMENT session-closed (filename, jsp-bean, response-handler)>
+<!ELEMENT next-pages (next-page*)>
+<!ELEMENT next-page (name, filename, jsp-bean, response-handler)>
+<!ELEMENT create-response-handler (response-handler, translate-page-name)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT package (#PCDATA)>
+<!ELEMENT filename (#PCDATA)>
+<!ELEMENT event-id (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT scenario-id (#PCDATA)>
+<!ELEMENT simulation-state (#PCDATA)>
+<!ELEMENT location-x (#PCDATA)>
+<!ELEMENT location-y (#PCDATA)>
+<!ELEMENT button-name (#PCDATA)>
+<!ELEMENT request-handler (#PCDATA)>
+<!ELEMENT min-value (#PCDATA)>
+<!ELEMENT max-value (#PCDATA)>
+<!ELEMENT check-method (#PCDATA)>
+<!ELEMENT mandatory (#PCDATA)>
+<!ELEMENT jsp-bean (#PCDATA)>
+<!ELEMENT response-handler (#PCDATA)>
+<!ELEMENT data-restore (#PCDATA)>
+<!ELEMENT translate-page-name (#PCDATA)>
+<!ELEMENT insert-primitivecheck-error-logic (#PCDATA)>
+<!ELEMENT including-pages-replace-point-setup (#PCDATA)>
+<!ELEMENT request-handler-superclass (#PCDATA)>
+<!ELEMENT response-handler-superclass (#PCDATA)>

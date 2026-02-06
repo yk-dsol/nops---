@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preferences SYSTEM "./dtd/preferences.dtd">
+<preferences EXTERNAL_XML_VERSION="1.0">
+<root type="system">
+<map>
+<entry key="directory" value="c:\"></entry>
+</map>
+</root>
+</preferences>

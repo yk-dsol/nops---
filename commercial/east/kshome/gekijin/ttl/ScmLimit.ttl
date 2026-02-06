@@ -1,0 +1,58 @@
+;---------------------------------------------------------------------
+; 業務　　　　　　：激甚機能
+; ファイル名　　　：ScmLimit.ttl
+; ログイン先　　　：DBサーバ
+; 概要　　　　　　：スキーマ権限無効化処理を行う。
+; 履歴　　　　　　：2005/11/13  CWK2-0058PT 対応 wait処理追加
+;---------------------------------------------------------------------
+include 'include/DBServerInclude.ttl'
+include 'include/Sshutil.ttl'
+
+;---------------------------------------------------
+; DB環境設定
+;---------------------------------------------------
+cmd = '/newops/dbtool/GEKIJIN/upgrant.sh 0'
+
+
+
+
+; サーバ接続
+connect connectStr
+
+; プロンプト待機
+wait '$'
+
+; ユーザ権限変更
+suStr = 'su - '
+strconcat suStr suName
+sendln suStr
+wait ':'
+sendln suPassword
+
+; プロンプト待機
+;wait SuUserPrompt
+wait ':'
+
+wait_time=10
+
+for i 1 wait_time
+	msg='シーケンスの進行を待ち合わせています'#10#13#10#13
+	int2str str_i i
+	int2str str_wait wait_time 
+	strconcat msg '処理待ち合わせ中('
+	strconcat msg str_i
+	strconcat msg '/'
+	strconcat msg str_wait
+	strconcat msg '秒)'
+	statusbox msg 'シーケンス待ち合わせ' 1
+	pause 1
+next
+closesbox
+
+
+sendln cmd
+;wait SuUserPrompt
+wait ':'
+
+sendln 'exit'
+sendln 'exit'

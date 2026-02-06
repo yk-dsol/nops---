@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE application PUBLIC '-//Sun Microsystems, Inc.//DTD J2EE Application 1.3//EN' 'http://java.sun.com/dtd/application_1_3.dtd'>
+<application>
+    <display-name>NOps Publishing Server</display-name>
+    <description>NOps Publishing Server Application</description>
+    <module>
+        <ejb>rb_facade.jar</ejb>
+    </module>
+    <module>
+        <ejb>rb_initfin.jar</ejb>
+    </module>
+<!-- scenario start -->
+    <module>
+        <ejb>dispmonitorsttnmonitorterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>entrymonitorterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setuptermcompose_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setuptermgroup_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>publishingconnect_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>healthcheckreply_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>publishingdisconnect_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>menuindicator_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>savemonitorpattern_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>dispmonitorarea_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>dispmonitorareaspareterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>dispmonitorequip_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupmonitorareamonitorterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupppntterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupnewequipmonitor_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupmonitorpattern_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>dispmonitorsetupsttncustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>entrycustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupmonitorareacustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupothercoasstinfo_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupothercoassteng_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupalarmconfirmctrlterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>dispmonitorareamesrinfocustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupmonitorareamesrinfocustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>setupalarmconfirmmesrinfocustterm_scenario.jar</ejb>
+    </module>
+    <module>
+        <ejb>severedestruction_scenario.jar</ejb>
+    </module>
+<!-- scenario end -->
+<!-- mdb start -->
+  <module>
+    <ejb>severedestructionsevereoperation_mdb.jar</ejb>
+  </module>
+<!-- mdb end -->
+</application>

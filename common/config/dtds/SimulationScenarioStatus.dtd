@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT scenario-status (scenario+)>
+<!ATTLIST scenario-status package CDATA #REQUIRED>
+
+<!ELEMENT scenario (scenario-id, status)>
+
+<!ELEMENT scenario-id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>

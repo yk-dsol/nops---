@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preferences SYSTEM "./dtd/preferences.dtd">
+<preferences EXTERNAL_XML_VERSION="1.0">
+    <root type="system">
+        <map>
+            <entry key="counter" value="22"></entry>
+            <!-- 0：警報発生 -->
+            <!-- <entry key="value1" value="0"></entry> -->
+            <!-- 1：警報復旧 --> 
+            <!-- <entry key="value2" value="1"></entry> -->
+            <!-- 2：警報確認 -->
+                 <entry key="value3" value="2"></entry>
+            <!-- 3：０報連絡 -->
+                 <entry key="value4" value="3"></entry>
+            <!-- 4：終報連絡 -->
+                 <entry key="value5" value="4"></entry>
+            <!-- 5：お客様連絡 -->
+            <!-- <entry key="value6" value="5"></entry> -->
+            <!-- 6：情報連絡 -->
+            <!-- <entry key="value7" value="6"></entry> -->
+            <!-- 7：情報配信 -->
+            <!-- <entry key="value8" value="7"></entry> -->
+            <!-- 8：駆付け要請 -->
+            <!-- <entry key="value9" value="8"></entry> -->
+            <!-- 9：電力会社連絡 -->
+            <!-- <entry key="value10" value="9"></entry> -->
+            <!-- 10：メーカ連絡 -->
+                 <entry key="value11" value="10"></entry>
+            <!-- 11：駆付 -->
+                 <entry key="value12" value="11"></entry>
+            <!-- 12：入局 -->
+            <!-- <entry key="value13" value="12"></entry> -->
+            <!-- 13：退局 -->
+            <!-- <entry key="value14" value="13"></entry> -->
+            <!-- 14：修理・措置 -->
+            <!-- <entry key="value15" value="14"></entry> -->
+            <!-- 15：仮回復 -->
+                 <entry key="value16" value="15"></entry>
+            <!-- 16：本回復 -->
+            <!-- <entry key="value17" value="16"></entry> -->
+            <!-- 17：最終検査 -->
+                 <entry key="value18" value="17"></entry>
+            <!-- 18：問合せ -->
+                 <entry key="value19" value="18"></entry>
+            <!-- 19：申告 -->
+                 <entry key="value20" value="19"></entry>
+            <!-- 20：作業発見 -->
+                 <entry key="value21" value="20"></entry>
+            <!-- 21：その他 -->
+            <!-- <entry key="value22" value="21"></entry> -->
+        </map>
+    </root>
+</preferences>

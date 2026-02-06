@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!-- 性能評価環境用設定ファイル -->
+<configurations>
+	<!-- 共通設定 -->
+	<commonSettings>
+		<!-- ログ出力設定 -->
+		<param name="log" value="yes">
+			<logLevel value="info"/>
+			<eventLog value="no"/>
+			<logFile path=".\log\SSOFacade64.NET.log"/>
+		</param>
+		<!-- タイムアウト設定 -->
+		<param name="soapTimeout" value="60000"/>
+		<param name="httpTimeout" value="60000"/>
+		<!-- モックアップモード設定 -->
+		<param name="mockupMode" value="no"/>
+		<!-- 認証サーバのコンテンツ設定 -->
+		<serverContents>
+			<!-- C/S端末用ログイン機能用Webサービス -->
+			<content name="loginService" path="/login/services/SSOLoginForMSSOAP"/>
+			<!-- ユーザ情報アクセス機能用Webサービス -->
+			<content name="repositoryService" path="/dsgw/services/SophiaServiceProvider"/>
+			<!-- ブラウザ起動用サーブレット -->
+			<content
+				name="startupBrowserServlet"
+				path="/dsgw/redirect"
+				targetUrlParam="target"
+				accessTicketParam="accessticket"
+			/>
+			<!-- アクセスチケット検証用ダミーコンテント -->
+			<content name="accessTicketVerifing" path="/sso/index.jsp" port="10080"/>
+		</serverContents>
+	</commonSettings>
+	<!-- OPC設定 -->
+	<opcSettings main="seinou" sub="shougai">
+		<!-- 主環境 -->
+		<opc name="seinou">
+			<server url="http://alds1lbv41.in.new-ops.com"/>
+			<proxy host="" port=""/>
+		</opc>
+		<!-- 副環境 -->
+		<opc name="shougai">
+			<server url="http://alds1lbv4a.in.new-ops.com"/>
+			<proxy host="" port=""/>
+		</opc>
+	</opcSettings>
+	<!-- モックアップ設定 -->
+	<mockupSettings main="seinou" sub="shougai">
+		<!-- 主環境 -->
+		<opc name="seinou">
+			<cookie name="response">resopnseCookie1</cookie>
+			<cookie name="master">masterCookie1</cookie>
+		</opc>
+		<!-- 副環境 -->
+		<opc name="shougai">
+			<cookie name="response">resopnseCookie2</cookie>
+			<cookie name="master">masterCookie2</cookie>
+		</opc>
+	</mockupSettings>
+</configurations>

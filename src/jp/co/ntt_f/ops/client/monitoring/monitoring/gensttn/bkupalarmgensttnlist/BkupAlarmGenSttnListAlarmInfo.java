@@ -1,0 +1,176 @@
+package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlist;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListAlarmInfo;
+import jp.co.ntt_f.ops.common.constants.NullValueConstants;
+
+/**
+ * <p>[概 要] B系警報発生状況一覧機能で使用する警報情報を表現します。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
+ *            使用するためには外部での同期が必要になります。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 梶村 健太
+ */
+final class BkupAlarmGenSttnListAlarmInfo extends AbstractGenSttnListAlarmInfo {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: BkupAlarmGenSttnListAlarmInfo.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+
+    /**
+     * ビル情報の簡易RE有無です。
+     */
+    private boolean bkupREFlag = false;
+
+    /**
+     * 警報情報の最新設定値識別CD1です。
+     */
+    private int newestSetteisbtCd1 = NullValueConstants.INT_NULL;
+
+    /**
+     * 警報情報の最新時間しきい値1設定値です。
+     */
+    private int newestTm1Value = NullValueConstants.INT_NULL;
+
+    /**
+     * 警報情報の最新設定値識別CD2設定値です。
+     */
+    private int newestSetteisbtCd2 = NullValueConstants.INT_NULL;
+
+    /**
+     * 警報情報の最新時間しきい値2設定値です。
+     */
+    private int newestTm2Value = NullValueConstants.INT_NULL;
+
+    /**
+     * 警報情報の発生計測値情報です。
+     */
+    private final List genMeasValInfoList = new ArrayList();
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    BkupAlarmGenSttnListAlarmInfo() {
+    }
+
+    /**
+     * <p>[概 要] ビル情報の簡易RE有無を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 簡易RE有無
+     */
+    public boolean getBkupREFlag() {
+        return this.bkupREFlag;
+    }
+
+    /**
+     * <p>[概 要] ビル情報の簡易RE有無を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBkupREFlag 簡易RE有無
+     */
+    public void setBkupREFlag(boolean newBkupREFlag) {
+        this.bkupREFlag = newBkupREFlag;
+    }
+
+    /**
+     * <p>[概 要] 最新設定値識別CD1を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 最新設定値識別CD1
+     */
+    public int getNewestSetteisbtCd1() {
+        return this.newestSetteisbtCd1;
+    }
+
+    /**
+     * <p>[概 要] 最新時間しきい値1設定値を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 最新時間しきい値1設定値
+     */
+    public int getNewestTm1Value() {
+        return NullValueConstants.INT_NULL;
+    }
+
+    /**
+     * <p>[概 要] 最新設定値識別CD2を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 最新設定値識別CD2
+     */
+    public int getNewestSetteisbtCd2() {
+        return this.newestSetteisbtCd1;
+    }
+
+    /**
+     * <p>[概 要] 最新時間しきい値2設定値を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 最新時間しきい値2設定値
+     */
+    public int getNewestTm2Value() {
+        return NullValueConstants.INT_NULL;
+    }
+
+    /**
+     * <p>[概 要] 警報情報の発生計測値情報を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 発生計測値情報
+     */
+    public List getGenMeasValInfoList() {
+        return this.genMeasValInfoList;
+    }
+
+    /**
+     * <p>[概 要] オブジェクトの文字列表現を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return このオブジェクトの文字列表現
+     */
+    public String toString() {
+
+        StringBuffer sb = new StringBuffer();
+
+        // 親クラスの項目をappend
+        sb.append(super.toString());
+        // 簡易RE有無
+        sb.append(", bkupREFlag = ");
+        sb.append(bkupREFlag);
+        // 最新設定値識別CD1
+        sb.append(", newestSetteisbtCd1 = ");
+        sb.append(newestSetteisbtCd1);
+        // 最新時間しきい値 1 設定値
+        sb.append(", newestTm1Value = ");
+        sb.append(newestTm1Value);
+        // 最新設定値識別CD2
+        sb.append(", newestSetteisbtCd2 = ");
+        sb.append(newestSetteisbtCd2);
+        // 最新時間しきい値 2 設定値
+        sb.append(", newestTm2Value = ");
+        sb.append(newestTm2Value);
+        // 発生計測値情報
+        sb.append(", genMeasValInfoList = {");
+        sb.append(genMeasValInfoList);
+        sb.append("}");
+
+        return sb.toString();
+    }
+}
+
+/*
+ * $Log: BkupAlarmGenSttnListAlarmInfo.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
+ */

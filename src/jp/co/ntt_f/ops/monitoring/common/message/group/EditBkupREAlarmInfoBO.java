@@ -1,0 +1,54 @@
+package jp.co.ntt_f.ops.monitoring.common.message.group;
+
+import jp.co.ntt_f.ops.monitoring.common.message.common.AbstractEditAlarmInfoGroup;
+
+/**
+ * <p>[概 要] 編集用警報情報（簡易ＲＥ）を表現します。</p>
+ * <p>[詳 細] 特にありません。</p>
+ * <p>[備 考] 通信ＳＶ、監視ＳＶ間での使用は不可です。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 大羽 秀樹
+ */
+public final class EditBkupREAlarmInfoBO extends AbstractEditAlarmInfoGroup {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: EditBkupREAlarmInfoBO.java,v 1.1.1.1 2017/04/26 10:02:11 cvs Exp $";
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public EditBkupREAlarmInfoBO() {
+        super();
+    }
+
+    /**
+     * <p>[概 要] オブジェクトの文字列表現を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return このオブジェクトの文字列表現
+     */
+    public String toString() {
+
+        StringBuffer sb = new StringBuffer();
+
+        sb.append("{");
+        sb.append(super.toString());
+        sb.append("}");
+
+        return sb.toString();
+    }
+
+}
+
+/*
+ * $Log: EditBkupREAlarmInfoBO.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:11  cvs
+ *
+ *
+ */

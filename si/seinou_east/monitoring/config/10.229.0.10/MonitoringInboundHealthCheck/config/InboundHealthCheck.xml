@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE system-connection SYSTEM "dtds/SystemConnection.dtd">
+<system-connection>
+    <connect-to>
+        <description>サーバ間ヘルスチェック電文の受信に関する定義です</description>
+        <connection-factory-name>InboundHealthCheck</connection-factory-name>
+        <connection-setup>
+            <inbound-connection health-check-isUsed="true" disconnected-error-logging="false">
+                <connection-type>simple</connection-type>
+                <inbound-adapter-class>
+                    jp.co.nttcom.raspberry.integration.systemconnection.inbound.socket.simple.SocketSimpleEisInboundAdapter
+                </inbound-adapter-class>
+                <specific-param>
+                    <param>
+                        <param-name>STANDBY_IP_ADDRESS</param-name>
+                        <param-value>10.229.0.10</param-value>
+                    </param>
+                    <param>
+                        <param-name>STANDBY_PORT</param-name>
+                        <param-value>60000</param-value>
+                    </param>
+                    <param>
+                        <param-name>MAX_WAITING_TIME</param-name>
+                        <param-value>3600000</param-value>
+                    </param>
+                </specific-param>
+                <thread-pool>
+                    <thread-pool-size>1</thread-pool-size>
+                    <fetch-times>2147483647</fetch-times>
+                </thread-pool>
+            </inbound-connection>
+            <health-check>
+                <periodic-check-time>2147483647</periodic-check-time>
+                <demand>
+                    <message>00 00 01 86 48 43 48 4B 4D 41 4E 41 47 45 52 00 00 00 00 4A 5A 30 30 30 34 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</message>
+                </demand>
+                <reply>
+                    <message>00 00 01 86 48 43 48 4B 4D 41 4E 41 47 45 52 00 00 00 00 4A 5A 30 30 30 34 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</message>
+                </reply>
+            </health-check>
+        </connection-setup>
+        <message-definition>
+            <message-creator-class>
+                jp.co.ntt_f.ops.base.services.eis.SimpleNodeMessageCreator
+            </message-creator-class>
+            <message-format>
+                <length-value-offset>0</length-value-offset>
+                <length-value-length include-length-value="true">4</length-value-length>
+            </message-format>
+        </message-definition>
+    </connect-to>
+</system-connection>

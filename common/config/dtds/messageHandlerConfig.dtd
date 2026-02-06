@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT message-handler-config (exception-handling-info, message-template, adapter-config?)>
+<!ELEMENT exception-handling-info EMPTY>
+<!ATTLIST exception-handling-info
+  nestedStackTrace (true | false ) #REQUIRED
+>
+<!ELEMENT message-template (default-template, option-template*)>
+<!ELEMENT default-template (#PCDATA)>
+<!ELEMENT option-template (#PCDATA)>
+<!ATTLIST option-template
+  name CDATA #REQUIRED
+>
+<!ELEMENT adapter-config (adapter-config-element*)>
+<!ELEMENT adapter-config-element EMPTY>
+<!ATTLIST adapter-config-element
+  name CDATA #REQUIRED
+  value CDATA #REQUIRED
+>

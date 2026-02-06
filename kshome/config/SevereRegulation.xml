@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE severe-regulation-def SYSTEM "dtds/SevereRegulation.dtd">
+<severe-regulation-def>
+    <severe-regulation>
+        <severe-flag>3</severe-flag>
+        <messageid-patterns>
+            <messageid-pattern>BC0101</messageid-pattern>
+            <messageid-pattern>BC0201</messageid-pattern>
+            <messageid-pattern>BC0301</messageid-pattern>
+            <messageid-pattern>BC0401</messageid-pattern>
+            <messageid-pattern>BC0501</messageid-pattern>
+            <messageid-pattern>BC0601</messageid-pattern>
+            <messageid-pattern>BD0201</messageid-pattern>
+            <messageid-pattern>BD0301</messageid-pattern>
+            <messageid-pattern>BD0401</messageid-pattern>
+            <messageid-pattern>BE0101</messageid-pattern>
+            <messageid-pattern>BK0001</messageid-pattern>
+            <messageid-pattern>BA02001</messageid-pattern>
+            <messageid-pattern>BA21001</messageid-pattern>
+            <messageid-pattern>BA21002</messageid-pattern>
+        </messageid-patterns>
+    </severe-regulation>
+    <severe-regulation>
+        <severe-flag>5</severe-flag>
+        <messageid-patterns>
+            <messageid-pattern>BC0101</messageid-pattern>
+            <messageid-pattern>BC0201</messageid-pattern>
+            <messageid-pattern>BC0301</messageid-pattern>
+            <messageid-pattern>BC0401</messageid-pattern>
+            <messageid-pattern>BC0501</messageid-pattern>
+            <messageid-pattern>BC0601</messageid-pattern>
+            <messageid-pattern>BD0201</messageid-pattern>
+            <messageid-pattern>BD0301</messageid-pattern>
+            <messageid-pattern>BD0401</messageid-pattern>
+            <messageid-pattern>BE0101</messageid-pattern>
+            <messageid-pattern>BK0001</messageid-pattern>
+            <messageid-pattern>BA02001</messageid-pattern>
+            <messageid-pattern>BA21001</messageid-pattern>
+            <messageid-pattern>BA21002</messageid-pattern>
+        </messageid-patterns>
+    </severe-regulation>
+</severe-regulation-def>

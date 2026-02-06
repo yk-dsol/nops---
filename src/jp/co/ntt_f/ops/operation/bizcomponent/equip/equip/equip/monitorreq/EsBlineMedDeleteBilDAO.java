@@ -1,0 +1,161 @@
+package jp.co.ntt_f.ops.operation.bizcomponent.equip.equip.equip.monitorreq;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.math.BigDecimal;
+
+import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentContext;
+import jp.co.ntt_f.ops.base.util.db.DBConnection;
+import jp.co.ntt_f.ops.base.util.db.DBUtil;
+import jp.co.ntt_f.ops.base.util.db.IInsertDataAccessObject;
+import jp.co.ntt_f.ops.common.bizcomponent.data.AbstractSchemaDAO;
+import jp.co.ntt_f.ops.common.bizcomponent.data.DataSaFlgConstants;
+import jp.co.ntt_f.ops.common.bizcomponent.data.DataSakuseiBO;
+import jp.co.ntt_f.ops.common.bizcomponent.data.EquipConstants;
+import jp.co.nttcom.raspberry.common.connection.IBusinessObject;
+
+/**
+ * <p>[概 要] 差分の簡易ＲＥ・通信サーバ管理テーブルに削除分（ビル）を登録するクラスです。</p>
+ * <p>[詳 細] ES_BLINE_MEDテーブル登録クラスです。</p>
+ * <p>[備 考] 特にありません。</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
+ * @author 坂田 一弘
+ */
+public final class EsBlineMedDeleteBilDAO extends AbstractSchemaDAO implements IInsertDataAccessObject {
+
+    /**
+     * 履歴情報格納変数です。
+     */
+    private static final String rcsid = "$Id: EsBlineMedDeleteBilDAO.java,v 1.1.1.1 2017/04/26 10:02:10 cvs Exp $";
+
+    /**
+     * 実行機能名です。
+     */
+    private static final String FUNCTION_NAME = "簡易ＲＥ通信サーバ管理テーブル削除分機能";
+
+    /**
+     * ヒント句です。
+     */
+    private static final String HINT = DBUtil.createInsHint("", "EsBlineMedDeleteBilDAO");
+
+    /**
+     * 登録用の SQL 文です。
+     */
+    private String insertSql;
+
+    /**
+     * <p>[概 要] コンストラクタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param context 共有オブジェクト格納オブジェクト
+     * @param userId ユーザID
+     */
+    public EsBlineMedDeleteBilDAO(BusinessComponentContext context, String userId) {
+        super(context, FUNCTION_NAME, userId);
+
+        StringBuffer bf = new StringBuffer();
+        bf.append("INSERT ");
+        bf.append(HINT + " ");
+        bf.append("INTO ");
+        bf.append   (concatWkSchemaNm("ES_BLINE_MED "));
+        bf.append("( ");
+        bf.append   ("A_KANNIRE_TUSIN_ID, ");              // 簡易ＲＥ・通信サーバ管理ＩＤ
+        bf.append   ("A_KANNIRE_ID, ");                    // 簡易ＲＥＩＤ
+        bf.append   ("A_SERVERM_ID, ");                    // サーバ管理ＩＤ
+        bf.append   ("A_REC_TIMESTAMP, ");                 // レコード更新日時
+        bf.append   ("A_REC_UPDATE_ID, ");                 // レコード更新者
+        bf.append   ("A_DATA_SA_ID, ");                    // データ作成要求ＩＤ
+        bf.append   ("A_KANSI_IRAI_ID, ");                 // 監視依頼ＩＤ
+        bf.append   ("A_DATA_SA_FLG, ");                   // データ作成フラグ
+        bf.append   ("A_DATA_SAKUSEI_ID) ");               // データ作成要求管理ＩＤ
+        bf.append("SELECT ");
+        bf.append   ("A_KANNIRE_TUSIN_ID_SEQ.NEXTVAL, ");  // 簡易ＲＥ・通信サーバ管理ＩＤ
+        bf.append   ("A_KANNIRE_ID, ");                    // 簡易ＲＥＩＤ
+        bf.append   ("?, ");                               // サーバ管理ＩＤ
+        bf.append   ("SYSDATE, ");                         // レコード更新日時
+        bf.append   ("'").append(EquipConstants.REC_UPDATE_ID).append("', ");   // レコード更新者
+        bf.append   ("A_DATA_SA_ID, ");                    // データ作成要求ＩＤ
+        bf.append   ("A_KANSI_IRAI_ID, ");                 // 監視依頼ＩＤ
+        bf.append   (DataSaFlgConstants.DELETE).append(" , ");                  // データ作成フラグ
+        bf.append   ("A_DATA_SAKUSEI_ID ");                // データ作成要求管理ＩＤ
+        bf.append("FROM ");
+        bf.append   (concatWkSchemaNm("ES_KANNIRE "));
+        bf.append("WHERE ");
+        bf.append   ("A_DATA_SAKUSEI_ID = ? ");         // データ作成要求管理ID
+        bf.append   ("AND ");
+        bf.append   ("A_BILL_ID = ? ");                 // データ作成対象ＩＤ
+        bf.append   ("AND ");
+        bf.append   ("A_KANNIRE_ID in (SELECT A_KANNIRE_ID ");
+        bf.append       ("FROM ");
+        bf.append           (concatWkSchemaNm("ES_KANNIRE "));     // 簡易ＲＥ
+        bf.append       ("WHERE ");
+        bf.append           ("A_DATA_SAKUSEI_ID = ? ");         // データ作成要求管理ID
+        bf.append           ("AND ");
+        bf.append           ("A_BILL_ID = ? ");                 // データ作成対象ＩＤ
+        bf.append           ("AND ");
+        bf.append           ("A_DATA_SA_FLG = ").append(DataSaFlgConstants.BEFORE_UPDATE).append(" ");    // データ作成フラグ
+        bf.append       ("MINUS ");
+        bf.append       ("SELECT A_KANNIRE_ID ");
+        bf.append       ("FROM ");
+        bf.append           (concatWkSchemaNm("ES_KANNIRE "));     // 簡易ＲＥ
+        bf.append       ("WHERE ");
+        bf.append           ("A_DATA_SAKUSEI_ID = ? ");         // データ作成要求管理ID
+        bf.append           ("AND ");
+        bf.append           ("A_BILL_ID = ? ");                 // データ作成対象ＩＤ
+        bf.append           ("AND ");
+        bf.append           ("A_DATA_SA_FLG = ").append(DataSaFlgConstants.AFTER_UPDATE).append(") ");    // データ作成フラグ
+        insertSql = bf.toString();
+    }
+
+    /**
+     * <p>[概 要] 登録処理を行なうメソッドです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param conn DBConnection オブジェクト
+     * @param bo ビジネスオブジェクト
+     * @return 登録件数
+     * @throws SQLException データベースアクセスエラーの場合
+     */
+    public int insert(DBConnection conn, IBusinessObject bo)
+            throws SQLException {
+        PreparedStatement pstmt = null;
+        int index = 0;
+        int count = 0;
+
+        DataSakuseiBO reqBo = (DataSakuseiBO)bo;
+
+        try {
+            pstmt = conn.prepareStatement(insertSql);
+
+            pstmt.setBigDecimal(++index, new BigDecimal(0));        // サーバ管理ＩＤ(ゼロ固定)
+            pstmt.setLong(++index, reqBo.getDataSakuseiId());       // データ作成要求管理ＩＤ
+            pstmt.setString(++index, reqBo.getDataSatblId());       // データ作成対象ＩＤ
+            pstmt.setLong(++index, reqBo.getDataSakuseiId());       // データ作成要求管理ＩＤ
+            pstmt.setString(++index, reqBo.getDataSatblId());       // データ作成対象ＩＤ
+            pstmt.setLong(++index, reqBo.getDataSakuseiId());       // データ作成要求管理ＩＤ
+            pstmt.setString(++index, reqBo.getDataSatblId());       // データ作成対象ＩＤ
+
+            count = pstmt.executeUpdate();
+
+        } finally {
+            if (pstmt != null) {
+                try {
+                    pstmt.close();
+                } catch (SQLException e) {
+                    writeWarningLog(e);
+                }
+            }
+        }
+        return count;
+    }
+
+}
+
+/*
+ * $Log: EsBlineMedDeleteBilDAO.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:10  cvs
+ *
+ *
+ */

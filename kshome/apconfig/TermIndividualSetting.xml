@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE term-individual-setting-def SYSTEM "dtd/TermIndividualSetting.dtd">
+<term-individual-setting-def>
+   <term-individual-setting>
+       <INDIVIDUAL_INACTIVITY_TIMEOUT></INDIVIDUAL_INACTIVITY_TIMEOUT>
+   </term-individual-setting>
+</term-individual-setting-def>
