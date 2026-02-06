@@ -1,0 +1,20 @@
+{
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "[java]": { "files.encoding": "shiftjis" },
+    "java.jdt.ls.vmargs": "-Dfile.encoding=Shift_JIS",
+    "files.autoGuessEncoding": true,
+    "java.autobuild.enabled": true,
+    "java.project.referencedLibraries": [
+        "C:/raspberry/kshome/lib/ssowrapper.jar",
+        "lib/**/*.jar",
+         "C:/Oracle/Middleware/Oracle_Home/wlserver/server/lib/weblogic.jar"
+    ],
+    "java.configuration.detectJdksAtStart": true,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\jdk-21.0.5"
+        }
+    ]   
+}
