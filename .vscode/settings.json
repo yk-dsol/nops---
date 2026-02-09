@@ -1,5 +1,8 @@
 {
-    "java.project.sourcePaths": ["src"],
+    "java.project.sourcePaths": [
+        "test/src",
+        "src"
+    ],
     "java.project.outputPath": "bin",
     "[java]": { "files.encoding": "shiftjis" },
     "java.jdt.ls.vmargs": "-Dfile.encoding=Shift_JIS",

@@ -6,6 +6,8 @@
 # ログファイル
 *.log
 
-# bin配下および単体のダミーソース配下を除外
+# bin配下および単体のダミーソースの不要ファイルを除外
 bin/
-src/jp/co/ntt_f/ops/client/monitoring/dummy2/
+CVS/
+test/**/.project
+#test/src/jp/co/ntt_f/ops/client/monitoring/monitoring/dummy2/
