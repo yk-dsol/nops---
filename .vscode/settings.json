@@ -11,7 +11,7 @@
     "java.project.referencedLibraries": [
         "C:/raspberry/kshome/lib/ssowrapper.jar",
         "lib/**/*.jar",
-         "C:/Oracle/Middleware/Oracle_Home/wlserver/server/lib/weblogic.jar"
+//         "C:/Oracle/Middleware/Oracle_Home/wlserver/server/lib/weblogic.jar"
     ],
     "java.configuration.detectJdksAtStart": true,
     "java.configuration.runtimes": [
