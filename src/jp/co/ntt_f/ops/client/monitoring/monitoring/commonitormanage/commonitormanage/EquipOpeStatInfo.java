@@ -10,16 +10,18 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision: 1.1.1.1 $</p>
+ * <p>[履 歴] 2026/02/02 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision$</p>
  * @author 大畑 康一
+ * @author 2026/02/02 金 スヒョン IV-V1-2-3 変更
  */
 public final class EquipOpeStatInfo {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: EquipOpeStatInfo.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+    private static final String rcsid = "$Id$";
 
     /**
      * 監視装置IDです。
@@ -45,6 +47,18 @@ public final class EquipOpeStatInfo {
      * 運転可能初期時間（分）です。
      */
     private int untenImTm = NullValueConstants.INT_NULL;
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * 監視設備資産管理会社CDです。
+     */
+    private int sSisnkaiCd = NullValueConstants.INT_NULL;
+
+    /**
+     * 最新監視設備資産管理会社名称です。
+     */
+    private String sSisnkaiNm = null;
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -153,6 +167,48 @@ public final class EquipOpeStatInfo {
     public void setUntenImTm(int newUntenImTm) {
         this.untenImTm = newUntenImTm;
     }
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 監視設備資産管理会社CDを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 監視設備資産管理会社CD
+     */
+    public int getSSisnkaiCd() {
+        return this.sSisnkaiCd;
+    }
+
+    /**
+     * <p>[概 要] 監視設備資産管理会社CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnkaiCd 監視設備資産管理会社CD
+     */
+    public void setSSisnkaiCd(int newSisnkaiCd) {
+        this.sSisnkaiCd = newSisnkaiCd;
+    }
+    
+    /**
+     * <p>[概 要] 監視設備資産管理会社名称を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 最新監視設備資産管理会社名称
+     */
+    public String getsSisnkaiNm() {
+        return sSisnkaiNm;
+    }
+    
+    /**
+     * <p>[概 要] 監視設備資産管理会社名称を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSSisnkaiNm 最新監視設備資産管理会社名称
+     */
+    public void setsSisnkaiNm(String newSSisnkaiNm) {
+        this.sSisnkaiNm = newSSisnkaiNm;
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] オブジェクトの文字列表現を返します。</p>
@@ -185,8 +241,5 @@ public final class EquipOpeStatInfo {
 }
 
 /*
- * $Log: EquipOpeStatInfo.java,v $
- * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
- *
- *
+ * $Log$
  */

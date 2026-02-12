@@ -30,20 +30,22 @@ import jp.co.ntt_f.ops.common.constants.TikiTansiSbtCdConstants;
  * <p>[履 歴] 2005/12/19 CWK2-0334 PT 対応。
  *            2006/09/26 CWK2-0119 MA 対応。
  *            2007/04/6  CW22-0255SI バグ修正
- *            2007/09/20  v3_1-99 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision: 1.1.1.1 $</p>
+ *            2007/09/20  v3_1-99 変更
+ *            2026/02/02 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision$</p>
  * @author 服部 真一
  * @author 2006/09/26 原口 雅則 CWK2-0119 MA 対応
  * @author 2007/04/6 田中 久夫 CW22-0255SI バグ修正
  * @author 2007/09/20 方 頴慧 v3_1-99 変更
+ * @author 2026/02/02 金 スヒョン IV-V1-2-3 変更
  */
 final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: BilSttnListFilterCacheReader.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+    private static final String rcsid = "$Id$";
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -179,7 +181,10 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
                 bilSttnListAlarmInfo.setBkupREFlag(billInfo.getBkupREFlag());
                 // ビル情報の警報マスク設定フラグ
                 bilSttnListAlarmInfo.setKeihoMskSetupFlg(billInfo.getKeihoMskSetupFlg());
-
+                // IV-V1-2-3 追加行
+                // ビル特異情報有無フラグ
+                bilSttnListAlarmInfo.setBillTokuiFlg(billInfo.getBilTokuInfoFlg());
+                
                 // 発生中警報情報のＳＭＪ（Ｍ系）
                 bilSttnListAlarmInfo.setSmjMnCnt(udgenAlarmInfo.getSmjMnCnt());
                 // 発生中警報情報のＳＭＪ（Ｂ系）
@@ -450,7 +455,7 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
      * <p>[備 考] 特にありません。</p>
      * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
      * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
-     * <p>$Revision: 1.1.1.1 $</p>
+     * <p>$Revision$</p>
      * @author 服部 真一
      */
     private static final class BilSttnListFilterTargetFinder implements IAlarmInfoFinder {
@@ -458,7 +463,7 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
         /**
          * 履歴情報格納変数です。
          */
-        private static final String rcsid = "$Id: BilSttnListFilterCacheReader.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+        private static final String rcsid = "$Id$";
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -489,8 +494,5 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 }
 
 /*
- * $Log: BilSttnListFilterCacheReader.java,v $
- * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
- *
- *
+ * $Log$
  */

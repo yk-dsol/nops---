@@ -1,5 +1,7 @@
 package jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfosearchcondsetup;
 
+import jp.co.ntt_f.ops.client.common.gui.menu.IExternalSystemUrlCallBack;
+import jp.co.ntt_f.ops.client.common.gui.menu.ISupportInfoSearchCondSetupCP;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 
 /**
@@ -7,17 +9,27 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>[履 歴] 2006/4/10  CWK2-0053 SI4 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision: 1.1.1.1 $</p>
+ * <p>[履 歴] 2006/4/10  CWK2-0053 SI4 対応。
+ *              2026/02/02 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
+ * <p>$Revision$</p>
  * @author 遠藤 充浩
  * @author 2006/4/10 山中 泉 CWK2-0053 SI4 バグ修正
+ * @author 2026/02/02 金 スヒョン IV-V1-2-3 変更
  */
-public class SupportInfoSearchCondSetupCP {
+// IV-V1-2-3 変更行
+//public class SupportInfoSearchCondSetupCP{
+public class SupportInfoSearchCondSetupCP implements ISupportInfoSearchCondSetupCP{
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: SupportInfoSearchCondSetupCP.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+    private static final String rcsid = "$Id$";
+    
+    // IV-V1-2-3 追加行
+    /**
+     * 外部システムを URL 起動処理の例外及びエラーを通知する対象です。
+     */
+    private IExternalSystemUrlCallBack externalSystemUrlCallBack;
 
     /**
      * 東西OPC識別CDです。
@@ -570,12 +582,35 @@ public class SupportInfoSearchCondSetupCP {
 
         return sb.toString();
      }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 外部システムを URL 起動処理の例外及びエラーを通知する対象を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 外部システムを URL 起動処理の例外及びエラーを通知する対象
+     */
+    public IExternalSystemUrlCallBack getExternalSystemUrlCallBack() {
+
+        return externalSystemUrlCallBack;
+    }
+
+
+    /**
+     * <p>[概 要] 外部システムを URL 起動処理の例外及びエラーを通知する対象を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newExternalSystemUrlCallBack 外部システムを URL 起動処理の例外及びエラーを通知する対象
+     */
+    public void setExternalSystemUrlCallBack(
+                    IExternalSystemUrlCallBack newExternalSystemUrlCallBack) {
+
+        externalSystemUrlCallBack = newExternalSystemUrlCallBack;
+    }
+    // IV-V1-2-3 追加終了
 }
 
 /*
- * $Log: SupportInfoSearchCondSetupCP.java,v $
- * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
- *
- *
+ * $Log$
  */
 
