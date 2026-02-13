@@ -92,8 +92,9 @@ import jp.co.nttf.sso.common.SSOConst;
  *            2006/09/08 CWK2-0132 MA 対応。<br>
  *            2010/12/03 v4-02 対応。<br>
  *            2017/05/26 III-V1-5-10 変更。<br>
- *            2017/12/18 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ *            2017/12/18 III-V1-5-11 変更。<br>
+  *            2026/02/10 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 鎌田 佳代子
  * @author 2006/02/24 伊藤 正顕 CWK2-0089 SI3 JTEST改善
@@ -104,6 +105,7 @@ import jp.co.nttf.sso.common.SSOConst;
  * @author 2010/12/03 宋   正訓 v4-02 対応
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/18 陳 ろ III-V1-5-11 変更
+ * @author 2026/02/10 竹村 昇丸 IV-V1-2-1 変更
  */
 // III-V1-5-11 変更開始
 //public final class OpeStatInfoDispCL extends AbstractOperationFrame implements
@@ -1846,7 +1848,9 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
         // 連絡・配信のアイテムを設定
         //CWK2-0305PT2 修正開始
         //popupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        popupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
+        //IV-V1-2-1 削除開始
+        //popupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
+        //IV-V1-2-1 削除終了
         //CWK2-0305PT2 修正終了
 
         // イベント履歴のアイテムを設定
@@ -1863,7 +1867,9 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
         //popupMenu.addFilterPopupMenuItemCreator(new WorkPlanListDispFilterPopupMenuItemCreator());
 
         // 周知連絡(保守支援WebBシステム)のアイテムを設定
-        popupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //IV-V1-2-1 削除開始
+        //popupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //IV-V1-2-1 削除終了
 
         // 連絡・配信画面間パラメータの設定
         contactListCP = new ContactListCP();
