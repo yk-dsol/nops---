@@ -9,7 +9,9 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -23,13 +25,14 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 診断情報表示「画面」マウスアダプタです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/07/11 CWK2-0306PT2 対応</p>
  * <p>[履 歴] 2006/08/24 CWK2-0115MA 対応</p>
  * <p>[履 歴] 2007/01/23 v2_2-22 変更</p>
  * <p>[履 歴] 2007/02/22 CW22-0041 SI 修正</p>
  * <p>[履 歴] 2010/12/03 v4-02 対応</p>
- * <p>Copyright(c) 2005,2010 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/13 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆 初版
  * @author 2006/07/11 伊藤 正顕 CWK2-0306 PT2 故障修正
@@ -37,6 +40,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/01/23 野崎 啓史 v2_2-22 変更
  * @author 2007/02/22 野崎 啓史 CW22-0041 SI 修正
  * @author 2010/12/03 宋   正訓 v4-02 対応
+ * @author 2026/02/13 竹村 昇丸 IV-V1-2-1 変更
  */
 final class CheckInfoDispMouseAdapter extends MouseAdapter {
 
@@ -123,11 +127,13 @@ final class CheckInfoDispMouseAdapter extends MouseAdapter {
     private static BaseFilterPopupMenu createFilterPopupMenu(CheckInfoDispCL checkInfoDispCL) {
 
         BaseFilterPopupMenu filterPopupMenu = new BaseFilterPopupMenu();
-
+        
         // 「連絡・配信」
         //           →連絡先一覧「画面」
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(checkInfoDispCL));
+    	// IV-V1-2-1 削除開始
+        //filterPopupMenu
+        //    .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(checkInfoDispCL));
+        // IV-V1-2-1 削除終了
         // 「イベント履歴」
         //           →イベント履歴検索設定「画面」
         filterPopupMenu
