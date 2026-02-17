@@ -17,7 +17,7 @@
     "java.configuration.runtimes": [
         {
             "name": "JavaSE-21",
-            "path": "C:\\jdk-21.0.5"
+            "path": "C:\\Program Files\\RedHat\\java-21-openjdk-21.0.6.0.7-1"
         }
     ]   
 }
