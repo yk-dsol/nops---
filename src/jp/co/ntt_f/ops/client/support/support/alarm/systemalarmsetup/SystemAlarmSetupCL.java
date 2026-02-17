@@ -73,14 +73,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して 使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/17 CWK2-0089 SI3 リソース改善 対応。
  *            2006/06/08 CWK2-0156 FC  対応。
  *            2006/08/04 CWK2-0055 MA  対応。
  *            2006/08/17 CWK2-0030 MA  対応。
  *            2006/08/21 CWK2-0030FC2 対応。
- *            2006/12/20 v2_2-49 変更</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/12/20 v2_2-49 変更
+ *            2026/02/13 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/02/17 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -89,6 +90,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/08/17 藤本 勇人 CWK2-0030 MA 対応
  * @author 2006/08/21 内海 淳 CWK2-0030FC2 対応
  * @author 2006/12/20 小西仁志 v2_2-49 変更
+ * @author 2026/02/13 久保田 萌実 IV-V1-2-1 変更
  */
 public class SystemAlarmSetupCL extends AbstractSupportFrame implements
         IParameterReceiver, IMessageReceiver, IBilSrchCallBack {
@@ -689,12 +691,14 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param answer ダイアログのボタン押下結果
      */
     public void receiveDialogAnswer(int answer) {
-        dialogAnswer = answer;
-        if ((answer == DialogConstants.YES_OPTION || answer == DialogConstants.OK_OPTION)
-                && endFlg) {
-            // 画面を閉じます。
-            closeActionPerformed();
-        }
+      // IV-V1-2-1 削除開始
+//        dialogAnswer = answer;
+//        if ((answer == DialogConstants.YES_OPTION || answer == DialogConstants.OK_OPTION)
+//                && endFlg) {
+//            // 画面を閉じます。
+//            closeActionPerformed();
+//        }
+      // IV-V1-2-1 削除終了
         endFlg = false;
     }
 
@@ -704,15 +708,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>備 考] 特にありません。</p>
      */
     public void closeActionPerformed() {
-        // フレームを破棄します。
-        if (parentFrame != null) {
-            // 所有者を使用可能に設定します。
-            parentFrame.setEnabled(true);
-            // 所有者を最前面に移動します。
-            parentFrame.toFront();
-            parentFrame.receiveParameter(null);
-        }
-        dispose();
+      // IV-V1-2-1 削除開始
+//         フレームを破棄します。
+//        if (parentFrame != null) {
+//            // 所有者を使用可能に設定します。
+//            parentFrame.setEnabled(true);
+//            // 所有者を最前面に移動します。
+//            parentFrame.toFront();
+//            parentFrame.receiveParameter(null);
+//        }
+//        dispose();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -722,7 +728,9 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param newParameter 画面間パラメータ
      */
     public void receiveParameter(Object newParameter) {
-        receiveParameter(null, newParameter);
+      // IV-V1-2-1 削除開始
+//        receiveParameter(null, newParameter);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -734,23 +742,24 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     public void receiveParameter(AbstractFrame newParentFrame,
             Object newParameter) {
-
-        parentFrame = (SystemAlarmSetupListCL) newParentFrame;
-        if (newParameter != null) {
-
-            cp = (SystemAlarmSetupCP) newParameter;
-            // 所有者を判定します。
-            if (parentFrame != null) {
-                // 所有者を使用不可能に設定します。
-                parentFrame.setEnabled(false);
-            }
-            getInitData();
-
-            // ボタン不活性解除します。
-            executeButton.setEnabled(true);
-            baseButton.setEnabled(true);
-            baseButton1.setEnabled(true);
-        }
+      // IV-V1-2-1 削除開始
+//        parentFrame = (SystemAlarmSetupListCL) newParentFrame;
+//        if (newParameter != null) {
+//
+//            cp = (SystemAlarmSetupCP) newParameter;
+//            // 所有者を判定します。
+//            if (parentFrame != null) {
+//                // 所有者を使用不可能に設定します。
+//                parentFrame.setEnabled(false);
+//            }
+//            getInitData();
+//
+//            // ボタン不活性解除します。
+//            executeButton.setEnabled(true);
+//            baseButton.setEnabled(true);
+//            baseButton1.setEnabled(true);
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -779,65 +788,66 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void initialize() {
-
-        // 機能IDを設定します。
-        this.setFunctionId(FUNCTION_ID);
-
-        // タイトルを設定します。
-        this.setTitle("システムアラーム設定");
-
-        // 位置とサイズを設定(VisualEditorでは動的な処理を認識しない為、下記を規約とする)
-        // 実行時及び商用環境にはコメントアウト(VisualEditor編集用)
-        //this.setSize(1020, 680);
-
-        // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1020, 680));
-
-        // コンテントペインを設定します。
-        this.setContentPane(getJContentPane());
-
-        // アラーム解除ラジオボタンをボタングループに設定します。
-        ButtonGroup group = new ButtonGroup();
-        group.add(getBaseRadiobuttonStop1());
-        group.add(getBaseRadiobuttonStart1());
-
-        // 通知時間ラジオボタンをボタングループに設定します。
-        ButtonGroup group2 = new ButtonGroup();
-        group2.add(getBaseRadiobuttonAfter());
-        group2.add(getBaseRadiobuttonDay());
-
-        // 有効期間ラジオボタンをボタングループに設定します。
-        ButtonGroup group3 = new ButtonGroup();
-        group3.add(getTermSetupNoRadButton());
-        group3.add(getCalendarRadButton());
-
-        // 設定項目３のラジオボタンをボタングループに設定します。
-        ButtonGroup group4 = new ButtonGroup();
-        group4.add(getBaseRadiobuttonStart());
-        group4.add(getBaseRadiobuttonStop());
-
-        // エリア～設備種別群コンボボックスを不活性にします。
-        baseComboBox2.setEnabled(false);
-        baseComboBox3.setEnabled(false);
-        baseComboBox4.setEnabled(false);
-        baseComboBox5.setEnabled(false);
-        baseComboBox6.setEnabled(false);
-        baseComboBox7.setEnabled(false);
-        baseComboBox8.setEnabled(false);
-        baseComboBox9.setEnabled(false);
-        baseComboBox10.setEnabled(false);
-
-        // 項目１～項目３コンボボックスを不活性にします。
-        baseComboBox11.setEnabled(false);
-        baseComboBox12.setEnabled(false);
-        baseComboBox13.setEnabled(false);
-        baseComboBox14.setEnabled(false);
-
-        // 実行ボタン不活性にします。
-        executeButton.setEnabled(false);
-        // ビル検索ボタン、クリア不活性にします。
-        baseButton.setEnabled(false);
-        baseButton1.setEnabled(false);
+      // IV-V1-2-1 削除開始
+//        // 機能IDを設定します。
+//        this.setFunctionId(FUNCTION_ID);
+//
+//        // タイトルを設定します。
+//        this.setTitle("システムアラーム設定");
+//
+//        // 位置とサイズを設定(VisualEditorでは動的な処理を認識しない為、下記を規約とする)
+//        // 実行時及び商用環境にはコメントアウト(VisualEditor編集用)
+//        //this.setSize(1020, 680);
+//
+//        // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
+//        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1020, 680));
+//
+//        // コンテントペインを設定します。
+//        this.setContentPane(getJContentPane());
+//
+//        // アラーム解除ラジオボタンをボタングループに設定します。
+//        ButtonGroup group = new ButtonGroup();
+//        group.add(getBaseRadiobuttonStop1());
+//        group.add(getBaseRadiobuttonStart1());
+//
+//        // 通知時間ラジオボタンをボタングループに設定します。
+//        ButtonGroup group2 = new ButtonGroup();
+//        group2.add(getBaseRadiobuttonAfter());
+//        group2.add(getBaseRadiobuttonDay());
+//
+//        // 有効期間ラジオボタンをボタングループに設定します。
+//        ButtonGroup group3 = new ButtonGroup();
+//        group3.add(getTermSetupNoRadButton());
+//        group3.add(getCalendarRadButton());
+//
+//        // 設定項目３のラジオボタンをボタングループに設定します。
+//        ButtonGroup group4 = new ButtonGroup();
+//        group4.add(getBaseRadiobuttonStart());
+//        group4.add(getBaseRadiobuttonStop());
+//
+//        // エリア～設備種別群コンボボックスを不活性にします。
+//        baseComboBox2.setEnabled(false);
+//        baseComboBox3.setEnabled(false);
+//        baseComboBox4.setEnabled(false);
+//        baseComboBox5.setEnabled(false);
+//        baseComboBox6.setEnabled(false);
+//        baseComboBox7.setEnabled(false);
+//        baseComboBox8.setEnabled(false);
+//        baseComboBox9.setEnabled(false);
+//        baseComboBox10.setEnabled(false);
+//
+//        // 項目１～項目３コンボボックスを不活性にします。
+//        baseComboBox11.setEnabled(false);
+//        baseComboBox12.setEnabled(false);
+//        baseComboBox13.setEnabled(false);
+//        baseComboBox14.setEnabled(false);
+//
+//        // 実行ボタン不活性にします。
+//        executeButton.setEnabled(false);
+//        // ビル検索ボタン、クリア不活性にします。
+//        baseButton.setEnabled(false);
+//        baseButton1.setEnabled(false);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -846,49 +856,51 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>備 考] 特にありません。</p>
      */
     private void getInitData() {
-        // リクエストＢＯを作成します。
-        reqBO = new SystemAlarmSetupReqBO();
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-        // 全国端末フラグの設定
-        reqBO.setAllAreasClientFlg((ClientCommonInfo.getInstance()).isAllAreasClient());
-
-        // 受け取るCPにOPCコードが設定している場合します。
-        if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-            // 東西ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpssbtCd(cp.getWeOpcFlg());
-        } else {
-            // 東西ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpcSbtCd(opcKbn);
-            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-            if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
-                // 全国端末の場合
-                reqBO.setOpssbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        String srchType = getInitSrchType(reqBO, cp);
-        reqBO.setSrchType(srchType);
-        reqBO.setInitFlg(0);
-
-        // 初期表示処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        SComEventThread thrd = new SComEventThread(this, reqBO);
-        thrd.start();
+      // IV-V1-2-1 削除開始
+//        // リクエストＢＯを作成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//        // 全国端末フラグの設定
+//        reqBO.setAllAreasClientFlg((ClientCommonInfo.getInstance()).isAllAreasClient());
+//
+//        // 受け取るCPにOPCコードが設定している場合します。
+//        if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//            // 東西ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpssbtCd(cp.getWeOpcFlg());
+//        } else {
+//            // 東西ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpcSbtCd(opcKbn);
+//            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//            if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
+//                // 全国端末の場合
+//                reqBO.setOpssbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        String srchType = getInitSrchType(reqBO, cp);
+//        reqBO.setSrchType(srchType);
+//        reqBO.setInitFlg(0);
+//
+//        // 初期表示処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        SComEventThread thrd = new SComEventThread(this, reqBO);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -901,97 +913,102 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private String getInitSrchType(SystemAlarmSetupReqBO req,
             SystemAlarmSetupCP newCp) {
-        // 検索フラグです。
-        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
-        String srchType = "";
-        for (int i = 0; i < srchFlg.length; i++) {
-            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
-        }
-
-        // ブロック支店CDを設定します。
-        int wkInt = newCp.getSitenCd();
-        req.setSitenCd(wkInt);
-        srchFlg[0] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        if (wkInt != NullValueConstants.INT_NULL) {
-            srchFlg[1] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        }
-
-        // 県域支店CDを設定します。
-        wkInt = newCp.getEigyoCd();
-        if (!srchFlg[1].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            if (wkInt != NullValueConstants.INT_NULL) {
-                req.setEigyoCd(wkInt);
-                srchFlg[2] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            }
-        }
-
-        // サービスセンタCDを設定します。
-        wkInt = newCp.getScCd();
-        if (!srchFlg[2].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            if (wkInt != NullValueConstants.INT_NULL) {
-                req.setScCd(wkInt);
-                srchFlg[3] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            }
-        }
-
-        // ビルIDを設定します。
-        String wkStr = newCp.getBillId();
-        if (!srchFlg[3].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            if (wkStr != null && wkStr.length() > 0) {
-                req.setBillId(wkStr);
-                srchFlg[4] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            }
-        }
-
-        // フロアCDを設定します。
-        wkInt = newCp.getFloorCd();
-        if (!srchFlg[4].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            if (wkInt != NullValueConstants.INT_NULL) {
-                req.setFloorCd(wkInt);
-                srchFlg[5] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            }
-        }
-
-        // 資産管理会社CDを設定します。
-        wkInt = newCp.getSisnkaiCd();
-        // 資産管理会社の検索タイプをセットします。
-        srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        if (wkInt != NullValueConstants.INT_NULL) {
-            req.setSisnkaiCd(wkInt);
-        }
-
-        // 設備群CDを設定します。
-        wkInt = newCp.getSotignCd();
-        // 設備群の検索タイプをセットします。
-        srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        if (wkInt != NullValueConstants.INT_NULL) {
-            req.setSotignCd(wkInt);
-            srchFlg[8] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        }
-
-        // 設備種別群CDを設定します。
-        wkInt = newCp.getSotisbtCd();
-        if (wkInt != NullValueConstants.INT_NULL) {
-            req.setSotisbtCd(wkInt);
-        }
-
-        // 設備IDを設定します。
-        wkStr = newCp.getSotiId();
-        if (!srchFlg[5].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            if (wkStr != null) {
-                req.setSotiId(wkStr);
-                // 資産管理会社の検索タイプをセットします。
-                srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_2;
-                // 設備群の検索タイプをセットします。
-                srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_2;
-            }
-        }
-
-        // 検索タイプを生成します。
-        for (int j = 0; j < srchFlg.length; j++) {
-            srchType = srchType + srchFlg[j];
-        }
-        return srchType;
+      // IV-V1-2-1 削除開始
+//        // 検索フラグです。
+//        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
+//        String srchType = "";
+//        for (int i = 0; i < srchFlg.length; i++) {
+//            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
+//        }
+//
+//        // ブロック支店CDを設定します。
+//        int wkInt = newCp.getSitenCd();
+//        req.setSitenCd(wkInt);
+//        srchFlg[0] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        if (wkInt != NullValueConstants.INT_NULL) {
+//            srchFlg[1] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        }
+//
+//        // 県域支店CDを設定します。
+//        wkInt = newCp.getEigyoCd();
+//        if (!srchFlg[1].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            if (wkInt != NullValueConstants.INT_NULL) {
+//                req.setEigyoCd(wkInt);
+//                srchFlg[2] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            }
+//        }
+//
+//        // サービスセンタCDを設定します。
+//        wkInt = newCp.getScCd();
+//        if (!srchFlg[2].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            if (wkInt != NullValueConstants.INT_NULL) {
+//                req.setScCd(wkInt);
+//                srchFlg[3] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            }
+//        }
+//
+//        // ビルIDを設定します。
+//        String wkStr = newCp.getBillId();
+//        if (!srchFlg[3].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            if (wkStr != null && wkStr.length() > 0) {
+//                req.setBillId(wkStr);
+//                srchFlg[4] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            }
+//        }
+//
+//        // フロアCDを設定します。
+//        wkInt = newCp.getFloorCd();
+//        if (!srchFlg[4].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            if (wkInt != NullValueConstants.INT_NULL) {
+//                req.setFloorCd(wkInt);
+//                srchFlg[5] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            }
+//        }
+//
+//        // 資産管理会社CDを設定します。
+//        wkInt = newCp.getSisnkaiCd();
+//        // 資産管理会社の検索タイプをセットします。
+//        srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        if (wkInt != NullValueConstants.INT_NULL) {
+//            req.setSisnkaiCd(wkInt);
+//        }
+//
+//        // 設備群CDを設定します。
+//        wkInt = newCp.getSotignCd();
+//        // 設備群の検索タイプをセットします。
+//        srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        if (wkInt != NullValueConstants.INT_NULL) {
+//            req.setSotignCd(wkInt);
+//            srchFlg[8] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        }
+//
+//        // 設備種別群CDを設定します。
+//        wkInt = newCp.getSotisbtCd();
+//        if (wkInt != NullValueConstants.INT_NULL) {
+//            req.setSotisbtCd(wkInt);
+//        }
+//
+//        // 設備IDを設定します。
+//        wkStr = newCp.getSotiId();
+//        if (!srchFlg[5].equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            if (wkStr != null) {
+//                req.setSotiId(wkStr);
+//                // 資産管理会社の検索タイプをセットします。
+//                srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_2;
+//                // 設備群の検索タイプをセットします。
+//                srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_2;
+//            }
+//        }
+//
+//        // 検索タイプを生成します。
+//        for (int j = 0; j < srchFlg.length; j++) {
+//            srchType = srchType + srchFlg[j];
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return srchType;
+          return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1001,45 +1018,47 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param message メッセージ。
      */
     public void receiveMessage(ICsMessage message) {
-        if (message.getMessageId().equals(MESSAGE_ID)) {
-
-            resultBo = (SystemAlarmSetupResBO) message;
-
-            if (MHH.isDebug()) {
-                MHH.debug("SystemAlarmSetupResBO = " + resultBo);
-            }
-
-            if (resultBo.isProcessResultError()) {
-                if (resultBo.getProcessResult().equals(ProcessResultConstants.ERROR)) {
-                    // 登録済みエラーの場合は、画面を終了しません。
-                    if (resultBo.getDialogMessageId().equals(TOUROKU_ZUMI)) {
-                        endFlg = false;
-                    } else {
-                        endFlg = true;
-                    }
-                    return;
-                }
-            }
-
-            // ダイヤログボックスの終了フラグ初期値に設定します。
-            endFlg = false;
-
-            // 更新系か、画面表示系か判断します。
-            int desType = reqBO.getDesisionType();
-            if (desType == AbstractSupportRequestMsgBO.DESISION_TYPE_P_1) {
-                String srchType = reqBO.getSrchType();
-                int initFlg = reqBO.getInitFlg();
-                if (initFlg == 0) {
-                    // 初期結果退避します。
-                    initResultBo = resultBo;
-                }
-                // 画面表示します。
-                doDisplay(srchType);
-            } else {
-                // 更新処理の場合は画面を閉じます。
-                closeActionPerformed();
-            }
-        }
+      // IV-V1-2-1 削除開始
+//        if (message.getMessageId().equals(MESSAGE_ID)) {
+//
+//            resultBo = (SystemAlarmSetupResBO) message;
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("SystemAlarmSetupResBO = " + resultBo);
+//            }
+//
+//            if (resultBo.isProcessResultError()) {
+//                if (resultBo.getProcessResult().equals(ProcessResultConstants.ERROR)) {
+//                    // 登録済みエラーの場合は、画面を終了しません。
+//                    if (resultBo.getDialogMessageId().equals(TOUROKU_ZUMI)) {
+//                        endFlg = false;
+//                    } else {
+//                        endFlg = true;
+//                    }
+//                    return;
+//                }
+//            }
+//
+//            // ダイヤログボックスの終了フラグ初期値に設定します。
+//            endFlg = false;
+//
+//            // 更新系か、画面表示系か判断します。
+//            int desType = reqBO.getDesisionType();
+//            if (desType == AbstractSupportRequestMsgBO.DESISION_TYPE_P_1) {
+//                String srchType = reqBO.getSrchType();
+//                int initFlg = reqBO.getInitFlg();
+//                if (initFlg == 0) {
+//                    // 初期結果退避します。
+//                    initResultBo = resultBo;
+//                }
+//                // 画面表示します。
+//                doDisplay(srchType);
+//            } else {
+//                // 更新処理の場合は画面を閉じます。
+//                closeActionPerformed();
+//            }
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1049,401 +1068,403 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param srchType 検索種別
      */
     private void doDisplay(String srchType) {
-        // 検索種別を取得します。
-        String sitenFlg = srchType.substring(0, 1);
-        String eigyoFlg = srchType.substring(1, 2);
-        String scFlg = srchType.substring(2, 3);
-        String billFlg = srchType.substring(3, 4);
-        String floorFlg = srchType.substring(4, 5);
-        String setubiFlg = srchType.substring(5, 6);
-        String sisanFlg = srchType.substring(6, 7);
-        String sotiGnFlg = srchType.substring(7, 8);
-        String sotiKndGnFlg = srchType.substring(8, 9);
-
-        // イベントを無効にします。
-        invalFlg = true;
-        String selCode = "";
-        boolean oyaFlg = false;
-
-        // エリアコンボボックスを設定します。
-        if (!sitenFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getSitenCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getSitenCd());
-            }
-            setComboboxList(baseComboBox2, resultBo.getAreaResultList(),
-                    SystemAlarmSetupResBO.SITEN_NM,
-                    SystemAlarmSetupResBO.SITEN_CD, selCode,
-                    SystemAlarmSetupResBO.OPSSBT_CD);
-        }
-        oyaFlg = (baseComboBox2.getSelectedIndex() > 0);
-
-        // 県域コンボボックスを設定します。
-        if (oyaFlg && !eigyoFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getEigyoCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getEigyoCd());
-            }
-            setComboboxList(baseComboBox3, resultBo.getPreRegResultList(),
-                    SystemAlarmSetupResBO.EIGYO_NM,
-                    SystemAlarmSetupResBO.EIGYO_CD, selCode);
-        }
-        oyaFlg = (baseComboBox3.getSelectedIndex() > 0);
-
-        // サービスセンタコンボボックスを設定します。
-        if (oyaFlg && !scFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getScCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getScCd());
-            }
-            setComboboxList(baseComboBox4, resultBo.getServCntResultList(),
-                    SystemAlarmSetupResBO.SC_NM, SystemAlarmSetupResBO.SC_CD,
-                    selCode);
-        }
-        oyaFlg = (baseComboBox4.getSelectedIndex() > 0);
-
-        // ビルコンボボックスを設定します。
-        if (oyaFlg && !billFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getBillId() != null) {
-                selCode = reqBO.getBillId();
-            }
-            setComboboxList(baseComboBox5, resultBo.getBilResultList(),
-                    SystemAlarmSetupResBO.BILL_NM,
-                    SystemAlarmSetupResBO.BILL_ID, selCode);
-        }
-        oyaFlg = (baseComboBox5.getSelectedIndex() > 0);
-
-        // フロアコンボボックスを設定します。
-        if (oyaFlg && !floorFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getFloorCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getFloorCd());
-            }
-            setComboboxList(baseComboBox6, resultBo.getFloorResultList(),
-                    SystemAlarmSetupResBO.FLOOR_NM,
-                    SystemAlarmSetupResBO.FLOOR_CD, selCode);
-        }
-        oyaFlg = (baseComboBox6.getSelectedIndex() > 0);
-
-        // 設備・号器コンボボックスを設定します。
-        if (oyaFlg && !setubiFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getSotiId() != null) {
-                selCode = reqBO.getSotiId().trim();
-            }
-            setComboboxList(baseComboBox7, resultBo.getSetubiResultList(),
-                    SystemAlarmSetupResBO.SOTI_GOKI,
-                    SystemAlarmSetupResBO.SOTI_ID, selCode,
-                    SystemAlarmSetupResBO.TAIOU_SOTI_SHUBETU_CODE);
-        }
-
-        // 資産管理会社コンボボックスを設定します。
-        if (!sisanFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getSisnkaiCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getSisnkaiCd());
-            }
-            setComboboxList(baseComboBox10, resultBo.getMngCompResultList(),
-                    SystemAlarmSetupResBO.SISNKAI_NM,
-                    SystemAlarmSetupResBO.SISNKAI_CD, selCode);
-        }
-
-        // 設備群コンボボックスを設定します。
-        if (!sotiGnFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getSotignCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getSotignCd());
-            }
-            setComboboxList(baseComboBox8, resultBo.getEquiGroupResultList(),
-                    SystemAlarmSetupResBO.SOTIGN_NM,
-                    SystemAlarmSetupResBO.SOTIGN_CD, selCode);
-        }
-
-        // 設備種別群コンボボックスを設定します。
-        if (!sotiKndGnFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
-            selCode = "";
-            if (reqBO.getSotisbtCd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(reqBO.getSotisbtCd());
-            }
-            setComboboxList(baseComboBox9,
-                    resultBo.getEquiKndGroupResultList(),
-                    SystemAlarmSetupResBO.SOTISBT_NM,
-                    SystemAlarmSetupResBO.SOTISBT_CD, selCode);
-        }
-
-        // 初期表示のみ、下記のコンボボックスを作成します。
-        int initFlg = reqBO.getInitFlg();
-        if (initFlg == 0) {
-            // 通知端末を設定します。
-            selCode = "";
-            if (cp.getTermTuchi() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(cp.getTermTuchi());
-            }
-            setComboboxList(baseComboBox, resultBo.getTermIdResultList(),
-                    SystemAlarmSetupResBO.NM, SystemAlarmSetupResBO.CD, selCode);
-
-            // 進捗状況区分CD(解除)を設定します。
-            selCode = "";
-            if (cp.getSincyokuECd() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(cp.getSincyokuECd());
-            }
-            setComboboxList(baseComboBox15, resultBo
-                    .getTaiouSyintyokuResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, selCode);
-
-            // 開始・完了フラグ(解除)を設定します。
-            if (cp.getStEdEFlg() != NullValueConstants.INT_NULL) {
-                if (cp.getStEdEFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
-                    baseRadiobuttonStart1.setSelected(true);
-                    baseRadiobuttonStop1.setSelected(false);
-                } else {
-                    baseRadiobuttonStart1.setSelected(false);
-                    baseRadiobuttonStop1.setSelected(true);
-                }
-            }
-
-            // 通知時間を設定します。
-            String wkstr = "";
-            wkstr = cp.getTuchiIntval();
-            if (wkstr != null && wkstr.length() > 0) {
-                spinnerHour.setValue(new Integer(wkstr.substring(0, 2)));
-                spinnerMinute.setValue(new Integer(wkstr.substring(2, 4)));
-            }
-
-            // 繰り返し有効時間フラグ(通知時間)を設定します。
-            if (cp.getOrikaeFlg() != NullValueConstants.INT_NULL) {
-                if (cp.getOrikaeFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
-                    baseRadiobuttonAfter.setSelected(true);
-                    baseRadiobuttonDay.setSelected(false);
-                } else {
-                    baseRadiobuttonAfter.setSelected(false);
-                    baseRadiobuttonDay.setSelected(true);
-                }
-            }
-
-            // 設定種別を設定します。
-            selCode = "";
-            if (cp.getAlmKidoFlg() != NullValueConstants.INT_NULL) {
-                selCode = Integer.toString(cp.getAlmKidoFlg());
-            }
-            setComboboxList(baseComboBox11, resultBo
-                    .getSeteiSyubetuResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, selCode);
-
-            // 設定項目１から３を設定します。
-            String code = "";
-            int intCode = NullValueConstants.INT_NULL;
-            if (baseComboBox11.getSelectedIndex() > 0) {
-                code = baseComboBox11.getSelectedCode();
-            }
-            // 設定種別の種類によって、設定項目１から３の内容が違います。
-            if (code != null && code.length() > 0) {
-                intCode = Integer.parseInt(code);
-            }
-
-            if (intCode == AlmKidoFlgConstants.FLG_KEHO) {
-                // 警報種別CDを設定します。
-                selCode = "";
-                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihousbtCd());
-                }
-                setComboboxList(baseComboBox12, resultBo
-                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 警報内容CDを設定します。
-                selCode = "";
-                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihouCd());
-                }
-                setComboboxList(baseComboBox13, resultBo
-                        .getSetItem21ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 設定項目３を設定します。
-                baseComboBox14.setEnabled(false);
-                // 開始・終了フラグを設定します。
-                baseRadiobuttonStart.setSelected(false);
-                baseRadiobuttonStop.setSelected(false);
-                baseRadiobuttonStart.setEnabled(false);
-                baseRadiobuttonStop.setEnabled(false);
-            } else if (intCode == AlmKidoFlgConstants.FLG_KEISOKU) {
-                // 警報種別CDを設定します。
-                selCode = "";
-                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihousbtCd());
-                }
-                setComboboxList(baseComboBox12, resultBo
-                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 計測内容CDを設定します。
-                selCode = "";
-                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihouCd());
-                }
-                setComboboxList(baseComboBox13, resultBo
-                        .getSetItem22ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 警報識別詳細CDを設定します。
-                selCode = "";
-                if (cp.getKeihoSistCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihoSistCd());
-                }
-                setComboboxList(baseComboBox14, resultBo
-                        .getSetItem3ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 開始・終了フラグを設定します。
-                baseRadiobuttonStart.setSelected(false);
-                baseRadiobuttonStop.setSelected(false);
-                baseRadiobuttonStart.setEnabled(false);
-                baseRadiobuttonStop.setEnabled(false);
-            } else if (intCode == AlmKidoFlgConstants.FLG_MAKRO) {
-                // 警報種別CDを設定します。
-                selCode = "";
-                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihousbtCd());
-                }
-                setComboboxList(baseComboBox12, resultBo
-                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 警報内容CD（マクロ）を設定します。
-                selCode = "";
-                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getKeihouCd());
-                }
-                setComboboxList(baseComboBox13, resultBo
-                        .getSetItem23ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 設定項目３を設定します。
-                baseComboBox14.setEnabled(false);
-                // 開始・終了フラグを設定します。
-                baseRadiobuttonStart.setSelected(false);
-                baseRadiobuttonStop.setSelected(false);
-                baseRadiobuttonStart.setEnabled(false);
-                baseRadiobuttonStop.setEnabled(false);
-
-            } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO) {
-                // 進捗状況区分CD(起動)を設定します。
-                selCode = "";
-                if (cp.getSincyokuSCd() != NullValueConstants.INT_NULL) {
-                    selCode = Integer.toString(cp.getSincyokuSCd());
-                }
-                setComboboxList(baseComboBox12, resultBo
-                        .getSetItem14ResultList(), SystemAlarmSetupResBO.NM,
-                        SystemAlarmSetupResBO.CD, selCode);
-
-                // 開始･完了フラグ(起動)を設定します。
-                baseRadiobuttonStart.setEnabled(true);
-                baseRadiobuttonStop.setEnabled(true);
-
-                // 進捗状況区分ＣＤ（起動）が3(駆付け)または4(修理・措置)
-                if (cp.getSincyokuSCd() == KAKETUKE || cp.getSincyokuSCd() == SYUURI) {
-                    if (cp.getStEdSFlg() != NullValueConstants.INT_NULL) {
-                        if (cp.getStEdSFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
-                            baseRadiobuttonStart.setSelected(true);
-                            baseRadiobuttonStop.setSelected(false);
-                        } else {
-                            baseRadiobuttonStart.setSelected(false);
-                            baseRadiobuttonStop.setSelected(true);
-                        }
-                    }
-                } else {
-                    combItem1ChangeActionPerformed();
-                }
-
-                // 設定項目２、３不活性を設定します。
-                baseComboBox13.setEnabled(false);
-                baseComboBox14.setEnabled(false);
-            }
-
-            // 有効期間の設定を設定します。
-            Timestamp fromTime = cp.getYukoFromMdt();
-            Timestamp endTime = cp.getYukoEndMdt();
-            if (fromTime != null && endTime != null) {
-
-                gCalendar.setTime(fromTime);
-                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
-
-                // 開始日時（年月日）を設定します。
-                baseCalendarDialog.setDate(dateFormat.format(fromTime));
-
-                // 開始日時（時）を設定します。
-                spinnerHour1.setValue(new Integer(gCalendar
-                        .get(Calendar.HOUR_OF_DAY)));
-                // 開始日時（分）を設定します。
-                spinnerMinute1.setValue(new Integer(gCalendar
-                        .get(Calendar.MINUTE)));
-
-                // 終了日時（年月日）を設定します。
-                gCalendar.setTime(endTime);
-                baseCalendarDialog1.setDate(dateFormat.format(endTime));
-
-                // 終了日時（時）を設定します。
-                spinnerHour2.setValue(new Integer(gCalendar
-                        .get(Calendar.HOUR_OF_DAY)));
-                // 終了日時（分）を設定します。
-                spinnerMinute2.setValue(new Integer(gCalendar
-                        .get(Calendar.MINUTE)));
-
-                termSetupNoRadButton.setSelected(false);
-                calendarRadButton.setSelected(true);
-            } else {
-                // 有効期間を不活性に設定します。
-                baseCalendarDialog.getCalendarBtn().setEnabled(false);
-                baseCalendarDialog.getDateTxtFld().setEnabled(false);
-                spinnerHour1.setEnabled(false);
-                spinnerMinute1.setEnabled(false);
-                baseCalendarDialog1.getCalendarBtn().setEnabled(false);
-                baseCalendarDialog1.getDateTxtFld().setEnabled(false);
-                spinnerHour2.setEnabled(false);
-                spinnerMinute2.setEnabled(false);
-
-                termSetupNoRadButton.setSelected(true);
-                calendarRadButton.setSelected(false);
-            }
-
-            // アラーム名称の設定を設定します。
-            baseTextField.setText(cp.getAlmNm());
-
-            // 通知内容の設定を設定します。
-            setCombNoticeInfo(cp.getTuchiNm());
-
-            // 実行ボタンの活性判定します。
-            changeExecuteBtnState();
-        }
-
-        // 現在資産管理会社、設備群の対応装置種別CDを設定します。
-        int sotiIdx = baseComboBox7.getSelectedIndex();
-        // 設備・号器が変更されたかを判断する為の変数に変更値を設定する。
-        seleIndex = sotiIdx;
-        if (sotiIdx > 0) {
-            String code = baseComboBox7.getSelectedCode();
-            taiouKindCd = Integer.parseInt(code.substring(0, 1));
-            if (baseComboBox10.getSelectedIndex() == 0
-                    && (resultBo.getMngCompResultList() != null
-                        && resultBo.getMngCompResultList().size() == 1)) {
-                baseComboBox10.setSelectedIndex(1);
-            }
-
-        } else {
-            taiouKindCd = NullValueConstants.INT_NULL;
-        }
-
-        invalFlg = false;
-
-        // イベント有効後に設定
-        if (baseComboBox8.getSelectedIndex() == 0
-                && taiouKindCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP
-                && resultBo.getEquiGroupResultList().size() == 1) {
-            baseComboBox8.setSelectedIndex(1);
-        }
-        setEquipmentsGroupEnable();
+      // IV-V1-2-1 削除開始
+//        // 検索種別を取得します。
+//        String sitenFlg = srchType.substring(0, 1);
+//        String eigyoFlg = srchType.substring(1, 2);
+//        String scFlg = srchType.substring(2, 3);
+//        String billFlg = srchType.substring(3, 4);
+//        String floorFlg = srchType.substring(4, 5);
+//        String setubiFlg = srchType.substring(5, 6);
+//        String sisanFlg = srchType.substring(6, 7);
+//        String sotiGnFlg = srchType.substring(7, 8);
+//        String sotiKndGnFlg = srchType.substring(8, 9);
+//
+//        // イベントを無効にします。
+//        invalFlg = true;
+//        String selCode = "";
+//        boolean oyaFlg = false;
+//
+//        // エリアコンボボックスを設定します。
+//        if (!sitenFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getSitenCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getSitenCd());
+//            }
+//            setComboboxList(baseComboBox2, resultBo.getAreaResultList(),
+//                    SystemAlarmSetupResBO.SITEN_NM,
+//                    SystemAlarmSetupResBO.SITEN_CD, selCode,
+//                    SystemAlarmSetupResBO.OPSSBT_CD);
+//        }
+//        oyaFlg = (baseComboBox2.getSelectedIndex() > 0);
+//
+//        // 県域コンボボックスを設定します。
+//        if (oyaFlg && !eigyoFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getEigyoCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getEigyoCd());
+//            }
+//            setComboboxList(baseComboBox3, resultBo.getPreRegResultList(),
+//                    SystemAlarmSetupResBO.EIGYO_NM,
+//                    SystemAlarmSetupResBO.EIGYO_CD, selCode);
+//        }
+//        oyaFlg = (baseComboBox3.getSelectedIndex() > 0);
+//
+//        // サービスセンタコンボボックスを設定します。
+//        if (oyaFlg && !scFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getScCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getScCd());
+//            }
+//            setComboboxList(baseComboBox4, resultBo.getServCntResultList(),
+//                    SystemAlarmSetupResBO.SC_NM, SystemAlarmSetupResBO.SC_CD,
+//                    selCode);
+//        }
+//        oyaFlg = (baseComboBox4.getSelectedIndex() > 0);
+//
+//        // ビルコンボボックスを設定します。
+//        if (oyaFlg && !billFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getBillId() != null) {
+//                selCode = reqBO.getBillId();
+//            }
+//            setComboboxList(baseComboBox5, resultBo.getBilResultList(),
+//                    SystemAlarmSetupResBO.BILL_NM,
+//                    SystemAlarmSetupResBO.BILL_ID, selCode);
+//        }
+//        oyaFlg = (baseComboBox5.getSelectedIndex() > 0);
+//
+//        // フロアコンボボックスを設定します。
+//        if (oyaFlg && !floorFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getFloorCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getFloorCd());
+//            }
+//            setComboboxList(baseComboBox6, resultBo.getFloorResultList(),
+//                    SystemAlarmSetupResBO.FLOOR_NM,
+//                    SystemAlarmSetupResBO.FLOOR_CD, selCode);
+//        }
+//        oyaFlg = (baseComboBox6.getSelectedIndex() > 0);
+//
+//        // 設備・号器コンボボックスを設定します。
+//        if (oyaFlg && !setubiFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getSotiId() != null) {
+//                selCode = reqBO.getSotiId().trim();
+//            }
+//            setComboboxList(baseComboBox7, resultBo.getSetubiResultList(),
+//                    SystemAlarmSetupResBO.SOTI_GOKI,
+//                    SystemAlarmSetupResBO.SOTI_ID, selCode,
+//                    SystemAlarmSetupResBO.TAIOU_SOTI_SHUBETU_CODE);
+//        }
+//
+//        // 資産管理会社コンボボックスを設定します。
+//        if (!sisanFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getSisnkaiCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getSisnkaiCd());
+//            }
+//            setComboboxList(baseComboBox10, resultBo.getMngCompResultList(),
+//                    SystemAlarmSetupResBO.SISNKAI_NM,
+//                    SystemAlarmSetupResBO.SISNKAI_CD, selCode);
+//        }
+//
+//        // 設備群コンボボックスを設定します。
+//        if (!sotiGnFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getSotignCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getSotignCd());
+//            }
+//            setComboboxList(baseComboBox8, resultBo.getEquiGroupResultList(),
+//                    SystemAlarmSetupResBO.SOTIGN_NM,
+//                    SystemAlarmSetupResBO.SOTIGN_CD, selCode);
+//        }
+//
+//        // 設備種別群コンボボックスを設定します。
+//        if (!sotiKndGnFlg.equals(SystemAlarmSetupReqBO.SEARCH_TYPE_0)) {
+//            selCode = "";
+//            if (reqBO.getSotisbtCd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(reqBO.getSotisbtCd());
+//            }
+//            setComboboxList(baseComboBox9,
+//                    resultBo.getEquiKndGroupResultList(),
+//                    SystemAlarmSetupResBO.SOTISBT_NM,
+//                    SystemAlarmSetupResBO.SOTISBT_CD, selCode);
+//        }
+//
+//        // 初期表示のみ、下記のコンボボックスを作成します。
+//        int initFlg = reqBO.getInitFlg();
+//        if (initFlg == 0) {
+//            // 通知端末を設定します。
+//            selCode = "";
+//            if (cp.getTermTuchi() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(cp.getTermTuchi());
+//            }
+//            setComboboxList(baseComboBox, resultBo.getTermIdResultList(),
+//                    SystemAlarmSetupResBO.NM, SystemAlarmSetupResBO.CD, selCode);
+//
+//            // 進捗状況区分CD(解除)を設定します。
+//            selCode = "";
+//            if (cp.getSincyokuECd() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(cp.getSincyokuECd());
+//            }
+//            setComboboxList(baseComboBox15, resultBo
+//                    .getTaiouSyintyokuResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, selCode);
+//
+//            // 開始・完了フラグ(解除)を設定します。
+//            if (cp.getStEdEFlg() != NullValueConstants.INT_NULL) {
+//                if (cp.getStEdEFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
+//                    baseRadiobuttonStart1.setSelected(true);
+//                    baseRadiobuttonStop1.setSelected(false);
+//                } else {
+//                    baseRadiobuttonStart1.setSelected(false);
+//                    baseRadiobuttonStop1.setSelected(true);
+//                }
+//            }
+//
+//            // 通知時間を設定します。
+//            String wkstr = "";
+//            wkstr = cp.getTuchiIntval();
+//            if (wkstr != null && wkstr.length() > 0) {
+//                spinnerHour.setValue(new Integer(wkstr.substring(0, 2)));
+//                spinnerMinute.setValue(new Integer(wkstr.substring(2, 4)));
+//            }
+//
+//            // 繰り返し有効時間フラグ(通知時間)を設定します。
+//            if (cp.getOrikaeFlg() != NullValueConstants.INT_NULL) {
+//                if (cp.getOrikaeFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
+//                    baseRadiobuttonAfter.setSelected(true);
+//                    baseRadiobuttonDay.setSelected(false);
+//                } else {
+//                    baseRadiobuttonAfter.setSelected(false);
+//                    baseRadiobuttonDay.setSelected(true);
+//                }
+//            }
+//
+//            // 設定種別を設定します。
+//            selCode = "";
+//            if (cp.getAlmKidoFlg() != NullValueConstants.INT_NULL) {
+//                selCode = Integer.toString(cp.getAlmKidoFlg());
+//            }
+//            setComboboxList(baseComboBox11, resultBo
+//                    .getSeteiSyubetuResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, selCode);
+//
+//            // 設定項目１から３を設定します。
+//            String code = "";
+//            int intCode = NullValueConstants.INT_NULL;
+//            if (baseComboBox11.getSelectedIndex() > 0) {
+//                code = baseComboBox11.getSelectedCode();
+//            }
+//            // 設定種別の種類によって、設定項目１から３の内容が違います。
+//            if (code != null && code.length() > 0) {
+//                intCode = Integer.parseInt(code);
+//            }
+//
+//            if (intCode == AlmKidoFlgConstants.FLG_KEHO) {
+//                // 警報種別CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihousbtCd());
+//                }
+//                setComboboxList(baseComboBox12, resultBo
+//                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 警報内容CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihouCd());
+//                }
+//                setComboboxList(baseComboBox13, resultBo
+//                        .getSetItem21ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 設定項目３を設定します。
+//                baseComboBox14.setEnabled(false);
+//                // 開始・終了フラグを設定します。
+//                baseRadiobuttonStart.setSelected(false);
+//                baseRadiobuttonStop.setSelected(false);
+//                baseRadiobuttonStart.setEnabled(false);
+//                baseRadiobuttonStop.setEnabled(false);
+//            } else if (intCode == AlmKidoFlgConstants.FLG_KEISOKU) {
+//                // 警報種別CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihousbtCd());
+//                }
+//                setComboboxList(baseComboBox12, resultBo
+//                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 計測内容CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihouCd());
+//                }
+//                setComboboxList(baseComboBox13, resultBo
+//                        .getSetItem22ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 警報識別詳細CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihoSistCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihoSistCd());
+//                }
+//                setComboboxList(baseComboBox14, resultBo
+//                        .getSetItem3ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 開始・終了フラグを設定します。
+//                baseRadiobuttonStart.setSelected(false);
+//                baseRadiobuttonStop.setSelected(false);
+//                baseRadiobuttonStart.setEnabled(false);
+//                baseRadiobuttonStop.setEnabled(false);
+//            } else if (intCode == AlmKidoFlgConstants.FLG_MAKRO) {
+//                // 警報種別CDを設定します。
+//                selCode = "";
+//                if (cp.getKeihousbtCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihousbtCd());
+//                }
+//                setComboboxList(baseComboBox12, resultBo
+//                        .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 警報内容CD（マクロ）を設定します。
+//                selCode = "";
+//                if (cp.getKeihouCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getKeihouCd());
+//                }
+//                setComboboxList(baseComboBox13, resultBo
+//                        .getSetItem23ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 設定項目３を設定します。
+//                baseComboBox14.setEnabled(false);
+//                // 開始・終了フラグを設定します。
+//                baseRadiobuttonStart.setSelected(false);
+//                baseRadiobuttonStop.setSelected(false);
+//                baseRadiobuttonStart.setEnabled(false);
+//                baseRadiobuttonStop.setEnabled(false);
+//
+//            } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO) {
+//                // 進捗状況区分CD(起動)を設定します。
+//                selCode = "";
+//                if (cp.getSincyokuSCd() != NullValueConstants.INT_NULL) {
+//                    selCode = Integer.toString(cp.getSincyokuSCd());
+//                }
+//                setComboboxList(baseComboBox12, resultBo
+//                        .getSetItem14ResultList(), SystemAlarmSetupResBO.NM,
+//                        SystemAlarmSetupResBO.CD, selCode);
+//
+//                // 開始･完了フラグ(起動)を設定します。
+//                baseRadiobuttonStart.setEnabled(true);
+//                baseRadiobuttonStop.setEnabled(true);
+//
+//                // 進捗状況区分ＣＤ（起動）が3(駆付け)または4(修理・措置)
+//                if (cp.getSincyokuSCd() == KAKETUKE || cp.getSincyokuSCd() == SYUURI) {
+//                    if (cp.getStEdSFlg() != NullValueConstants.INT_NULL) {
+//                        if (cp.getStEdSFlg() == AlmStEdFlgConstants.FLG_KAISHI) {
+//                            baseRadiobuttonStart.setSelected(true);
+//                            baseRadiobuttonStop.setSelected(false);
+//                        } else {
+//                            baseRadiobuttonStart.setSelected(false);
+//                            baseRadiobuttonStop.setSelected(true);
+//                        }
+//                    }
+//                } else {
+//                    combItem1ChangeActionPerformed();
+//                }
+//
+//                // 設定項目２、３不活性を設定します。
+//                baseComboBox13.setEnabled(false);
+//                baseComboBox14.setEnabled(false);
+//            }
+//
+//            // 有効期間の設定を設定します。
+//            Timestamp fromTime = cp.getYukoFromMdt();
+//            Timestamp endTime = cp.getYukoEndMdt();
+//            if (fromTime != null && endTime != null) {
+//
+//                gCalendar.setTime(fromTime);
+//                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+//
+//                // 開始日時（年月日）を設定します。
+//                baseCalendarDialog.setDate(dateFormat.format(fromTime));
+//
+//                // 開始日時（時）を設定します。
+//                spinnerHour1.setValue(new Integer(gCalendar
+//                        .get(Calendar.HOUR_OF_DAY)));
+//                // 開始日時（分）を設定します。
+//                spinnerMinute1.setValue(new Integer(gCalendar
+//                        .get(Calendar.MINUTE)));
+//
+//                // 終了日時（年月日）を設定します。
+//                gCalendar.setTime(endTime);
+//                baseCalendarDialog1.setDate(dateFormat.format(endTime));
+//
+//                // 終了日時（時）を設定します。
+//                spinnerHour2.setValue(new Integer(gCalendar
+//                        .get(Calendar.HOUR_OF_DAY)));
+//                // 終了日時（分）を設定します。
+//                spinnerMinute2.setValue(new Integer(gCalendar
+//                        .get(Calendar.MINUTE)));
+//
+//                termSetupNoRadButton.setSelected(false);
+//                calendarRadButton.setSelected(true);
+//            } else {
+//                // 有効期間を不活性に設定します。
+//                baseCalendarDialog.getCalendarBtn().setEnabled(false);
+//                baseCalendarDialog.getDateTxtFld().setEnabled(false);
+//                spinnerHour1.setEnabled(false);
+//                spinnerMinute1.setEnabled(false);
+//                baseCalendarDialog1.getCalendarBtn().setEnabled(false);
+//                baseCalendarDialog1.getDateTxtFld().setEnabled(false);
+//                spinnerHour2.setEnabled(false);
+//                spinnerMinute2.setEnabled(false);
+//
+//                termSetupNoRadButton.setSelected(true);
+//                calendarRadButton.setSelected(false);
+//            }
+//
+//            // アラーム名称の設定を設定します。
+//            baseTextField.setText(cp.getAlmNm());
+//
+//            // 通知内容の設定を設定します。
+//            setCombNoticeInfo(cp.getTuchiNm());
+//
+//            // 実行ボタンの活性判定します。
+//            changeExecuteBtnState();
+//        }
+//
+//        // 現在資産管理会社、設備群の対応装置種別CDを設定します。
+//        int sotiIdx = baseComboBox7.getSelectedIndex();
+//        // 設備・号器が変更されたかを判断する為の変数に変更値を設定する。
+//        seleIndex = sotiIdx;
+//        if (sotiIdx > 0) {
+//            String code = baseComboBox7.getSelectedCode();
+//            taiouKindCd = Integer.parseInt(code.substring(0, 1));
+//            if (baseComboBox10.getSelectedIndex() == 0
+//                    && (resultBo.getMngCompResultList() != null
+//                        && resultBo.getMngCompResultList().size() == 1)) {
+//                baseComboBox10.setSelectedIndex(1);
+//            }
+//
+//        } else {
+//            taiouKindCd = NullValueConstants.INT_NULL;
+//        }
+//
+//        invalFlg = false;
+//
+//        // イベント有効後に設定
+//        if (baseComboBox8.getSelectedIndex() == 0
+//                && taiouKindCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP
+//                && resultBo.getEquiGroupResultList().size() == 1) {
+//            baseComboBox8.setSelectedIndex(1);
+//        }
+//        setEquipmentsGroupEnable();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1453,15 +1474,20 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 通知内容ラベル
      */
     private BaseLabel getLabel21() {
-        if (baseLabel21 == null) {
-            baseLabel21 = new BaseLabel();
-            baseLabel21.setBounds(12, 533, 72, 25);
-            baseLabel21.setText("通知内容：");
-            Font font = new Font(baseLabel21.getFont().getFontName(),
-                    Font.BOLD, baseLabel21.getFont().getSize() + 1);
-            baseLabel21.setFont(font);
-        }
-        return baseLabel21;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel21 == null) {
+//            baseLabel21 = new BaseLabel();
+//            baseLabel21.setBounds(12, 533, 72, 25);
+//            baseLabel21.setText("通知内容：");
+//            Font font = new Font(baseLabel21.getFont().getFontName(),
+//                    Font.BOLD, baseLabel21.getFont().getSize() + 1);
+//            baseLabel21.setFont(font);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel21;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1472,29 +1498,34 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getJContentPane() {
 
-        if (baseContentPane == null) {
-            baseContentPane = new BasePanel();
-            baseContentPane.setLayout(null);
-            baseContentPane.setSize(966, 788);
-
-            baseContentPane.add(getBaseLabel(), null);
-            baseContentPane.add(getBaseLabel1(), null);
-            baseContentPane.add(getPanelInput(), null);
-            baseContentPane.add(getPanelInput1(), null);
-            baseContentPane.add(getPanelInput2(), null);
-            baseContentPane.add(getPanelInput3(), null);
-            baseContentPane.add(getPanelInput4(), null);
-            baseContentPane.add(getPanelInput5(), null);
-            baseContentPane.add(getYukoKikanPanel(), null);
-            baseContentPane.add(getBaseComboBox16(), null);
-            baseContentPane.add(getBaseTextField(), null);
-            baseContentPane.add(getComboBox(), null);
-            baseContentPane.add(getButtonClose(), null);
-            baseContentPane.add(getExecuteButton(), null);
-
-            baseContentPane.add(getLabel21(), null);
-        }
-        return baseContentPane;
+      // IV-V1-2-1 削除開始
+//        if (baseContentPane == null) {
+//            baseContentPane = new BasePanel();
+//            baseContentPane.setLayout(null);
+//            baseContentPane.setSize(966, 788);
+//
+//            baseContentPane.add(getBaseLabel(), null);
+//            baseContentPane.add(getBaseLabel1(), null);
+//            baseContentPane.add(getPanelInput(), null);
+//            baseContentPane.add(getPanelInput1(), null);
+//            baseContentPane.add(getPanelInput2(), null);
+//            baseContentPane.add(getPanelInput3(), null);
+//            baseContentPane.add(getPanelInput4(), null);
+//            baseContentPane.add(getPanelInput5(), null);
+//            baseContentPane.add(getYukoKikanPanel(), null);
+//            baseContentPane.add(getBaseComboBox16(), null);
+//            baseContentPane.add(getBaseTextField(), null);
+//            baseContentPane.add(getComboBox(), null);
+//            baseContentPane.add(getButtonClose(), null);
+//            baseContentPane.add(getExecuteButton(), null);
+//
+//            baseContentPane.add(getLabel21(), null);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseContentPane;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1504,46 +1535,48 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 必須項目入力済みの場合にtrue
      */
     private boolean checkRequireInput() {
-        // インスタンスチェック
-        if (baseTextField == null
-                || baseComboBox == null
-                || baseComboBox11 == null
-                || baseComboBox12 == null
-                ) {
-            return false;
-        }
-
-        // 入力チェックをします。
-        // アラーム名称の必須チェックをします。
-        String wkStr = baseTextField.getText();
-        if (wkStr == null || StringUtil.rtrim(wkStr).length() <= 0) {
-            return false;
-        }
-
-        // 通知端末の必須チェックをします。
-        int selIdx = baseComboBox.getSelectedIndex();
-        if (selIdx <= 0) {
-            return false;
-        }
-
-        // 設定種別の必須チェックをします。
-        selIdx = baseComboBox11.getSelectedIndex();
-        if (selIdx <= 0) {
-            return false;
-        }
-
-        // 設定種別が対応進捗、かつ対応進捗区分が選択されている場合、開始・完了フラグが必須です。
-        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode());
-        if (sbtCd == AlmKidoFlgConstants.FLG_TAIYO) {
-            selIdx = baseComboBox12.getSelectedIndex();
-            if (selIdx > 0 && !baseRadiobuttonStart.isSelected()
-                    && !baseRadiobuttonStop.isSelected()) {
-                return false;
-            }
-        }
-
-        // 有効期間の関連チェックをします。
-        // BaseCalendarPanel の性能上できないのでチェックしません。
+      // IV-V1-2-1 削除開始
+//        // インスタンスチェック
+//        if (baseTextField == null
+//                || baseComboBox == null
+//                || baseComboBox11 == null
+//                || baseComboBox12 == null
+//                ) {
+//            return false;
+//        }
+//
+//        // 入力チェックをします。
+//        // アラーム名称の必須チェックをします。
+//        String wkStr = baseTextField.getText();
+//        if (wkStr == null || StringUtil.rtrim(wkStr).length() <= 0) {
+//            return false;
+//        }
+//
+//        // 通知端末の必須チェックをします。
+//        int selIdx = baseComboBox.getSelectedIndex();
+//        if (selIdx <= 0) {
+//            return false;
+//        }
+//
+//        // 設定種別の必須チェックをします。
+//        selIdx = baseComboBox11.getSelectedIndex();
+//        if (selIdx <= 0) {
+//            return false;
+//        }
+//
+//        // 設定種別が対応進捗、かつ対応進捗区分が選択されている場合、開始・完了フラグが必須です。
+//        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode());
+//        if (sbtCd == AlmKidoFlgConstants.FLG_TAIYO) {
+//            selIdx = baseComboBox12.getSelectedIndex();
+//            if (selIdx > 0 && !baseRadiobuttonStart.isSelected()
+//                    && !baseRadiobuttonStop.isSelected()) {
+//                return false;
+//            }
+//        }
+//
+//        // 有効期間の関連チェックをします。
+//        // BaseCalendarPanel の性能上できないのでチェックしません。
+      // IV-V1-2-1 削除終了
         return true;
     }
 
@@ -1553,9 +1586,11 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void changeExecuteBtnState() {
-        if (executeButton != null) {
-            executeButton.setEnabled(checkRequireInput());
-        }
+      // IV-V1-2-1 削除開始
+//        if (executeButton != null) {
+//            executeButton.setEnabled(checkRequireInput());
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1564,9 +1599,11 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void setEquipmentsGroupEnable() {
-        setCmb8Enable();
-        setCmb9Enable();
-        setCmb10Enable();
+      // IV-V1-2-1 削除開始
+//        setCmb8Enable();
+//        setCmb9Enable();
+//        setCmb10Enable();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1575,21 +1612,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void setCmb8Enable() {
-        if (baseComboBox7 == null || baseComboBox8 == null) {
-            return;
-        }
-
-        // 選択の余地がない場合falseとします。
-        int selIdx = baseComboBox7.getSelectedIndex();
-        if (selIdx > 0) {
-            selIdx = baseComboBox8.getSelectedIndex();
-            int itemCount = baseComboBox8.getItemCount();
-            if (itemCount <= 2 && selIdx == 1) {
-                baseComboBox8.setEnabled(false);
-                return;
-            }
-        }
-        baseComboBox8.setEnabled(true);
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox7 == null || baseComboBox8 == null) {
+//            return;
+//        }
+//
+//        // 選択の余地がない場合falseとします。
+//        int selIdx = baseComboBox7.getSelectedIndex();
+//        if (selIdx > 0) {
+//            selIdx = baseComboBox8.getSelectedIndex();
+//            int itemCount = baseComboBox8.getItemCount();
+//            if (itemCount <= 2 && selIdx == 1) {
+//                baseComboBox8.setEnabled(false);
+//                return;
+//            }
+//        }
+//        baseComboBox8.setEnabled(true);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1598,17 +1637,19 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void setCmb9Enable() {
-        if (baseComboBox8 == null || baseComboBox9 == null) {
-            return;
-        }
-
-        // 設備群未選択の場合falseとします。
-        int selIdx = baseComboBox8.getSelectedIndex();
-        if (selIdx <= 0) {
-            baseComboBox9.setEnabled(false);
-            return;
-        }
-        baseComboBox9.setEnabled(true);
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox8 == null || baseComboBox9 == null) {
+//            return;
+//        }
+//
+//        // 設備群未選択の場合falseとします。
+//        int selIdx = baseComboBox8.getSelectedIndex();
+//        if (selIdx <= 0) {
+//            baseComboBox9.setEnabled(false);
+//            return;
+//        }
+//        baseComboBox9.setEnabled(true);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1617,21 +1658,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void setCmb10Enable() {
-        if (baseComboBox7 == null || baseComboBox10 == null) {
-            return;
-        }
-
-        // 選択の余地がない場合falseとします。
-        int selIdx = baseComboBox7.getSelectedIndex();
-        if (selIdx > 0) {
-            selIdx = baseComboBox10.getSelectedIndex();
-            int itemCount = baseComboBox10.getItemCount();
-            if (itemCount <= 2 && selIdx == 1) {
-                baseComboBox10.setEnabled(false);
-                return;
-            }
-        }
-        baseComboBox10.setEnabled(true);
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox7 == null || baseComboBox10 == null) {
+//            return;
+//        }
+//
+//        // 選択の余地がない場合falseとします。
+//        int selIdx = baseComboBox7.getSelectedIndex();
+//        if (selIdx > 0) {
+//            selIdx = baseComboBox10.getSelectedIndex();
+//            int itemCount = baseComboBox10.getItemCount();
+//            if (itemCount <= 2 && selIdx == 1) {
+//                baseComboBox10.setEnabled(false);
+//                return;
+//            }
+//        }
+//        baseComboBox10.setEnabled(true);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1641,16 +1684,21 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return アラーム名称ラベル
      */
     private BaseLabel getBaseLabel() {
-        if (baseLabel == null) {
-            baseLabel = new BaseLabel();
-            baseLabel.setText("アラーム名称：");
-            baseLabel.setBounds(12, 12, 100, 25);
-            Font font = new Font(baseLabel.getFont().getFontName(), Font.BOLD,
-                    baseLabel.getFont().getSize() + 1);
-            baseLabel.setFont(font);
-
-        }
-        return baseLabel;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel == null) {
+//            baseLabel = new BaseLabel();
+//            baseLabel.setText("アラーム名称：");
+//            baseLabel.setBounds(12, 12, 100, 25);
+//            Font font = new Font(baseLabel.getFont().getFontName(), Font.BOLD,
+//                    baseLabel.getFont().getSize() + 1);
+//            baseLabel.setFont(font);
+//
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1660,15 +1708,20 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 通知端末ラベル
      */
     private BaseLabel getBaseLabel1() {
-        if (baseLabel1 == null) {
-            baseLabel1 = new BaseLabel();
-            baseLabel1.setText("通知端末：");
-            baseLabel1.setBounds(312, 12, 72, 25);
-            Font font = new Font(baseLabel1.getFont().getFontName(), Font.BOLD,
-                    baseLabel1.getFont().getSize() + 1);
-            baseLabel1.setFont(font);
-        }
-        return baseLabel1;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel1 == null) {
+//            baseLabel1 = new BaseLabel();
+//            baseLabel1.setText("通知端末：");
+//            baseLabel1.setBounds(312, 12, 72, 25);
+//            Font font = new Font(baseLabel1.getFont().getFontName(), Font.BOLD,
+//                    baseLabel1.getFont().getSize() + 1);
+//            baseLabel1.setFont(font);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1679,13 +1732,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseButton getButtonClose() {
 
-        if (buttonClose == null) {
-            buttonClose = new BaseButton();
-            buttonClose.setText("閉じる");
-            buttonClose.setLocation(896, 615);
-            buttonClose.addActionListener(new CloseButtonActionAdapter(this));
-        }
-        return buttonClose;
+      // IV-V1-2-1 削除開始
+//        if (buttonClose == null) {
+//            buttonClose = new BaseButton();
+//            buttonClose.setText("閉じる");
+//            buttonClose.setLocation(896, 615);
+//            buttonClose.addActionListener(new CloseButtonActionAdapter(this));
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return buttonClose;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1695,598 +1753,600 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param event アクションイベント
      */
     private void executeActionPerformed(ActionEvent event) {
-        // 入力チェックをします。
-        // アラーム名称の必須チェックをします。
-        String wkStr = baseTextField.getText();
-        if (wkStr == null || wkStr.trim().length() <= 0) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
-                    new String[] {"アラーム名称"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 通知端末の必須チェックをします。
-        int selIdx = baseComboBox.getSelectedIndex();
-
-        if (selIdx <= 0) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
-                    new String[] {"通知端末"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // フロア選択時に、設備・号器の必須チェックをします。
-        selIdx = baseComboBox6.getSelectedIndex();
-        if (selIdx > 0) {
-            selIdx = baseComboBox7.getSelectedIndex();
-            if (selIdx <= 0) {
-                // メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog
-                        .createDialog(this, this.getTitle(), sdf
-                                .format(new Date()),
-                                DialogConstants.BUTTON_KIND_OK,
-                                DialogConstants.MESSAGE_KIND_WARNING,
-                                FLR_EQU_REQUIRED_ERROR);
-                endFlg = false;
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-        }
-
-        // 設定種別の必須チェックをします。
-        selIdx = baseComboBox11.getSelectedIndex();
-        if (selIdx <= 0) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
-                    new String[] {"設定種別"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 設定種別および設定項目のコードを取得します。（下記必須処理時に利用）
-        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode()); // 設定種別
-        int item1Index = baseComboBox12.getSelectedIndex();             // 設定項目１
-        int item2Index = baseComboBox13.getSelectedIndex();             // 設定項目２
-        int item3Index = baseComboBox14.getSelectedIndex();             // 設定項目３
-
-        // 設定種別が警報種別で、設定項目１、設定項目２にパラメータが設定されていない場合
-        // 設定種別が計測しきい値で、設定項目１、設定項目２、設定項目３にパラメータが設定されていない場合
-        // 設定種別がマクロ警報で、設定項目１、設定項目２にパラメータが設定されていない場合
-        // 設定種別が対応進捗で、設定項目１パラメータが設定されていない、開始完了ラジオボタンが設定されていない場合
-        if (sbtCd == AlmKidoFlgConstants.FLG_KEHO && (item1Index <= 0 || item2Index <= 0)
-         || sbtCd == AlmKidoFlgConstants.FLG_KEISOKU && (item1Index <= 0 || item2Index <= 0 || item3Index <= 0)
-         || sbtCd == AlmKidoFlgConstants.FLG_MAKRO && (item1Index <= 0 || item2Index <= 0)
-         || sbtCd == AlmKidoFlgConstants.FLG_TAIYO
-         && (item1Index <= 0 || (!baseRadiobuttonStart.isSelected() && !baseRadiobuttonStop.isSelected()))) {
-            // メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog
-                    .createDialog(this, this.getTitle(), sdf
-                            .format(new Date()),
-                            DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_WARNING,
-                            NOT_ITEM_REQUIRED_ERROR);
-            endFlg = false;
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 設定種別が対応進捗、かつ対応進捗区分が選択されている場合、開始・完了フラグが必須です。
-//        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode());
-        if (sbtCd == AlmKidoFlgConstants.FLG_TAIYO) {
-            selIdx = baseComboBox12.getSelectedIndex();
-            if (selIdx > 0 && !baseRadiobuttonStart.isSelected()
-                    && !baseRadiobuttonStop.isSelected()) {
-                // 確認メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_WARNING,
-                        START_END_REQUIRED_ERROR);
-                endFlg = false;
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-        }
-
-        // 対応進捗（解除）が選択されている場合、開始・完了フラグが必須です。
-        selIdx = baseComboBox15.getSelectedIndex();
-        if (selIdx > 0 && !baseRadiobuttonStart1.isSelected()
-                && !baseRadiobuttonStop1.isSelected()) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING,
-                    START_END_REQUIRED_ERROR);
-            endFlg = false;
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 通知時間の必須チェックをします。
-        int noticeHour = ((Integer) spinnerHour.getValue()).intValue();
-        int noticeMinute = ((Integer) spinnerMinute.getValue()).intValue();
-        if (noticeMinute <= 0 && noticeHour <= 0) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
-                    new String[] {"通知時間"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 通知時間の入力制限チェックをします。
-        if (noticeMinute > 0 && noticeHour == 24) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INTVAL_OVER_ERROR,
-                    new String[] {"通知時間"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 通知頻度の必須チェックをします。
-        if (!baseRadiobuttonAfter.isSelected()
-                && !baseRadiobuttonDay.isSelected()) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INTVAL_REQUIRED_ERROR);
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        }
-
-        // 有効期間の関連チェックをします。
-        String startTime = baseCalendarDialog.getDate();
-        String endTime = baseCalendarDialog1.getDate();
-        Timestamp startMdt = null;
-        Timestamp endMdt = null;
-
-        if (calendarRadButton.isSelected()) {
-            if (startTime == null || startTime.length() <= 0) {
-                // 確認メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_WARNING,
-                        INPUT_REQUIRED_ERROR, new String[] {"開始日時"});
-                endFlg = false;
-
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-            if (endTime == null || endTime.length() <= 0) {
-                // 確認メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_WARNING,
-                        INPUT_REQUIRED_ERROR, new String[] {"終了日時"});
-                endFlg = false;
-
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-
-            // 開始日時を取得します。
-            gCalendar.set(Integer.parseInt(startTime.substring(0, 4)), Integer
-                    .parseInt(startTime.substring(5, 7)) - 1, Integer
-                    .parseInt(startTime.substring(8, 10)),
-                    ((Integer) spinnerHour1.getValue()).intValue(),
-                    ((Integer) spinnerMinute1.getValue()).intValue(), 0);
-            startMdt = new Timestamp(gCalendar.getTimeInMillis());
-
-            // 終了日時を取得します。
-            gCalendar.set(Integer.parseInt(endTime.substring(0, 4)), Integer
-                    .parseInt(endTime.substring(5, 7)) - 1, Integer
-                    .parseInt(endTime.substring(8, 10)),
-                    ((Integer) spinnerHour2.getValue()).intValue(),
-                    ((Integer) spinnerMinute2.getValue()).intValue(), 0);
-            endMdt = new Timestamp(gCalendar.getTimeInMillis());
-
-            // 現在日時を取得します。
-            gCalendar.setTime(new Date());
-            Timestamp nowMdt = new Timestamp(gCalendar.getTimeInMillis());
-
-            // 終了日時 > 現在日時の場合です。
-            if (endMdt.before(nowMdt)) {
-                // 確認メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_WARNING,
-                        NOTRIGHT_ENDTIME_ERROR, new String[] {"終了日時"});
-                endFlg = false;
-
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-
-            // 終了日時 > 開始日時の場合です。
-            if (endMdt.before(startMdt)) {
-                // 確認メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_WARNING,
-                        NOT_RIGHTTIME_ERROR, new String[] {"有効期間"});
-                endFlg = false;
-
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-        }
-
-        // 通知内容の必須チェックをします。
-        BasicComboBoxEditor editor = (BasicComboBoxEditor) baseComboBox16
-                .getEditor();
-        JTextField txtFld = (JTextField) editor.getEditorComponent();
-        wkStr = txtFld.getText();
-        if (wkStr == null || wkStr.trim().length() == 0) {
-            // 確認メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
-                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
-                    new String[] {"通知内容"});
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-        } else {
-            wkStr = wkStr.trim();
-            if (wkStr.getBytes().length > 200) {
-                // メッセージを表示します。
-                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-                dialog = BaseDialog
-                        .createDialog(this, this.getTitle(), sdf
-                                .format(new Date()),
-                                DialogConstants.BUTTON_KIND_OK,
-                                DialogConstants.MESSAGE_KIND_WARNING,
-                                TOO_MUCH_INFO_ERROR);
-                endFlg = false;
-
-                // ダイアログを表示します。
-                dialog.showDialog();
-                return;
-            }
-        }
-
-        // 送信BOの生成します。
-        reqBO = new SystemAlarmSetupReqBO();
-
-        // アラーム名称を設定します。
-        reqBO.setAlmNm(baseTextField.getText());
-
-        // 通知端末を設定します。
-        reqBO.setTermTuchi(Integer.parseInt(baseComboBox.getSelectedCode()));
-
-        // エリアを設定します。
-        int selIdx0 = baseComboBox2.getSelectedIndex();
-        if (selIdx0 > 0) {
-            wkStr = baseComboBox2.getSelectedCode();
-            reqBO.setSitenCd(Integer.parseInt(wkStr.substring(1)));
-        }
-
-        // 県域を設定します。
-        int selIdx1 = baseComboBox3.getSelectedIndex();
-        if (selIdx1 > 0) {
-            wkStr = baseComboBox3.getSelectedCode();
-            reqBO.setEigyoCd(Integer.parseInt(wkStr));
-        }
-
-        // サービスセンタを設定します。
-        int selIdx2 = baseComboBox4.getSelectedIndex();
-        if (selIdx2 > 0) {
-            wkStr = baseComboBox4.getSelectedCode();
-            reqBO.setScCd(Integer.parseInt(wkStr));
-        }
-
-        // ビルIDを設定します。
-        int selIdx3 = baseComboBox5.getSelectedIndex();
-        if (selIdx3 > 0) {
-            wkStr = baseComboBox5.getSelectedCode();
-            reqBO.setBillId(wkStr);
-            // ビル名称を設定します。
-            if (baseComboBox5.getSelectedItem() != null) {
-                reqBO.setBillTaNm(baseComboBox5.getSelectedItem().toString());
-            }
-        }
-
-        // フロアを設定します。
-        int selIdx4 = baseComboBox6.getSelectedIndex();
-        if (selIdx4 > 0) {
-            wkStr = baseComboBox6.getSelectedCode();
-            reqBO.setFloorCd(Integer.parseInt(wkStr));
-            if (baseComboBox6.getSelectedItem() != null) {
-                reqBO.setFloorNm(baseComboBox6.getSelectedItem().toString());
-            }
-        }
-
-        // 設備・号器を設定します。
-        int selIdx5 = baseComboBox7.getSelectedIndex();
-        if (selIdx5 > 0) {
-            wkStr = baseComboBox7.getSelectedCode();
-            reqBO.setSotiId(wkStr.substring(1));
-        }
-
-        // 設備群を設定します。
-        int selIdx6 = baseComboBox8.getSelectedIndex();
-        if (selIdx6 > 0) {
-            wkStr = baseComboBox8.getSelectedCode();
-            reqBO.setSotignCd(Integer.parseInt(wkStr));
-        }
-
-        // 設備種別群を設定します。
-        int selIdx7 = baseComboBox9.getSelectedIndex();
-        if (selIdx7 > 0) {
-            wkStr = baseComboBox9.getSelectedCode();
-            reqBO.setSotisbtCd(Integer.parseInt(wkStr));
-        }
-
-        // 資産管理会社を設定します。
-        int selIdx8 = baseComboBox10.getSelectedIndex();
-        if (selIdx8 > 0) {
-            wkStr = baseComboBox10.getSelectedCode();
-            reqBO.setSisnkaiCd(Integer.parseInt(wkStr));
-            // 資産管理会社名称
-            if (baseComboBox10.getSelectedItem() != null) {
-                reqBO.setSisnkaiTaNm(baseComboBox10.getSelectedItem().toString());
-            }
-        }
-
-        // 設定対象１，２，３で何も選択しない場合の処理です。
-        if (selIdx0 <= 0 && selIdx1 <= 0 && selIdx2 <= 0
-                && selIdx3 <= 0 && selIdx4 <= 0 && selIdx5 <= 0
-                && selIdx6 <= 0 && selIdx7 <= 0 && selIdx8 <= 0) {
-
-            // メッセージを表示します。
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog
-                    .createDialog(this, this.getTitle(), sdf
-                            .format(new Date()),
-                            DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_WARNING,
-                            NOT_SELECT_ERROR);
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return;
-
-        }
-
-        // 設定種別の設定をします。
-        wkStr = baseComboBox11.getSelectedCode();
-        int setupKind = Integer.parseInt(wkStr);
-        reqBO.setAlmKidoFlg(setupKind);
-        // CWK2-0030MA 削除開始
-//        if (baseComboBox11.getSelectedItem() != null) {
-//            reqBO.setKeihouNm(baseComboBox11.getSelectedItem().toString());
+      // IV-V1-2-1 削除開始
+//        // 入力チェックをします。
+//        // アラーム名称の必須チェックをします。
+//        String wkStr = baseTextField.getText();
+//        if (wkStr == null || wkStr.trim().length() <= 0) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
+//                    new String[] {"アラーム名称"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
 //        }
-        // CWK2-0030MA 削除終了
-
-        // 設定項目１～３です。
-        int item1 = NullValueConstants.INT_NULL;
-        int item2 = NullValueConstants.INT_NULL;
-        int item3 = NullValueConstants.INT_NULL;
-        selIdx = baseComboBox12.getSelectedIndex();
-        if (selIdx > 0) {
-            wkStr = baseComboBox12.getSelectedCode();
-            item1 = Integer.parseInt(wkStr);
-            // CWK2-0030MA 削除開始
+//
+//        // 通知端末の必須チェックをします。
+//        int selIdx = baseComboBox.getSelectedIndex();
+//
+//        if (selIdx <= 0) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
+//                    new String[] {"通知端末"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // フロア選択時に、設備・号器の必須チェックをします。
+//        selIdx = baseComboBox6.getSelectedIndex();
+//        if (selIdx > 0) {
+//            selIdx = baseComboBox7.getSelectedIndex();
+//            if (selIdx <= 0) {
+//                // メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog
+//                        .createDialog(this, this.getTitle(), sdf
+//                                .format(new Date()),
+//                                DialogConstants.BUTTON_KIND_OK,
+//                                DialogConstants.MESSAGE_KIND_WARNING,
+//                                FLR_EQU_REQUIRED_ERROR);
+//                endFlg = false;
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//        }
+//
+//        // 設定種別の必須チェックをします。
+//        selIdx = baseComboBox11.getSelectedIndex();
+//        if (selIdx <= 0) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
+//                    new String[] {"設定種別"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 設定種別および設定項目のコードを取得します。（下記必須処理時に利用）
+//        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode()); // 設定種別
+//        int item1Index = baseComboBox12.getSelectedIndex();             // 設定項目１
+//        int item2Index = baseComboBox13.getSelectedIndex();             // 設定項目２
+//        int item3Index = baseComboBox14.getSelectedIndex();             // 設定項目３
+//
+//        // 設定種別が警報種別で、設定項目１、設定項目２にパラメータが設定されていない場合
+//        // 設定種別が計測しきい値で、設定項目１、設定項目２、設定項目３にパラメータが設定されていない場合
+//        // 設定種別がマクロ警報で、設定項目１、設定項目２にパラメータが設定されていない場合
+//        // 設定種別が対応進捗で、設定項目１パラメータが設定されていない、開始完了ラジオボタンが設定されていない場合
+//        if (sbtCd == AlmKidoFlgConstants.FLG_KEHO && (item1Index <= 0 || item2Index <= 0)
+//         || sbtCd == AlmKidoFlgConstants.FLG_KEISOKU && (item1Index <= 0 || item2Index <= 0 || item3Index <= 0)
+//         || sbtCd == AlmKidoFlgConstants.FLG_MAKRO && (item1Index <= 0 || item2Index <= 0)
+//         || sbtCd == AlmKidoFlgConstants.FLG_TAIYO
+//         && (item1Index <= 0 || (!baseRadiobuttonStart.isSelected() && !baseRadiobuttonStop.isSelected()))) {
+//            // メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog
+//                    .createDialog(this, this.getTitle(), sdf
+//                            .format(new Date()),
+//                            DialogConstants.BUTTON_KIND_OK,
+//                            DialogConstants.MESSAGE_KIND_WARNING,
+//                            NOT_ITEM_REQUIRED_ERROR);
+//            endFlg = false;
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 設定種別が対応進捗、かつ対応進捗区分が選択されている場合、開始・完了フラグが必須です。
+////        int sbtCd = Integer.parseInt(baseComboBox11.getSelectedCode());
+//        if (sbtCd == AlmKidoFlgConstants.FLG_TAIYO) {
+//            selIdx = baseComboBox12.getSelectedIndex();
+//            if (selIdx > 0 && !baseRadiobuttonStart.isSelected()
+//                    && !baseRadiobuttonStop.isSelected()) {
+//                // 確認メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_WARNING,
+//                        START_END_REQUIRED_ERROR);
+//                endFlg = false;
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//        }
+//
+//        // 対応進捗（解除）が選択されている場合、開始・完了フラグが必須です。
+//        selIdx = baseComboBox15.getSelectedIndex();
+//        if (selIdx > 0 && !baseRadiobuttonStart1.isSelected()
+//                && !baseRadiobuttonStop1.isSelected()) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING,
+//                    START_END_REQUIRED_ERROR);
+//            endFlg = false;
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 通知時間の必須チェックをします。
+//        int noticeHour = ((Integer) spinnerHour.getValue()).intValue();
+//        int noticeMinute = ((Integer) spinnerMinute.getValue()).intValue();
+//        if (noticeMinute <= 0 && noticeHour <= 0) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
+//                    new String[] {"通知時間"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 通知時間の入力制限チェックをします。
+//        if (noticeMinute > 0 && noticeHour == 24) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INTVAL_OVER_ERROR,
+//                    new String[] {"通知時間"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 通知頻度の必須チェックをします。
+//        if (!baseRadiobuttonAfter.isSelected()
+//                && !baseRadiobuttonDay.isSelected()) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INTVAL_REQUIRED_ERROR);
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        }
+//
+//        // 有効期間の関連チェックをします。
+//        String startTime = baseCalendarDialog.getDate();
+//        String endTime = baseCalendarDialog1.getDate();
+//        Timestamp startMdt = null;
+//        Timestamp endMdt = null;
+//
+//        if (calendarRadButton.isSelected()) {
+//            if (startTime == null || startTime.length() <= 0) {
+//                // 確認メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_WARNING,
+//                        INPUT_REQUIRED_ERROR, new String[] {"開始日時"});
+//                endFlg = false;
+//
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//            if (endTime == null || endTime.length() <= 0) {
+//                // 確認メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_WARNING,
+//                        INPUT_REQUIRED_ERROR, new String[] {"終了日時"});
+//                endFlg = false;
+//
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//
+//            // 開始日時を取得します。
+//            gCalendar.set(Integer.parseInt(startTime.substring(0, 4)), Integer
+//                    .parseInt(startTime.substring(5, 7)) - 1, Integer
+//                    .parseInt(startTime.substring(8, 10)),
+//                    ((Integer) spinnerHour1.getValue()).intValue(),
+//                    ((Integer) spinnerMinute1.getValue()).intValue(), 0);
+//            startMdt = new Timestamp(gCalendar.getTimeInMillis());
+//
+//            // 終了日時を取得します。
+//            gCalendar.set(Integer.parseInt(endTime.substring(0, 4)), Integer
+//                    .parseInt(endTime.substring(5, 7)) - 1, Integer
+//                    .parseInt(endTime.substring(8, 10)),
+//                    ((Integer) spinnerHour2.getValue()).intValue(),
+//                    ((Integer) spinnerMinute2.getValue()).intValue(), 0);
+//            endMdt = new Timestamp(gCalendar.getTimeInMillis());
+//
+//            // 現在日時を取得します。
+//            gCalendar.setTime(new Date());
+//            Timestamp nowMdt = new Timestamp(gCalendar.getTimeInMillis());
+//
+//            // 終了日時 > 現在日時の場合です。
+//            if (endMdt.before(nowMdt)) {
+//                // 確認メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_WARNING,
+//                        NOTRIGHT_ENDTIME_ERROR, new String[] {"終了日時"});
+//                endFlg = false;
+//
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//
+//            // 終了日時 > 開始日時の場合です。
+//            if (endMdt.before(startMdt)) {
+//                // 確認メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                        .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_WARNING,
+//                        NOT_RIGHTTIME_ERROR, new String[] {"有効期間"});
+//                endFlg = false;
+//
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//        }
+//
+//        // 通知内容の必須チェックをします。
+//        BasicComboBoxEditor editor = (BasicComboBoxEditor) baseComboBox16
+//                .getEditor();
+//        JTextField txtFld = (JTextField) editor.getEditorComponent();
+//        wkStr = txtFld.getText();
+//        if (wkStr == null || wkStr.trim().length() == 0) {
+//            // 確認メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this, this.getTitle(), sdf
+//                    .format(new Date()), DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING, INPUT_REQUIRED_ERROR,
+//                    new String[] {"通知内容"});
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//        } else {
+//            wkStr = wkStr.trim();
+//            if (wkStr.getBytes().length > 200) {
+//                // メッセージを表示します。
+//                SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//                dialog = BaseDialog
+//                        .createDialog(this, this.getTitle(), sdf
+//                                .format(new Date()),
+//                                DialogConstants.BUTTON_KIND_OK,
+//                                DialogConstants.MESSAGE_KIND_WARNING,
+//                                TOO_MUCH_INFO_ERROR);
+//                endFlg = false;
+//
+//                // ダイアログを表示します。
+//                dialog.showDialog();
+//                return;
+//            }
+//        }
+//
+//        // 送信BOの生成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//
+//        // アラーム名称を設定します。
+//        reqBO.setAlmNm(baseTextField.getText());
+//
+//        // 通知端末を設定します。
+//        reqBO.setTermTuchi(Integer.parseInt(baseComboBox.getSelectedCode()));
+//
+//        // エリアを設定します。
+//        int selIdx0 = baseComboBox2.getSelectedIndex();
+//        if (selIdx0 > 0) {
+//            wkStr = baseComboBox2.getSelectedCode();
+//            reqBO.setSitenCd(Integer.parseInt(wkStr.substring(1)));
+//        }
+//
+//        // 県域を設定します。
+//        int selIdx1 = baseComboBox3.getSelectedIndex();
+//        if (selIdx1 > 0) {
+//            wkStr = baseComboBox3.getSelectedCode();
+//            reqBO.setEigyoCd(Integer.parseInt(wkStr));
+//        }
+//
+//        // サービスセンタを設定します。
+//        int selIdx2 = baseComboBox4.getSelectedIndex();
+//        if (selIdx2 > 0) {
+//            wkStr = baseComboBox4.getSelectedCode();
+//            reqBO.setScCd(Integer.parseInt(wkStr));
+//        }
+//
+//        // ビルIDを設定します。
+//        int selIdx3 = baseComboBox5.getSelectedIndex();
+//        if (selIdx3 > 0) {
+//            wkStr = baseComboBox5.getSelectedCode();
+//            reqBO.setBillId(wkStr);
+//            // ビル名称を設定します。
+//            if (baseComboBox5.getSelectedItem() != null) {
+//                reqBO.setBillTaNm(baseComboBox5.getSelectedItem().toString());
+//            }
+//        }
+//
+//        // フロアを設定します。
+//        int selIdx4 = baseComboBox6.getSelectedIndex();
+//        if (selIdx4 > 0) {
+//            wkStr = baseComboBox6.getSelectedCode();
+//            reqBO.setFloorCd(Integer.parseInt(wkStr));
+//            if (baseComboBox6.getSelectedItem() != null) {
+//                reqBO.setFloorNm(baseComboBox6.getSelectedItem().toString());
+//            }
+//        }
+//
+//        // 設備・号器を設定します。
+//        int selIdx5 = baseComboBox7.getSelectedIndex();
+//        if (selIdx5 > 0) {
+//            wkStr = baseComboBox7.getSelectedCode();
+//            reqBO.setSotiId(wkStr.substring(1));
+//        }
+//
+//        // 設備群を設定します。
+//        int selIdx6 = baseComboBox8.getSelectedIndex();
+//        if (selIdx6 > 0) {
+//            wkStr = baseComboBox8.getSelectedCode();
+//            reqBO.setSotignCd(Integer.parseInt(wkStr));
+//        }
+//
+//        // 設備種別群を設定します。
+//        int selIdx7 = baseComboBox9.getSelectedIndex();
+//        if (selIdx7 > 0) {
+//            wkStr = baseComboBox9.getSelectedCode();
+//            reqBO.setSotisbtCd(Integer.parseInt(wkStr));
+//        }
+//
+//        // 資産管理会社を設定します。
+//        int selIdx8 = baseComboBox10.getSelectedIndex();
+//        if (selIdx8 > 0) {
+//            wkStr = baseComboBox10.getSelectedCode();
+//            reqBO.setSisnkaiCd(Integer.parseInt(wkStr));
+//            // 資産管理会社名称
+//            if (baseComboBox10.getSelectedItem() != null) {
+//                reqBO.setSisnkaiTaNm(baseComboBox10.getSelectedItem().toString());
+//            }
+//        }
+//
+//        // 設定対象１，２，３で何も選択しない場合の処理です。
+//        if (selIdx0 <= 0 && selIdx1 <= 0 && selIdx2 <= 0
+//                && selIdx3 <= 0 && selIdx4 <= 0 && selIdx5 <= 0
+//                && selIdx6 <= 0 && selIdx7 <= 0 && selIdx8 <= 0) {
+//
+//            // メッセージを表示します。
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog
+//                    .createDialog(this, this.getTitle(), sdf
+//                            .format(new Date()),
+//                            DialogConstants.BUTTON_KIND_OK,
+//                            DialogConstants.MESSAGE_KIND_WARNING,
+//                            NOT_SELECT_ERROR);
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return;
+//
+//        }
+//
+//        // 設定種別の設定をします。
+//        wkStr = baseComboBox11.getSelectedCode();
+//        int setupKind = Integer.parseInt(wkStr);
+//        reqBO.setAlmKidoFlg(setupKind);
+//        // CWK2-0030MA 削除開始
+////        if (baseComboBox11.getSelectedItem() != null) {
+////            reqBO.setKeihouNm(baseComboBox11.getSelectedItem().toString());
+////        }
+//        // CWK2-0030MA 削除終了
+//
+//        // 設定項目１～３です。
+//        int item1 = NullValueConstants.INT_NULL;
+//        int item2 = NullValueConstants.INT_NULL;
+//        int item3 = NullValueConstants.INT_NULL;
+//        selIdx = baseComboBox12.getSelectedIndex();
+//        if (selIdx > 0) {
+//            wkStr = baseComboBox12.getSelectedCode();
+//            item1 = Integer.parseInt(wkStr);
+//            // CWK2-0030MA 削除開始
+////            if (baseComboBox12.getSelectedItem() != null) {
+////                reqBO.setKeihousbtNm(baseComboBox12.getSelectedItem().toString());
+////            }
+//            // CWK2-0030MA 削除終了
+//        }
+//
+//        selIdx = baseComboBox13.getSelectedIndex();
+//        if (selIdx > 0) {
+//            wkStr = baseComboBox13.getSelectedCode();
+//            item2 = Integer.parseInt(wkStr);
+//        }
+//
+//        selIdx = baseComboBox14.getSelectedIndex();
+//        if (selIdx > 0) {
+//            wkStr = baseComboBox14.getSelectedCode();
+//            item3 = Integer.parseInt(wkStr);
+//        }
+//
+//        // 起動の開始・完了フラグをセットします。
+//        int kaisiFlg = NullValueConstants.INT_NULL;
+//        if (baseRadiobuttonStart.isSelected()) {
+//            kaisiFlg = AlmStEdFlgConstants.FLG_KAISHI;
+//        } else if (baseRadiobuttonStop.isSelected()) {
+//            kaisiFlg = AlmStEdFlgConstants.FLG_KANRYO;
+//        }
+//
+//        // 設定種別によって、データをセットします。
+//        if (setupKind == AlmKidoFlgConstants.FLG_KEHO) {
+//            reqBO.setKeihousbtCd(item1);
+//            reqBO.setKeihouCd(item2);
+//        } else if (setupKind == AlmKidoFlgConstants.FLG_KEISOKU) {
+//            reqBO.setKeihousbtCd(item1);
+//            reqBO.setKeihouCd(item2);
+//            reqBO.setKeihoSistCd(item3);
+//        } else if (setupKind == AlmKidoFlgConstants.FLG_MAKRO) {
+//            reqBO.setKeihousbtCd(item1);
+//            reqBO.setKeihouCd(item2);
+//        } else if (setupKind == AlmKidoFlgConstants.FLG_TAIYO) {
+//            reqBO.setSincyokuSCd(item1);
+//            if (item1 != NullValueConstants.INT_NULL) {
+//                reqBO.setStEdSFlg(kaisiFlg);
+//            }
+//        }
+//
+//        // CWK2-0030MA 追加開始
+//        // 対応進捗以外の場合、警報内容名称・警報種別名称の編集を行なう。
+//        if (setupKind != AlmKidoFlgConstants.FLG_TAIYO) {
+//            // 警報種別名称
 //            if (baseComboBox12.getSelectedItem() != null) {
 //                reqBO.setKeihousbtNm(baseComboBox12.getSelectedItem().toString());
 //            }
-            // CWK2-0030MA 削除終了
-        }
-
-        selIdx = baseComboBox13.getSelectedIndex();
-        if (selIdx > 0) {
-            wkStr = baseComboBox13.getSelectedCode();
-            item2 = Integer.parseInt(wkStr);
-        }
-
-        selIdx = baseComboBox14.getSelectedIndex();
-        if (selIdx > 0) {
-            wkStr = baseComboBox14.getSelectedCode();
-            item3 = Integer.parseInt(wkStr);
-        }
-
-        // 起動の開始・完了フラグをセットします。
-        int kaisiFlg = NullValueConstants.INT_NULL;
-        if (baseRadiobuttonStart.isSelected()) {
-            kaisiFlg = AlmStEdFlgConstants.FLG_KAISHI;
-        } else if (baseRadiobuttonStop.isSelected()) {
-            kaisiFlg = AlmStEdFlgConstants.FLG_KANRYO;
-        }
-
-        // 設定種別によって、データをセットします。
-        if (setupKind == AlmKidoFlgConstants.FLG_KEHO) {
-            reqBO.setKeihousbtCd(item1);
-            reqBO.setKeihouCd(item2);
-        } else if (setupKind == AlmKidoFlgConstants.FLG_KEISOKU) {
-            reqBO.setKeihousbtCd(item1);
-            reqBO.setKeihouCd(item2);
-            reqBO.setKeihoSistCd(item3);
-        } else if (setupKind == AlmKidoFlgConstants.FLG_MAKRO) {
-            reqBO.setKeihousbtCd(item1);
-            reqBO.setKeihouCd(item2);
-        } else if (setupKind == AlmKidoFlgConstants.FLG_TAIYO) {
-            reqBO.setSincyokuSCd(item1);
-            if (item1 != NullValueConstants.INT_NULL) {
-                reqBO.setStEdSFlg(kaisiFlg);
-            }
-        }
-
-        // CWK2-0030MA 追加開始
-        // 対応進捗以外の場合、警報内容名称・警報種別名称の編集を行なう。
-        if (setupKind != AlmKidoFlgConstants.FLG_TAIYO) {
-            // 警報種別名称
-            if (baseComboBox12.getSelectedItem() != null) {
-                reqBO.setKeihousbtNm(baseComboBox12.getSelectedItem().toString());
-            }
-            // 警報内容名称
-            if (setupKind == AlmKidoFlgConstants.FLG_KEISOKU) {
-                // 計測しきい値の場合、上限・下限の編集も行なう。
-                if (baseComboBox13.getSelectedItem() != null && baseComboBox14.getSelectedCode() != null) {
-                    if (Integer.toString(KeihoSistCdConstants.MONITOR_MAX).equals(baseComboBox14.getSelectedCode())) {
-                        // 監視上限
-                        reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString()
-                                + FULL_HALF + KN_UP);
-                    } else {
-                        // 監視下限
-                        reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString()
-                                + FULL_HALF + KN_DN);
-                    }
-                }
-            } else {
-                if (baseComboBox13.getSelectedItem() != null) {
-                    reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString());
-                }
-            }
-        }
-        // CWK2-0030MA 追加終了
-
-        // 対応進捗（解除）の設定をします。
-        selIdx = baseComboBox15.getSelectedIndex();
-        if (selIdx > 0) {
-            wkStr = baseComboBox15.getSelectedCode();
-            reqBO.setSincyokuECd(Integer.parseInt(wkStr));
-
-            // 開始・完了フラグ（解除）の設定をします。
-            if (baseRadiobuttonStart1.isSelected()) {
-                reqBO.setStEdEFlg(AlmStEdFlgConstants.FLG_KAISHI);
-            } else if (baseRadiobuttonStop1.isSelected()) {
-                reqBO.setStEdEFlg(AlmStEdFlgConstants.FLG_KANRYO);
-            }
-        }
-
-        // 通知時間の設定をします。
-        String tutiKankaku = "";
-        if (noticeHour < 10) {
-            tutiKankaku = tutiKankaku + "0" + Integer.toString(noticeHour);
-        } else {
-            tutiKankaku = tutiKankaku + Integer.toString(noticeHour);
-        }
-        if (noticeMinute < 10) {
-            tutiKankaku = tutiKankaku + "0" + Integer.toString(noticeMinute);
-        } else {
-            tutiKankaku = tutiKankaku + Integer.toString(noticeMinute);
-        }
-        reqBO.setTuchiIntval(tutiKankaku);
-
-        // 繰り返しフラグの設定をします。
-        if (baseRadiobuttonAfter.isSelected()) {
-            reqBO.setOrikaeFlg(0);
-        } else if (baseRadiobuttonDay.isSelected()) {
-            reqBO.setOrikaeFlg(1);
-        }
-
-        // 有効期間の設定をします。
-        if (!calendarRadButton.isSelected()) {
-            reqBO.setYukoFromMdt(null);
-            reqBO.setYukoEndMdt(null);
-        } else {
-            reqBO.setYukoFromMdt(startMdt);
-            reqBO.setYukoEndMdt(endMdt);
-        }
-
-        // 通知内容の設定をします。
-        reqBO.setTuchiNm(txtFld.getText().trim());
-
-        // *****ここから通信します。*********
-        // システムアラームIDをセットします。
-        reqBO.setSysAlmRid(cp.getSysAlmRid());
-
-        // 初期フラグをセットします。
-        reqBO.setInitFlg(1);
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-
-        // 支店の東西OPC識別CDを取得します。
-        String sitendCdSel = baseComboBox2.getSelectedCode();
-        String opcCd = "";
-        if (sitendCdSel != null && sitendCdSel.length() > 0) {
-            opcCd = sitendCdSel.substring(0, 1);
-        }
-
-        // 東西ＯＰＣ識別ＣＤをセットします。
-        if (opcCd.length() > 0) {
-            // エリアの選択がありの場合です。
-            reqBO.setOpcSbtCd(Integer.parseInt(opcCd));
-        } else {
-            // エリアの選択がなし
-            // 受け取るCPに東西ＯＰＣフラグが設定している場合です。
-            if (cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            } else {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_2);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        // 画面再処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-        SComEventThread thrd = new SComEventThread(this, reqBO, true);
-        thrd.start();
+//            // 警報内容名称
+//            if (setupKind == AlmKidoFlgConstants.FLG_KEISOKU) {
+//                // 計測しきい値の場合、上限・下限の編集も行なう。
+//                if (baseComboBox13.getSelectedItem() != null && baseComboBox14.getSelectedCode() != null) {
+//                    if (Integer.toString(KeihoSistCdConstants.MONITOR_MAX).equals(baseComboBox14.getSelectedCode())) {
+//                        // 監視上限
+//                        reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString()
+//                                + FULL_HALF + KN_UP);
+//                    } else {
+//                        // 監視下限
+//                        reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString()
+//                                + FULL_HALF + KN_DN);
+//                    }
+//                }
+//            } else {
+//                if (baseComboBox13.getSelectedItem() != null) {
+//                    reqBO.setKeihouNm(baseComboBox13.getSelectedItem().toString());
+//                }
+//            }
+//        }
+//        // CWK2-0030MA 追加終了
+//
+//        // 対応進捗（解除）の設定をします。
+//        selIdx = baseComboBox15.getSelectedIndex();
+//        if (selIdx > 0) {
+//            wkStr = baseComboBox15.getSelectedCode();
+//            reqBO.setSincyokuECd(Integer.parseInt(wkStr));
+//
+//            // 開始・完了フラグ（解除）の設定をします。
+//            if (baseRadiobuttonStart1.isSelected()) {
+//                reqBO.setStEdEFlg(AlmStEdFlgConstants.FLG_KAISHI);
+//            } else if (baseRadiobuttonStop1.isSelected()) {
+//                reqBO.setStEdEFlg(AlmStEdFlgConstants.FLG_KANRYO);
+//            }
+//        }
+//
+//        // 通知時間の設定をします。
+//        String tutiKankaku = "";
+//        if (noticeHour < 10) {
+//            tutiKankaku = tutiKankaku + "0" + Integer.toString(noticeHour);
+//        } else {
+//            tutiKankaku = tutiKankaku + Integer.toString(noticeHour);
+//        }
+//        if (noticeMinute < 10) {
+//            tutiKankaku = tutiKankaku + "0" + Integer.toString(noticeMinute);
+//        } else {
+//            tutiKankaku = tutiKankaku + Integer.toString(noticeMinute);
+//        }
+//        reqBO.setTuchiIntval(tutiKankaku);
+//
+//        // 繰り返しフラグの設定をします。
+//        if (baseRadiobuttonAfter.isSelected()) {
+//            reqBO.setOrikaeFlg(0);
+//        } else if (baseRadiobuttonDay.isSelected()) {
+//            reqBO.setOrikaeFlg(1);
+//        }
+//
+//        // 有効期間の設定をします。
+//        if (!calendarRadButton.isSelected()) {
+//            reqBO.setYukoFromMdt(null);
+//            reqBO.setYukoEndMdt(null);
+//        } else {
+//            reqBO.setYukoFromMdt(startMdt);
+//            reqBO.setYukoEndMdt(endMdt);
+//        }
+//
+//        // 通知内容の設定をします。
+//        reqBO.setTuchiNm(txtFld.getText().trim());
+//
+//        // *****ここから通信します。*********
+//        // システムアラームIDをセットします。
+//        reqBO.setSysAlmRid(cp.getSysAlmRid());
+//
+//        // 初期フラグをセットします。
+//        reqBO.setInitFlg(1);
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//
+//        // 支店の東西OPC識別CDを取得します。
+//        String sitendCdSel = baseComboBox2.getSelectedCode();
+//        String opcCd = "";
+//        if (sitendCdSel != null && sitendCdSel.length() > 0) {
+//            opcCd = sitendCdSel.substring(0, 1);
+//        }
+//
+//        // 東西ＯＰＣ識別ＣＤをセットします。
+//        if (opcCd.length() > 0) {
+//            // エリアの選択がありの場合です。
+//            reqBO.setOpcSbtCd(Integer.parseInt(opcCd));
+//        } else {
+//            // エリアの選択がなし
+//            // 受け取るCPに東西ＯＰＣフラグが設定している場合です。
+//            if (cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            } else {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_2);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        // 画面再処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//        SComEventThread thrd = new SComEventThread(this, reqBO, true);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2297,21 +2357,26 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @see ButtonGroup
      */
     private BaseButton getExecuteButton() {
-        if (executeButton == null) {
-            executeButton = new BaseButton();
-            executeButton.setBounds(12, 615, 96, 24);
-            executeButton.setText("実　行");
-            executeButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // 激甚フラグのチェックをします。
-                    if (isGekijin(cp.getWeOpcFlg())) {
-                        return;
-                    }
-                    executeActionPerformed(e);
-                }
-            });
-        }
-        return executeButton;
+      // IV-V1-2-1 削除開始
+//        if (executeButton == null) {
+//            executeButton = new BaseButton();
+//            executeButton.setBounds(12, 615, 96, 24);
+//            executeButton.setText("実　行");
+//            executeButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    // 激甚フラグのチェックをします。
+//                    if (isGekijin(cp.getWeOpcFlg())) {
+//                        return;
+//                    }
+//                    executeActionPerformed(e);
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return executeButton;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2321,12 +2386,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return エリアラベル
      */
     private BaseLabel getLabel2() {
-        if (baseLabel2 == null) {
-            baseLabel2 = new BaseLabel();
-            baseLabel2.setBounds(12, 24, 60, 25);
-            baseLabel2.setText("エリア：");
-        }
-        return baseLabel2;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel2 == null) {
+//            baseLabel2 = new BaseLabel();
+//            baseLabel2.setBounds(12, 24, 60, 25);
+//            baseLabel2.setText("エリア：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2336,12 +2406,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 県域ラベル
      */
     private BaseLabel getLabel3() {
-        if (baseLabel3 == null) {
-            baseLabel3 = new BaseLabel();
-            baseLabel3.setBounds(172, 24, 48, 25);
-            baseLabel3.setText("県域：");
-        }
-        return baseLabel3;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel3 == null) {
+//            baseLabel3 = new BaseLabel();
+//            baseLabel3.setBounds(172, 24, 48, 25);
+//            baseLabel3.setText("県域：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel3;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2351,12 +2426,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return サービスセンタラベル
      */
     private BaseLabel getLabel4() {
-        if (baseLabel4 == null) {
-            baseLabel4 = new BaseLabel();
-            baseLabel4.setBounds(320, 24, 108, 25);
-            baseLabel4.setText("サービスセンタ：");
-        }
-        return baseLabel4;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel4 == null) {
+//            baseLabel4 = new BaseLabel();
+//            baseLabel4.setBounds(320, 24, 108, 25);
+//            baseLabel4.setText("サービスセンタ：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel4;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2366,12 +2446,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return ビルラベル
      */
     private BaseLabel getLabel5() {
-        if (baseLabel5 == null) {
-            baseLabel5 = new BaseLabel();
-            baseLabel5.setBounds(588, 24, 48, 25);
-            baseLabel5.setText("ビル：");
-        }
-        return baseLabel5;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel5 == null) {
+//            baseLabel5 = new BaseLabel();
+//            baseLabel5.setBounds(588, 24, 48, 25);
+//            baseLabel5.setText("ビル：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel5;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2381,12 +2466,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return フロアラベル
      */
     private BaseLabel getLabel6() {
-        if (baseLabel6 == null) {
-            baseLabel6 = new BaseLabel();
-            baseLabel6.setBounds(12, 55, 60, 25);
-            baseLabel6.setText("フロア：");
-        }
-        return baseLabel6;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel6 == null) {
+//            baseLabel6 = new BaseLabel();
+//            baseLabel6.setBounds(12, 55, 60, 25);
+//            baseLabel6.setText("フロア：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel6;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2396,12 +2486,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設備・号器ラベル
      */
     private BaseLabel getLabel7() {
-        if (baseLabel7 == null) {
-            baseLabel7 = new BaseLabel();
-            baseLabel7.setBounds(172, 55, 84, 25);
-            baseLabel7.setText("設備・号器：");
-        }
-        return baseLabel7;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel7 == null) {
+//            baseLabel7 = new BaseLabel();
+//            baseLabel7.setBounds(172, 55, 84, 25);
+//            baseLabel7.setText("設備・号器：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel7;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2412,36 +2507,41 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getPanelInput() {
 
-        if (panelInput == null) {
-
-            panelInput = new BasePanel();
-            panelInput.setLayout(null);
-            panelInput.setLocation(12, 49);
-            panelInput.setSize(954, 92);
-
-            panelInput.add(getLabel2(), null); // エリアラベルをセットします。
-            panelInput.add(getLabel3(), null); // 県域ラベルをセットします。
-            panelInput.add(getLabel4(), null); // サービスセンタラベルをセットします。
-            panelInput.add(getLabel5(), null); // 県域ラベルをセットします。
-            panelInput.add(getLabel6(), null); // フロアラベルをセットします。
-            panelInput.add(getLabel7(), null); // 設備・号器ラベルをセットします。
-
-            panelInput.add(getComboBox2(), null);
-            panelInput.add(getComboBox3(), null);
-            panelInput.add(getComboBox4(), null);
-            panelInput.add(getComboBox5(), null);
-            panelInput.add(getComboBox6(), null);
-            panelInput.add(getComboBox7(), null);
-
-            panelInput.add(getBaseButton(), null);  // ビル検索ボタンをセットします。
-            panelInput.add(getBaseButton1(), null); // クリアボタンをセットします。
-
-            // タイトルボーダーをセットします。
-            BaseTitledBorder tb = new BaseTitledBorder("設定対象１");
-            panelInput.setBorder(tb);
-
-        }
-        return panelInput;
+      // IV-V1-2-1 削除開始
+//        if (panelInput == null) {
+//
+//            panelInput = new BasePanel();
+//            panelInput.setLayout(null);
+//            panelInput.setLocation(12, 49);
+//            panelInput.setSize(954, 92);
+//
+//            panelInput.add(getLabel2(), null); // エリアラベルをセットします。
+//            panelInput.add(getLabel3(), null); // 県域ラベルをセットします。
+//            panelInput.add(getLabel4(), null); // サービスセンタラベルをセットします。
+//            panelInput.add(getLabel5(), null); // 県域ラベルをセットします。
+//            panelInput.add(getLabel6(), null); // フロアラベルをセットします。
+//            panelInput.add(getLabel7(), null); // 設備・号器ラベルをセットします。
+//
+//            panelInput.add(getComboBox2(), null);
+//            panelInput.add(getComboBox3(), null);
+//            panelInput.add(getComboBox4(), null);
+//            panelInput.add(getComboBox5(), null);
+//            panelInput.add(getComboBox6(), null);
+//            panelInput.add(getComboBox7(), null);
+//
+//            panelInput.add(getBaseButton(), null);  // ビル検索ボタンをセットします。
+//            panelInput.add(getBaseButton1(), null); // クリアボタンをセットします。
+//
+//            // タイトルボーダーをセットします。
+//            BaseTitledBorder tb = new BaseTitledBorder("設定対象１");
+//            panelInput.setBorder(tb);
+//
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2451,12 +2551,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設備群ラベル
      */
     private BaseLabel getLabel8() {
-        if (baseLabel8 == null) {
-            baseLabel8 = new BaseLabel();
-            baseLabel8.setBounds(12, 24, 60, 25);
-            baseLabel8.setText("設備群：");
-        }
-        return baseLabel8;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel8 == null) {
+//            baseLabel8 = new BaseLabel();
+//            baseLabel8.setBounds(12, 24, 60, 25);
+//            baseLabel8.setText("設備群：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel8;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2466,12 +2571,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設備種別群ラベル
      */
     private BaseLabel getLabel9() {
-        if (baseLabel9 == null) {
-            baseLabel9 = new BaseLabel();
-            baseLabel9.setBounds(12, 55, 84, 25);
-            baseLabel9.setText("設備種別群：");
-        }
-        return baseLabel9;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel9 == null) {
+//            baseLabel9 = new BaseLabel();
+//            baseLabel9.setBounds(12, 55, 84, 25);
+//            baseLabel9.setText("設備種別群：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel9;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2482,23 +2592,28 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getPanelInput1() {
 
-        if (panelInput1 == null) {
-
-            panelInput1 = new BasePanel();
-            panelInput1.setLayout(null);
-            panelInput1.setLocation(12, 153);
-            panelInput1.setSize(455, 92);
-
-            panelInput1.add(getLabel8(), null);
-            panelInput1.add(getLabel9(), null);
-
-            panelInput1.add(getComboBox8(), null); // 設備群コンボをセットします。
-            panelInput1.add(getComboBox9(), null); // 設備種別群(設備・号県)コンボをセットします。
-
-            BaseTitledBorder tb1 = new BaseTitledBorder("設定対象２");
-            panelInput1.setBorder(tb1);
-        }
-        return panelInput1;
+      // IV-V1-2-1 削除開始
+//        if (panelInput1 == null) {
+//
+//            panelInput1 = new BasePanel();
+//            panelInput1.setLayout(null);
+//            panelInput1.setLocation(12, 153);
+//            panelInput1.setSize(455, 92);
+//
+//            panelInput1.add(getLabel8(), null);
+//            panelInput1.add(getLabel9(), null);
+//
+//            panelInput1.add(getComboBox8(), null); // 設備群コンボをセットします。
+//            panelInput1.add(getComboBox9(), null); // 設備種別群(設備・号県)コンボをセットします。
+//
+//            BaseTitledBorder tb1 = new BaseTitledBorder("設定対象２");
+//            panelInput1.setBorder(tb1);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2508,12 +2623,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 資産管理会社ラベル
      */
     private BaseLabel getLabel10() {
-        if (baseLabel10 == null) {
-            baseLabel10 = new BaseLabel();
-            baseLabel10.setBounds(12, 24, 120, 25);
-            baseLabel10.setText("設備資産管理会社：");
-        }
-        return baseLabel10;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel10 == null) {
+//            baseLabel10 = new BaseLabel();
+//            baseLabel10.setBounds(12, 24, 120, 25);
+//            baseLabel10.setText("設備資産管理会社：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel10;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2524,19 +2644,24 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getPanelInput2() {
 
-        if (panelInput2 == null) {
-            panelInput2 = new BasePanel();
-            panelInput2.setLayout(null);
-            panelInput2.setLocation(479, 153);
-            panelInput2.setSize(436, 60);
-
-            panelInput2.add(getLabel10(), null);    // 設備資産管理社会ラベルをセットします。
-            panelInput2.add(getComboBox10(), null); // 設備資産管理社会コンボをセットします。
-
-            BaseTitledBorder tb1 = new BaseTitledBorder("設定対象３");
-            panelInput2.setBorder(tb1);
-        }
-        return panelInput2;
+      // IV-V1-2-1 削除開始
+//        if (panelInput2 == null) {
+//            panelInput2 = new BasePanel();
+//            panelInput2.setLayout(null);
+//            panelInput2.setLocation(479, 153);
+//            panelInput2.setSize(436, 60);
+//
+//            panelInput2.add(getLabel10(), null);    // 設備資産管理社会ラベルをセットします。
+//            panelInput2.add(getComboBox10(), null); // 設備資産管理社会コンボをセットします。
+//
+//            BaseTitledBorder tb1 = new BaseTitledBorder("設定対象３");
+//            panelInput2.setBorder(tb1);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2546,12 +2671,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設定種別ラベル
      */
     private BaseLabel getLabel11() {
-        if (baseLabel11 == null) {
-            baseLabel11 = new BaseLabel();
-            baseLabel11.setBounds(12, 42, 72, 25);
-            baseLabel11.setText("設定種別：");
-        }
-        return baseLabel11;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel11 == null) {
+//            baseLabel11 = new BaseLabel();
+//            baseLabel11.setBounds(12, 42, 72, 25);
+//            baseLabel11.setText("設定種別：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel11;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2561,12 +2691,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設定項目１ラベル
      */
     private BaseLabel getLabel12() {
-        if (baseLabel12 == null) {
-            baseLabel12 = new BaseLabel();
-            baseLabel12.setBounds(200, 42, 84, 25);
-            baseLabel12.setText("設定項目１：");
-        }
-        return baseLabel12;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel12 == null) {
+//            baseLabel12 = new BaseLabel();
+//            baseLabel12.setBounds(200, 42, 84, 25);
+//            baseLabel12.setText("設定項目１：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel12;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2576,12 +2711,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設定項目２ラベル
      */
     private BaseLabel getLabel13() {
-        if (baseLabel13 == null) {
-            baseLabel13 = new BaseLabel();
-            baseLabel13.setBounds(440, 42, 84, 25);
-            baseLabel13.setText("設定項目２：");
-        }
-        return baseLabel13;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel13 == null) {
+//            baseLabel13 = new BaseLabel();
+//            baseLabel13.setBounds(440, 42, 84, 25);
+//            baseLabel13.setText("設定項目２：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel13;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2591,12 +2731,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 設定項目３ラベル
      */
     private BaseLabel getLabel14() {
-        if (baseLabel14 == null) {
-            baseLabel14 = new BaseLabel();
-            baseLabel14.setBounds(744, 42, 84, 25);
-            baseLabel14.setText("設定項目３：");
-        }
-        return baseLabel14;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel14 == null) {
+//            baseLabel14 = new BaseLabel();
+//            baseLabel14.setBounds(744, 42, 84, 25);
+//            baseLabel14.setText("設定項目３：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel14;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2607,34 +2752,39 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getPanelInput3() {
 
-        if (panelInput3 == null) {
-
-            panelInput3 = new BasePanel();
-            panelInput3.setLayout(null);
-            panelInput3.setLocation(12, 257);
-            panelInput3.setSize(990, 92);
-
-            panelInput3.add(getBaseRadiobuttonStart(), null); // 設備種別コンボをセットします。
-            panelInput3.add(getBaseRadiobuttonStop(), null);  // 設備種別コンボをセットします。
-
-            panelInput3.add(getLabel11(), null); // 設備種別ラベルをセットします。
-            panelInput3.add(getLabel12(), null); // 設備項目１ラベルをセットします。
-            panelInput3.add(getLabel13(), null); // 設備項目２ラベルをセットします。
-            panelInput3.add(getLabel14(), null); // 設備項目３ラベルをセットします。
-
-            panelInput3.add(getComboBox11(), null); // 設備種別コンボをセットします。
-            panelInput3.add(getComboBox12(), null); // 設備項目１コンボをセットします。
-            panelInput3.add(getComboBox13(), null); // 設備項目２コンボをセットします。
-            panelInput3.add(getComboBox14(), null); // 設備項目３コンボをセットします。
-
-            BaseTitledBorder tb3 = new BaseTitledBorder("アラーム起動契機");
-            panelInput3.setBorder(tb3);
-
-            Font font = new Font(tb3.getTitleFont().getFontName(), Font.BOLD,
-                    tb3.getTitleFont().getSize() + 1);
-            tb3.setTitleFont(font);
-        }
-        return panelInput3;
+      // IV-V1-2-1 削除開始
+//        if (panelInput3 == null) {
+//
+//            panelInput3 = new BasePanel();
+//            panelInput3.setLayout(null);
+//            panelInput3.setLocation(12, 257);
+//            panelInput3.setSize(990, 92);
+//
+//            panelInput3.add(getBaseRadiobuttonStart(), null); // 設備種別コンボをセットします。
+//            panelInput3.add(getBaseRadiobuttonStop(), null);  // 設備種別コンボをセットします。
+//
+//            panelInput3.add(getLabel11(), null); // 設備種別ラベルをセットします。
+//            panelInput3.add(getLabel12(), null); // 設備項目１ラベルをセットします。
+//            panelInput3.add(getLabel13(), null); // 設備項目２ラベルをセットします。
+//            panelInput3.add(getLabel14(), null); // 設備項目３ラベルをセットします。
+//
+//            panelInput3.add(getComboBox11(), null); // 設備種別コンボをセットします。
+//            panelInput3.add(getComboBox12(), null); // 設備項目１コンボをセットします。
+//            panelInput3.add(getComboBox13(), null); // 設備項目２コンボをセットします。
+//            panelInput3.add(getComboBox14(), null); // 設備項目３コンボをセットします。
+//
+//            BaseTitledBorder tb3 = new BaseTitledBorder("アラーム起動契機");
+//            panelInput3.setBorder(tb3);
+//
+//            Font font = new Font(tb3.getTitleFont().getFontName(), Font.BOLD,
+//                    tb3.getTitleFont().getSize() + 1);
+//            tb3.setTitleFont(font);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput3;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2644,12 +2794,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 対応進捗ラベル
      */
     private BaseLabel getLabel15() {
-        if (baseLabel15 == null) {
-            baseLabel15 = new BaseLabel();
-            baseLabel15.setBounds(12, 24, 72, 25);
-            baseLabel15.setText("対応進捗：");
-        }
-        return baseLabel15;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel15 == null) {
+//            baseLabel15 = new BaseLabel();
+//            baseLabel15.setBounds(12, 24, 72, 25);
+//            baseLabel15.setText("対応進捗：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel15;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2660,21 +2815,26 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BasePanel getPanelInput4() {
 
-        if (panelInput4 == null) {
-            panelInput4 = new BasePanel();
-            panelInput4.setLayout(null);
-            panelInput4.setLocation(12, 361);
-            panelInput4.setSize(317, 70);
-
-            panelInput4.add(getLabel15(), null);    // 対応進捗ラベルをセットします。
-            panelInput4.add(getComboBox15(), null); // 対応進捗コンボをセットします。
-            panelInput4.add(getBaseRadiobuttonStart1(), null);
-            panelInput4.add(getBaseRadiobuttonStop1(), null);
-
-            BaseTitledBorder tb1 = new BaseTitledBorder("アラーム解除契機");
-            panelInput4.setBorder(tb1);
-        }
-        return panelInput4;
+      // IV-V1-2-1 削除開始
+//        if (panelInput4 == null) {
+//            panelInput4 = new BasePanel();
+//            panelInput4.setLayout(null);
+//            panelInput4.setLocation(12, 361);
+//            panelInput4.setSize(317, 70);
+//
+//            panelInput4.add(getLabel15(), null);    // 対応進捗ラベルをセットします。
+//            panelInput4.add(getComboBox15(), null); // 対応進捗コンボをセットします。
+//            panelInput4.add(getBaseRadiobuttonStart1(), null);
+//            panelInput4.add(getBaseRadiobuttonStop1(), null);
+//
+//            BaseTitledBorder tb1 = new BaseTitledBorder("アラーム解除契機");
+//            panelInput4.setBorder(tb1);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput4;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2684,29 +2844,34 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 通知時間パネル
      */
     private BasePanel getPanelInput5() {
-        if (panelInput5 == null) {
-            baseLabel15 = new BaseLabel();
-            panelInput5 = new BasePanel();
-            panelInput5.setLocation(341, 361);
-            panelInput5.setSize(258, 70);
-
-            panelInput5.setLayout(null);
-            panelInput5.add(getSpinnerHour(), null);
-            panelInput5.add(getBaseLabelHour(), null);
-            panelInput5.add(getSpinnerMinute(), null);
-            panelInput5.add(getBaseLabelMinute(), null);
-            panelInput5.add(getBaseRadiobuttonAfter(), null);
-            panelInput5.add(getBaseRadiobuttonDay(), null);
-
-            // タイトルボーダーをセットします。
-            BaseTitledBorder tb1 = new BaseTitledBorder("通知時間");
-            panelInput5.setBorder(tb1);
-
-            Font font = new Font(tb1.getTitleFont().getFontName(), Font.BOLD,
-                    tb1.getTitleFont().getSize() + 1);
-            tb1.setTitleFont(font);
-        }
-        return panelInput5;
+      // IV-V1-2-1 削除開始
+//        if (panelInput5 == null) {
+//            baseLabel15 = new BaseLabel();
+//            panelInput5 = new BasePanel();
+//            panelInput5.setLocation(341, 361);
+//            panelInput5.setSize(258, 70);
+//
+//            panelInput5.setLayout(null);
+//            panelInput5.add(getSpinnerHour(), null);
+//            panelInput5.add(getBaseLabelHour(), null);
+//            panelInput5.add(getSpinnerMinute(), null);
+//            panelInput5.add(getBaseLabelMinute(), null);
+//            panelInput5.add(getBaseRadiobuttonAfter(), null);
+//            panelInput5.add(getBaseRadiobuttonDay(), null);
+//
+//            // タイトルボーダーをセットします。
+//            BaseTitledBorder tb1 = new BaseTitledBorder("通知時間");
+//            panelInput5.setBorder(tb1);
+//
+//            Font font = new Font(tb1.getTitleFont().getFontName(), Font.BOLD,
+//                    tb1.getTitleFont().getSize() + 1);
+//            tb1.setTitleFont(font);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput5;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2716,25 +2881,30 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 有効期間パネル
      */
     private BasePanel getYukoKikanPanel() {
-        if (yukoKikanPanel == null) {
-            yukoKikanPanel = new BasePanel();
-            yukoKikanPanel.setBounds(12, 437, 996, 90);
-
-            yukoKikanPanel.setLayout(null);
-
-            yukoKikanPanel.add(getTermSetupNoRadButton(), null);
-            yukoKikanPanel.add(getPanelInput6(), null);
-            yukoKikanPanel.add(getCalendarRadButton(), null);
-
-            // タイトルボーダー期間をセットします。
-            BaseTitledBorder tb1 = new BaseTitledBorder("有効期間");
-            yukoKikanPanel.setBorder(tb1);
-
-            Font font = new Font(tb1.getTitleFont().getFontName(), Font.BOLD,
-                    tb1.getTitleFont().getSize() + 1);
-            tb1.setTitleFont(font);
-        }
-        return yukoKikanPanel;
+      // IV-V1-2-1 削除開始
+//        if (yukoKikanPanel == null) {
+//            yukoKikanPanel = new BasePanel();
+//            yukoKikanPanel.setBounds(12, 437, 996, 90);
+//
+//            yukoKikanPanel.setLayout(null);
+//
+//            yukoKikanPanel.add(getTermSetupNoRadButton(), null);
+//            yukoKikanPanel.add(getPanelInput6(), null);
+//            yukoKikanPanel.add(getCalendarRadButton(), null);
+//
+//            // タイトルボーダー期間をセットします。
+//            BaseTitledBorder tb1 = new BaseTitledBorder("有効期間");
+//            yukoKikanPanel.setBorder(tb1);
+//
+//            Font font = new Font(tb1.getTitleFont().getFontName(), Font.BOLD,
+//                    tb1.getTitleFont().getSize() + 1);
+//            tb1.setTitleFont(font);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return yukoKikanPanel;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2744,12 +2914,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 開始日時ラベル
      */
     private BaseLabel getLabel18() {
-        if (baseLabel18 == null) {
-            baseLabel18 = new BaseLabel();
-            baseLabel18.setBounds(12, 12, 72, 25);
-            baseLabel18.setText("開始日時：");
-        }
-        return baseLabel18;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel18 == null) {
+//            baseLabel18 = new BaseLabel();
+//            baseLabel18.setBounds(12, 12, 72, 25);
+//            baseLabel18.setText("開始日時：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel18;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2759,12 +2934,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 終了日時ラベル
      */
     private BaseLabel getLabel19() {
-        if (baseLabel19 == null) {
-            baseLabel19 = new BaseLabel();
-            baseLabel19.setBounds(436, 12, 72, 25);
-            baseLabel19.setText("終了日時：");
-        }
-        return baseLabel19;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel19 == null) {
+//            baseLabel19 = new BaseLabel();
+//            baseLabel19.setBounds(436, 12, 72, 25);
+//            baseLabel19.setText("終了日時：");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabel19;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2774,12 +2954,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 「～」ラベル
      */
     private BaseLabel getLabel20() {
-        if (baseLabel20 == null) {
-            baseLabel20 = new BaseLabel();
-            baseLabel20.setBounds(410, 12, 20, 25);
-            baseLabel20.setText("～");
-        }
-        return baseLabel20;
+      // IV-V1-2-1 削除開始
+//        if (baseLabel20 == null) {
+//            baseLabel20 = new BaseLabel();
+//            baseLabel20.setBounds(410, 12, 20, 25);
+//            baseLabel20.setText("～");
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return baseLabel20;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2789,38 +2974,43 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 有効期間のカレンダパネル
      */
     private BasePanel getPanelInput6() {
-        if (panelInput6 == null) {
-            panelInput6 = new BasePanel();
-            panelInput6.setBounds(152, 15, 838, 64);
-            panelInput6.setLayout(null);
-
-            panelInput6.add(getLabel18(), null);
-            panelInput6.add(getLabel19(), null);
-            panelInput6.add(getLabel20(), null);
-
-            panelInput6.add(getBaseCalendarDialog(), null);
-            panelInput6.add(getBaseCalendarDialog1(), null);
-
-            panelInput6.add(getSpinnerHour1(), null);
-            panelInput6.add(getSpinnerHour2(), null);
-
-            panelInput6.add(getStartTextField(), null);
-            panelInput6.add(getEndTextField(), null);
-
-            panelInput6.add(getBaseLabelHour1(), null);
-            panelInput6.add(getBaseLabelHour2(), null);
-
-            panelInput6.add(getSpinnerMinute1(), null);
-            panelInput6.add(getSpinnerMinute2(), null);
-
-            panelInput6.add(getBaseLabelMinute1(), null);
-            panelInput6.add(getBaseLabelMinute2(), null);
-
-            // タイトルボーダー期間をセットします。
-            BaseTitledBorder tb1 = new BaseTitledBorder("");
-            panelInput6.setBorder(tb1);
-        }
-        return panelInput6;
+      // IV-V1-2-1 削除開始
+//        if (panelInput6 == null) {
+//            panelInput6 = new BasePanel();
+//            panelInput6.setBounds(152, 15, 838, 64);
+//            panelInput6.setLayout(null);
+//
+//            panelInput6.add(getLabel18(), null);
+//            panelInput6.add(getLabel19(), null);
+//            panelInput6.add(getLabel20(), null);
+//
+//            panelInput6.add(getBaseCalendarDialog(), null);
+//            panelInput6.add(getBaseCalendarDialog1(), null);
+//
+//            panelInput6.add(getSpinnerHour1(), null);
+//            panelInput6.add(getSpinnerHour2(), null);
+//
+//            panelInput6.add(getStartTextField(), null);
+//            panelInput6.add(getEndTextField(), null);
+//
+//            panelInput6.add(getBaseLabelHour1(), null);
+//            panelInput6.add(getBaseLabelHour2(), null);
+//
+//            panelInput6.add(getSpinnerMinute1(), null);
+//            panelInput6.add(getSpinnerMinute2(), null);
+//
+//            panelInput6.add(getBaseLabelMinute1(), null);
+//            panelInput6.add(getBaseLabelMinute2(), null);
+//
+//            // タイトルボーダー期間をセットします。
+//            BaseTitledBorder tb1 = new BaseTitledBorder("");
+//            panelInput6.setBorder(tb1);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return panelInput6;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2830,29 +3020,31 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param idx 順番です。
      */
     private void clickTimeRadBtn(int idx) {
-        if (idx == 1) {
-            // 有効期間を不活性に設定します。
-            baseCalendarDialog.getCalendarBtn().setEnabled(true);
-            baseCalendarDialog.getDateTxtFld().setEnabled(true);
-            spinnerHour1.setEnabled(true);
-            spinnerMinute1.setEnabled(true);
-
-            baseCalendarDialog1.getCalendarBtn().setEnabled(true);
-            baseCalendarDialog1.getDateTxtFld().setEnabled(true);
-            spinnerHour2.setEnabled(true);
-            spinnerMinute2.setEnabled(true);
-        } else {
-            // 有効期間を不活性に設定します。
-            baseCalendarDialog.getCalendarBtn().setEnabled(false);
-            baseCalendarDialog.getDateTxtFld().setEnabled(false);
-            spinnerHour1.setEnabled(false);
-            spinnerMinute1.setEnabled(false);
-
-            baseCalendarDialog1.getCalendarBtn().setEnabled(false);
-            baseCalendarDialog1.getDateTxtFld().setEnabled(false);
-            spinnerHour2.setEnabled(false);
-            spinnerMinute2.setEnabled(false);
-        }
+      // IV-V1-2-1 削除開始
+//        if (idx == 1) {
+//            // 有効期間を不活性に設定します。
+//            baseCalendarDialog.getCalendarBtn().setEnabled(true);
+//            baseCalendarDialog.getDateTxtFld().setEnabled(true);
+//            spinnerHour1.setEnabled(true);
+//            spinnerMinute1.setEnabled(true);
+//
+//            baseCalendarDialog1.getCalendarBtn().setEnabled(true);
+//            baseCalendarDialog1.getDateTxtFld().setEnabled(true);
+//            spinnerHour2.setEnabled(true);
+//            spinnerMinute2.setEnabled(true);
+//        } else {
+//            // 有効期間を不活性に設定します。
+//            baseCalendarDialog.getCalendarBtn().setEnabled(false);
+//            baseCalendarDialog.getDateTxtFld().setEnabled(false);
+//            spinnerHour1.setEnabled(false);
+//            spinnerMinute1.setEnabled(false);
+//
+//            baseCalendarDialog1.getCalendarBtn().setEnabled(false);
+//            baseCalendarDialog1.getDateTxtFld().setEnabled(false);
+//            spinnerHour2.setEnabled(false);
+//            spinnerMinute2.setEnabled(false);
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2863,18 +3055,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getTermSetupNoRadButton() {
 
-        if (termSetupNoRadButton == null) {
-            termSetupNoRadButton = new BaseRadioButton();
-            termSetupNoRadButton.setBounds(12, 27, 100, 25);
-            termSetupNoRadButton.setText("期間設定無し");
-            termSetupNoRadButton.setSelected(true);
-            termSetupNoRadButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    clickTimeRadBtn(0);
-                }
-            });
-        }
-        return termSetupNoRadButton;
+      // IV-V1-2-1 削除開始
+//        if (termSetupNoRadButton == null) {
+//            termSetupNoRadButton = new BaseRadioButton();
+//            termSetupNoRadButton.setBounds(12, 27, 100, 25);
+//            termSetupNoRadButton.setText("期間設定無し");
+//            termSetupNoRadButton.setSelected(true);
+//            termSetupNoRadButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    clickTimeRadBtn(0);
+//                }
+//            });
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return termSetupNoRadButton;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2884,16 +3081,21 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return カレンダパネル選択ラジオボタン
      */
     private BaseRadioButton getCalendarRadButton() {
-        if (calendarRadButton == null) {
-            calendarRadButton = new BaseRadioButton();
-            calendarRadButton.setBounds(121, 27, 25, 25);
-            calendarRadButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    clickTimeRadBtn(1);
-                }
-            });
-        }
-        return calendarRadButton;
+      // IV-V1-2-1 削除開始
+//        if (calendarRadButton == null) {
+//            calendarRadButton = new BaseRadioButton();
+//            calendarRadButton.setBounds(121, 27, 25, 25);
+//            calendarRadButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    clickTimeRadBtn(1);
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return calendarRadButton;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2903,13 +3105,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return 通知内容コンボボックス
      */
     private BaseComboBox getBaseComboBox16() {
-        if (baseComboBox16 == null) {
-            baseComboBox16 = new BaseComboBox();
-            baseComboBox16.setBounds(12, 564, 820, 25);
-            baseComboBox16.setEditable(true);
-            baseComboBox16.setLimitLen(200, false);
-        }
-        return baseComboBox16;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox16 == null) {
+//            baseComboBox16 = new BaseComboBox();
+//            baseComboBox16.setBounds(12, 564, 820, 25);
+//            baseComboBox16.setEditable(true);
+//            baseComboBox16.setLimitLen(200, false);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox16;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2919,17 +3126,22 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return BaseButton ビル検索ボタン
      */
     private BaseButton getBaseButton() {
-        if (baseButton == null) {
-            baseButton = new BaseButton();
-            baseButton.setLocation(716, 55);
-            baseButton.setText("ビル検索");
-            baseButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    callBilSrch();
-                }
-            });
-        }
-        return baseButton;
+      // IV-V1-2-1 削除開始
+//        if (baseButton == null) {
+//            baseButton = new BaseButton();
+//            baseButton.setLocation(716, 55);
+//            baseButton.setText("ビル検索");
+//            baseButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    callBilSrch();
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseButton;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2938,33 +3150,35 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     private void callBilSrch() {
-        // CWK2-0055 MA 追加開始
-        if (bilSrchCL != null && bilSrchCL.isDisplayable()) {
-            if (MHH.isDebug()) {
-                MHH.debug("ビル検索画面は起動済みです。");
-            }
-            return;
-        }
-        // CWK2-0055 MA 追加終了
-
-        // 子画面から遷移パラメータです。
-        if (delivListBil == null) {
-            delivListBil = new ArrayList();
-        }
-
-        // ビル検索画面を生成します。
-        // CWK2-0055 MA 修正行
-//        BilSrchCL bilSrchCL = new BilSrchCL(callBackBil);
-        bilSrchCL = new BilSrchCL(callBackBil);
-
-        // ビル検索画面を表示します。
-        bilSrchCL.setVisible(true);
-
-        // ビル検索画面に遷移パラメータ情報を譲渡します。
-        bilSrchCL.receiveParentParameter(getBilSrchCp());
-
-        // ビル検索画面の初期情報表示処理を実行します。
-        bilSrchCL.displayBilSrch();
+      // IV-V1-2-1 削除開始
+//        // CWK2-0055 MA 追加開始
+//        if (bilSrchCL != null && bilSrchCL.isDisplayable()) {
+//            if (MHH.isDebug()) {
+//                MHH.debug("ビル検索画面は起動済みです。");
+//            }
+//            return;
+//        }
+//        // CWK2-0055 MA 追加終了
+//
+//        // 子画面から遷移パラメータです。
+//        if (delivListBil == null) {
+//            delivListBil = new ArrayList();
+//        }
+//
+//        // ビル検索画面を生成します。
+//        // CWK2-0055 MA 修正行
+////        BilSrchCL bilSrchCL = new BilSrchCL(callBackBil);
+//        bilSrchCL = new BilSrchCL(callBackBil);
+//
+//        // ビル検索画面を表示します。
+//        bilSrchCL.setVisible(true);
+//
+//        // ビル検索画面に遷移パラメータ情報を譲渡します。
+//        bilSrchCL.receiveParentParameter(getBilSrchCp());
+//
+//        // ビル検索画面の初期情報表示処理を実行します。
+//        bilSrchCL.displayBilSrch();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2974,56 +3188,61 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return BilSrchCP ビル検索引渡しパラメータ
      */
     private BilSrchCP getBilSrchCp() {
-        // ビル検索引渡しパラメータを設定します。
-        BilSrchCP newCp = new BilSrchCP();
-
-        // 支店の東西OPC識別CDを取得します。
-        String sitendCdSel = baseComboBox2.getSelectedCode();
-        String opcCd = "";
-        if (sitendCdSel != null && sitendCdSel.length() > 0) {
-            opcCd = sitendCdSel.substring(0, 1);
-        }
-
-        // 東西OPC判別フラグを設定します。
-        newCp.setWeOpcFlg(BilDataReqBO.WEOPC_FLG_BASIC);
-
-        // 選択数判別フラグ(選択数判別フラグ（単一行選択）)を設定します。
-        newCp.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_SINGLE);
-        if (baseComboBox2.getItemCount() > 0 && baseComboBox2.getSelectedIndex() > 0) {
-            // ブロック支店CDを設定します。
-            newCp.setSitenCd(parseInt(sitendCdSel.substring(1)));
-            // ブロック支店名称を設定します。
-            newCp.setSitenNm(baseComboBox2.getSelectedItem().toString());
-        }
-        if (baseComboBox3.getItemCount() > 0 && baseComboBox3.getSelectedIndex() > 0) {
-            // 県域支店CDを設定します。
-            newCp.setEigyoCd(parseInt(baseComboBox3.getSelectedCode()));
-            // 県域支店名称を設定します。
-            newCp.setEigyoNm(baseComboBox3.getSelectedItem().toString());
-        }
-        if (baseComboBox4.getItemCount() > 0 && baseComboBox4.getSelectedIndex() > 0) {
-            // サービスセンタCDを設定します。
-            newCp.setScCd(parseInt(baseComboBox4.getSelectedCode()));
-            // サービスセンタ名称を設定します。
-            newCp.setScNm(baseComboBox4.getSelectedItem().toString());
-        }
-
-        //v2_2-49削除開始
-        //if (baseComboBox5.getItemCount() > 0 && baseComboBox5.getSelectedIndex() > 0) {
-            // ビルIDを設定します。
-            //newCp.setBillId(baseComboBox5.getSelectedCode());
-            // ビル名称を設定します。
-            //newCp.setBillNm(baseComboBox5.getSelectedItem().toString());
-        //}
-        //v2_2-49削除終了
-
-        // 業拡判断フラグを設定します。
-        newCp.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
-
-        if (MHH.isDebug()) {
-            MHH.debug("ビル検索引渡しパラメータ:" + newCp.toString());
-        }
-        return newCp;
+      // IV-V1-2-1 削除開始
+//        // ビル検索引渡しパラメータを設定します。
+//        BilSrchCP newCp = new BilSrchCP();
+//
+//        // 支店の東西OPC識別CDを取得します。
+//        String sitendCdSel = baseComboBox2.getSelectedCode();
+//        String opcCd = "";
+//        if (sitendCdSel != null && sitendCdSel.length() > 0) {
+//            opcCd = sitendCdSel.substring(0, 1);
+//        }
+//
+//        // 東西OPC判別フラグを設定します。
+//        newCp.setWeOpcFlg(BilDataReqBO.WEOPC_FLG_BASIC);
+//
+//        // 選択数判別フラグ(選択数判別フラグ（単一行選択）)を設定します。
+//        newCp.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_SINGLE);
+//        if (baseComboBox2.getItemCount() > 0 && baseComboBox2.getSelectedIndex() > 0) {
+//            // ブロック支店CDを設定します。
+//            newCp.setSitenCd(parseInt(sitendCdSel.substring(1)));
+//            // ブロック支店名称を設定します。
+//            newCp.setSitenNm(baseComboBox2.getSelectedItem().toString());
+//        }
+//        if (baseComboBox3.getItemCount() > 0 && baseComboBox3.getSelectedIndex() > 0) {
+//            // 県域支店CDを設定します。
+//            newCp.setEigyoCd(parseInt(baseComboBox3.getSelectedCode()));
+//            // 県域支店名称を設定します。
+//            newCp.setEigyoNm(baseComboBox3.getSelectedItem().toString());
+//        }
+//        if (baseComboBox4.getItemCount() > 0 && baseComboBox4.getSelectedIndex() > 0) {
+//            // サービスセンタCDを設定します。
+//            newCp.setScCd(parseInt(baseComboBox4.getSelectedCode()));
+//            // サービスセンタ名称を設定します。
+//            newCp.setScNm(baseComboBox4.getSelectedItem().toString());
+//        }
+//
+//        //v2_2-49削除開始
+//        //if (baseComboBox5.getItemCount() > 0 && baseComboBox5.getSelectedIndex() > 0) {
+//            // ビルIDを設定します。
+//            //newCp.setBillId(baseComboBox5.getSelectedCode());
+//            // ビル名称を設定します。
+//            //newCp.setBillNm(baseComboBox5.getSelectedItem().toString());
+//        //}
+//        //v2_2-49削除終了
+//
+//        // 業拡判断フラグを設定します。
+//        newCp.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("ビル検索引渡しパラメータ:" + newCp.toString());
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return newCp;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3033,70 +3252,72 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @param newDelivListBil 結果
      */
     public void bilSrchCallBack(List newDelivListBil) {
-        this.delivListBil = newDelivListBil;
-
-        // 戻り値が取得できた場合、戻り値を設定します。
-        if (delivListBil.size() > 0) {
-            BilDataCP bilDataCp = (BilDataCP) delivListBil.get(0);
-            if (MHH.isDebug()) {
-                MHH.debug("ビル検索戻りパラメータ:" + bilDataCp.toString());
-            }
-
-            // エリア～設備種別群をクリアします。
-            // コンボボックスの配列を生成します。
-            BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2,
-                    baseComboBox3, baseComboBox4, baseComboBox5, baseComboBox6,
-                    baseComboBox7, baseComboBox8, baseComboBox9, baseComboBox10};
-            for (int i = 0; i < cbx.length; i++) {
-                cbx[i].removeAllItems();
-                cbx[i].setEnabled(false);
-            }
-
-            // リクエストＢＯを作成します。
-            reqBO = new SystemAlarmSetupReqBO();
-            SystemAlarmSetupCP newCp = new SystemAlarmSetupCP();
-            newCp.setSitenCd(bilDataCp.getSitenCd());
-            newCp.setEigyoCd(bilDataCp.getEigyoCd());
-            newCp.setScCd(bilDataCp.getScCd());
-            newCp.setBillId(bilDataCp.getBillId());
-
-            // 検索タイプを作成します。
-            String srchType = getInitSrchType(reqBO, newCp);
-            reqBO.setSrchType(srchType);
-            reqBO.setInitFlg(1);
-
-            // メッセージIDをセットします。
-            reqBO.setMessageId(MESSAGE_ID);
-
-            // 東西ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpcSbtCd(bilDataCp.getOpssbtCd());
-            // 受け取るCPにOPCコードが設定している場合です。
-            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-                // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpssbtCd(cp.getWeOpcFlg());
-            } else {
-                // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-                if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
-                    // 全国端末の場合
-                    reqBO.setOpssbtCd(opcKbn);
-                }
-            }
-
-            // 処理区分をセットします。
-            reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-            // 送信元機能名をセットします。
-            reqBO.setSenderFunctionId(FUNCTION_ID);
-            reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-            // 端末共通情報の設定
-            setCilentInfo();
-
-            // 初期表示処理を非同期で行うスレッドを生成します。
-            endFlg = true;
-            SComEventThread thrd = new SComEventThread(this, reqBO);
-            thrd.start();
-        }
+      // IV-V1-2-1 削除開始
+//        this.delivListBil = newDelivListBil;
+//
+//        // 戻り値が取得できた場合、戻り値を設定します。
+//        if (delivListBil.size() > 0) {
+//            BilDataCP bilDataCp = (BilDataCP) delivListBil.get(0);
+//            if (MHH.isDebug()) {
+//                MHH.debug("ビル検索戻りパラメータ:" + bilDataCp.toString());
+//            }
+//
+//            // エリア～設備種別群をクリアします。
+//            // コンボボックスの配列を生成します。
+//            BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2,
+//                    baseComboBox3, baseComboBox4, baseComboBox5, baseComboBox6,
+//                    baseComboBox7, baseComboBox8, baseComboBox9, baseComboBox10};
+//            for (int i = 0; i < cbx.length; i++) {
+//                cbx[i].removeAllItems();
+//                cbx[i].setEnabled(false);
+//            }
+//
+//            // リクエストＢＯを作成します。
+//            reqBO = new SystemAlarmSetupReqBO();
+//            SystemAlarmSetupCP newCp = new SystemAlarmSetupCP();
+//            newCp.setSitenCd(bilDataCp.getSitenCd());
+//            newCp.setEigyoCd(bilDataCp.getEigyoCd());
+//            newCp.setScCd(bilDataCp.getScCd());
+//            newCp.setBillId(bilDataCp.getBillId());
+//
+//            // 検索タイプを作成します。
+//            String srchType = getInitSrchType(reqBO, newCp);
+//            reqBO.setSrchType(srchType);
+//            reqBO.setInitFlg(1);
+//
+//            // メッセージIDをセットします。
+//            reqBO.setMessageId(MESSAGE_ID);
+//
+//            // 東西ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpcSbtCd(bilDataCp.getOpssbtCd());
+//            // 受け取るCPにOPCコードが設定している場合です。
+//            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//                // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpssbtCd(cp.getWeOpcFlg());
+//            } else {
+//                // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//                if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
+//                    // 全国端末の場合
+//                    reqBO.setOpssbtCd(opcKbn);
+//                }
+//            }
+//
+//            // 処理区分をセットします。
+//            reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//            // 送信元機能名をセットします。
+//            reqBO.setSenderFunctionId(FUNCTION_ID);
+//            reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//            // 端末共通情報の設定
+//            setCilentInfo();
+//
+//            // 初期表示処理を非同期で行うスレッドを生成します。
+//            endFlg = true;
+//            SComEventThread thrd = new SComEventThread(this, reqBO);
+//            thrd.start();
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3106,17 +3327,22 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return クリアボタン
      */
     private BaseButton getBaseButton1() {
-        if (baseButton1 == null) {
-            baseButton1 = new BaseButton();
-            baseButton1.setLocation(832, 55);
-            baseButton1.setText("クリア");
-            baseButton1.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    doClearBtn();
-                }
-            });
-        }
-        return baseButton1;
+      // IV-V1-2-1 削除開始
+//        if (baseButton1 == null) {
+//            baseButton1 = new BaseButton();
+//            baseButton1.setLocation(832, 55);
+//            baseButton1.setText("クリア");
+//            baseButton1.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    doClearBtn();
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseButton1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3125,58 +3351,60 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     public void doClearBtn() {
-        // エリア～設備種別群をクリアします。
-        // コンボボックスの配列を生成します。
-        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2, baseComboBox3,
-                baseComboBox4, baseComboBox5, baseComboBox6, baseComboBox7,
-                baseComboBox8, baseComboBox9, baseComboBox10};
-        for (int i = 0; i < cbx.length; i++) {
-            cbx[i].removeAllItems();
-            cbx[i].setEnabled(false);
-        }
-
-        // リクエストＢＯを作成します。
-        reqBO = new SystemAlarmSetupReqBO();
-
-        // 検索タイプを作成します。
-        String srchType = getInitSrchType(reqBO, cp);
-        reqBO.setSrchType(srchType);
-        reqBO.setInitFlg(1);
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-
-        // 東西ＯＰＣ識別ＣＤをセットします。
-        // 受け取るCPにOPCコードが設定している場合です。
-        if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-            // 東西ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpssbtCd(cp.getWeOpcFlg());
-        } else {
-            // 東西ＯＰＣ識別ＣＤをセットします。
-            reqBO.setOpcSbtCd(opcKbn);
-            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
-            if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
-                // 全国端末の場合
-                reqBO.setOpssbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        // 初期表示処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-        SComEventThread thrd = new SComEventThread(this, reqBO);
-        thrd.start();
+      // IV-V1-2-1 削除開始
+//        // エリア～設備種別群をクリアします。
+//        // コンボボックスの配列を生成します。
+//        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2, baseComboBox3,
+//                baseComboBox4, baseComboBox5, baseComboBox6, baseComboBox7,
+//                baseComboBox8, baseComboBox9, baseComboBox10};
+//        for (int i = 0; i < cbx.length; i++) {
+//            cbx[i].removeAllItems();
+//            cbx[i].setEnabled(false);
+//        }
+//
+//        // リクエストＢＯを作成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//
+//        // 検索タイプを作成します。
+//        String srchType = getInitSrchType(reqBO, cp);
+//        reqBO.setSrchType(srchType);
+//        reqBO.setInitFlg(1);
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//
+//        // 東西ＯＰＣ識別ＣＤをセットします。
+//        // 受け取るCPにOPCコードが設定している場合です。
+//        if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//            // 東西ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpssbtCd(cp.getWeOpcFlg());
+//        } else {
+//            // 東西ＯＰＣ識別ＣＤをセットします。
+//            reqBO.setOpcSbtCd(opcKbn);
+//            // エリア検索範囲ＯＰＣ識別ＣＤをセットします。
+//            if ((ClientCommonInfo.getInstance()).isAllAreasClient()) {
+//                // 全国端末の場合
+//                reqBO.setOpssbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        // 初期表示処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//        SComEventThread thrd = new SComEventThread(this, reqBO);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3187,18 +3415,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonStart() {
 
-        if (baseRadiobuttonStart == null) {
-            baseRadiobuttonStart = new BaseRadioButton();
-            baseRadiobuttonStart.setBounds(920, 25, 60, 25);
-            baseRadiobuttonStart.setText("開始");
-            baseRadiobuttonStart.setSelected(true);
-            baseRadiobuttonStart.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    changeExecuteBtnState();
-                }
-            });
-        }
-        return baseRadiobuttonStart;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonStart == null) {
+//            baseRadiobuttonStart = new BaseRadioButton();
+//            baseRadiobuttonStart.setBounds(920, 25, 60, 25);
+//            baseRadiobuttonStart.setText("開始");
+//            baseRadiobuttonStart.setSelected(true);
+//            baseRadiobuttonStart.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    changeExecuteBtnState();
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonStart;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3209,17 +3442,22 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonStop() {
 
-        if (baseRadiobuttonStop == null) {
-            baseRadiobuttonStop = new BaseRadioButton();
-            baseRadiobuttonStop.setBounds(920, 55, 60, 25);
-            baseRadiobuttonStop.setText("完了");
-            baseRadiobuttonStop.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    changeExecuteBtnState();
-                }
-            });
-        }
-        return baseRadiobuttonStop;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonStop == null) {
+//            baseRadiobuttonStop = new BaseRadioButton();
+//            baseRadiobuttonStop.setBounds(920, 55, 60, 25);
+//            baseRadiobuttonStop.setText("完了");
+//            baseRadiobuttonStop.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    changeExecuteBtnState();
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonStop;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3230,13 +3468,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonStart1() {
 
-        if (baseRadiobuttonStart1 == null) {
-            baseRadiobuttonStart1 = new BaseRadioButton();
-            baseRadiobuttonStart1.setBounds(220, 15, 60, 25);
-            baseRadiobuttonStart1.setText("開始");
-            baseRadiobuttonStart1.setSelected(true);
-        }
-        return baseRadiobuttonStart1;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonStart1 == null) {
+//            baseRadiobuttonStart1 = new BaseRadioButton();
+//            baseRadiobuttonStart1.setBounds(220, 15, 60, 25);
+//            baseRadiobuttonStart1.setText("開始");
+//            baseRadiobuttonStart1.setSelected(true);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonStart1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3247,12 +3490,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonStop1() {
 
-        if (baseRadiobuttonStop1 == null) {
-            baseRadiobuttonStop1 = new BaseRadioButton();
-            baseRadiobuttonStop1.setBounds(220, 40, 60, 25);
-            baseRadiobuttonStop1.setText("完了");
-        }
-        return baseRadiobuttonStop1;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonStop1 == null) {
+//            baseRadiobuttonStop1 = new BaseRadioButton();
+//            baseRadiobuttonStop1.setBounds(220, 40, 60, 25);
+//            baseRadiobuttonStop1.setText("完了");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonStop1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3263,13 +3511,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonAfter() {
 
-        if (baseRadiobuttonAfter == null) {
-            baseRadiobuttonAfter = new BaseRadioButton();
-            baseRadiobuttonAfter.setBounds(189, 15, 60, 25);
-            baseRadiobuttonAfter.setText("後");
-            baseRadiobuttonAfter.setSelected(true);
-        }
-        return baseRadiobuttonAfter;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonAfter == null) {
+//            baseRadiobuttonAfter = new BaseRadioButton();
+//            baseRadiobuttonAfter.setBounds(189, 15, 60, 25);
+//            baseRadiobuttonAfter.setText("後");
+//            baseRadiobuttonAfter.setSelected(true);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonAfter;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3280,12 +3533,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseRadioButton getBaseRadiobuttonDay() {
 
-        if (baseRadiobuttonDay == null) {
-            baseRadiobuttonDay = new BaseRadioButton();
-            baseRadiobuttonDay.setBounds(189, 37, 60, 25);
-            baseRadiobuttonDay.setText("毎");
-        }
-        return baseRadiobuttonDay;
+      // IV-V1-2-1 削除開始
+//        if (baseRadiobuttonDay == null) {
+//            baseRadiobuttonDay = new BaseRadioButton();
+//            baseRadiobuttonDay.setBounds(189, 37, 60, 25);
+//            baseRadiobuttonDay.setText("毎");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseRadiobuttonDay;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3295,22 +3553,27 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return アラーム名称テキストフィールド
      */
     private BaseTextField getBaseTextField() {
-        if (baseTextField == null) {
-            baseTextField = new BaseTextField();
-            baseTextField.setBounds(114, 12, 192, 25);
-            baseTextField.setEditable(true);
-            baseTextField.setLimitLen(30, false);
-            baseTextField.addKeyListener(new KeyListener() {
-                public void keyPressed(KeyEvent newE) {
-                }
-                public void keyReleased(KeyEvent newE) {
-                    changeExecuteBtnState();
-                }
-                public void keyTyped(KeyEvent newE) {
-                }
-            });
-        }
-        return baseTextField;
+      // IV-V1-2-1 削除開始
+//        if (baseTextField == null) {
+//            baseTextField = new BaseTextField();
+//            baseTextField.setBounds(114, 12, 192, 25);
+//            baseTextField.setEditable(true);
+//            baseTextField.setLimitLen(30, false);
+//            baseTextField.addKeyListener(new KeyListener() {
+//                public void keyPressed(KeyEvent newE) {
+//                }
+//                public void keyReleased(KeyEvent newE) {
+//                    changeExecuteBtnState();
+//                }
+//                public void keyTyped(KeyEvent newE) {
+//                }
+//            });
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return baseTextField;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3321,11 +3584,16 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseCalendarPanel getBaseCalendarDialog() {
 
-        if (baseCalendarDialog == null) {
-            baseCalendarDialog = new BaseCalendarPanel();
-            baseCalendarDialog.setBounds(90, 12, 166, 26);
-        }
-        return baseCalendarDialog;
+      // IV-V1-2-1 削除開始
+//        if (baseCalendarDialog == null) {
+//            baseCalendarDialog = new BaseCalendarPanel();
+//            baseCalendarDialog.setBounds(90, 12, 166, 26);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseCalendarDialog;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3336,11 +3604,16 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseCalendarPanel getBaseCalendarDialog1() {
 
-        if (baseCalendarDialog1 == null) {
-            baseCalendarDialog1 = new BaseCalendarPanel();
-            baseCalendarDialog1.setBounds(514, 12, 166, 26);
-        }
-        return baseCalendarDialog1;
+      // IV-V1-2-1 削除開始
+//        if (baseCalendarDialog1 == null) {
+//            baseCalendarDialog1 = new BaseCalendarPanel();
+//            baseCalendarDialog1.setBounds(514, 12, 166, 26);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseCalendarDialog1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3351,13 +3624,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerHour() {
 
-        if (spinnerHour == null) {
-            spinnerHour = new BaseSpinner();
-            // スピンボタンの範囲を設定します。
-            spinnerHour.setDefinition(0, 0, 24, 1, "#00");
-            spinnerHour.setBounds(12, 24, 48, 25);
-        }
-        return spinnerHour;
+      // IV-V1-2-1 削除開始
+//        if (spinnerHour == null) {
+//            spinnerHour = new BaseSpinner();
+//            // スピンボタンの範囲を設定します。
+//            spinnerHour.setDefinition(0, 0, 24, 1, "#00");
+//            spinnerHour.setBounds(12, 24, 48, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return spinnerHour;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3368,13 +3646,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerHour1() {
 
-        if (spinnerHour1 == null) {
-            spinnerHour1 = new BaseSpinner();
-            // スピンボタンの範囲を設定
-            spinnerHour1.setDefinition(0, 0, 23, 1, "#00");
-            spinnerHour1.setBounds(262, 12, 48, 25);
-        }
-        return spinnerHour1;
+      // IV-V1-2-1 削除開始
+//        if (spinnerHour1 == null) {
+//            spinnerHour1 = new BaseSpinner();
+//            // スピンボタンの範囲を設定
+//            spinnerHour1.setDefinition(0, 0, 23, 1, "#00");
+//            spinnerHour1.setBounds(262, 12, 48, 25);
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return spinnerHour1;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3385,13 +3668,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getStartTextField() {
 
-        if (startTextField == null) {
-            startTextField = new BaseLabel();
-
-            startTextField.setBounds(90, 38, 84, 25);
-            startTextField.setText("(YYYY/MM/DD)");
-        }
-        return startTextField;
+      // IV-V1-2-1 削除開始
+//        if (startTextField == null) {
+//            startTextField = new BaseLabel();
+//
+//            startTextField.setBounds(90, 38, 84, 25);
+//            startTextField.setText("(YYYY/MM/DD)");
+//        }
+      // IV-V1-2-1 削除終了 
+      // IV-V1-2-1 変更開始
+//        return startTextField;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3402,13 +3690,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getEndTextField() {
 
-        if (endTextField == null) {
-            endTextField = new BaseLabel();
-
-            endTextField.setBounds(514, 38, 84, 25);
-            endTextField.setText("(YYYY/MM/DD)");
-        }
-        return endTextField;
+      // IV-V1-2-1 削除開始
+//        if (endTextField == null) {
+//            endTextField = new BaseLabel();
+//
+//            endTextField.setBounds(514, 38, 84, 25);
+//            endTextField.setText("(YYYY/MM/DD)");
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return endTextField;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3419,12 +3712,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerHour2() {
 
-        if (spinnerHour2 == null) {
-            spinnerHour2 = new BaseSpinner();
-            spinnerHour2.setDefinition(0, 0, 23, 1, "#00");
-            spinnerHour2.setBounds(686, 12, 48, 25);
-        }
-        return spinnerHour2;
+      // IV-V1-2-1 削除開始
+//        if (spinnerHour2 == null) {
+//            spinnerHour2 = new BaseSpinner();
+//            spinnerHour2.setDefinition(0, 0, 23, 1, "#00");
+//            spinnerHour2.setBounds(686, 12, 48, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return spinnerHour2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3435,13 +3733,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerMinute() {
 
-        if (spinnerMinute == null) {
-            spinnerMinute = new BaseSpinner();
-            // スピンボタンの範囲を設定します。
-            spinnerMinute.setDefinition(0, 0, 59, 1, "#00");
-            spinnerMinute.setBounds(104, 24, 48, 25);
-        }
-        return spinnerMinute;
+      // IV-V1-2-1 削除開始
+//        if (spinnerMinute == null) {
+//            spinnerMinute = new BaseSpinner();
+//            // スピンボタンの範囲を設定します。
+//            spinnerMinute.setDefinition(0, 0, 59, 1, "#00");
+//            spinnerMinute.setBounds(104, 24, 48, 25);
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return spinnerMinute;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3452,13 +3755,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerMinute1() {
 
-        if (spinnerMinute1 == null) {
-            spinnerMinute1 = new BaseSpinner();
-            // スピンボタンの範囲を設定します。
-            spinnerMinute1.setDefinition(0, 0, 59, 1, "#00");
-            spinnerMinute1.setBounds(336, 12, 48, 25);
-        }
-        return spinnerMinute1;
+      // IV-V1-2-1 削除開始
+//        if (spinnerMinute1 == null) {
+//            spinnerMinute1 = new BaseSpinner();
+//            // スピンボタンの範囲を設定します。
+//            spinnerMinute1.setDefinition(0, 0, 59, 1, "#00");
+//            spinnerMinute1.setBounds(336, 12, 48, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return spinnerMinute1;
+      return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3469,13 +3777,18 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseSpinner getSpinnerMinute2() {
 
-        if (spinnerMinute2 == null) {
-            spinnerMinute2 = new BaseSpinner();
-            // スピンボタンの範囲を設定します。
-            spinnerMinute2.setDefinition(0, 0, 59, 1, "#00");
-            spinnerMinute2.setBounds(760, 12, 48, 25);
-        }
-        return spinnerMinute2;
+      // IV-V1-2-1 削除開始
+//        if (spinnerMinute2 == null) {
+//            spinnerMinute2 = new BaseSpinner();
+//            // スピンボタンの範囲を設定します。
+//            spinnerMinute2.setDefinition(0, 0, 59, 1, "#00");
+//            spinnerMinute2.setBounds(760, 12, 48, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return spinnerMinute2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3486,12 +3799,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelMinute() {
 
-        if (baseLabelMinute == null) {
-            baseLabelMinute = new BaseLabel();
-            baseLabelMinute.setText("分");
-            baseLabelMinute.setBounds(162, 24, 24, 25);
-        }
-        return baseLabelMinute;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelMinute == null) {
+//            baseLabelMinute = new BaseLabel();
+//            baseLabelMinute.setText("分");
+//            baseLabelMinute.setBounds(162, 24, 24, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelMinute;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3502,12 +3820,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelMinute1() {
 
-        if (baseLabelMinute1 == null) {
-            baseLabelMinute1 = new BaseLabel();
-            baseLabelMinute1.setText("分");
-            baseLabelMinute1.setBounds(390, 12, 24, 25);
-        }
-        return baseLabelMinute1;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelMinute1 == null) {
+//            baseLabelMinute1 = new BaseLabel();
+//            baseLabelMinute1.setText("分");
+//            baseLabelMinute1.setBounds(390, 12, 24, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelMinute1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3518,12 +3841,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelMinute2() {
 
-        if (baseLabelMinute2 == null) {
-            baseLabelMinute2 = new BaseLabel();
-            baseLabelMinute2.setText("分");
-            baseLabelMinute2.setBounds(814, 12, 24, 25);
-        }
-        return baseLabelMinute2;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelMinute2 == null) {
+//            baseLabelMinute2 = new BaseLabel();
+//            baseLabelMinute2.setText("分");
+//            baseLabelMinute2.setBounds(814, 12, 24, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelMinute2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3534,12 +3862,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelHour() {
 
-        if (baseLabelHour == null) {
-            baseLabelHour = new BaseLabel();
-            baseLabelHour.setText("時間");
-            baseLabelHour.setBounds(66, 24, 36, 25);
-        }
-        return baseLabelHour;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelHour == null) {
+//            baseLabelHour = new BaseLabel();
+//            baseLabelHour.setText("時間");
+//            baseLabelHour.setBounds(66, 24, 36, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelHour;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3550,12 +3883,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelHour1() {
 
-        if (baseLabelHour1 == null) {
-            baseLabelHour1 = new BaseLabel();
-            baseLabelHour1.setText("時");
-            baseLabelHour1.setBounds(316, 12, 24, 25);
-        }
-        return baseLabelHour1;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelHour1 == null) {
+//            baseLabelHour1 = new BaseLabel();
+//            baseLabelHour1.setText("時");
+//            baseLabelHour1.setBounds(316, 12, 24, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelHour1;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3566,12 +3904,17 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseLabel getBaseLabelHour2() {
 
-        if (baseLabelHour2 == null) {
-            baseLabelHour2 = new BaseLabel();
-            baseLabelHour2.setText("時");
-            baseLabelHour2.setBounds(740, 12, 24, 25);
-        }
-        return baseLabelHour2;
+      // IV-V1-2-1 削除開始
+//        if (baseLabelHour2 == null) {
+//            baseLabelHour2 = new BaseLabel();
+//            baseLabelHour2.setText("時");
+//            baseLabelHour2.setBounds(740, 12, 24, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseLabelHour2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3582,18 +3925,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox() {
 
-        if (baseComboBox == null) {
-            baseComboBox = new BaseComboBox();
-            baseComboBox.setBounds(390, 12, 88, 25);
-            baseComboBox.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        changeExecuteBtnState();
-                    }
-                }
-            });
-        }
-        return baseComboBox;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox == null) {
+//            baseComboBox = new BaseComboBox();
+//            baseComboBox.setBounds(390, 12, 88, 25);
+//            baseComboBox.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        changeExecuteBtnState();
+//                    }
+//                }
+//            });
+//        }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更開始
+//        return baseComboBox;
+        return null;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3603,18 +3951,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return エリアコンボボックス
      */
     private BaseComboBox getComboBox2() {
-        if (baseComboBox2 == null) {
-            baseComboBox2 = new BaseComboBox();
-            baseComboBox2.setBounds(78, 24, 88, 25);
-            baseComboBox2.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combAreaChangeActionPerformed(0);
-                    }
-                }
-            });
-        }
-        return baseComboBox2;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox2 == null) {
+//            baseComboBox2 = new BaseComboBox();
+//            baseComboBox2.setBounds(78, 24, 88, 25);
+//            baseComboBox2.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combAreaChangeActionPerformed(0);
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox2;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3625,18 +3978,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox3() {
 
-        if (baseComboBox3 == null) {
-            baseComboBox3 = new BaseComboBox();
-            baseComboBox3.setBounds(226, 24, 88, 25);
-            baseComboBox3.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combAreaChangeActionPerformed(1);
-                    }
-                }
-            });
-        }
-        return baseComboBox3;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox3 == null) {
+//            baseComboBox3 = new BaseComboBox();
+//            baseComboBox3.setBounds(226, 24, 88, 25);
+//            baseComboBox3.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combAreaChangeActionPerformed(1);
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox3;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3647,18 +4005,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox4() {
 
-        if (baseComboBox4 == null) {
-            baseComboBox4 = new BaseComboBox();
-            baseComboBox4.setBounds(434, 24, 148, 25);
-            baseComboBox4.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combAreaChangeActionPerformed(2);
-                    }
-                }
-            });
-        }
-        return baseComboBox4;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox4 == null) {
+//            baseComboBox4 = new BaseComboBox();
+//            baseComboBox4.setBounds(434, 24, 148, 25);
+//            baseComboBox4.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combAreaChangeActionPerformed(2);
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox4;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3669,18 +4032,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox5() {
 
-        if (baseComboBox5 == null) {
-            baseComboBox5 = new BaseComboBox();
-            baseComboBox5.setBounds(642, 24, 184, 25);
-            baseComboBox5.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combAreaChangeActionPerformed(3);
-                    }
-                }
-            });
-        }
-        return baseComboBox5;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox5 == null) {
+//            baseComboBox5 = new BaseComboBox();
+//            baseComboBox5.setBounds(642, 24, 184, 25);
+//            baseComboBox5.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combAreaChangeActionPerformed(3);
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox5;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3691,18 +4059,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox6() {
 
-        if (baseComboBox6 == null) {
-            baseComboBox6 = new BaseComboBox();
-            baseComboBox6.setBounds(78, 55, 88, 25);
-            baseComboBox6.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combAreaChangeActionPerformed(4);
-                    }
-                }
-            });
-        }
-        return baseComboBox6;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox6 == null) {
+//            baseComboBox6 = new BaseComboBox();
+//            baseComboBox6.setBounds(78, 55, 88, 25);
+//            baseComboBox6.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combAreaChangeActionPerformed(4);
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox6;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3713,21 +4086,26 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox7() {
 
-        if (baseComboBox7 == null) {
-            baseComboBox7 = new BaseComboBox();
-            // CWK2-0156 FC 修正開始
-//            baseComboBox7.setBounds(262, 55, 448, 25);
-            baseComboBox7.setBounds(262, 55, 426, 25);
-            // CWK2-0156 FC 修正終了
-            baseComboBox7.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combSotiChangeActionPerformed();
-                    }
-                }
-            });
-        }
-        return baseComboBox7;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox7 == null) {
+//            baseComboBox7 = new BaseComboBox();
+//            // CWK2-0156 FC 修正開始
+////            baseComboBox7.setBounds(262, 55, 448, 25);
+//            baseComboBox7.setBounds(262, 55, 426, 25);
+//            // CWK2-0156 FC 修正終了
+//            baseComboBox7.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combSotiChangeActionPerformed();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox7;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3738,18 +4116,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox8() {
 
-        if (baseComboBox8 == null) {
-            baseComboBox8 = new BaseComboBox();
-            baseComboBox8.setBounds(102, 24, 172, 25);
-            baseComboBox8.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combSotiGnChangeActionPerformed();
-                    }
-                }
-            });
-        }
-        return baseComboBox8;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox8 == null) {
+//            baseComboBox8 = new BaseComboBox();
+//            baseComboBox8.setBounds(102, 24, 172, 25);
+//            baseComboBox8.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combSotiGnChangeActionPerformed();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox8;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3760,11 +4143,16 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox9() {
 
-        if (baseComboBox9 == null) {
-            baseComboBox9 = new BaseComboBox();
-            baseComboBox9.setBounds(102, 55, 325, 25);
-        }
-        return baseComboBox9;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox9 == null) {
+//            baseComboBox9 = new BaseComboBox();
+//            baseComboBox9.setBounds(102, 55, 325, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox9;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3775,11 +4163,16 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox10() {
 
-        if (baseComboBox10 == null) {
-            baseComboBox10 = new BaseComboBox();
-            baseComboBox10.setBounds(138, 24, 268, 25);
-        }
-        return baseComboBox10;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox10 == null) {
+//            baseComboBox10 = new BaseComboBox();
+//            baseComboBox10.setBounds(138, 24, 268, 25);
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox10;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3790,20 +4183,25 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox11() {
 
-        if (baseComboBox11 == null) {
-            baseComboBox11 = new BaseComboBox();
-            baseComboBox11.setLocation(88, 42);
-            baseComboBox11.setSize(100, 25);
-            baseComboBox11.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combItemChangeActionPerformed();
-                        changeExecuteBtnState();
-                    }
-                }
-            });
-        }
-        return baseComboBox11;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox11 == null) {
+//            baseComboBox11 = new BaseComboBox();
+//            baseComboBox11.setLocation(88, 42);
+//            baseComboBox11.setSize(100, 25);
+//            baseComboBox11.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combItemChangeActionPerformed();
+//                        changeExecuteBtnState();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox11;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3814,23 +4212,28 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox12() {
 
-        if (baseComboBox12 == null) {
-            baseComboBox12 = new BaseComboBox();
-            baseComboBox12.setLocation(275, 42);
-
-            // コンボボックスを短くしたい為、サイズを変更しています。
-            // 基本的にはデフォルトサイズを使用して下さい。
-            baseComboBox12.setSize(148, 25);
-            baseComboBox12.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        combItem1ChangeActionPerformed();
-                        changeExecuteBtnState();
-                    }
-                }
-            });
-        }
-        return baseComboBox12;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox12 == null) {
+//            baseComboBox12 = new BaseComboBox();
+//            baseComboBox12.setLocation(275, 42);
+//
+//            // コンボボックスを短くしたい為、サイズを変更しています。
+//            // 基本的にはデフォルトサイズを使用して下さい。
+//            baseComboBox12.setSize(148, 25);
+//            baseComboBox12.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        combItem1ChangeActionPerformed();
+//                        changeExecuteBtnState();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox12;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3841,22 +4244,27 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox13() {
 
-        if (baseComboBox13 == null) {
-            baseComboBox13 = new BaseComboBox();
-            baseComboBox13.setLocation(520, 42);
-
-            // コンボボックスを短くしたい為、サイズを変更しています。
-            // 基本的にはデフォルトサイズを使用して下さい。
-            baseComboBox13.setSize(208, 25);
-            baseComboBox13.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        changeExecuteBtnState();
-                    }
-                }
-            });
-        }
-        return baseComboBox13;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox13 == null) {
+//            baseComboBox13 = new BaseComboBox();
+//            baseComboBox13.setLocation(520, 42);
+//
+//            // コンボボックスを短くしたい為、サイズを変更しています。
+//            // 基本的にはデフォルトサイズを使用して下さい。
+//            baseComboBox13.setSize(208, 25);
+//            baseComboBox13.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        changeExecuteBtnState();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox13;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3867,20 +4275,25 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox14() {
 
-        if (baseComboBox14 == null) {
-            baseComboBox14 = new BaseComboBox();
-            baseComboBox14.setLocation(820, 42);
-            // 基本的にはデフォルトサイズを使用して下さい。
-            baseComboBox14.setSize(100, 25);
-            baseComboBox14.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-                    if (e.getStateChange() == ItemEvent.SELECTED) {
-                        changeExecuteBtnState();
-                    }
-                }
-            });
-        }
-        return baseComboBox14;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox14 == null) {
+//            baseComboBox14 = new BaseComboBox();
+//            baseComboBox14.setLocation(820, 42);
+//            // 基本的にはデフォルトサイズを使用して下さい。
+//            baseComboBox14.setSize(100, 25);
+//            baseComboBox14.addItemListener(new ItemListener() {
+//                public void itemStateChanged(ItemEvent e) {
+//                    if (e.getStateChange() == ItemEvent.SELECTED) {
+//                        changeExecuteBtnState();
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox14;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3891,18 +4304,23 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private BaseComboBox getComboBox15() {
 
-        if (baseComboBox15 == null) {
-            baseComboBox15 = new BaseComboBox();
-            baseComboBox15.setBounds(102, 24, 112, 25);
-        }
-        baseComboBox15.addItemListener(new ItemListener() {
-            public void itemStateChanged(ItemEvent e) {
-                if (e.getStateChange() == ItemEvent.SELECTED) {
-                    combItem15ChangeActionPerformed();
-                }
-            }
-        });
-        return baseComboBox15;
+      // IV-V1-2-1 削除開始
+//        if (baseComboBox15 == null) {
+//            baseComboBox15 = new BaseComboBox();
+//            baseComboBox15.setBounds(102, 24, 112, 25);
+//        }
+//        baseComboBox15.addItemListener(new ItemListener() {
+//            public void itemStateChanged(ItemEvent e) {
+//                if (e.getStateChange() == ItemEvent.SELECTED) {
+//                    combItem15ChangeActionPerformed();
+//                }
+//            }
+//        });
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return baseComboBox15;
+        return null;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -3913,160 +4331,162 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combAreaChangeActionPerformed(int idx) {
 
-        // 画面表示中イベントを無効にします。
-        if (invalFlg) {
-            return;
-        }
-
-        // 検索フラグです。
-        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
-        String srchType = "";
-
-        // 検索フラグの初期化をします。
-        for (int i = 0; i < srchFlg.length; i++) {
-            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
-        }
-
-        // 画面検索条件の取得をします。
-        String sitendCd = baseComboBox2.getSelectedCode();
-        String eigyoCd = baseComboBox3.getSelectedCode();
-        String scCd = baseComboBox4.getSelectedCode();
-        String billId = baseComboBox5.getSelectedCode();
-        String floorCd = baseComboBox6.getSelectedCode();
-
-        // コンボボックスの配列を生成します。
-        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2, baseComboBox3,
-                baseComboBox4, baseComboBox5, baseComboBox6, baseComboBox7};
-
-        // インディクスを取得します。
-        int selected = cbx[idx].getSelectedIndex();
-        // 設備・号器の選択状態を取得します。
-        int sotiIdx = baseComboBox7.getSelectedIndex();
-        for (int i = 5; i > idx; i--) {
-            cbx[i].removeAllItems();
-        }
-
-        // 選択なしの場合、サーバへ送信しません。
-        if (selected <= 0) {
-            // 下位のコンボボックスを不活性化します。
-            for (int i = 5; i > idx; i--) {
-                cbx[i].setEnabled(false);
-            }
-
-            // 設備・号器が選択されていない状態の場合です。
-            if (sotiIdx <= 0) {
-                return;
-            }
-        } else {
-            // 下位のコンボボックスを不活性化します。
-            for (int j = 5; j > idx + 1; j--) {
-                cbx[j].setEnabled(false);
-            }
-        }
-
-        // リクエストＢＯを作成します。
-        reqBO = new SystemAlarmSetupReqBO();
-
-        // エリアを選択した場合です。
-        if (idx == 0 && selected > 0) {
-            // 検索フラグをタイプ１でセットします。
-            srchFlg[1] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
-            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
-        }
-
-        // 県域を選択した場合です。
-        if (idx == 1 && selected > 0) {
-            // 検索フラグをタイプ１でセットします。
-            srchFlg[2] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
-            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
-        }
-
-        // サービスセンタを選択した場合です。
-        if (idx == 2 && selected > 0) {
-            // 検索フラグをタイプ１でセットします。
-            srchFlg[3] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
-            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
-            reqBO.setScCd(Integer.parseInt(scCd));
-        }
-
-        // ビルを選択した場合です。
-        if (idx == 3 && selected > 0) {
-            // 検索フラグをタイプ１でセットします。
-            srchFlg[4] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
-            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
-            reqBO.setScCd(Integer.parseInt(scCd));
-            reqBO.setBillId(billId);
-        }
-
-        // フロアを選択した場合です。
-        if (idx == 4 && selected > 0) {
-            // 検索フラグをタイプ１でセットします。
-            srchFlg[5] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
-            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
-            reqBO.setScCd(Integer.parseInt(scCd));
-            reqBO.setBillId(billId);
-            reqBO.setFloorCd(Integer.parseInt(floorCd));
-        }
-
-        // 設備・号器がすでに選択される状態の場合です。
-        if (sotiIdx > 0) {
-            // 装置種別群を不活性に設定します。
-            baseComboBox8.removeAllItems();
-            baseComboBox9.removeAllItems();
-            baseComboBox10.removeAllItems();
-            baseComboBox9.setEnabled(false);
-            srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-            srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        }
-
-        // 初期フラグをセットします。
-        reqBO.setInitFlg(1);
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-
-        // 東西ＯＰＣ識別ＣＤをセットします。
-        // エリアを選択した場合です。
-        if (sitendCd != null && sitendCd.length() > 0) {
-            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
-        } else {
-            // 受け取るCPにOPCコードが設定している場合です。
-            if (cp != null && cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            } else {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        // 検索タイプを生成します。
-        for (int j = 0; j < srchFlg.length; j++) {
-            srchType = srchType + srchFlg[j];
-        }
-
-        // 検索タイプをセットします。
-        reqBO.setSrchType(srchType);
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        // 画面再処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-        SComEventThread thrd = new SComEventThread(this, reqBO, true);
-        thrd.start();
+      // IV-V1-2-1 削除開始
+//        // 画面表示中イベントを無効にします。
+//        if (invalFlg) {
+//            return;
+//        }
+//
+//        // 検索フラグです。
+//        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
+//        String srchType = "";
+//
+//        // 検索フラグの初期化をします。
+//        for (int i = 0; i < srchFlg.length; i++) {
+//            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
+//        }
+//
+//        // 画面検索条件の取得をします。
+//        String sitendCd = baseComboBox2.getSelectedCode();
+//        String eigyoCd = baseComboBox3.getSelectedCode();
+//        String scCd = baseComboBox4.getSelectedCode();
+//        String billId = baseComboBox5.getSelectedCode();
+//        String floorCd = baseComboBox6.getSelectedCode();
+//
+//        // コンボボックスの配列を生成します。
+//        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox2, baseComboBox3,
+//                baseComboBox4, baseComboBox5, baseComboBox6, baseComboBox7};
+//
+//        // インディクスを取得します。
+//        int selected = cbx[idx].getSelectedIndex();
+//        // 設備・号器の選択状態を取得します。
+//        int sotiIdx = baseComboBox7.getSelectedIndex();
+//        for (int i = 5; i > idx; i--) {
+//            cbx[i].removeAllItems();
+//        }
+//
+//        // 選択なしの場合、サーバへ送信しません。
+//        if (selected <= 0) {
+//            // 下位のコンボボックスを不活性化します。
+//            for (int i = 5; i > idx; i--) {
+//                cbx[i].setEnabled(false);
+//            }
+//
+//            // 設備・号器が選択されていない状態の場合です。
+//            if (sotiIdx <= 0) {
+//                return;
+//            }
+//        } else {
+//            // 下位のコンボボックスを不活性化します。
+//            for (int j = 5; j > idx + 1; j--) {
+//                cbx[j].setEnabled(false);
+//            }
+//        }
+//
+//        // リクエストＢＯを作成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//
+//        // エリアを選択した場合です。
+//        if (idx == 0 && selected > 0) {
+//            // 検索フラグをタイプ１でセットします。
+//            srchFlg[1] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
+//            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
+//        }
+//
+//        // 県域を選択した場合です。
+//        if (idx == 1 && selected > 0) {
+//            // 検索フラグをタイプ１でセットします。
+//            srchFlg[2] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
+//            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
+//        }
+//
+//        // サービスセンタを選択した場合です。
+//        if (idx == 2 && selected > 0) {
+//            // 検索フラグをタイプ１でセットします。
+//            srchFlg[3] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
+//            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
+//            reqBO.setScCd(Integer.parseInt(scCd));
+//        }
+//
+//        // ビルを選択した場合です。
+//        if (idx == 3 && selected > 0) {
+//            // 検索フラグをタイプ１でセットします。
+//            srchFlg[4] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
+//            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
+//            reqBO.setScCd(Integer.parseInt(scCd));
+//            reqBO.setBillId(billId);
+//        }
+//
+//        // フロアを選択した場合です。
+//        if (idx == 4 && selected > 0) {
+//            // 検索フラグをタイプ１でセットします。
+//            srchFlg[5] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            reqBO.setSitenCd(Integer.parseInt(sitendCd.substring(1)));
+//            reqBO.setEigyoCd(Integer.parseInt(eigyoCd));
+//            reqBO.setScCd(Integer.parseInt(scCd));
+//            reqBO.setBillId(billId);
+//            reqBO.setFloorCd(Integer.parseInt(floorCd));
+//        }
+//
+//        // 設備・号器がすでに選択される状態の場合です。
+//        if (sotiIdx > 0) {
+//            // 装置種別群を不活性に設定します。
+//            baseComboBox8.removeAllItems();
+//            baseComboBox9.removeAllItems();
+//            baseComboBox10.removeAllItems();
+//            baseComboBox9.setEnabled(false);
+//            srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//            srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        }
+//
+//        // 初期フラグをセットします。
+//        reqBO.setInitFlg(1);
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//
+//        // 東西ＯＰＣ識別ＣＤをセットします。
+//        // エリアを選択した場合です。
+//        if (sitendCd != null && sitendCd.length() > 0) {
+//            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
+//        } else {
+//            // 受け取るCPにOPCコードが設定している場合です。
+//            if (cp != null && cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            } else {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        // 検索タイプを生成します。
+//        for (int j = 0; j < srchFlg.length; j++) {
+//            srchType = srchType + srchFlg[j];
+//        }
+//
+//        // 検索タイプをセットします。
+//        reqBO.setSrchType(srchType);
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        // 画面再処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//        SComEventThread thrd = new SComEventThread(this, reqBO, true);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4076,100 +4496,102 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combSotiChangeActionPerformed() {
 
-        // 画面表示中イベントを無効にします。
-        if (invalFlg) {
-            return;
-        }
-
-        // 画面中現在の条件によって、動きが違います。
-        int newTaiouCd = NullValueConstants.INT_NULL;
-        String newSotiId = null;
-        int selectedIdx = baseComboBox7.getSelectedIndex();
-        if (selectedIdx > 0) {
-            String slCode = baseComboBox7.getSelectedCode().trim();
-            newTaiouCd = Integer.parseInt(slCode.substring(0, 1));
-            newSotiId = slCode.substring(1);
-        }
-
-        // 対応装置種別がまったく変わっていない場合です。
-        if (seleIndex == selectedIdx) {
-            return;
-        }
-
-        // 検索フラグです。
-        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
-        String srchType = "";
-
-        // 検索フラグの初期化をします。
-        for (int i = 0; i < srchFlg.length; i++) {
-            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
-        }
-
-        // リクエストＢＯを作成します。
-        reqBO = new SystemAlarmSetupReqBO();
-
-        baseComboBox8.removeAllItems();
-        srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-
-        // 対応種別が１→１以外、または１以外→１へ変更された場合です。
-        if (taiouKindCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP
-                || newTaiouCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP) {
-            baseComboBox9.removeAllItems();
-            baseComboBox10.removeAllItems();
-            baseComboBox9.setEnabled(false);
-
-        } else {
-            newTaiouCd = NullValueConstants.INT_NULL;
-            newSotiId = null;
-        }
-        srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-        reqBO.setTaiouKind(newTaiouCd);
-        reqBO.setSotiId(newSotiId);
-
-        // 初期フラグをセットします。
-        reqBO.setInitFlg(1);
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-
-        // 東西ＯＰＣ識別ＣＤをセットします。
-        // エリアを選択した場合です。
-        String sitendCd = baseComboBox2.getSelectedCode();
-        if (sitendCd != null && sitendCd.length() > 0) {
-            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
-        } else {
-            // 受け取るCPにOPCコードが設定している場合です。
-            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            } else {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        // 検索タイプを生成します。
-        for (int j = 0; j < srchFlg.length; j++) {
-            srchType = srchType + srchFlg[j];
-        }
-
-        // 検索タイプをセットします。
-        reqBO.setSrchType(srchType);
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        // 画面再処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-        SComEventThread thrd = new SComEventThread(this, reqBO, true);
-        thrd.start();
+      // IV-V1-2-1 削除開始
+//        // 画面表示中イベントを無効にします。
+//        if (invalFlg) {
+//            return;
+//        }
+//
+//        // 画面中現在の条件によって、動きが違います。
+//        int newTaiouCd = NullValueConstants.INT_NULL;
+//        String newSotiId = null;
+//        int selectedIdx = baseComboBox7.getSelectedIndex();
+//        if (selectedIdx > 0) {
+//            String slCode = baseComboBox7.getSelectedCode().trim();
+//            newTaiouCd = Integer.parseInt(slCode.substring(0, 1));
+//            newSotiId = slCode.substring(1);
+//        }
+//
+//        // 対応装置種別がまったく変わっていない場合です。
+//        if (seleIndex == selectedIdx) {
+//            return;
+//        }
+//
+//        // 検索フラグです。
+//        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
+//        String srchType = "";
+//
+//        // 検索フラグの初期化をします。
+//        for (int i = 0; i < srchFlg.length; i++) {
+//            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
+//        }
+//
+//        // リクエストＢＯを作成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//
+//        baseComboBox8.removeAllItems();
+//        srchFlg[6] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//
+//        // 対応種別が１→１以外、または１以外→１へ変更された場合です。
+//        if (taiouKindCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP
+//                || newTaiouCd == SystemAlarmSetupReqBO.TAIOU_SOUTI_SHUBETU_EQUIP) {
+//            baseComboBox9.removeAllItems();
+//            baseComboBox10.removeAllItems();
+//            baseComboBox9.setEnabled(false);
+//
+//        } else {
+//            newTaiouCd = NullValueConstants.INT_NULL;
+//            newSotiId = null;
+//        }
+//        srchFlg[7] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//        reqBO.setTaiouKind(newTaiouCd);
+//        reqBO.setSotiId(newSotiId);
+//
+//        // 初期フラグをセットします。
+//        reqBO.setInitFlg(1);
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//
+//        // 東西ＯＰＣ識別ＣＤをセットします。
+//        // エリアを選択した場合です。
+//        String sitendCd = baseComboBox2.getSelectedCode();
+//        if (sitendCd != null && sitendCd.length() > 0) {
+//            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
+//        } else {
+//            // 受け取るCPにOPCコードが設定している場合です。
+//            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            } else {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        // 検索タイプを生成します。
+//        for (int j = 0; j < srchFlg.length; j++) {
+//            srchType = srchType + srchFlg[j];
+//        }
+//
+//        // 検索タイプをセットします。
+//        reqBO.setSrchType(srchType);
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        // 画面再処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//        SComEventThread thrd = new SComEventThread(this, reqBO, true);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4179,79 +4601,81 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combSotiGnChangeActionPerformed() {
 
-        // 画面表示中イベントを無効にします。
-        if (invalFlg) {
-            return;
-        }
-
-        int selectedIdx = baseComboBox8.getSelectedIndex();
-        if (selectedIdx <= 0) {
-            baseComboBox9.removeAllItems();
-            baseComboBox9.setEnabled(false);
-            return;
-        }
-
-        // 検索フラグです。
-        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
-        String srchType = "";
-
-        // 検索フラグの初期化をします。
-        for (int i = 0; i < srchFlg.length; i++) {
-            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
-        }
-
-        // リクエストＢＯを作成します。
-        reqBO = new SystemAlarmSetupReqBO();
-        srchFlg[8] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
-
-        // 設備群コードをセットします。
-        String code = baseComboBox8.getSelectedCode();
-        reqBO.setSotignCd(Integer.parseInt(code));
-
-        // 初期フラグをセットします。
-        reqBO.setInitFlg(1);
-
-        // メッセージIDをセットします。
-        reqBO.setMessageId(MESSAGE_ID);
-
-        // 東西ＯＰＣ識別ＣＤをセットします。
-        // エリアを選択した場合です。
-        String sitendCd = baseComboBox2.getSelectedCode();
-        if (sitendCd != null && sitendCd.length() > 0) {
-            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
-        } else {
-            // 受け取るCPにOPCコードが設定している場合です。
-            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
-            } else {
-                // 東西ＯＰＣ識別ＣＤをセットします。
-                reqBO.setOpcSbtCd(opcKbn);
-            }
-        }
-
-        // 処理区分をセットします。
-        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
-
-        // 送信元機能名をセットします。
-        reqBO.setSenderFunctionId(FUNCTION_ID);
-        reqBO.setSenderFunctionName(FUNCTION_NAME);
-
-        // 検索タイプを生成します。
-        for (int j = 0; j < srchFlg.length; j++) {
-            srchType = srchType + srchFlg[j];
-        }
-
-        // 検索タイプをセットします。
-        reqBO.setSrchType(srchType);
-
-        // 共通情報の設定
-        setCilentInfo();
-
-        // 画面再処理を非同期で行うスレッドを生成します。
-        endFlg = true;
-        SComEventThread thrd = new SComEventThread(this, reqBO, true);
-        thrd.start();
+      // IV-V1-2-1 削除開始
+//        // 画面表示中イベントを無効にします。
+//        if (invalFlg) {
+//            return;
+//        }
+//
+//        int selectedIdx = baseComboBox8.getSelectedIndex();
+//        if (selectedIdx <= 0) {
+//            baseComboBox9.removeAllItems();
+//            baseComboBox9.setEnabled(false);
+//            return;
+//        }
+//
+//        // 検索フラグです。
+//        String[] srchFlg = {"", "", "", "", "", "", "", "", ""};
+//        String srchType = "";
+//
+//        // 検索フラグの初期化をします。
+//        for (int i = 0; i < srchFlg.length; i++) {
+//            srchFlg[i] = SystemAlarmSetupReqBO.SEARCH_TYPE_0;
+//        }
+//
+//        // リクエストＢＯを作成します。
+//        reqBO = new SystemAlarmSetupReqBO();
+//        srchFlg[8] = SystemAlarmSetupReqBO.SEARCH_TYPE_1;
+//
+//        // 設備群コードをセットします。
+//        String code = baseComboBox8.getSelectedCode();
+//        reqBO.setSotignCd(Integer.parseInt(code));
+//
+//        // 初期フラグをセットします。
+//        reqBO.setInitFlg(1);
+//
+//        // メッセージIDをセットします。
+//        reqBO.setMessageId(MESSAGE_ID);
+//
+//        // 東西ＯＰＣ識別ＣＤをセットします。
+//        // エリアを選択した場合です。
+//        String sitendCd = baseComboBox2.getSelectedCode();
+//        if (sitendCd != null && sitendCd.length() > 0) {
+//            reqBO.setOpcSbtCd(Integer.parseInt(sitendCd.substring(0, 1)));
+//        } else {
+//            // 受け取るCPにOPCコードが設定している場合です。
+//            if (cp != null && cp.getWeOpcFlg() != NullValueConstants.INT_NULL) {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(cp.getWeOpcFlg());
+//            } else {
+//                // 東西ＯＰＣ識別ＣＤをセットします。
+//                reqBO.setOpcSbtCd(opcKbn);
+//            }
+//        }
+//
+//        // 処理区分をセットします。
+//        reqBO.setDesisionType(AbstractSupportRequestMsgBO.DESISION_TYPE_P_1);
+//
+//        // 送信元機能名をセットします。
+//        reqBO.setSenderFunctionId(FUNCTION_ID);
+//        reqBO.setSenderFunctionName(FUNCTION_NAME);
+//
+//        // 検索タイプを生成します。
+//        for (int j = 0; j < srchFlg.length; j++) {
+//            srchType = srchType + srchFlg[j];
+//        }
+//
+//        // 検索タイプをセットします。
+//        reqBO.setSrchType(srchType);
+//
+//        // 共通情報の設定
+//        setCilentInfo();
+//
+//        // 画面再処理を非同期で行うスレッドを生成します。
+//        endFlg = true;
+//        SComEventThread thrd = new SComEventThread(this, reqBO, true);
+//        thrd.start();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4261,68 +4685,70 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combItemChangeActionPerformed() {
 
-        // コンボボックスの配列を生成します。
-        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox12,
-                baseComboBox13, baseComboBox14};
-        int selected = baseComboBox11.getSelectedIndex();
-        for (int i = 0; i < 3; i++) {
-            cbx[i].removeAllItems();
-            cbx[i].setEnabled(false);
-        }
-
-        // 開始・完了フラグ不活性化します。
-        baseRadiobuttonStart.setEnabled(false);
-        baseRadiobuttonStop.setEnabled(false);
-        baseRadiobuttonStart.setSelected(false);
-        baseRadiobuttonStop.setSelected(false);
-
-        // 選択なしの場合です。
-        if (selected <= 0) {
-            return;
-        }
-        String code = baseComboBox11.getSelectedCode();
-        // 警報種別です。
-        int intCode = Integer.parseInt(code);
-        if (intCode == AlmKidoFlgConstants.FLG_KEHO) {
-            // 項目１、項目２を設定します。
-            setComboboxList(baseComboBox12, initResultBo
-                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-            setComboboxList(baseComboBox13, initResultBo
-                    .getSetItem21ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-
-        } else if (intCode == AlmKidoFlgConstants.FLG_KEISOKU) {
-            // 項目１、項目２と項目３を設定します。
-            setComboboxList(baseComboBox12, initResultBo
-                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-            setComboboxList(baseComboBox13, initResultBo
-                    .getSetItem22ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-            setComboboxList(baseComboBox14, initResultBo
-                    .getSetItem3ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-        } else if (intCode == AlmKidoFlgConstants.FLG_MAKRO) {
-            // 項目１、項目２を設定します。
-            setComboboxList(baseComboBox12, initResultBo
-                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-            setComboboxList(baseComboBox13, initResultBo
-                    .getSetItem23ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-        } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO) {
-            // 項目１を設定します。
-            setComboboxList(baseComboBox12, initResultBo
-                    .getSetItem14ResultList(), SystemAlarmSetupResBO.NM,
-                    SystemAlarmSetupResBO.CD, null);
-
-            // 開始・完了フラグ活性化します。
-            baseRadiobuttonStart.setEnabled(true);
-            baseRadiobuttonStop.setEnabled(true);
-            baseRadiobuttonStart.setSelected(false);
-            baseRadiobuttonStop.setSelected(false);
-        }
+      // IV-V1-2-1 削除開始
+//        // コンボボックスの配列を生成します。
+//        BaseComboBox[] cbx = new BaseComboBox[] {baseComboBox12,
+//                baseComboBox13, baseComboBox14};
+//        int selected = baseComboBox11.getSelectedIndex();
+//        for (int i = 0; i < 3; i++) {
+//            cbx[i].removeAllItems();
+//            cbx[i].setEnabled(false);
+//        }
+//
+//        // 開始・完了フラグ不活性化します。
+//        baseRadiobuttonStart.setEnabled(false);
+//        baseRadiobuttonStop.setEnabled(false);
+//        baseRadiobuttonStart.setSelected(false);
+//        baseRadiobuttonStop.setSelected(false);
+//
+//        // 選択なしの場合です。
+//        if (selected <= 0) {
+//            return;
+//        }
+//        String code = baseComboBox11.getSelectedCode();
+//        // 警報種別です。
+//        int intCode = Integer.parseInt(code);
+//        if (intCode == AlmKidoFlgConstants.FLG_KEHO) {
+//            // 項目１、項目２を設定します。
+//            setComboboxList(baseComboBox12, initResultBo
+//                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//            setComboboxList(baseComboBox13, initResultBo
+//                    .getSetItem21ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//
+//        } else if (intCode == AlmKidoFlgConstants.FLG_KEISOKU) {
+//            // 項目１、項目２と項目３を設定します。
+//            setComboboxList(baseComboBox12, initResultBo
+//                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//            setComboboxList(baseComboBox13, initResultBo
+//                    .getSetItem22ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//            setComboboxList(baseComboBox14, initResultBo
+//                    .getSetItem3ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//        } else if (intCode == AlmKidoFlgConstants.FLG_MAKRO) {
+//            // 項目１、項目２を設定します。
+//            setComboboxList(baseComboBox12, initResultBo
+//                    .getSetItem11ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//            setComboboxList(baseComboBox13, initResultBo
+//                    .getSetItem23ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//        } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO) {
+//            // 項目１を設定します。
+//            setComboboxList(baseComboBox12, initResultBo
+//                    .getSetItem14ResultList(), SystemAlarmSetupResBO.NM,
+//                    SystemAlarmSetupResBO.CD, null);
+//
+//            // 開始・完了フラグ活性化します。
+//            baseRadiobuttonStart.setEnabled(true);
+//            baseRadiobuttonStop.setEnabled(true);
+//            baseRadiobuttonStart.setSelected(false);
+//            baseRadiobuttonStop.setSelected(false);
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4332,52 +4758,54 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combItem1ChangeActionPerformed() {
 
-        int sbtSelected = baseComboBox11.getSelectedIndex();
-        int itemSelected = baseComboBox12.getSelectedIndex();
-
-        // 開始・完了フラグ不活性化します。
-        baseRadiobuttonStart.setEnabled(false);
-        baseRadiobuttonStop.setEnabled(false);
-        baseRadiobuttonStart.setSelected(false);
-        baseRadiobuttonStop.setSelected(false);
-
-        // 選択なしの場合です。
-        if (sbtSelected <= 0) {
-            return;
-        }
-
-        int intCode = Integer.parseInt(baseComboBox11.getSelectedCode());   // 設定種別
-
-        // 設定種別が対応進捗で設定項目１が選択されている場合、ラジオボタンの設定を変更します。
-        if (intCode == AlmKidoFlgConstants.FLG_TAIYO && itemSelected > 0) {
-
-            int intItem = Integer.parseInt(baseComboBox12.getSelectedCode());   // 設定項目１
-
-            if (ZEROHOU_CONTACT == intItem      // 0:0報連絡の場合
-             || REN_DEN == intItem              // 1:電力会社連絡の場合
-             || KAKETUKE_RE == intItem          // 2:駆付け要請の場合
-             || REN_END_CONTACT == intItem      // 5:終報連絡の場合
-             || EKNSA == intItem) {             // 6:最終検査の場合
-                baseRadiobuttonStart.setEnabled(false);
-                baseRadiobuttonStop.setEnabled(true);
-                baseRadiobuttonStart.setSelected(false);
-                baseRadiobuttonStop.setSelected(true);
-
-            // 上記以外の場合
-            } else {
-                baseRadiobuttonStart.setEnabled(true);
-                baseRadiobuttonStop.setEnabled(true);
-                baseRadiobuttonStart.setSelected(false);
-                baseRadiobuttonStop.setSelected(false);
-
-            }
-        // 設定種別が対応進捗で設定項目１が空白（初期値）の場合
-        } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO && itemSelected == 0) {
-            baseRadiobuttonStart.setEnabled(true);
-            baseRadiobuttonStop.setEnabled(true);
-            baseRadiobuttonStart.setSelected(false);
-            baseRadiobuttonStop.setSelected(false);
-        }
+      // IV-V1-2-1 削除開始
+//        int sbtSelected = baseComboBox11.getSelectedIndex();
+//        int itemSelected = baseComboBox12.getSelectedIndex();
+//
+//        // 開始・完了フラグ不活性化します。
+//        baseRadiobuttonStart.setEnabled(false);
+//        baseRadiobuttonStop.setEnabled(false);
+//        baseRadiobuttonStart.setSelected(false);
+//        baseRadiobuttonStop.setSelected(false);
+//
+//        // 選択なしの場合です。
+//        if (sbtSelected <= 0) {
+//            return;
+//        }
+//
+//        int intCode = Integer.parseInt(baseComboBox11.getSelectedCode());   // 設定種別
+//
+//        // 設定種別が対応進捗で設定項目１が選択されている場合、ラジオボタンの設定を変更します。
+//        if (intCode == AlmKidoFlgConstants.FLG_TAIYO && itemSelected > 0) {
+//
+//            int intItem = Integer.parseInt(baseComboBox12.getSelectedCode());   // 設定項目１
+//
+//            if (ZEROHOU_CONTACT == intItem      // 0:0報連絡の場合
+//             || REN_DEN == intItem              // 1:電力会社連絡の場合
+//             || KAKETUKE_RE == intItem          // 2:駆付け要請の場合
+//             || REN_END_CONTACT == intItem      // 5:終報連絡の場合
+//             || EKNSA == intItem) {             // 6:最終検査の場合
+//                baseRadiobuttonStart.setEnabled(false);
+//                baseRadiobuttonStop.setEnabled(true);
+//                baseRadiobuttonStart.setSelected(false);
+//                baseRadiobuttonStop.setSelected(true);
+//
+//            // 上記以外の場合
+//            } else {
+//                baseRadiobuttonStart.setEnabled(true);
+//                baseRadiobuttonStop.setEnabled(true);
+//                baseRadiobuttonStart.setSelected(false);
+//                baseRadiobuttonStop.setSelected(false);
+//
+//            }
+//        // 設定種別が対応進捗で設定項目１が空白（初期値）の場合
+//        } else if (intCode == AlmKidoFlgConstants.FLG_TAIYO && itemSelected == 0) {
+//            baseRadiobuttonStart.setEnabled(true);
+//            baseRadiobuttonStop.setEnabled(true);
+//            baseRadiobuttonStart.setSelected(false);
+//            baseRadiobuttonStop.setSelected(false);
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4387,38 +4815,40 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     protected void combItem15ChangeActionPerformed() {
 
-        int itemSelected = baseComboBox15.getSelectedIndex();
-
-        // 開始・完了フラグ不活性化します。
-        baseRadiobuttonStart1.setEnabled(false);
-        baseRadiobuttonStop1.setEnabled(false);
-        baseRadiobuttonStart1.setSelected(false);
-        baseRadiobuttonStop1.setSelected(false);
-
-        // ラジオボタンの設定を変更します。
-        if (itemSelected > 0) {
-
-            int intItem = Integer.parseInt(baseComboBox15.getSelectedCode());   // 対応進捗コンボボックス
-
-            if (ZEROHOU_CONTACT == intItem      // 0:0報連絡の場合
-             || REN_DEN == intItem              // 1:電力会社連絡の場合
-             || KAKETUKE_RE == intItem          // 2:駆付け要請の場合
-             || REN_END_CONTACT == intItem      // 5:終報連絡の場合
-             || EKNSA == intItem) {             // 6:最終検査の場合
-                baseRadiobuttonStart1.setEnabled(false);
-                baseRadiobuttonStop1.setEnabled(true);
-                baseRadiobuttonStart1.setSelected(false);
-                baseRadiobuttonStop1.setSelected(true);
-
-            // 上記以外の場合
-            } else {
-                baseRadiobuttonStart1.setEnabled(true);
-                baseRadiobuttonStop1.setEnabled(true);
-                baseRadiobuttonStart1.setSelected(false);
-                baseRadiobuttonStop1.setSelected(false);
-
-            }
-        }
+      // IV-V1-2-1 削除開始
+//        int itemSelected = baseComboBox15.getSelectedIndex();
+//
+//        // 開始・完了フラグ不活性化します。
+//        baseRadiobuttonStart1.setEnabled(false);
+//        baseRadiobuttonStop1.setEnabled(false);
+//        baseRadiobuttonStart1.setSelected(false);
+//        baseRadiobuttonStop1.setSelected(false);
+//
+//        // ラジオボタンの設定を変更します。
+//        if (itemSelected > 0) {
+//
+//            int intItem = Integer.parseInt(baseComboBox15.getSelectedCode());   // 対応進捗コンボボックス
+//
+//            if (ZEROHOU_CONTACT == intItem      // 0:0報連絡の場合
+//             || REN_DEN == intItem              // 1:電力会社連絡の場合
+//             || KAKETUKE_RE == intItem          // 2:駆付け要請の場合
+//             || REN_END_CONTACT == intItem      // 5:終報連絡の場合
+//             || EKNSA == intItem) {             // 6:最終検査の場合
+//                baseRadiobuttonStart1.setEnabled(false);
+//                baseRadiobuttonStop1.setEnabled(true);
+//                baseRadiobuttonStart1.setSelected(false);
+//                baseRadiobuttonStop1.setSelected(true);
+//
+//            // 上記以外の場合
+//            } else {
+//                baseRadiobuttonStart1.setEnabled(true);
+//                baseRadiobuttonStop1.setEnabled(true);
+//                baseRadiobuttonStart1.setSelected(false);
+//                baseRadiobuttonStop1.setSelected(false);
+//
+//            }
+//        }
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4434,53 +4864,55 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private void setComboboxList(BaseComboBox comboBox, List dataList,
             String keyView, String keyCode, String selCode, String addCode) {
-        // 一旦すべて削除します。
-        comboBox.setEnabled(true);
-        comboBox.removeAllItems();
-
-        // 空の要素を追加します。
-        BaseComboBoxItem empty = new BaseComboBoxItem("");
-        comboBox.addBaseComboBoxItem(empty);
-
-        int idx = 0;
-        if (dataList != null) {
-            for (int i = 0; i < dataList.size(); i++) {
-                Map row = (Map) dataList.get(i);
-                String code = null;
-                if (row.get(keyCode) != null) {
-                    code = row.get(keyCode).toString();
-                }
-                String view = null;
-                if (row.get(keyView) != null) {
-                    view = row.get(keyView).toString();
-                }
-
-                // 選択状態を判断します。
-                if (idx == 0 && selCode != null && code != null
-                        && (selCode.trim()).equals(code.trim())) {
-                    idx = i + 1;
-                }
-
-                // 付加情報をコードに追加します。
-                String addStr = "";
-                if (addCode != null) {
-                    if (row.get(addCode) != null) {
-                        addStr = row.get(addCode).toString();
-                    }
-                }
-                if (code != null) {
-                    code = addStr + code;
-                }
-
-                if (MHH.isDebug()) {
-                    MHH.debug("code=" + code + ",view=" + view);
-                }
-                BaseComboBoxItem item = new BaseComboBoxItem(view, code);
-                comboBox.addBaseComboBoxItem(item);
-
-            }
-        }
-        comboBox.setSelectedIndex(idx);
+      // IV-V1-2-1 削除開始
+//        // 一旦すべて削除します。
+//        comboBox.setEnabled(true);
+//        comboBox.removeAllItems();
+//
+//        // 空の要素を追加します。
+//        BaseComboBoxItem empty = new BaseComboBoxItem("");
+//        comboBox.addBaseComboBoxItem(empty);
+//
+//        int idx = 0;
+//        if (dataList != null) {
+//            for (int i = 0; i < dataList.size(); i++) {
+//                Map row = (Map) dataList.get(i);
+//                String code = null;
+//                if (row.get(keyCode) != null) {
+//                    code = row.get(keyCode).toString();
+//                }
+//                String view = null;
+//                if (row.get(keyView) != null) {
+//                    view = row.get(keyView).toString();
+//                }
+//
+//                // 選択状態を判断します。
+//                if (idx == 0 && selCode != null && code != null
+//                        && (selCode.trim()).equals(code.trim())) {
+//                    idx = i + 1;
+//                }
+//
+//                // 付加情報をコードに追加します。
+//                String addStr = "";
+//                if (addCode != null) {
+//                    if (row.get(addCode) != null) {
+//                        addStr = row.get(addCode).toString();
+//                    }
+//                }
+//                if (code != null) {
+//                    code = addStr + code;
+//                }
+//
+//                if (MHH.isDebug()) {
+//                    MHH.debug("code=" + code + ",view=" + view);
+//                }
+//                BaseComboBoxItem item = new BaseComboBoxItem(view, code);
+//                comboBox.addBaseComboBoxItem(item);
+//
+//            }
+//        }
+//        comboBox.setSelectedIndex(idx);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4495,7 +4927,9 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private void setComboboxList(BaseComboBox comboBox, List dataList,
             String keyView, String keyCode, String selCode) {
-        setComboboxList(comboBox, dataList, keyView, keyCode, selCode, null);
+      // IV-V1-2-1 削除開始
+//        setComboboxList(comboBox, dataList, keyView, keyCode, selCode, null);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4506,43 +4940,47 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return n int値
      */
     private int parseInt(String string) {
-        int n = NullValueConstants.INT_NULL;
-
-        // CWK2-0089 SI3 リソース改善 修正開始
-//      try {
-//          n = Integer.parseInt(string);
-//      } catch (NumberFormatException nfe) {
+      // IV-V1-2-1 削除開始
+//        int n = NullValueConstants.INT_NULL;
 //
-//      }
-
-        try {
-            if  (string != null && !string.equals("")) {
-                n = Integer.parseInt(string);
-            }
-        }  catch (NumberFormatException nfe) {
-
-            //CWK2-0030FC2 修正開始
-            //// 警告ログを出力
-            //WarningLogHelper warningLogHelper = new WarningLogHelper();
-            //warningLogHelper.setExecutorName(FUNCTION_NAME);
-            //warningLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-            //warningLogHelper.setMessageId("LF16001");
-            //warningLogHelper.setMessageValues(new String[] {string});
-            //warningLogHelper.setException(nfe);
-            //warningLogHelper.writeLog();
-            // エラーログを出力
-            ErrorLogHelper errorLogHelper = new ErrorLogHelper();
-            errorLogHelper.setExecutorName(FUNCTION_NAME);
-            errorLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-            errorLogHelper.setMessageId("LF16001");
-            errorLogHelper.setMessageValues(new String[] {string});
-            errorLogHelper.setException(nfe);
-            errorLogHelper.writeLog();
-            //CWK2-0030FC2 修正終了
-        }
-        // CWK2-0089 SI3 リソース改善 修正終了
-
-        return n;
+//        // CWK2-0089 SI3 リソース改善 修正開始
+////      try {
+////          n = Integer.parseInt(string);
+////      } catch (NumberFormatException nfe) {
+////
+////      }
+//
+//        try {
+//            if  (string != null && !string.equals("")) {
+//                n = Integer.parseInt(string);
+//            }
+//        }  catch (NumberFormatException nfe) {
+//
+//            //CWK2-0030FC2 修正開始
+//            //// 警告ログを出力
+//            //WarningLogHelper warningLogHelper = new WarningLogHelper();
+//            //warningLogHelper.setExecutorName(FUNCTION_NAME);
+//            //warningLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+//            //warningLogHelper.setMessageId("LF16001");
+//            //warningLogHelper.setMessageValues(new String[] {string});
+//            //warningLogHelper.setException(nfe);
+//            //warningLogHelper.writeLog();
+//            // エラーログを出力
+//            ErrorLogHelper errorLogHelper = new ErrorLogHelper();
+//            errorLogHelper.setExecutorName(FUNCTION_NAME);
+//            errorLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+//            errorLogHelper.setMessageId("LF16001");
+//            errorLogHelper.setMessageValues(new String[] {string});
+//            errorLogHelper.setException(nfe);
+//            errorLogHelper.writeLog();
+//            //CWK2-0030FC2 修正終了
+//        }
+//        // CWK2-0089 SI3 リソース改善 修正終了
+      // IV-V1-2-1 削除終了
+      // IV-V1-2-1 変更開始
+//        return n;
+        return Integer.MIN_VALUE;
+      // IV-V1-2-1 変更終了
     }
 
     /**
@@ -4553,60 +4991,62 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     private void setCombNoticeInfo(String tutiNm) {
 
-        // XMLファイルを管理するクラスからの戻り値です。
-        String[][] strs = null;
-
-        try {
-            strs = ReadComboValueManager
-                    .getComboValues(this, "alarmNotice.xml");
-        } catch (ComwareConfigAccessException e) {
-            // CWK2-0089 SI3 リソース改善 追加開始
-            // 警告ログを出力
-            WarningLogHelper warningLogHelper = new WarningLogHelper();
-            warningLogHelper.setExecutorName(FUNCTION_NAME);
-            warningLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-            warningLogHelper.setMessageId("LF16002");
-            warningLogHelper.setMessageValues(new String[] {"通知内容コンボボックス作成"});
-            warningLogHelper.setException(e);
-            warningLogHelper.writeLog();
-            // CWK2-0089 SI3 リソース改善 追加終了
-        }
-
-        int selectIndex = 0;
-        if (tutiNm != null) {
-            // 設定変更 and 通知内容(画面間パラメータ)設定有
-
-            // 通知内容(画面間パラメータ)をコンボボックスに設定
-            baseComboBox16.addBaseComboBoxItem(new BaseComboBoxItem(tutiNm));
-
-            if (strs != null) {
-                for (int i = 0; i < strs.length; i++) {
-                    // XML保持データをコンボボックスに設定
-                    BaseComboBoxItem item = new BaseComboBoxItem(strs[i][1], strs[i][0]);
-                    baseComboBox16.addBaseComboBoxItem(item);
-                    if (tutiNm.equals(strs[i][1])) {
-                        // XML保持データ == 通知内容(画面間パラメータ)
-
-                        selectIndex = i;
-
-                        // 通知内容(画面間パラメータ)をコンボボックスから削除
-                        baseComboBox16.removeItemAt(selectIndex);
-                    }
-                }
-            }
-        } else {
-            // 空要素の追加
-            baseComboBox16.addBaseComboBoxItem(new BaseComboBoxItem(""));
-            if (strs != null) {
-                for (int i = 0; i < strs.length; i++) {
-                    // XML保持データをコンボボックスに設定
-                    BaseComboBoxItem item = new BaseComboBoxItem(strs[i][1], strs[i][0]);
-                    baseComboBox16.addBaseComboBoxItem(item);
-                }
-            }
-        }
-
-        baseComboBox16.setSelectedIndex(selectIndex);
+      // IV-V1-2-1 削除開始
+//        // XMLファイルを管理するクラスからの戻り値です。
+//        String[][] strs = null;
+//
+//        try {
+//            strs = ReadComboValueManager
+//                    .getComboValues(this, "alarmNotice.xml");
+//        } catch (ComwareConfigAccessException e) {
+//            // CWK2-0089 SI3 リソース改善 追加開始
+//            // 警告ログを出力
+//            WarningLogHelper warningLogHelper = new WarningLogHelper();
+//            warningLogHelper.setExecutorName(FUNCTION_NAME);
+//            warningLogHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+//            warningLogHelper.setMessageId("LF16002");
+//            warningLogHelper.setMessageValues(new String[] {"通知内容コンボボックス作成"});
+//            warningLogHelper.setException(e);
+//            warningLogHelper.writeLog();
+//            // CWK2-0089 SI3 リソース改善 追加終了
+//        }
+//
+//        int selectIndex = 0;
+//        if (tutiNm != null) {
+//            // 設定変更 and 通知内容(画面間パラメータ)設定有
+//
+//            // 通知内容(画面間パラメータ)をコンボボックスに設定
+//            baseComboBox16.addBaseComboBoxItem(new BaseComboBoxItem(tutiNm));
+//
+//            if (strs != null) {
+//                for (int i = 0; i < strs.length; i++) {
+//                    // XML保持データをコンボボックスに設定
+//                    BaseComboBoxItem item = new BaseComboBoxItem(strs[i][1], strs[i][0]);
+//                    baseComboBox16.addBaseComboBoxItem(item);
+//                    if (tutiNm.equals(strs[i][1])) {
+//                        // XML保持データ == 通知内容(画面間パラメータ)
+//
+//                        selectIndex = i;
+//
+//                        // 通知内容(画面間パラメータ)をコンボボックスから削除
+//                        baseComboBox16.removeItemAt(selectIndex);
+//                    }
+//                }
+//            }
+//        } else {
+//            // 空要素の追加
+//            baseComboBox16.addBaseComboBoxItem(new BaseComboBoxItem(""));
+//            if (strs != null) {
+//                for (int i = 0; i < strs.length; i++) {
+//                    // XML保持データをコンボボックスに設定
+//                    BaseComboBoxItem item = new BaseComboBoxItem(strs[i][1], strs[i][0]);
+//                    baseComboBox16.addBaseComboBoxItem(item);
+//                }
+//            }
+//        }
+//
+//        baseComboBox16.setSelectedIndex(selectIndex);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -4617,23 +5057,25 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      * @return チェック結果
      */
     private boolean isGekijin(int opcSbtCd) {
-        if ((opcSbtCd == OpsSbtCdConstants.EAST
-            && ClientCommonInfo.getInstance().getEastOpcSvreFlag() == GekijinFlgConstants.CHANGE_DELIVERY)
-            || (opcSbtCd == OpsSbtCdConstants.WEST
-                && ClientCommonInfo.getInstance().getWestOpcSvreFlag() == GekijinFlgConstants.CHANGE_DELIVERY)) {
-            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-            dialog = BaseDialog.createDialog(this,
-                    this.getTitle(),
-                    sdf.format(new Date()),
-                    DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_ERROR,
-                    "CZ00116");
-            endFlg = false;
-
-            // ダイアログを表示します。
-            dialog.showDialog();
-            return true;
-        }
+      // IV-V1-2-1 削除開始
+//        if ((opcSbtCd == OpsSbtCdConstants.EAST
+//            && ClientCommonInfo.getInstance().getEastOpcSvreFlag() == GekijinFlgConstants.CHANGE_DELIVERY)
+//            || (opcSbtCd == OpsSbtCdConstants.WEST
+//                && ClientCommonInfo.getInstance().getWestOpcSvreFlag() == GekijinFlgConstants.CHANGE_DELIVERY)) {
+//            SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//            dialog = BaseDialog.createDialog(this,
+//                    this.getTitle(),
+//                    sdf.format(new Date()),
+//                    DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_ERROR,
+//                    "CZ00116");
+//            endFlg = false;
+//
+//            // ダイアログを表示します。
+//            dialog.showDialog();
+//            return true;
+//        }
+      // IV-V1-2-1 削除終了
         return false;
     }
 
@@ -4644,19 +5086,21 @@ public class SystemAlarmSetupCL extends AbstractSupportFrame implements
      */
     public void setCilentInfo() {
 
-        //端末共通情報オブジェクト
-        ClientCommonInfo clientInfo = ClientCommonInfo.getInstance();
-
-        // 全国端末区分
-        reqBO.setAllAreasClientFlg(clientInfo.isAllAreasClient());
-        // ブロック支店存在フラグ
-        if (clientInfo.getSitenCd() != null && clientInfo.getSitenCd().length > 0) {
-            reqBO.setSitenFlg(SystemAlarmSetupReqBO.SITEN_FLG_EXIST);
-        } else {
-            reqBO.setSitenFlg(SystemAlarmSetupReqBO.SITEN_FLG_NO);
-        }
-        // 激甚フラグを設定します。
-        reqBO.setGekijinFlg(SComMonitoringAreaParamSetter.getGekijinFlg());
+      // IV-V1-2-1 削除開始
+//        //端末共通情報オブジェクト
+//        ClientCommonInfo clientInfo = ClientCommonInfo.getInstance();
+//
+//        // 全国端末区分
+//        reqBO.setAllAreasClientFlg(clientInfo.isAllAreasClient());
+//        // ブロック支店存在フラグ
+//        if (clientInfo.getSitenCd() != null && clientInfo.getSitenCd().length > 0) {
+//            reqBO.setSitenFlg(SystemAlarmSetupReqBO.SITEN_FLG_EXIST);
+//        } else {
+//            reqBO.setSitenFlg(SystemAlarmSetupReqBO.SITEN_FLG_NO);
+//        }
+//        // 激甚フラグを設定します。
+//        reqBO.setGekijinFlg(SComMonitoringAreaParamSetter.getGekijinFlg());
+      // IV-V1-2-1 削除終了
     }
 }
 
