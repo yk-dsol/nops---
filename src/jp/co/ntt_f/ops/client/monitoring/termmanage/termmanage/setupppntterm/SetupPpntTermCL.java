@@ -4,6 +4,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+//IV-V1-2-1 追加開始
+import java.awt.Point;
+import java.awt.Color;
+//IV-V1-2-1 追加終了
 //CWK2-0279SI4 削除開始
 //import java.awt.event.MouseListener;
 //CWK2-0279SI4 削除終了
@@ -17,12 +21,23 @@ import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+//IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -31,14 +46,26 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
@@ -57,9 +84,10 @@ import jp.co.ntt_f.ops.common.constants.OpsSbtCdConstants;
 import jp.co.ntt_f.ops.common.constants.TermPosCdConstants;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setupppntterm.SetupPpntTermBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] ピンポイント端末設定機能の端末管理画面クラスです。</p>
@@ -67,13 +95,14 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/29 CWK2-0045SI4 対応。
  *            2006/04/25 CWK2-0030FC 対応。
  *            2006/05/16 CWK2-0279SI4 対応。
  *            2006/08/23 CWK2-0127MA 対応。
- *            2012/03/29 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/03/29 II-V1-4 変更。
+ *            2026/02/24 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 後藤 正樹
  * @author 2006/03/29 瀧宮 善正 CWK2-0045SI4 バグ修正
@@ -81,6 +110,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/05/16 瀧宮 善正 CWK2-0279SI4 ダブルバッファ対応
  * @author 2006/08/23 西村 正英 CWK2-0127MA 二重押下防止対応
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/02/24 彭 淮靖 IV-V1-2-1 変更
  */
 public final class SetupPpntTermCL extends AbstractMonitoringFrame
 implements IBilSrchCallBack {
@@ -145,12 +175,20 @@ implements IBilSrchCallBack {
      * ビル名称の添字定数です。(重複チェック用に使用します。)
      */
     private static final int BILL_NAME_HIDDEN_POSITION = 10;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 行グループにマウスでクリックされた行グループの位置です。
+     */
+    private static int selectedRow = -1;
+    // IV-V1-2-1 追加終了
 
     /**
      * デバッグログの出力を行うための MessageHandlingHelper です。
      */
     private static final MessageHandlingHelper MHH
         = MessageHandlerUtil.getMessageHandlingHelper(SetupPpntTermCL.class);
+    
 
     /**
      * メインパネルです。
@@ -206,7 +244,14 @@ implements IBilSrchCallBack {
      * バッファテーブルです。
      */
     private BaseTable bufferTable = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ビル設定テーブルのヘッダーテーブルです。
+     */
+    private BaseTable bilHeaderTable = null;
+    // IV-V1-2-1 追加終了
+    
     /**
      * リクエスト用ビジネスオブジェクトです。
      */
@@ -287,6 +332,23 @@ implements IBilSrchCallBack {
         super(true);
         initialize();
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ビル設定テーブルのスクロールペインです。
+     */
+    private JScrollPane sPane = null;
+    
+    /**
+     * ビル設定テーブルカラムヘッダーのサイズです。
+     */
+    private static final int[] TABLE_COLUMN_WIDTH = {190, 70, 70, 130, 180};
+    
+    /**
+     * テーブルの行のサイズです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 初期化処理を行います。</p>
@@ -298,7 +360,9 @@ implements IBilSrchCallBack {
         this.setFunctionId(FUNCTION_ID);
         this.setTitle(FUNCTION_NAME);
         this.setContentPane(getMainPanel());
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 683, 363));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 683, 363));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 683 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 363 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         //フォーカス(Tab順序)を設定する。
         this.setFocusTraversalPolicy(addFocus());
         //ポップアップメニューを生成
@@ -341,10 +405,30 @@ implements IBilSrchCallBack {
             mainPanel.add(getTermComboBox(), null);
             mainPanel.add(getBilSeachButton(), null);
             mainPanel.add(getScLabel(), null);
-            mainPanel.add(getTable(), null);
-            mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getTable(), null);
+            //mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除終了
             mainPanel.add(getEntryButton(), null);
             mainPanel.add(termPosLabel, null);
+            
+            // IV-V1-2-1 追加開始
+            // パターン一覧テーブルのヘッダーテーブル作成
+            bilHeaderTable = createTable();
+             
+            // パターン一覧テーブルのヘッダーテーブル用のスクロールペインを生成
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(10, 65);
+            sPaneHeader.setSize(640, 18);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(bilHeaderTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPaneHeader,null);
+            // IV-V1-2-1　追加終了
+            
         }
         return mainPanel;
     }
@@ -467,7 +551,15 @@ implements IBilSrchCallBack {
     private BaseTable getBufferTable() {
 
         if (bufferTable == null) {
-            bufferTable = createTable();
+            // IV-V1-2-1 変更開始
+            // bufferTable = createTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            bufferTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+            //マウスリスナーを登録する
+            BillSetUpTableMouseListener mouseListener = new BillSetUpTableMouseListener();
+            bufferTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
+            
         }
         return bufferTable;
     }
@@ -481,7 +573,14 @@ implements IBilSrchCallBack {
     private BaseTable getTable() {
 
         if (termTable == null) {
-            termTable = createTable();
+            // IV-V1-2-1 変更開始
+            // termTable = createTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            termTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+            //マウスリスナーを登録する
+            BillSetUpTableMouseListener mouseListener = new BillSetUpTableMouseListener();
+            termTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             termTable.setVisible(false);
         }
         return termTable;
@@ -494,42 +593,80 @@ implements IBilSrchCallBack {
      * @return ビル設定テーブル
      */
     private BaseTable createTable() {
-
-        // テーブルの生成
-        BaseTable table = new BaseTable();
-        // 選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        
+        // IV-V1-2-1 変更開始
+        //// テーブルの生成
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+      
+        // IV-V1-2-1 削除開始
+        //// 選択状態を暗くする
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         // カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(BILL_INFO_TABLE_COLUMN_SIZE);
-
+        
         // カラムヘッダ行の生成
         BaseTableRow colRow = new BaseTableRow(BILL_INFO_TABLE_COLUMN_SIZE);
         for (int rowloop = 0; rowloop < BILL_INFO_TABLE_COLUMN_SIZE; rowloop++) {
             // カラムヘッダセルの値を設定
             colRow.setValueAt(BILL_INFO_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
+            // IV-V1-2-1 削除行
+            //colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
+            
+            // IV-V1-2-1 追加開始
+            //カラムヘッダ行のセルスタイルの設定
+            BaseCellStyle cellStyle = new BaseCellStyle();
+            cellStyle.setEditable(false);                               
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true));
+            
+            // セルスタイルに背景色を設定
+            cellStyle.setBackground(new Color(205, 205, 205));
+            // セルスタイルに水平表示位置を設定
+            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // セルスタイルに垂直表示位置を設定
+            cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+            
+            colRow.setCellStyleAt(cellStyle, rowloop);
+            // IV-V1-2-1 追加終了
         }
         // カラムヘッダ行グループに追加する
         columnHeader.addTableRow(colRow);
-        // 列幅
-        int[] columnWidth = {190, 70, 70, 130, 180, 0, 0, 0, 0, 0, 0};
-        // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-
-        // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(10, 65);
-        table.setSize(670, 231);
+        
+        // IV-V1-2-1 削除開始
+        //// 列幅
+        //int[] columnWidth = {190, 70, 70, 130, 180, 0, 0, 0, 0, 0, 0};
+        //// テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, columnWidth);
+        //
+        //// テーブルの設定
+        //table.setEnabled(true);
+        //table.setLocation(10, 65);
+        //table.setSize(670, 231);
+        // IV-V1-2-1 削除終了
 
         // コンパレータを設定
         table.setComparator(new DataCompare());
-
-        // 画面上に表示可能な行および列数を超えた場合に限り、スクロールバーを表示するようにします。
-        table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
-
+        
+        // IV-V1-2-1 削除開始
+        //// 画面上に表示可能な行および列数を超えた場合に限り、スクロールバーを表示するようにします。
+        //table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
+        // IV-V1-2-1 削除開始
         //マウスリスナーを登録する
-        BillSetUpTableMouseListener mouseListener = new BillSetUpTableMouseListener();
-        table.addMouseListener(mouseListener);
+        //BillSetUpTableMouseListener mouseListener = new BillSetUpTableMouseListener();
+        //table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除終了
 
         return table;
     }
@@ -568,6 +705,17 @@ implements IBilSrchCallBack {
         }
         //行グループに行を設定
         detailRowGroup.addTableRow(detailRow);
+        // IV-V1-2-1 追加開始
+        // 行の高さを設定
+        detailRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        //セルスタイルの設定
+        BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成()
+        cellStyle.setEditable(false);                                        //セル編集可否設定()
+        
+        cellStyle.setBorder(cellBorder);
+        // IV-V1-2-1 追加終了
 
         return detailRowGroup;
     }
@@ -585,6 +733,12 @@ implements IBilSrchCallBack {
         //セルスタイルの設定
         BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成
         cellStyle.setEditable(false);                                        //セル編集可否設定
+        // IV-V1-2-1 追加開始
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
+        // IV-V1-2-1 追加終了
+        
         if (horiznAlignment == JLabel.LEFT) {
             cellStyle.setHorizontalAlignment(JLabel.LEFT);                    //水平位置設定(左詰)
         } else if (horiznAlignment == JLabel.RIGHT) {
@@ -601,6 +755,10 @@ implements IBilSrchCallBack {
                 cellStyle.setForeground(ScreenColorConstants.FORE_TEMPORARY_UPD);                           //セル文字色設定
             }
         }
+        // IV-V1-2-1 追加開始
+        cellStyle.setBorder(cellBorder);
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        // IV-V1-2-1 追加終了
         return cellStyle;
     }
 
@@ -747,6 +905,21 @@ implements IBilSrchCallBack {
      * @param resMessage 結果電文
      */
     protected void executeInfoDisp(SetupPpntTermBO resMessage) {
+      // IV-V1-2-1 追加開始
+      if(sPane == null) {
+          // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+          sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+          sPane.setLocation(10, 83);
+          sPane.setSize(657, 212);
+          sPane.setViewport(new JViewport());
+          sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+          sPane.setBorder(new LineBorder(Color.BLUE, 0));
+          sPane.setVisible(true);
+          mainPanel.add(sPane,null); 
+      }      
+      // IV-V1-2-1 追加終了
+        
+      
         //CWK2-0030FC 修正開始
         //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
         if (nowFirstOpen) {
@@ -900,6 +1073,11 @@ implements IBilSrchCallBack {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    sPane.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPane.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
@@ -1097,7 +1275,9 @@ implements IBilSrchCallBack {
             //現在選択行のレコードを取得する
             //CWK2-0279SI4 修正開始
 //            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0);
-            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+            // IV-V1-2-1 変更行
+            // BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup(selectedRow);
             //CWK2-0279SI4 修正終了
             //対象となるコードを取得
             IBaseTableRow detailRow = detailRowGroup.getTableRow(0);
@@ -1107,10 +1287,14 @@ implements IBilSrchCallBack {
             // テーブルからデータソースを取得
             //CWK2-0279SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
             //CWK2-0279SI4 修正終了
-
-            for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+            
+            // IV-V1-2-1 変更行
+            //for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+            for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
                 IBaseTableRow cntRow = tableDataModel.getTableRow(datacnt);
                 IBaseTableRowGroup group = cntRow.getTableRowGroup();
                 // 該当する行が存在すれば削除する
@@ -1144,7 +1328,9 @@ implements IBilSrchCallBack {
             //現在選択行のレコードを取得する
             //CWK2-0279SI4 修正開始
 //            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0);
-            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+          // IV-V1-2-1 変更行
+          // BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+          BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup(selectedRow);
             //CWK2-0279SI4 修正終了
             //対象となるコードを取得
             IBaseTableRow detailRow = detailRowGroup.getTableRow(0);
@@ -1154,10 +1340,14 @@ implements IBilSrchCallBack {
             // テーブルからデータソースを取得
             //CWK2-0279SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
             //CWK2-0279SI4 修正終了
-
-            for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+            
+            // IV-V1-2-1 変更行
+            //for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+            for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
                 IBaseTableRow cntRow = tableDataModel.getTableRow(datacnt);
                 IBaseTableRowGroup group = cntRow.getTableRowGroup();
                 // 該当する行が存在すれば削除する
@@ -1191,22 +1381,36 @@ implements IBilSrchCallBack {
             // 現在選択行のレコードを取得する
             //CWK2-0279SI4 修正開始
 //            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0);
-            BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+            // IV-V1-2-1 削除行
+            // BaseTableRowGroup detailRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
             //CWK2-0279SI4 修正終了
+            
+            // IV-V1-2-1 追加開始
+            // テーブルからデータソースを取得
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
+            IBaseTableRow cntRow = tableDataModel.getTableRow(selectedRow);
+            IBaseTableRowGroup group = cntRow.getTableRowGroup();
+            // IV-V1-2-1 追加終了
 
             //CWK2-0279SI4 修正開始
             // 現在選択行のレコードのみを削除する
 //            termTable.removeTableRowGroup(detailRowGroup);
-            getVisibleTable().removeTableRowGroup(detailRowGroup);
+            // IV-V1-2-1 変更行
+            //getVisibleTable().removeTableRowGroup(detailRowGroup);
+            getVisibleTable().removeTableRowGroup(group);
             //CWK2-0279SI4 修正終了
-            //対象となるコードを取得
-            IBaseTableRow detailRow = detailRowGroup.getTableRow(0);
+            // IV-V1-2-1 削除開始
+            ////対象となるコードを取得
+            //IBaseTableRow detailRow = detailRowGroup.getTableRow(0);
+            // IV-V1-2-1 削除終了
 
             for (int billDataCnt = 0; billDataCnt < billSearchList.size(); billDataCnt++) {
                 SetupPpntTermBO bo = (SetupPpntTermBO)billSearchList.get(billDataCnt);
                 // 削除した行がビル検索画面から選択したレコードだった場合に
                 // サーバに送るリクエスト情報からも削除する
-                if (bo.getBillId().equals(detailRow.getValueAt(BILL_ID_POSITION))) {
+                // IV-V1-2-1 変更行
+                // if (bo.getBillId().equals(detailRow.getValueAt(BILL_ID_POSITION))) {
+                if (bo.getBillId().equals(cntRow.getValueAt(BILL_ID_POSITION))) {
 
                     billSearchList.remove(billDataCnt);
                     // 削除した行数分、カウント変数を減らす
@@ -1234,11 +1438,16 @@ implements IBilSrchCallBack {
         // テーブルからデータソースを取得
         // CWK2-0279SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行
+        //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
         // CWK2-0279SI4 修正修了
-
+        
+        
         // テーブルに存在する行数分、以下の処理を繰り返す
-        for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+        // IV-V1-2-1 変更行
+        //for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+        for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
 
             IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
             SetupPpntTermBO listbo = new SetupPpntTermBO();
@@ -1319,7 +1528,9 @@ implements IBilSrchCallBack {
         // テーブルからデータソースを取得
         // CWK2-0279SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行
+        //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
         // CWk2-0279SI4 修正開始
 
         // 取得したビル検索情報分以下の処理を繰り返す
@@ -1331,7 +1542,9 @@ implements IBilSrchCallBack {
             List retDetailData = (List)retListData.get(datacnt);
 
             //現在表示されているテーブルデータ分、処理を繰り返す
-            for (int tblDatacnt = 1; tblDatacnt < tableDataModel.getNumRows(); tblDatacnt++) {
+            // IV-V1-2-1 変更行
+            //for (int tblDatacnt = 1; tblDatacnt < tableDataModel.getNumRows(); tblDatacnt++) {
+            for (int tblDatacnt = 0; tblDatacnt < tableDataModel.getNumRows(); tblDatacnt++) {
                 // データを１件取得
                 IBaseTableRow cntRow = tableDataModel.getTableRow(tblDatacnt);
 
@@ -1582,6 +1795,13 @@ implements IBilSrchCallBack {
                 // ポップアップメニューをテーブル上に表示
                 // CWK2-0279SI4 修正開始
 //                popupMenu.show(termTable, event.getX(), event.getY());
+                // IV-V1-2-1 追加開始
+                selectedRow = getVisibleTable().rowAtPoint(event.getPoint());
+                getVisibleTable().setRowSelectionInterval(selectedRow, selectedRow);
+                getVisibleTable().requestFocus();
+                // IV-V1-2-1 追加終了
+                
+              
                 popupMenu.show(getVisibleTable(), event.getX(), event.getY());
                 // CWK2-0279SI4 修正修了
             }
@@ -1592,12 +1812,14 @@ implements IBilSrchCallBack {
      * <p>[概 要] テーブルのマウスリスナークラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-1 変更</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $  </p>
      * @author 後藤 正樹
+     * @author 2026/02/24 彭 淮靖 IV-V1-2-1 変更
      */
     private final class BillSetUpTableMouseListener extends MouseAdapter {
 
@@ -1613,10 +1835,16 @@ implements IBilSrchCallBack {
             // 列インデックスを取得
             // CWK2-0279SI4 修正開始
 //            JCCellPosition cp = termTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 削除行
+            //JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
             // CWK2-0279SI4 修正終了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            // IV-V1-2-1 変更開始
+            //int cpRow = cp.row;
+            //int cpColumn = cp.column;
+            Point pt = event.getPoint();
+            int cpRow = getVisibleTable().rowAtPoint(pt);
+            int cpColumn = getVisibleTable().columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -1624,7 +1852,9 @@ implements IBilSrchCallBack {
             // テーブルからデータソースを取得
             // CWK2-0279SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
             // CWK2-0279SI4 修正修了
 
             // マウスで選択された行を取得
@@ -1632,6 +1862,8 @@ implements IBilSrchCallBack {
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            // IV-V1-2-1 追加行
+            getVisibleTable().setSelection(group);
 
             if (group != null && group instanceof PopupTableRowGroup) {
 

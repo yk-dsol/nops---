@@ -12,10 +12,12 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.base.control.AbstractMonitor
  * <p>[概 要] 警報確認詳細テーブルの更新を非同期で行う為のスレッドです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2026/02/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
+ * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
  */
 public final class SortEventThread extends AbstractMonitoringEventThread {
 
@@ -64,7 +66,9 @@ public final class SortEventThread extends AbstractMonitoringEventThread {
 
         // 警報確認詳細機能の表示されているテーブルよりスナップショットを取得
         ConfirmAlarmDetailCL frame = (ConfirmAlarmDetailCL) super.parentFrame;
-        final List rowGroupList = frame.getVisibleTable().getSnapShotGroupRowList();
+        // IV-V1-2-1 変更行
+        //final List rowGroupList = frame.getVisibleTable().getSnapShotGroupRowList();
+        final List rowGroupList = frame.getVisibleTable().getSnapShotGroupRowViewList();
 
         // ソート実行
         Collections.sort(rowGroupList, new TableRowComparator(sortItem, orderList));

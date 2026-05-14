@@ -3,41 +3,70 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.manyalarmmasklist.manyalarm
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
-import com.klg.jclass.table.JCCellPosition;
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// import com.klg.jclass.table.JCCellPosition;
+// IV-V1-2-1 削除終了
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 // CWK2-0259 PT 追加行
 import jp.co.ntt_f.ops.base.util.log.InformationLogHelper;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
-import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // CWK2-0259 PT 追加行
 import jp.co.ntt_f.ops.client.common.util.misc.MenuIndicatorUtil;
@@ -60,18 +89,23 @@ import jp.co.ntt_f.ops.message.cs.monitoring.manyalarmmasklist.manyalarmmasklist
 import jp.co.ntt_f.ops.message.cs.monitoring.manyalarmmasklist.manyalarmmasklist.ManyAlarmMaskListBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
 /**
  * <p>[概 要] 多発警報マスク一覧表示画面クラスです。</p>
  * <p>[詳 細] 多発警報マスク一覧表示と多発警報解除を行います。</p>
  * <p>[備 考] 非常駐、同期通信についてはスレッドを呼び出して処理を行います。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
- * <p>[履 歴] 2006/3/13  CWK2-0259 PT 対応。
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2006/3/13  CWK2-0259 PT 対応
  *            2006/8/23  CWK2-0083 FC2 対応。
  *            2006/12/26 v2_2-15 変更。
  *            2007/02/15 CWK2-0054 S後 対応。
  *            2007/05/18 CW22-0180 バグ修正。
  *            2012/03/29 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2026/02/09 IV-V1-2-1 変更。
+ *            2026/02/09 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 橋本 浩一
  * @author 2006/3/13 橋本 浩一 CWK2-0259 PT バグ修正
@@ -80,6 +114,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/02/15 梶村 健太 CWK2-0054 S後 バグ修正
  * @author 2007/05/18 山田 直樹 CW22-0180 バグ修正
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/02/09 閔 太盈 IV-V1-2-1 変更
+ * @author 2026/02/09 閔 太盈 IV-V1-2-3 変更
  */
 public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
 
@@ -166,6 +202,12 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      */
     private BaseTable termComposeTable = null;
 
+    // IV-V1-2-1 追加行
+    /**
+     * 端末構成一覧データです。
+     */
+    private BaseTable termComposeData = null;
+
     /**
      * 閉じるボタンです。
      */
@@ -201,6 +243,12 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      */
     private static final int LEN_SETTEI_NUM = 60;
 
+    // IV-V1-2-1 追加行
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+
     /**
      * マスク解除は既にされている状態フラグです。
      */
@@ -209,33 +257,40 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
     /**
      * テーブルカラムヘッダのデータです。
      */
-    private static final String[][] TABLE_COLUMN_HEDAER =
-        {{"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ"
-            , "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア"
-            , "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"
-            , "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類"
-            , ClientUtil.LINE_SEPARATOR + "設定日時" + ClientUtil.LINE_SEPARATOR
-            , "最新情報"
-            , "   "
-            , "会社" + ClientUtil.LINE_SEPARATOR + "部署" + ClientUtil.LINE_SEPARATOR + "オペレータ"}
-        , {"   "
-            , "   "
-            , "   "
-            , "   "
-            , "   "
-            , "状況"
-            , "日時"
-            , "   "}
-        , {"   "
-            , "   "
-            , "   "
-            , "   "
-            , "   "
-            , "   "
-            , "   "
-            , "   "
-           }
-       };
+    // IV-V1-2-1 変更開始
+    // private static final String[][] TABLE_COLUMN_HEDAER =
+    //     {{"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ"
+    //         , "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア"
+    //         , "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"
+    //         , "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類"
+    //         , ClientUtil.LINE_SEPARATOR + "設定日時" + ClientUtil.LINE_SEPARATOR
+    //         , "最新情報"
+    //         , "   "
+    //         , "会社" + ClientUtil.LINE_SEPARATOR + "部署" + ClientUtil.LINE_SEPARATOR + "オペレータ"}
+    //     , {"   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "状況"
+    //         , "日時"
+    //         , "   "}
+    //     , {"   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //         , "   "
+    //        }
+    //     };
+    private static final String[][] TABLE_COLUMN_HEDAER = {
+        {"エリア", "ビル", "設備・号器", "警報種別", "", "", "最新情報", "会社"},
+        {"県域", "資産管理会社", "資産管理会社", "警報内容", "設定日時", "状況","日時", "部署"},
+        {"サービスセンタ", "フロア", "", "対応分類", "", "", "", "オペレータ"}
+    };
+    // IV-V1-2-1 変更終了
 
     /**
      * 多発警報マスク一覧表示画面受取パラメータです。
@@ -299,6 +354,18 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
         return frameEndFlg;
     }
 
+    // IV-V1-2-1 追加開始
+    /**
+     *  スクロールペインです。
+     */
+    private JScrollPane sPane;
+    
+    /**
+     *  ヘッダースクロールペインです。
+     */
+    private JScrollPane sPaneHeader;
+    //IV-V1-2-1 追加終了
+
     /**
      * <p>[概 要] 画面終了フラグを設定します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -318,6 +385,7 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
     public ManyAlarmMaskListCL() {
         // 継承元コンストラクタ呼び出し
         super(true);
+        
         // 初期化
         initialize();
     }
@@ -334,9 +402,13 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定(VisualEditorでは動的な処理を認識しない為、下記を規約とする)
         // 実行時及び商用環境にはコメントアウト(VisualEditor編集用)
-//      this.setBounds(0, 0, 1024, 385);
+        // this.setBounds(0, 0, 1024, 385);
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 385));
+        
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 385));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 385 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+        
         // コンテントペインを設定
         this.setContentPane(getMainPanel());
         // フォーカスオーダの設定
@@ -355,6 +427,19 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
             mainPanel.setLayout(null);
             mainPanel.add(getCloseButton(), null);
             mainPanel.add(getTermComposeTableDefault(), null);
+    
+            // IV-V1-2-1 追加開始
+            // ヘッダーテーブル用のスクロールペインを生成
+            sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 8);
+            sPaneHeader.setSize(980, 64);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(getTermComposeTableDefault());
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPaneHeader,null);
+            // IV-V1-2-1 追加終了
         }
         return mainPanel;
     }
@@ -380,7 +465,9 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
     private BaseButton getCloseButton() {
         if (closeButton == null) {
             closeButton = new BaseButton();
-            closeButton.setLocation(900, 325);
+            // IV-V1-2-1 変更行
+            // closeButton.setLocation(900, 325);
+            closeButton.setLocation(875, 328);
             closeButton.setSize(110, 25);
             closeButton.setText("閉じる");
             closeButton.addActionListener(new CloseButtonActionAdapter(this));
@@ -578,15 +665,49 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                     // 多発警報マスク一覧データ作成
                     setData(cellRowData);
                     // 多発警報マスク一覧テーブル作成
-                    termComposeTable = getTermComposeTable();
-                    termComposeTable.repaint();
+                    // IV-V1-2-1 変更開始
+                    // termComposeTable = getTermComposeTable();
+                    // termComposeTable.repaint();
+                    termComposeData = getTermComposeTable();
+                    termComposeData.repaint();
+
                     // 多発警報マスク一覧テーブルにマウスイベントリスナー登録
-                    termComposeTable.addMouseListener(new ManyAlarmMaskListPopupTableMouseAdapter());
+                    // termComposeTable.addMouseListener(new ManyAlarmMaskListPopupTableMouseAdapter());
+                    termComposeData.addMouseListener(new ManyAlarmMaskListPopupTableMouseAdapter());
+                    // IV-V1-2-1 変更終了
+                    // 多発警報マスク一覧テーブルにマウスイベントリスナー登録
+                    // IV-V1-2-1 削除行
+                    // termComposeTable.addMouseListener(new ManyAlarmMaskListPopupTableMouseAdapter());
+                // IV-V1-2-1 追加開始
+                } else {
+                    // データがない場合からのテーブルを生成し横のスクロールバーを活性化
+                    BaseTableDataModel model = new BaseTableDataModel();
+                    int[] columnWidth = {130, 260, 250, 210, 90, 30, 105, 365};
+                    termComposeData = new BaseTable(model, columnWidth);
                 }
+                // IV-V1-2-1 追加終了
             }
 
             // 画面終了フラグにfalseを設定
             this.setFrameEndFlg(false);
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPane.setLocation(8, 71);
+            sPane.setSize(996, 250);
+            sPane.setViewport(new JViewport());
+            sPane.setViewportView(termComposeData);
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+
+            mainPanel.add(sPane, null);
+
+            // ヘッダーカラムをデータのスクロールに連動設定
+            sPaneHeader.getHorizontalScrollBar().setModel(
+                sPane.getHorizontalScrollBar().getModel()
+            );
+            // IV-V1-2-1 追加終了
         } catch (Exception e) {
             if (MHH.isDebug()) {
                 MHH.debug(e);
@@ -770,10 +891,17 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      */
     private void delMaskListLine(int rowNum) {
         // 表示されているテーブルデータを取得
-        List tableDataList = termComposeTable.getSnapShotGroupRowList();
-        final IBaseTableRowGroup removeTarget = (IBaseTableRowGroup)tableDataList.remove(rowNum - 1);
-        termComposeTable.removeTableRowGroup(removeTarget);
-        termComposeTable.repaint();
+        // IV-V1-2-1 変更開始
+        // List tableDataList = termComposeTable.getSnapShotGroupRowList();
+        List tableDataList = termComposeData.getSnapShotGroupRowList();
+        // final IBaseTableRowGroup removeTarget =
+        // (IBaseTableRowGroup) tableDataList.remove(rowNum - 1);
+        // termComposeTable.removeTableRowGroup(removeTarget);
+        // termComposeTable.repaint();
+        final IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) tableDataList.remove(rowNum);
+        termComposeData.removeTableRowGroup(removeTarget);
+        termComposeData.repaint();
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -786,7 +914,9 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
         // Listで取り出す
         List rowData = bkMAlarmMaskSelRslt.getListManyAlarmMaskBO();
         // マスク解除データの削除
-        rowData.remove((rowNum - 1));
+        // IV-V1-2-1 変更行
+        // rowData.remove((rowNum - 1));
+        rowData.remove((rowNum));
         // 配列の再セットを行う。
         bkMAlarmMaskSelRslt.setListManyAlarmMaskBO(rowData);
     }
@@ -901,63 +1031,121 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTermComposeTableDefault() {
         if (termComposeTable == null) {
+            // IV-V1-2-1 削除開始
             // テーブルの生成
-            termComposeTable = new BaseTable();
+            // termComposeTable = new BaseTable();
             // Cellヘッダ
-            termComposeTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // termComposeTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // カラムヘッダ行グループの生成
-            BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
+            // BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
             // セルスタイル
-            BaseCellStyle cellStyle;
+            // BaseCellStyle cellStyle;
 
-            BaseTableRow tablerow;
-            for (int i = 0; i < TABLE_COLUMN_HEDAER.length; i++) {
-                tablerow = new BaseTableRow(TABLE_COLUMN_SIZE);
-                for (int j = 0; j < TABLE_COLUMN_SIZE; j++) {
-
-                    tablerow.setValueAt(TABLE_COLUMN_HEDAER[i][j], j);
-
-                    // セルスタイルを作成し以下設定する。
-                    cellStyle = new BaseCellStyle();
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
-                    tablerow.setCellStyleAt(cellStyle, j);
-                    cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                    cellStyle.setVerticalAlignment(JLabel.CENTER);
-                    cellStyle.setEditable(false);
-                }
-                columnHeader.addTableRow(tablerow);
-            }
-
+            // BaseTableRow tablerow;
+            // for (int i = 0; i < TABLE_COLUMN_HEDAER.length; i++) {
+            //     tablerow = new BaseTableRow(TABLE_COLUMN_SIZE);
+            //     for (int j = 0; j < TABLE_COLUMN_SIZE; j++) {
+            //
+            //         tablerow.setValueAt(TABLE_COLUMN_HEDAER[i][j], j);
+            //
+            //         // セルスタイルを作成し以下設定する。
+            //         cellStyle = new BaseCellStyle();
+            //         cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+            //         tablerow.setCellStyleAt(cellStyle, j);
+            //         cellStyle.setHorizontalAlignment(JLabel.CENTER);
+            //         cellStyle.setVerticalAlignment(JLabel.CENTER);
+            //         cellStyle.setEditable(false);
+            //     }
+            //     columnHeader.addTableRow(tablerow);
+            // }
+            
             // 列幅
-            //v2_2-15変更開始
-            //int [] columnWidth = {130, 260, 250, 210, 90, 30, 90, 370};
-            //int [] columnWidth = {130, 260, 250, 210, 90, 30, 96, 370};
-            int [] columnWidth = {130, 260, 250, 210, 90, 30, 105, 370};
-            //v2_2-15変更終了
-            // テーブルへヘッダ行の設定
-            termComposeTable.setColumnHeader(columnHeader, columnWidth);
+            // v2_2-15変更開始
+            // int [] columnWidth = {130, 260, 250, 210, 90, 30, 90, 370};
+            // int [] columnWidth = {130, 260, 250, 210, 90, 30, 96, 370};
+            // int[] columnWidth = {130, 260, 250, 210, 90, 30, 105, 370};
+            // v2_2-15変更終了
+
+
+            // テーブルヘッダ行の設定
+            // termComposeTable.setColumnHeader(columnHeader, columnWidth);
 
             // テーブルの設定
 
             // カラムヘッダのスパン(マージ)を設定。
-            termComposeTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 5, 0, 6));
-            termComposeTable.addSpannedRange(new JCCellRange(1, 5, 2, 5));
-            termComposeTable.addSpannedRange(new JCCellRange(1, 6, 2, 6));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 7, 2, 7));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 5, 0, 6));
+            // termComposeTable.addSpannedRange(new JCCellRange(1, 5, 2, 5));
+            // termComposeTable.addSpannedRange(new JCCellRange(1, 6, 2, 6));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 7, 2, 7));
 
             // コンパレータを設定
-            termComposeTable.setPixelHeight(JCTableEnum.ALL, 21);
-            termComposeTable.setLocation(10, 5);
-            termComposeTable.setSize(1000, 315);
-            termComposeTable.setPreferredSize(new java.awt.Dimension(10, 10));
-            termComposeTable.setVertSBDisplay(1);
-            termComposeTable.setHorizSBDisplay(0);
+            // termComposeTable.setPixelHeight(JCTableEnum.ALL, 21);
+            // termComposeTable.setLocation(10, 5);
+            // termComposeTable.setSize(1000, 315);
+            // termComposeTable.setPreferredSize(new java.awt.Dimension(10, 10));
+            // termComposeTable.setVertSBDisplay(1);
+            // termComposeTable.setHorizSBDisplay(0);
+            // IV-V1-2-1 削除終了
+
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {130, 260, 250, 210, 90, 30, 105, 365};
+            termComposeTable = new BaseTable(model, columnWidth);
+
+            BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
+            
+            for(int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
+                  
+                //カラムヘッダ行の生成
+                BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+                  
+                for(int rowloop = 0; rowloop < TABLE_COLUMN_SIZE; rowloop++) {
+                    
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    // カラムヘッダセルの値を設定(grouploop:列)
+                    colRow.setValueAt(TABLE_COLUMN_HEDAER[grouploop][rowloop], rowloop);
+                    
+                    // カラムヘッダ行のセルスタイルの設定
+                    BaseCellStyle cellStyle = new BaseCellStyle();
+                    
+                    // セルスタイルに水平表示位置を設定
+                    cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                    // セルスタイルに垂直表示位置を設定
+                    cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                    // セルスタイルに背景色を設定
+                    cellStyle.setBackground(new Color(205, 205, 205));
+                    if(grouploop == 0) {
+                        if(rowloop == 5) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, false));
+                        } else if(rowloop == 6) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false, true, true));
+                            // IV-V1-2-1 追加行
+                            cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
+                        } else if(rowloop == 7) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, false, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, false, true)); 
+                        }
+                    } else if(grouploop == 1) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                    }
+                    colRow.setCellStyleAt(cellStyle, rowloop);
+                }
+                  
+                columnHeader.addTableRow(colRow);
+            }
+            termComposeTable.setColumnHeader(columnHeader);
+            // IV-V1-2-1 追加終了
         }
         termComposeTable.repaint();
         return termComposeTable;
@@ -971,11 +1159,21 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      * @return BaseTable 端末構成一覧テーブル
      */
     private BaseTable getTermComposeTable() {
-        if (termComposeTable == null) {
+        // IV-V1-2-1 変更行
+        // if (termComposeTable == null) {
+        if (termComposeData == null) {
             // テーブルの生成
-            termComposeTable = new BaseTable();
+            // IV-V1-2-1 追加行
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {130, 260, 250, 210, 90, 30, 105, 365};
+            // IV-V1-2-1 追加終了
+            // IV-V1-2-1 変更行
+            // termComposeTable = new BaseTable();
+            termComposeData = new BaseTable(model, columnWidth);
+            
             // Cellヘッダ
-            termComposeTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 削除行
+            // termComposeTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
@@ -991,7 +1189,8 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
 
                     // セルスタイルを作成し以下設定する。
                     cellStyle = new BaseCellStyle();
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
                     tablerow.setCellStyleAt(cellStyle, j);
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
@@ -1005,33 +1204,38 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
             //v2_2-15変更開始
             //int [] columnWidth = {130, 260, 250, 210, 90, 30, 90, 370};
             //int [] columnWidth = {130, 260, 250, 210, 90, 30, 96, 370};
-            int [] columnWidth = {130, 260, 250, 210, 90, 30, 105, 370};
+            // IV-V1-2-1 削除行
+            // int[] columnWidth = {130, 260, 250, 210, 90, 30, 105, 370};
             //v2_2-15変更終了
 
             // テーブルへヘッダ行の設定
-            termComposeTable.setColumnHeader(columnHeader, columnWidth);
+            // IV-V1-2-1 削除行
+            // termComposeTable.setColumnHeader(columnHeader, columnWidth);
 
             // テーブルの設定
-
+            // IV-V1-2-1 削除開始
             // カラムヘッダのスパン(マージ)を設定。
-            termComposeTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 5, 0, 6));
-            termComposeTable.addSpannedRange(new JCCellRange(1, 5, 2, 5));
-            termComposeTable.addSpannedRange(new JCCellRange(1, 6, 2, 6));
-            termComposeTable.addSpannedRange(new JCCellRange(0, 7, 2, 7));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 5, 0, 6));
+            // termComposeTable.addSpannedRange(new JCCellRange(1, 5, 2, 5));
+            // termComposeTable.addSpannedRange(new JCCellRange(1, 6, 2, 6));
+            // termComposeTable.addSpannedRange(new JCCellRange(0, 7, 2, 7));
+            // IV-V1-2-1 削除終了
 
             // コンパレータを設定
-            termComposeTable.setPixelHeight(JCTableEnum.ALL, 21);
-            termComposeTable.setLocation(10, 5);
-            termComposeTable.setSize(1000, 315);
-            termComposeTable.setPreferredSize(new java.awt.Dimension(10, 10));
-            termComposeTable.setVertSBDisplay(1);
-            termComposeTable.setHorizSBDisplay(0);
-
+            // IV-V1-2-1 削除開始
+            // termComposeTable.setPixelHeight(JCTableEnum.ALL, 21);
+            // termComposeTable.setLocation(10, 5);
+            // termComposeTable.setSize(1000, 315);
+            // termComposeTable.setPreferredSize(new java.awt.Dimension(10, 10));
+            // termComposeTable.setVertSBDisplay(1);
+            // termComposeTable.setHorizSBDisplay(0);
+            // IV-V1-2-1 削除終了
+              
         }
         int rowcnt = 0;
         long loopend = col.size() / DETAIL_ROW_SIZE;
@@ -1051,11 +1255,17 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                 // rowcnt = ++rowcnt;
                 rowcnt++;
             }
+            // IV-V1-2-1 変更行
             // 行グループに行を設定
-            termComposeTable.addTableRowGroup(detailRowGroup);
+            // termComposeTable.addTableRowGroup(detailRowGroup);
+            termComposeData.addTableRowGroup(detailRowGroup);
         }
-        termComposeTable.repaint();
-        return termComposeTable;
+        // IV-V1-2-1 変更開始
+        // termComposeTable.repaint();
+        // return termComposeTable;
+        termComposeData.repaint();
+        return termComposeData;
+        // IV-V1-2-1 変更終了
 
     }
 
@@ -1071,17 +1281,22 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      */
     private BaseTableRow makeRow(ArrayList rowData, int rowloop, int iKeihousbtCd, String newDispRest) {
         String value;       // セル表示用文字列
-        int cellBorderSide; // ボーダーサイド
+        // IV-V1-2-1 削除行
+        // int cellBorderSide; // ボーダーサイド
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
         // 列ループ
         for (int colloop = 0; colloop < TABLE_COLUMN_SIZE; colloop++) {
-            cellBorderSide = 0;
+            // IV-V1-2-1 削除行
+            // cellBorderSide = 0;
             value = (String)rowData.get(colloop);
             detailRow.setValueAt(value, colloop);
             // セルスタイルの設定
             BaseCellStyle cellStyle = new BaseCellStyle();
             // 以外はセルスタイルにセルの編集不可に設定
             cellStyle.setEditable(false);
+            
+            // IV-V1-2-1 追加行
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セル文字色設定 セル背景色設定
             if (colloop == 3) {
                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -1101,17 +1316,33 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // 行にスタイルを設定
             detailRow.setCellStyleAt(cellStyle, colloop);
+            // IV-V1-2-1 削除開始
             // ボーダー設定
-            if (rowloop == 0) {
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
-            } else if (rowloop == 2) {
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+            // if (rowloop == 0) {
+            //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+            // } else if (rowloop == 2) {
+            //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+            // }
+            // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+            // cellStyle.setCellBorderSides(cellBorderSide);
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加開始
+            if(rowloop == 0) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+    
+            } else if(rowloop == 1 ) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+    
+            } else {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                  
             }
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-            cellStyle.setCellBorderSides(cellBorderSide);
+            // IV-V1-2-1 追加終了
 
         }
-
+        // IV-V1-2-1 追加行
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
         // テーブルに行グループを設定
         return detailRow;
 
@@ -1191,6 +1422,26 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
 
                 break;
 
+                // IV-V1-2-3 追加開始
+            case KeihouSbtCdConstants.SMJ:
+                // SMJの場合
+                // 文字色(白色)設定
+                newCellStyle.setForeground(ScreenColorConstants.CHAR_SMJ);
+                // 背景色(赤色)設定
+                newCellStyle.setBackground(ScreenColorConstants.BACK_SMJ);
+            
+                break;
+  
+            case KeihouSbtCdConstants.COMM_TROUBLE:
+                // 通信異常の場合
+                // 文字色(黒色)設定
+                newCellStyle.setForeground(ScreenColorConstants.CHAR_COMM_TRBL);
+                // 背景色(赤色)設定
+                newCellStyle.setBackground(ScreenColorConstants.BACK_COMM_TRBL);
+            
+                break;
+                // IV-V1-2-3 追加終了
+
             default:
                 // 上記以外は何も設定しない(デフォルト設定)
                 break;
@@ -1235,6 +1486,22 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                 newCellStyle.setForeground(ScreenColorConstants.CHAR_POWERFAIL);
 
                 break;
+                
+                // IV-V1-2-3 追加開始
+            case KeihouSbtCdConstants.SMJ:
+                // SMJの場合
+                // 文字色(赤色)設定
+                newCellStyle.setForeground(ScreenColorConstants.CHAR_SMJ_REST);
+             
+                break;
+
+            case KeihouSbtCdConstants.COMM_TROUBLE:
+                // 通信異常の場合
+                // 文字色(黒色)設定
+                newCellStyle.setForeground(ScreenColorConstants.CHAR_COMM_TRBL);
+             
+                break;
+                // IV-V1-2-3 追加終了
 
             default:
                 // 上記以外は何も設定しない(デフォルト設定)
@@ -1256,7 +1523,9 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
         int loopEnd = rowData.size();
         for (int i = 0; i < loopEnd; i++) {
             ManyAlarmMaskListBO bo = (ManyAlarmMaskListBO)rowData.get(i);
-            int comp = (rowNum - 1);
+            // IV-V1-2-1 変更行
+            // int comp = (rowNum - 1);
+            int comp = (rowNum);
             if (i == comp) {
                 // 東西ＯＰＣ識別ＣＤ
                 setData.add(new Integer(bo.getOpcSbtCd()));
@@ -1318,10 +1587,12 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      * <p>[概 要] 多発警報マスク一覧・多発警報解除のマウスアダプタです。</p>
      * <p>[詳 細] 行が右クリックされたときにコンテキストメニューを表示させます。</p>
      * <p>[備 考] 選択行は、MaMaskTableRowGroupクラスでグループ化されます。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 変更</p>
+     * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 橋本 浩一
+     * @author 2026/02/09 閔 太盈 IV-V1-2-1 変更
      */
     private class ManyAlarmMaskListPopupTableMouseAdapter extends MouseAdapter {
 
@@ -1345,17 +1616,25 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                 // if (event.getButton() == MouseEvent.BUTTON3) {
                 if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
                     // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                    JCCellPosition cp = termComposeTable.XYToCell(event.getX(), event.getY());
-                    int cpRow = cp.row;
-                    int cpColumn = cp.column;
+                    // IV-V1-2-1 削除開始
+                    // JCCellPosition cp = termComposeTable.XYToCell(event.getX(), event.getY());
+                    // int cpRow = cp.row;
+                    // int cpColumn = cp.column;
                     // 行列が境界値ならエラー
-                    if (cpRow == ROW_COLUMN_ERROR || cpColumn == ROW_COLUMN_ERROR) {
-                        return;
-                    }
-                    if (cpRow < 3) {
-                        // ヘッダではもともと多発警報マスク解除は選べない
-                        return;
-                    }
+                    // if (cpRow == ROW_COLUMN_ERROR || cpColumn == ROW_COLUMN_ERROR) {
+                    //     return;
+                    // }
+                    // if (cpRow < 3) {
+                    //     ヘッダではもともと多発警報マスク解除は選べない
+                    //     return;
+                    // }
+                    // IV-V1-2-1 削除終了
+                    // IV-V1-2-1 追加開始
+                    Point pt = event.getPoint();
+                    BaseTable table = (BaseTable) event.getComponent();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    // IV-V1-2-1 追加終了
                     // 詳細行グループの位置取得(詳細行グループの行数で割る)
                     maMaskListFlagRow = (int)Math.floor(cpRow / DETAIL_ROW_SIZE);
                     // 行グループにイベント通知
@@ -1369,6 +1648,47 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                     manyAlarmMaskReqList = getArrayValue(maMaskListFlagRow);
                     // マウスでクリックされたイベントを通知
                     groupMenu2.mouseClicked(event, maMaskListFlagRow, cpColumn);
+                    // IV-V1-2-1 追加開始
+                    // マウスで左クリックされたとき
+                } else if(event.getButton() == MouseEvent.BUTTON1) {
+                      // ポップアップメニューが表示されていたら消去する
+                      BaseTable table = (BaseTable) event.getComponent();
+                      // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                      Point pt = event.getPoint();
+                      int cpRow = table.rowAtPoint(pt);
+                      int cpColumn = table.columnAtPoint(pt);
+                      if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                          return;
+                      }
+                      // マウスクリックを通知する処理
+                      if (cpRow < table.getRowCount() && cpRow >= 0 &&
+                          cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                        
+                          Object value = table.getValueAt(cpRow, cpColumn);
+                      
+                          // クリックされたオブジェクトがボタンか否かを判定
+                          if (value instanceof JButton) {
+                              if(((JButton)value).isVisible()) {
+                                  ((JButton)value).doClick();
+                              }
+                          }
+                      
+                          // テーブルからデータソースを取得
+                          BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                          // マウスでクリックされたテーブル行のインスタンスを取得
+                          IBaseTableRow tableRowGroup1 = tableDataModel1.getTableRowView(cpRow);
+                          // 行が所属する行グループを取得
+                          IBaseTableRowGroup group1 = tableRowGroup1.getTableRowGroup();
+                        
+                          if (group1 != null) {
+                              table.setSelection(group1);
+                          }
+                      }
+                      // カーソルが変更されていなければ処理しない
+                      if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                          return;
+                      }
+                      // IV-V1-2-1 追加終了
                 }
             } catch (Exception e) {
                 if (MHH.isDebug()) {
@@ -1383,10 +1703,12 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
      * <p>[概 要] 多発警報マスク一覧・多発警報解除のマウスアダプタです。</p>
      * <p>[詳 細] 行が右クリックされたときにコンテキストメニューを表示させます。</p>
      * <p>[備 考] 選択行は、このクラスではグループ化されて処理されます。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 変更</p>
+     * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 橋本 浩一
+     * @author 2026/02/09 閔 太盈 IV-V1-2-1 変更
      */
     public class MaMaskTableRowGroup extends BaseTableRowGroup {
 
@@ -1468,7 +1790,9 @@ public class ManyAlarmMaskListCL extends AbstractMonitoringFrame {
                     BasePopupMenu popupMenu = new BasePopupMenu();
                     popupMenu.add(nemuItem);
                     // コンテキストメニューを表示
-                    popupMenu.show(termComposeTable, event.getX(), event.getY());
+                    // IV-V1-2-1 変更行
+                    // popupMenu.show(termComposeTable, event.getX(), event.getY());
+                    popupMenu.show(termComposeData, event.getX(), event.getY());
                 } catch (Exception e) {
                     if (MHH.isDebug()) {
                         MHH.error(e);

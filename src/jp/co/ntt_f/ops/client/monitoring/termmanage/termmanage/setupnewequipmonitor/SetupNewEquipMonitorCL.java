@@ -2,6 +2,13 @@ package jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.setupnewequipmon
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+//IV-V1-2-1 追加開始
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.Point;
+import java.awt.Color;
+// IV-V1-2-1 追加終了
+
 //CWK2-0280SI4 追加開始
 import java.lang.reflect.InvocationTargetException;
 //CWK2-0280SI4 追加終了
@@ -17,29 +24,62 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 //v2_2-20追加行
 import javax.swing.BorderFactory;
+//IV-V1-2-1 追加開始
+import javax.swing.DefaultCellEditor;
+import javax.swing.JCheckBox;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseJTableCheckBoxRenderer;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCheckBoxRenderer;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseJTable;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
+
+
 //v2_2-20削除行
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1　削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
@@ -50,14 +90,16 @@ import jp.co.ntt_f.ops.client.monitoring.common.termmanage.util.TermManageUtil;
 import jp.co.ntt_f.ops.client.monitoring.termmanage.alarmpublishing.publishingconnect.PublishingConnect;
 import jp.co.ntt_f.ops.client.monitoring.termmanage.setuptarget.dispmonitorareamesrinfocustterm.DispMonitorAreaMesrInfoCustTermCL;
 import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorsttnmonitorterm.DispMonitorSttnMonitorTermCL;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.setupmonitorpattern.SetupMonitorPatternCL.PetternTableMouseListener;
 import jp.co.ntt_f.ops.common.constants.GekijinFlgConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.SetteiCdConstants;
 import jp.co.ntt_f.ops.common.constants.UserDivCdConstants;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setupnewequipmonitor.SetupNewEquipMonitorBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+// import com.klg.jclass.table.JCTableEnum;
 
 /**
  * <p>[概 要] 新設中設備監視設定機能の端末管理画面クラスです。</p>
@@ -72,7 +114,8 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[履 歴] 2007/03/06 v2_2-20 変更 </p>
  * <p>[履 歴] 2007/04/04 CW22-0236SI 修正。
  * <p>[履 歴] 2007/04/25 CW22-0189SI 修正。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/18 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 後藤 正樹
  * @author 2006/04/27 上間 祐芳 CWK2-0132FC 初期情報取得失敗時画面を強制クローズ
@@ -81,6 +124,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/03/06 小西仁志 v2_2-20変更
  * @author 2007/04/04 寺下 真理子 CW22-0236SI 修正
  * @author 2007/04/25 方頴慧  CW22-0189SI 修正
+ * @author 2026/02/18 彭 淮靖 IV-V1-2-1 変更
  */
 public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
 
@@ -230,6 +274,18 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * 設定設備一覧パネルです。
      */
     private BasePanel equipListPanel = null;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 設定検索テーブル範囲のパネルです。
+     */
+    private BasePanel getEsTablePanel = null;
+    
+    /**
+     * 設定設備一覧テーブル範囲のパネルです。
+     */
+    private BasePanel getElTablePanel = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 新設中デフォルト設定タイトルボーダーです。
@@ -246,7 +302,19 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * 設定設備一覧タイトルボーダーです。
      */
     private BaseTitledBorder equipListTitleBorder = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 設備検索テーブル範囲のタイトルボーダーです。
+     */
+    private BaseTitledBorder getEsTableBorder = null;
+    
+    /**
+     * 設定設備一覧テーブル範囲のタイトルボーダーです。
+     */
+    private BaseTitledBorder getElTableBorder = null;
+    // IV-V1-2-1 追加終了
+    
     /**
      * エリアコンボボックスです。
      */
@@ -346,6 +414,18 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * 設定バッファテーブルです。
      */
     private BaseTable equipListBufferTable = null;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 設備検索テーブルのヘッダーテーブルです。
+     */
+    private BaseTable equipSearchHeaderTable = null;
+    
+    /**
+     * 設定設備一覧テーブルのヘッダーテーブルです。
+     */
+    private BaseTable equipListHeaderTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * リクエスト用ビジネスオブジェクトです。
@@ -407,6 +487,33 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      */
     private boolean isWindowClose = false;
     //CWK2-0132FC 修正終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 設備検索テーブルのスクロールペインです。
+     */
+    private JScrollPane sPaneEs = null;
+    
+    /**
+     * 設定設備一覧テーブルのスクロールペインです。
+     */
+    private JScrollPane sPaneEl = null;
+    
+    /**
+     * 設定検索テーブルのヘッダーのスクロールペインです。
+     */
+    private JScrollPane sPaneEquipSearchHeader = null;
+    
+    /**
+     * 設定設備一覧テーブルのヘッダーのスクロールペインです。
+     */
+    private JScrollPane sPaneEquipListHeader = null;
+    
+    /**
+     * テーブルヘッダーの高さです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 19;
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -430,7 +537,9 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
         this.setContentPane(getMainPanel());
         //v2_2-20変更行
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 969, 550));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 969, 510));
+        //IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 969, 510));        
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 969 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 510 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         //フォーカスを設定する。
         this.setFocusTraversalPolicy(addFocus());
     }
@@ -488,6 +597,8 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
             mainPanel.add(getEquipListPanel(), null);      // 設定設備一覧パネルを設定します
             mainPanel.add(getEntryButton(), null);         // 登録ボタンを設定します
             mainPanel.add(getCloseButton(), null);         // 閉じるボタンを設定します
+            
+                        
         }
         return mainPanel;
     }
@@ -533,14 +644,53 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
             equipSearchPanel.add(getPrefectureLabel(), null);           // 県域ラベル設定
             equipSearchPanel.add(getPrefectureComboBox(), null);        // 県域コンボボックス設定
             equipSearchPanel.add(getSearchButton(), null);              // 検索ボタン設定
-            equipSearchPanel.add(getEquipSearchTable(), null);          // 検索用スプレッドシート設定
+            // IV-V1-2-1 削除行
+            // equipSearchPanel.add(getEquipSearchTable(), null);          // 検索用スプレッドシート設定
             equipSearchPanel.add(getAllSelectButton(), null);           // 全選択ボタン設定
             equipSearchPanel.add(getAllCancelButton(), null);           // 全解除ボタン設定
             equipSearchPanel.add(getAddButton(), null);                 // 設備追加ボタン設定
-            equipSearchPanel.add(getEquipSearchBufferTable(), null);    // 検索用バッファスプレッド設定
+            // IV-V1-2-1 削除行
+            // equipSearchPanel.add(getEquipSearchBufferTable(), null);    // 検索用バッファスプレッド設定
+            // IV-V1-2-1 追加行
+            equipSearchPanel.add(getEsTablePanel(),null);
+            
         }
         return equipSearchPanel;
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設定検索テーブル範囲のパネルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設定検索テーブル範囲のパネル
+     */
+    private BasePanel getEsTablePanel() {
+      if (getEsTablePanel == null) {
+          getEsTablePanel = new BasePanel();
+          getEsTablePanel.setLayout(null);
+          getEsTablePanel.setLocation(15, 50);
+          getEsTablePanel.setSize(918, 144);
+          getEsTablePanel.setBorder(getEsTableBorder());     // タイトルボーダー設定
+
+          // 設備検索テーブルのヘッダーテーブル作成
+          equipSearchHeaderTable = createEquipSearchTable();
+           
+          // 設備検索テーブルのヘッダーテーブル用のスクロールペインを生成
+          sPaneEquipSearchHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+          sPaneEquipSearchHeader.setLocation(1, 0);
+          sPaneEquipSearchHeader.setSize(900, 19);
+          sPaneEquipSearchHeader.setVisible(true);
+          sPaneEquipSearchHeader.setViewportView(equipSearchHeaderTable);
+          sPaneEquipSearchHeader.setBorder(new LineBorder(Color.RED, 0));
+          // スクロールペインのスクロールバー表示領域の背景色を設定
+          sPaneEquipSearchHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+          getEsTablePanel.add(sPaneEquipSearchHeader,null);
+          
+        }
+        return getEsTablePanel;
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 設定設備一覧設定パネルを返します。</p>
@@ -557,14 +707,55 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
             equipListPanel.setLocation(10, 240);
             equipListPanel.setSize(945, 202);
             equipListPanel.setBorder(getEquipListTitleBorder());   // 設定設備一覧設定タイトルボーダ設定
-            equipListPanel.add(getEquipListTable(), null);        // 設定用スプレッドシート設定
+            // IV-V1-2-1 削除行
+            // equipListPanel.add(getEquipListTable(), null);        // 設定用スプレッドシート設定
             equipListPanel.add(getDeleteButton(), null);          // 削除ボタン設定
             //v2_2-20追加行
             equipListPanel.add(getEquipListCommentLabel(), null);  //設定設備一覧コメントラベル設定
-            equipListPanel.add(getEquipListBufferTable(), null);      // 設定用バッファスプレッド設定
+            // IV-V1-2-1 削除行
+            // equipListPanel.add(getEquipListBufferTable(), null);      // 設定用バッファスプレッド設定
+
+            // IV-V1-2-1 追加行
+            equipListPanel.add(getElTablePanel(),null);
+            
         }
         return equipListPanel;
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設定設備一覧テーブル範囲のパネルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設定設備一覧テーブル範囲のパネル
+     */
+    private BasePanel getElTablePanel() {
+      if (getElTablePanel == null) {
+          getElTablePanel = new BasePanel();
+          getElTablePanel.setLayout(null);
+          getElTablePanel.setLocation(15, 20);
+          getElTablePanel.setSize(918, 144);
+          getElTablePanel.setBorder(getElTableBorder());     // タイトルボーダー設定
+
+          // 設定設備一覧テーブルのヘッダーテーブル作成
+          equipListHeaderTable = createEquipListTable();
+          
+          // 設定設備一覧テーブルのヘッダーテーブル用のスクロールペインを生成
+          sPaneEquipListHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+          sPaneEquipListHeader.setLocation(1, 0);
+          sPaneEquipListHeader.setSize(900, 19);
+          sPaneEquipListHeader.setVisible(true);
+          sPaneEquipListHeader.setViewportView(equipListHeaderTable);
+          sPaneEquipListHeader.setBorder(new LineBorder(Color.GREEN, 0));
+          // スクロールペインのスクロールバー表示領域の背景色を設定
+          sPaneEquipListHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+          getElTablePanel.add(sPaneEquipListHeader,null);
+            
+        }
+        return getElTablePanel;
+    }
+    // IV-V1-2-1 追加終了
+
 
     /**
      * <p>[概 要] 新設中設備デフォルト設定タイトルボーダーを返します。</p>
@@ -605,6 +796,36 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
         }
         return equipSearchTitleBorder;
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設定検索テーブル範囲のタイトルボーダーを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設定検索テーブル範囲のタイトルボーダー
+     */
+    private BaseTitledBorder getEsTableBorder() {
+        if (getEsTableBorder == null) {
+          getEsTableBorder = new BaseTitledBorder("");
+        }
+        return getEsTableBorder;
+    }
+    // IV-V1-2-1 追加終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設定設備一覧テーブル範囲のタイトルボーダーを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設定設備一覧テーブル範囲のタイトルボーダー
+     */
+    private BaseTitledBorder getElTableBorder() {
+        if (getElTableBorder == null) {
+          getElTableBorder = new BaseTitledBorder("");
+        }
+        return getElTableBorder;
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] エリアラベルを返します。</p>
@@ -848,7 +1069,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
     private BaseTable getEquipSearchBufferTable() {
 
         if (equipSearchBufferTable == null) {
-            equipSearchBufferTable = createEquipSearchTable();
+            // IV-V1-2-1 変更開始
+            //equipSearchBufferTable = createEquipSearchTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            equipSearchBufferTable = new BaseTable(model, COLUMN_WIDTH);
+            // コンパレータを設定
+            equipSearchBufferTable.setComparator(new DataCompare());
+            //マウスリスナの登録
+            EquipSearchTableMouseListener mouseListener = new EquipSearchTableMouseListener();
+            equipSearchBufferTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
         }
         return equipSearchBufferTable;
     }
@@ -862,7 +1092,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
     private BaseTable getEquipSearchTable() {
 
         if (equipSearchTable == null) {
-            equipSearchTable = createEquipSearchTable();
+            // IV-V1-2-1 変更開始
+            // equipSearchTable = createEquipSearchTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            equipSearchTable = new BaseTable(model, COLUMN_WIDTH);
+            // コンパレータを設定
+            equipSearchTable.setComparator(new DataCompare());
+            //マウスリスナの登録
+            EquipSearchTableMouseListener mouseListener = new EquipSearchTableMouseListener();
+            equipSearchTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             equipSearchTable.setVisible(false);
         }
         return equipSearchTable;
@@ -875,42 +1114,115 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * @return 設備検索テーブル
      */
     private BaseTable createEquipSearchTable() {
-
+      
+        // IV-V1-2-1 変更開始
         // テーブルの生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+
         //v2_2-20追加開始
         //枠線
         table.setBorder(BorderFactory.createEtchedBorder());
         //v2_2-20追加終了
-        // 選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
-        //選択できない状態にする
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        
+        // IV-V1-2-1 削除開始
+        //// 選択状態を暗くする
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        ////垂直スクロールバーを必要なときに設定
+        //table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
+        ////選択できない状態にする
+        //table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除終了
+        
         // カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(EQUIP_TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加行
+        for (int grouploop = 0; grouploop < EQUIP_TABLE_COLUMN_HEDAER.length; grouploop++) {
+        
         // カラムヘッダ行の生成
         BaseTableRow colRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
         for (int rowloop = 0; rowloop < EQUIP_TABLE_COLUMN_SIZE; rowloop++) {
             // カラムヘッダセルの値を設定
             colRow.setValueAt(EQUIP_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1, rowloop), rowloop); //セルスタイルの設定
+            // IV-V1-2-1 削除行
+            //colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1, rowloop), rowloop); //セルスタイルの設定
+            
+            // IV-V1-2-1 追加開始
+            // 行の高さを設定
+            colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
+            //カラムヘッダ行のセルスタイルの設定
+            BaseCellStyle cellStyle = new BaseCellStyle();
+            cellStyle.setEditable(false);                               
+            
+            // セルスタイルに背景色を設定
+            cellStyle.setBackground(new Color(205, 205, 205));
+            // セルスタイルに水平表示位置を設定
+            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // セルスタイルに垂直表示位置を設定
+            cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+            
+            if(grouploop == 0) {
+              if(rowloop == 6) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                    true, false));
+                
+              } else if(rowloop == 7) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false,
+                    true, true));
+                
+              } else if(rowloop == 8) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                    true, true));
+                
+              } else {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                    true, true)); 
+              }
+            } else if(grouploop == 1) {
+              cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                  true, true));
+            } else {
+              cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                  true, true));
+            }
+            
+            colRow.setCellStyleAt(cellStyle, rowloop);
+            // IV-V1-2-1 追加終了
         }
         // カラムヘッダ行グループに追加する
         columnHeader.addTableRow(colRow);
-        // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, COLUMN_WIDTH);
-
-        // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(15, 50);
-        table.setSize(915, 143);
-
+        
+        // IV-V1-2-1 追加行
+        }
+        
+        // IV-V1-2-1 削除開始
+        //// テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, COLUMN_WIDTH);
+        //
+        //// テーブルの設定
+        //table.setEnabled(true);
+        //table.setLocation(15, 50);
+        //table.setSize(915, 143);
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
         // コンパレータを設定
         table.setComparator(new DataCompare());
 
         table.repaint();
+        
+        // IV-V1-2-1 追加開始
+        //マウスリスナの登録
+        EquipSearchTableMouseListener mouseListener = new EquipSearchTableMouseListener();
+        table.addMouseListener(mouseListener);
+        // IV-V1-2-1 追加終了
+               
         return table;
     }
 
@@ -923,7 +1235,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
     private BaseTable getEquipListBufferTable() {
 
         if (equipListBufferTable == null) {
-            equipListBufferTable = createEquipListTable();
+            // IV-V1-2-1 変更開始
+            // equipListBufferTable = createEquipListTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            equipListBufferTable = new BaseTable(model, COLUMN_WIDTH);
+            // コンパレータを設定
+            equipListBufferTable.setComparator(new DataCompare());
+            //マウスリスナの登録
+            EquipListTableMouseListener mouseListener = new EquipListTableMouseListener();
+            equipListBufferTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
         }
         return equipListBufferTable;
     }
@@ -935,9 +1256,18 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * @return 設備設定テーブル
      */
     private BaseTable getEquipListTable() {
-
+        
         if (equipListTable == null) {
-            equipListTable = createEquipListTable();
+            // IV-V1-2-1 変更開始
+            // equipListTable = createEquipListTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            equipListTable = new BaseTable(model, COLUMN_WIDTH);
+            // コンパレータを設定
+            equipListTable.setComparator(new DataCompare());
+            //マウスリスナの登録
+            EquipListTableMouseListener mouseListener = new EquipListTableMouseListener();
+            equipListTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             equipListTable.setVisible(false);
         }
         return equipListTable;
@@ -951,38 +1281,100 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      */
     private BaseTable createEquipListTable() {
 
+        // IV-V1-2-1 変更開始
         // テーブルの生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+        
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        // IV-V1-2-1 削除行
+        // MyBevelBorder cellBorder = null;
+      
         //v2_2-20追加開始
         //枠線
         table.setBorder(BorderFactory.createEtchedBorder());
         //v2_2-20追加終了
-        // 選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
-        //選択できない状態にする
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        
+        // IV-V1-2-1 削除開始
+        //// 選択状態を暗くする
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        ////垂直スクロールバーを必要なときに設定
+        //table.setVertSBDisplay(JCTableEnum.SBDISPLAY_AS_NEEDED);
+        ////選択できない状態にする
+        //table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除終了
 
         // カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(EQUIP_TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加行
+        for (int grouploop = 0; grouploop < EQUIP_TABLE_COLUMN_HEDAER.length; grouploop++) {
 
-        // カラムヘッダ行の生成
-        BaseTableRow colRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
-        for (int rowloop = 0; rowloop < EQUIP_TABLE_COLUMN_SIZE; rowloop++) {
-            // カラムヘッダセルの値を設定
-            colRow.setValueAt(EQUIP_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1, rowloop), rowloop); //セルスタイルの設定
+            // カラムヘッダ行の生成
+            BaseTableRow colRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
+            for (int rowloop = 0; rowloop < EQUIP_TABLE_COLUMN_SIZE; rowloop++) {
+                // カラムヘッダセルの値を設定
+                colRow.setValueAt(EQUIP_TABLE_COLUMN_HEDAER[rowloop], rowloop);
+                // IV-V1-2-1 削除行
+                //colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1, rowloop), rowloop); //セルスタイルの設定
+           
+                // IV-V1-2-1 追加開始
+                // 行の高さを設定
+                colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);    
+                //カラムヘッダ行のセルスタイルの設定
+                BaseCellStyle cellStyle = new BaseCellStyle();
+                cellStyle.setEditable(false);
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+            
+                if(grouploop == 0) {
+                    if(rowloop == 6) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, false));
+                        
+                    } else if(rowloop == 7) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false, true, true));
+                        
+                    } else if(rowloop == 8) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true));
+                        
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true)); 
+                    }
+                } else if(grouploop == 1) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                } else {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                }
+                colRow.setCellStyleAt(cellStyle, rowloop);
+                // IV-V1-2-1 追加終了
+                    }
+                // カラムヘッダ行グループに追加する
+                columnHeader.addTableRow(colRow);
+                
+                // IV-V1-2-1 追加行
         }
-        // カラムヘッダ行グループに追加する
-        columnHeader.addTableRow(colRow);
-        // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, COLUMN_WIDTH);
-
+        
+        
+        // IV-V1-2-1 削除開始
+        //// テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, COLUMN_WIDTH);
+        //
         // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(15, 20);
-        table.setSize(915, 143);
+        //table.setEnabled(true);
+        //table.setLocation(15, 20);
+        //table.setSize(915, 143);
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
 
         // コンパレータを設定
         table.setComparator(new DataCompare());
@@ -1004,6 +1396,7 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
         BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(EQUIP_TABLE_COLUMN_SIZE);
 
         BaseTableRow detailRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
+
         detailRow.setHeight(21);
         int columnCount = 0;
         //選択チェックボックスを設定
@@ -1013,14 +1406,19 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 // 検索テーブルからデータソースを取得
                 // CWK2-0280SI4 修正開始
 //                BaseTableDataModel tableDataModel = (BaseTableDataModel)equipSearchTable.getDataSource();
-                BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleSearchTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleSearchTable().getDataSource();
+                BaseTableDataModel tableDataModel = getVisibleSearchTable().getBaseTableDataModel();
                 // CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
                 // 検索テーブルに存在する行数分、以下の処理を繰り返す
                 int cnt = tableDataModel.getNumRows();
                 // 「ON」になっているチェックボックスをカウンターを初期化
                 searchChkCnt = 0;
                 equipChkCnt = 0;
-                for (int i = 1; i < cnt; i++) {
+                // IV-V1-2-1 変更行
+                // for (int i = 1; i < cnt; i++) {
+                for (int i = 0; i < cnt; i++) {
                     IBaseTableRow detailRow = tableDataModel.getTableRow(i);
                     BaseCheckBox checkBox = (BaseCheckBox)detailRow.getValueAt(SELECT_POSITION);
                     if (checkBox.isSelected()) {
@@ -1038,11 +1436,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
 
                 // CWK2-0280SI4 修正開始
 //                BaseTableDataModel equipDataModel = (BaseTableDataModel)equipListTable.getDataSource();
-                BaseTableDataModel equipDataModel = (BaseTableDataModel)getVisibleListTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel equipDataModel = (BaseTableDataModel)getVisibleListTable().getDataSource();
+                BaseTableDataModel equipDataModel = getVisibleListTable().getBaseTableDataModel();
                 // CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
                 // 設備テーブルに存在する行数分、以下の処理を繰り返す
                 cnt = equipDataModel.getNumRows();
-                for (int i = 1; i < cnt; i++) {
+                // IV-V1-2-1 変更行
+                // for (int i = 1; i < cnt; i++) {
+                for (int i = 0; i < cnt; i++) {
                     IBaseTableRow equipdetailRow = equipDataModel.getTableRow(i);
                     BaseCheckBox equipCheckBox = (BaseCheckBox)equipdetailRow.getValueAt(SELECT_POSITION);
                     if (equipCheckBox.isSelected()) {
@@ -1110,6 +1513,7 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 detailRow.setCellStyleAt(getCellStyle(JLabel.RIGHT, 1, colorStyle, rowloop), rowloop);
             }
         }
+        
         //行グループに行を設定
         detailRowGroup.addTableRow(detailRow);
 
@@ -1131,16 +1535,26 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
         //セルスタイルの設定
         BaseCellStyle cellStyle = new BaseCellStyle(); //セルスタイルの生成
         cellStyle.setEditable(false); //セル編集可否設定
+        
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
 
         // 設備と号機の間は罫線を出さない
         if (rowCnt == GOKI_POSITION) {
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT
-                    | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP);
+        // IV-V1-2-1 変更行
+//            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT
+//                    | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, false, true, true);
         } else if (rowCnt == SOTI_NM_POSITION) {
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP);
+        // IV-V1-2-1 変更行
+//            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//                    | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, false);
         } else {
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+        // IV-V1-2-1 変更行
+//            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
         }
         if (horiznAlignment == JLabel.LEFT) {
             cellStyle.setHorizontalAlignment(JLabel.LEFT); //水平位置設定(左詰)
@@ -1158,6 +1572,9 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 cellStyle.setForeground(ScreenColorConstants.FORE_TEMPORARY_UPD); //セル文字色設定
             }
         }
+        // IV-V1-2-1 追加開始
+        cellStyle.setBorder(cellBorder);
+        // IV-V1-2-1 追加終了
         return cellStyle;
     }
 
@@ -1372,6 +1789,7 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
     //CW22-0236SI 修正開始
     //protected void executeInfoDisp(SetupNewEquipMonitorBO resMessage) {
     protected String executeInfoDisp(SetupNewEquipMonitorBO resMessage) {
+          
     //CW22-0236SI 修正終了
         //CWK2-0132FC 修正開始
         //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
@@ -1467,6 +1885,47 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      */
     private void executeInfoDispInit(SetupNewEquipMonitorBO resMessage) {
 
+        // IV-V1-2-1 追加開始
+        if(sPaneEs == null) {
+        // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPaneEs = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPaneEs.setLocation(1, 19);
+            sPaneEs.setSize(915, 125);
+            sPaneEs.setViewport(new JViewport());
+            sPaneEs.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneEs.setBorder(new LineBorder(Color.BLUE, 0));
+            sPaneEs.setVisible(true);
+            getEsTablePanel.add(sPaneEs, null);
+            // ヘッダーカラムをデータのスクロールに連動設定
+            sPaneEquipSearchHeader.getHorizontalScrollBar().setModel(
+                sPaneEs.getHorizontalScrollBar().getModel()
+            );
+            
+            sPaneEs.setViewportView(getEquipSearchBufferTable());
+        }
+        // IV-V1-2-1 追加終了
+
+        // IV-V1-2-1 追加開始
+        if(sPaneEl == null) {
+        // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPaneEl = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPaneEl.setLocation(1, 19);
+            sPaneEl.setSize(915, 125);
+            sPaneEl.setViewport(new JViewport());
+            sPaneEl.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneEl.setBorder(new LineBorder(Color.BLUE, 0));
+            sPaneEl.setVisible(true);
+            getElTablePanel.add(sPaneEl, null);
+
+            // ヘッダーカラムをデータのスクロールに連動設定
+            sPaneEquipListHeader.getHorizontalScrollBar().setModel(
+                sPaneEl.getHorizontalScrollBar().getModel()
+            );
+            
+            sPaneEl.setViewportView(getEquipListBufferTable());
+        }
+        // IV-V1-2-1 追加終了
+
         //サーバ側で取得した設定状況コードをクラス変数にセット(監視区域表示から遷移した場合のみ使用)
         setteiCd = resMessage.getSetteiCd();
 
@@ -1487,11 +1946,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 // テーブルからデータソースを取得
                 //CWK2-0280SI4 修正開始
 //                BaseTableDataModel tableDataModel = (BaseTableDataModel) equipSearchTable.getDataSource();
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                BaseTableDataModel tableDataModel =  getVisibleSearchTable().getBaseTableDataModel();
                 //CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
 
                 // テーブルに存在する行数分、以下の処理を繰り返す
-                for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+                // IV-V1-2-1 変更行
+                // for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+                for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
                     IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
 
                     // すべての検索データの「選択」チェックボックスをオンにする
@@ -1512,11 +1976,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 // 検索テーブルからデータソースを取得
                 //CWK2-0280SI4 修正開始
 //                BaseTableDataModel tableDataModel = (BaseTableDataModel) equipSearchTable.getDataSource();
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                BaseTableDataModel tableDataModel =  getVisibleSearchTable().getBaseTableDataModel();
                 //CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
 
                 // テーブルに存在する行数分、以下の処理を繰り返す
-                for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+                // IV-V1-2-1 変更行
+                // for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+                for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
                     IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
 
                     // すべての検索データの「選択」チェックボックスをオフにする
@@ -1537,16 +2006,20 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 // 検索テーブルからデータソースを取得
                 //CWK2-0280SI4 修正開始
 //                BaseTableDataModel tableDataModel = (BaseTableDataModel) equipSearchTable.getDataSource();
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleSearchTable().getDataSource();
+                BaseTableDataModel tableDataModel =  getVisibleSearchTable().getBaseTableDataModel();
                 //CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
                 List searchList = tmpSearchTableList;
 
                 // テーブルに存在する行数分、以下の処理を繰り返す
                 int cnt = tableDataModel.getNumRows();
-                for (int datacnt = 1; datacnt < cnt; datacnt++) {
+                // IV-V1-2-1 変更行
+                //  for (int datacnt = 1; datacnt < cnt; datacnt++) {
+                for (int datacnt = 0; datacnt < cnt; datacnt++) {
                     IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
                     IBaseTableRowGroup group = detailRow.getTableRowGroup();
-
                     // 「選択」チェックボックスの状態を取得し、オンならば設備検索テーブルに受け渡す
                     BaseCheckBox checkBox = (BaseCheckBox)detailRow.getValueAt(SELECT_POSITION);
                     if (checkBox.isSelected()) {
@@ -1564,34 +2037,47 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                         //CWK2-0280SI4 修正開始
 //                        getEquipListTable().compareAdditionTableRowGroup
 //                           (makeGroup((SetupNewEquipMonitorBO)searchList.get(datacnt - 1), 2));
-                        getVisibleListTable().compareAdditionTableRowGroup
-                            (makeGroup((SetupNewEquipMonitorBO)searchList.get(datacnt - 1), 2));
+                        // IV-V1-2-1 変更開始
+                        //getVisibleListTable().compareAdditionTableRowGroup                        
+                        //(makeGroup((SetupNewEquipMonitorBO)searchList.get(datacnt - 1), 2));
                         //CWK2-0280SI4 修正終了
+                        getVisibleListTable().compareAdditionTableRowGroup  
+                        (makeGroup((SetupNewEquipMonitorBO)searchList.get(datacnt), 2));                        
+                        // IV-V1-2-1 変更終了
 
                         // 設備設定テーブルの格納配列にデータを追加する
-                        instlEquipTableList.add(searchList.get(datacnt - 1));
+                        // IV-V1-2-1 変更行
+                        //instlEquipTableList.add(searchList.get(datacnt - 1));
+                        instlEquipTableList.add(searchList.get(datacnt));
 
                         // 該当行を削除
                         //CWK2-0280SI4 修正開始
 //                        getEquipSearchTable().removeTableRowGroup(group);
                         getVisibleSearchTable().removeTableRowGroup(group);
                         //CWK2-0280SI4 修正終了
+                        // IV-V1-2-1 変更行
+                        //searchList.remove(datacnt - 1);
+                        searchList.remove(datacnt);                      
 
-                        searchList.remove(datacnt - 1);
-
-                        // 削除した行数分、カウント変数を減らす
+                        // 削除した行数分、カウント変数を減らす                       
                         datacnt--;
                         cnt--;
                     }
                 }
+                
 
                 //設備テーブル内のチェックボックスを全てOFFにする
                 //CWK2-0280SI4 修正開始
 //                BaseTableDataModel equipTableModel = (BaseTableDataModel)getEquipListTable().getDataSource();
-                BaseTableDataModel equipTableModel = (BaseTableDataModel)getVisibleListTable().getDataSource();
+                // IV-V-2-1 変更開始
+                //BaseTableDataModel equipTableModel = (BaseTableDataModel)getVisibleListTable().getDataSource();
+                BaseTableDataModel equipTableModel =  getVisibleListTable().getBaseTableDataModel();
                 //CWK2-0280SI4 修正終了
+                // IV-V-2-1 変更終了
                 // テーブルに存在する行数分、以下の処理を繰り返す
-                for (int datacnt = 1; datacnt < equipTableModel.getNumRows(); datacnt++) {
+                // IV-V1-2-1 変更行
+                // for (int datacnt = 1; datacnt < equipTableModel.getNumRows(); datacnt++) {
+                for (int datacnt = 0; datacnt < equipTableModel.getNumRows(); datacnt++) {
                     IBaseTableRow detailRow = equipTableModel.getTableRow(datacnt);
 
                     // すべての検索データの「選択」チェックボックスをオフにする
@@ -1631,15 +2117,20 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 // 設定テーブルからデータソースを取得
                 //CWK2-0280SI4 修正開始
 //                BaseTableDataModel tableDataModel = (BaseTableDataModel) equipListTable.getDataSource();
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+                // IV-V1-2-1 変更開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+                BaseTableDataModel tableDataModel =  getVisibleListTable().getBaseTableDataModel();
                 //CWK2-0280SI4 修正終了
+                // IV-V1-2-1 変更終了
                 // テーブルに存在する行数分、以下の処理を繰り返す
                 int cnt = tableDataModel.getNumRows();
                 //CW22-0189SI 追加開始
                 //再検索フラグ(true:再検索 false:再検索しない)
                 boolean searchSinsetuFlg = false;               
                 //CW22-0189SI 追加終了
-                for (int datacnt = 1; datacnt < cnt; datacnt++) {
+                // IV-V1-2-1 変更行
+                // for (int datacnt = 1; datacnt < cnt; datacnt++) {
+                for (int datacnt = 0; datacnt < cnt; datacnt++) {
                     IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
                     IBaseTableRowGroup group = detailRow.getTableRowGroup();
 
@@ -1680,11 +2171,15 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
 
                         if (MHH.isDebug()) {
                             MHH.debug("設定テーブルから削除");
-                            MHH.debug(instlEquipTableList.get(datacnt - 1).toString());
+                            // IV-V1-2-1 変更行
+                            //MHH.debug(instlEquipTableList.get(datacnt - 1).toString());
+                            MHH.debug(instlEquipTableList.get(datacnt).toString());
                         }
 
                         // 設定テーブルの格納配列から削除
-                        instlEquipTableList.remove(datacnt - 1);
+                        // IV-V1-2-1 変更行
+                        //instlEquipTableList.remove(datacnt - 1);
+                        instlEquipTableList.remove(datacnt);
 
                         // 削除した行数分、カウント変数を減らす
                         datacnt--;
@@ -1825,6 +2320,10 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
 //            }
 //        });
         notVisibleTable.addTableRowGroups(tableRow);
+        // IV-V1-2-1 追加開始
+        notVisibleTable.getColumnModel().getColumn(0).setCellRenderer(new BaseTableCheckBoxRenderer());
+        notVisibleTable.getColumnModel().getColumn(0).setCellEditor(new DefaultCellEditor(new JCheckBox())); 
+        // IV-V1-2-1 追加終了
 
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
@@ -1832,6 +2331,11 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                     //設備一覧テーブルの表示
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始                
+                    sPaneEl.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPaneEl.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
@@ -1936,11 +2440,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
             // 設定テーブルからデータソースを取得
             //CWK2-0280SI4 修正開始
 //            BaseTableDataModel compDataModel = (BaseTableDataModel) equipListTable.getDataSource();
-            BaseTableDataModel compDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+            // IV-V1-2-1 変更開始
+            //BaseTableDataModel compDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+            BaseTableDataModel compDataModel =  getVisibleListTable().getBaseTableDataModel();
             //CWK2-0280SI4 修正終了
+            // IV-V1-2-1 変更終了
 
             int numRows = compDataModel.getNumRows();
-            for (int compcnt = 1; compcnt < numRows; compcnt++) {
+            // IV-V1-2-1 修正行
+            //for (int compcnt = 1; compcnt < numRows; compcnt++) {
+            for (int compcnt = 0; compcnt < numRows; compcnt++) {
                 IBaseTableRow compRow = compDataModel.getTableRow(compcnt);
                 // 既に設備設定テーブルに存在していなければ追加
                 if (((SetupNewEquipMonitorBO)tmpSearchTableList.get(detailloop)).getSotiId()
@@ -1991,6 +2500,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    notVisibleTable.getColumnModel().getColumn(0).setCellRenderer(new BaseTableCheckBoxRenderer());
+                    notVisibleTable.getColumnModel().getColumn(0).setCellEditor(new DefaultCellEditor(new JCheckBox())); 
+                    // IV-V1-2-1 追加終了
+                    
+                    // IV-V1-2-1 追加開始
+                    sPaneEs.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPaneEs.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
@@ -2047,7 +2566,7 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
      * @param resMessage 結果電文
      */
     private void executeInfoDispEnt(SetupNewEquipMonitorBO resMessage) {
-
+      
         //初期情報取得
         //CWK2-0280SI4 修正開始
 //        //設定設備一覧テーブル情報の初期化
@@ -2088,12 +2607,24 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
 //
 //        getEquipListTable().setVisible(true);
 //        getEquipListBufferTable().setVisible(false);
-        notVisibleTable .addTableRowGroups(tableRow);
+
+        notVisibleTable.addTableRowGroups(tableRow);
+        // IV-V1-2-1 追加開始
+        notVisibleTable.getColumnModel().getColumn(0).setCellRenderer(new BaseTableCheckBoxRenderer());
+        notVisibleTable.getColumnModel().getColumn(0).setCellEditor(new DefaultCellEditor(new JCheckBox())); 
+        // IV-V1-2-1 追加終了
+        
+        
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    sPaneEl.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPaneEl.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
@@ -2254,11 +2785,16 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
        // テーブルからデータソースを取得
        // CWK2-0280SI4 修正開始
 //       BaseTableDataModel tableDataModel = (BaseTableDataModel) equipListTable.getDataSource();
-       BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+       // IV-V1-2-1 変更開始
+       //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleListTable().getDataSource();
+       BaseTableDataModel tableDataModel =  getVisibleListTable().getBaseTableDataModel();
        // CWK2-0280SI4 修正終了
+       // IV-V1-2-1 変更終了
 
        // テーブルに存在する行数分、以下の処理を繰り返す
-       for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+       // IV-V1-2-1 修正行
+       //for (int datacnt = 1; datacnt < tableDataModel.getNumRows(); datacnt++) {
+       for (int datacnt = 0; datacnt < tableDataModel.getNumRows(); datacnt++) {
            IBaseTableRow detailRow = tableDataModel.getTableRow(datacnt);
            SetupNewEquipMonitorBO listbo = new SetupNewEquipMonitorBO();
 
@@ -2569,6 +3105,125 @@ public final class SetupNewEquipMonitorCL extends AbstractMonitoringFrame {
             return result;
         }
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設備検索テーブルのマウスリスナークラスです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
+     *            使用するためには外部での同期が必要になります。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * <p>$Revision$</p>
+     * @author 2026/02/24 彭 淮靖 IV-V1-2-1 初版
+     */
+
+    protected final class EquipSearchTableMouseListener extends MouseAdapter {
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * 
+         * @param event
+         * @see java.awt.event.MouseListener#mouseClicked(java.awt.event.MouseEvent)
+         */
+
+        public void mouseClicked(MouseEvent event) {
+
+            Point cp = new Point(event.getX(), event.getY());
+
+            int cpRow = getVisibleSearchTable().rowAtPoint(cp);
+            int cpColumn = getVisibleSearchTable().columnAtPoint(cp);
+
+            try {
+                if (cpRow >= 0 && cpRow < getVisibleSearchTable().getRowCount() && cpColumn >= 0
+                        && cpColumn < getVisibleSearchTable().getColumnCount()) {
+                    if (cpColumn == 0) {
+                        Object value = getVisibleSearchTable().getValueAt(cpRow, cpColumn);
+                        if (value instanceof JCheckBox) {
+                            JCheckBox checkBox = (JCheckBox) value;
+                            
+                            //チェックボックスが活性化された場合だけチェック処理を行う
+                            if(checkBox.isEnabled()) {
+                                checkBox.setSelected(!checkBox.isSelected());
+                            }
+                            
+                            BaseTableDataModel tableDataModel =
+                                    (BaseTableDataModel) getVisibleSearchTable().getModel();
+                            Object value2 = tableDataModel.getValueAt(cpRow, cpColumn);
+                            if (cpRow < tableDataModel.getRowCount()) {
+                                ((BaseTableDataModel) getVisibleSearchTable().getModel())
+                                        .fireTableCellUpdated(cpRow, cpColumn);
+                                getVisibleSearchTable().setValueAt(checkBox, cpRow, cpColumn);
+                            }
+                        }
+                    }
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+             // 対応する必要はありません
+            }
+        }
+    }
+
+    /**
+     * <p>[概 要] 設定設備一覧テーブルのマウスリスナークラスです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
+     *            使用するためには外部での同期が必要になります。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * <p>$Revision$</p>
+     * @author 2026/02/24 彭 淮靖 IV-V1-2-1 初版
+     */
+
+    protected final class EquipListTableMouseListener extends MouseAdapter {
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * 
+         * @param event
+         * @see java.awt.event.MouseListener#mouseClicked(java.awt.event.MouseEvent)
+         */
+        public void mouseClicked(MouseEvent event) {
+
+            Point cp = new Point(event.getX(), event.getY());
+
+            int cpRow = getVisibleListTable().rowAtPoint(cp);
+            int cpColumn = getVisibleListTable().columnAtPoint(cp);
+
+            try {
+                if (cpRow >= 0 && cpRow < getVisibleListTable().getRowCount() && cpColumn >= 0
+                        && cpColumn < getVisibleListTable().getColumnCount()) {
+                    if (cpColumn == 0) {
+                        Object value = getVisibleListTable().getValueAt(cpRow, cpColumn);
+                        if (value instanceof JCheckBox) {
+                            JCheckBox checkBox = (JCheckBox) value;
+                            
+                            //チェックボックスが活性化された場合だけチェック処理を行う
+                            if(checkBox.isEnabled()) {
+                                checkBox.setSelected(!checkBox.isSelected());
+                            }
+                            
+                            BaseTableDataModel tableDataModel =
+                                    (BaseTableDataModel) getVisibleListTable().getModel();
+                            Object value2 = tableDataModel.getValueAt(cpRow, cpColumn);
+                            if (cpRow < tableDataModel.getRowCount()) {
+                                ((BaseTableDataModel) getVisibleListTable().getModel())
+                                        .fireTableCellUpdated(cpRow, cpColumn);
+                                getVisibleListTable().setValueAt(checkBox, cpRow, cpColumn);
+                            }
+                        }
+                    }
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+             // 対応する必要はありません
+            }
+        }
+    }
+    // IV-V1-2-1 追加終了
 }
 
 /*

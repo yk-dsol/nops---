@@ -1,7 +1,12 @@
 
 package jp.co.ntt_f.ops.operation.soap.monitoring;
 
+import javax.jws.WebMethod;
+import javax.jws.WebParam;
+import javax.jws.WebResult;
 import javax.jws.WebService;
+import javax.jws.soap.SOAPBinding;
+
 import weblogic.jws.*;
 
 import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentContext;
@@ -32,10 +37,11 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  */
 @WebService(
   serviceName="AlarmMaskManageWEB",
-  targetNamespace="http://tempuri.org/",
-  endpointInterface="jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskManageWEBPort")
+  targetNamespace="http://tempuri.org/" )//,
+//  endpointInterface="jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskManageWEBPort")
 @WLHttpTransport(contextPath="web_services",serviceUri="AlarmMaskManage",portName="AlarmMaskManageWEBPort")
-public class AlarmMaskManageWEBPortImpl implements AlarmMaskManageWEBPort {
+@SOAPBinding(style=SOAPBinding.Style.DOCUMENT, use=SOAPBinding.Use.LITERAL, parameterStyle=SOAPBinding.ParameterStyle.WRAPPED)
+public class AlarmMaskManageWEBPortImpl { //implements AlarmMaskManageWEBPort {
 
     /**
      * óöóèÓïÒäiî[ïœêîÇ≈Ç∑ÅB
@@ -72,10 +78,15 @@ public class AlarmMaskManageWEBPortImpl implements AlarmMaskManageWEBPort {
      * @param req àÀóäìdï∂
      * @return âûìöìdï∂
      */
-    public jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReplyBO startAlarmMaskManage(jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReqBO req) 
+    @WebMethod
+    @WebResult(name="AlarmMaskSetupReplyBO", targetNamespace="http://tempuri.org/")
+     public jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReplyBO startAlarmMaskManage(
+        @WebParam(name="request") jp.co.ntt_f.ops.operation.soap.monitoring.AlarmMaskSetupReqBO req) 
     
     {
 
+        System.out.println("startAlarmMaskManage start");
+        System.out.println("req=" + req);
         if (MHH.isDebug()) {
             MHH.debug("[WEBSOAP_Start] " + this.getClass().getName());
         }

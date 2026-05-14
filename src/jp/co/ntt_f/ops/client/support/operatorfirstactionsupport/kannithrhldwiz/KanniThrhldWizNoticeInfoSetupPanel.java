@@ -21,7 +21,9 @@ import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 
 import jp.co.ntt_f.ops.base.message.cs.AbstractCsMessage;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -42,15 +44,17 @@ import jp.co.ntt_f.ops.common.constants.TermTuchiConstants;
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] </p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2007/12/18 v3_2-35 新規</p>
  * <p>[履 歴] 2008/03/27 CW32-0409 SI修正。
- *           2017/07/06 III-V1-4 対応。</p>
- * <p>Copyright(c) 2007,2017 NTT FACILITIES. All rights reserved.</p>
+ *            2017/07/06 III-V1-4 対応。
+ *            2026/03/23 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2007,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.2 $</p>
  * @author 2007/12/18 胡　佳平  初版
  * @author 2008/03/27 胡　佳平  CW32-0409 SI修正
  * @author 2017/07/06 田頭 翼 III-V1-4 変更
+ * @author 2026/03/23 竹村 昇丸 IV-V1-2-1 変更
  */
 public class KanniThrhldWizNoticeInfoSetupPanel extends AbstractWizPanel {
     /**

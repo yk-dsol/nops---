@@ -1,33 +1,69 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.equipstatsel;
 
+//IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Point;
+//IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+//IV-V1-2-1 追加開始
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.DefaultCellEditor;
+import javax.swing.JCheckBox;
+import javax.swing.JToggleButton;
+//IV-V1-2-1 追加終了
 import javax.swing.SwingConstants;
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+//IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableToggleButtonRenderer;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseToggleButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCheckBoxRenderer;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.operation.base.AbstractOperationFrame;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.equipstatcompare.EquipStatCompareCL;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.equipstatcompare.EquipStatCompareCP;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispCL;
+//IV-V1-2-1 追加行
 import jp.co.ntt_f.ops.common.constants.DelTaishoFlgConstants;
 import jp.co.ntt_f.ops.common.constants.SnapSbtConstants;
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatsel.InitInfoGetRsltMsgBO;
@@ -38,10 +74,12 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 設備状態選択画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] J2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.4</p>
+ * <p>[履 歴] 2026/02/10 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鎌田 佳代子
+ * @author 2026/02/10 竹村 昇丸 IV-V1-2-1 変更
  */
 public final class EquipStatSelCL extends AbstractOperationFrame {
 
@@ -72,10 +110,12 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
      */
     private static final int COLUMN_LENGTH = 6;
 
-    /**
-     * テーブルの行数です。
-     */
-    private static final int ROW_COUNT = 9;
+    // IV-V1-2-1 削除開始
+    ///**
+    // * テーブルの行数です。
+    // */
+    //private static final int ROW_COUNT = 9;
+    // IV-V1-2-1 削除終了
 
     /**
      * 半角スペースです。
@@ -157,6 +197,13 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
      */
     private BaseTable table = null;
 
+    //IV-V1-2-1 追加開始
+    /**
+     * 設備状態テーブルヘッダです。
+     */
+    private BaseTable tableHeader = null;
+    //IV-V1-2-1 追加終了
+
     /**
      * 定間隔計測表示画面です。
      */
@@ -236,7 +283,10 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
         this.setFocusTraversalPolicy(policy);
 
         // 位置とサイズを設定(実行時及び本番環境ではコメント解除)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 994, 375));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 994, 375));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 994 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 375 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
     }
 
@@ -347,7 +397,9 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
             jContentPane.add(getPanelBillDisp(), null);
             jContentPane.add(getCloseBtn(), null);
             jContentPane.add(getDisplayBtn(), null);
-            jContentPane.add(getTable(), null);
+            //IV-V1-2-1 追加行
+            jContentPane.add(getTableHeader(), null);
+            jContentPane.add(getTable(this), null);
             jContentPane.add(getExecuteBtn(), null);
         }
         return jContentPane;
@@ -573,7 +625,27 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
         displayEquipStatSel();
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 設備状態テーブルヘッダを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 設備状態テーブル
+     */
+    private BaseTable getTableHeader() {
+        if (tableHeader == null) {
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {30, 30, 40, 110, 492, 250};
+            tableHeader = new BaseTable(model,columnWidth);
+            tableHeader.setRowHeight(25);
+            tableHeader.setBounds(19, 86, 952, 25);
+            tableHeader.setBackground((Color)BaseColorConstants.BACK_TABLE_COLUMN);
+            tableHeader.setColumnHeader(createColumnHeader());
 
+        }
+        return tableHeader;
+    }
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 設備状態テーブルを返します。</p>
@@ -581,29 +653,54 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
      * <p>[備 考] 特にありません。</p>
      * @return 設備状態テーブル
      */
-    private BaseTable getTable() {
+    private BaseTable getTable(EquipStatSelCL equipStatSel) {
         if (table == null) {
-            table = new BaseTable();
-
+        	//IV-V1-2-1 修正開始
+        	//table = new BaseTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {30, 30, 40, 110, 492, 250};
+            table = new BaseTable(model,columnWidth);
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除開始
             // スクロールバーは表示しない
-            table.setHorizSBDisplay(JCTableEnum.SBDISPLAY_NEVER);
-            table.setVertSBDisplay(JCTableEnum.SBDISPLAY_NEVER);
+            //table.setHorizSBDisplay(JCTableEnum.SBDISPLAY_NEVER);
+            //table.setVertSBDisplay(JCTableEnum.SBDISPLAY_NEVER);
             // 行選択無し
-            table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //IV-V1-2-1 削除終了
 
-            table.setPixelHeight(JCTableEnum.ALL, 20);
-            table.setBounds(19, 86, 970, 205);
-
+            //IV-V1-2-1 修正開始
+            //table.setPixelHeight(JCTableEnum.ALL, 20);
+            table.setRowHeight(20);
+            table.setBounds(19, 111, 952, 80);
+            
             // テーブルヘッダー設定
-            table.setColumnHeader(createColumnHeader(),
-                                new int[] {30, 30, 40, 110, 492, 250});
-
+            //table.setColumnHeader(createColumnHeader(),
+            //                    new int[] {30, 30, 40, 110, 492, 250});
+            //table.setColumnHeader(createColumnHeader());
+            //IV-V1-2-1 修正終了
+            
             // セル情報を設定
-            table.getCellAreaHandler()
-                            .setTableCellInfo(new BaseTableCellInfo());
+            //IV-V1-2-1 削除開始
+            //table.getCellAreaHandler()
+            //                .setTableCellInfo(new BaseTableCellInfo());
+            //IV-V1-2-1 削除終了
+                            
 
             table.setVisible(true);
 
+            //IV-V1-2-1 追加開始
+            table.addMouseListener(new MouseAdapter() {
+                public void mouseReleased(MouseEvent event) {
+
+                    if(event.getButton() == MouseEvent.BUTTON1) {
+                        equipStatSel.mouseLeftClickActnPerformed(event, equipStatSel);
+                    }
+                }
+            });
+            //EquipStatSelTableMouseListener mouseListener = new EquipStatSelTableMouseListener();
+            //table.addMouseListener(mouseListener);
+            //IV-V1-2-1 追加終了
         }
         return table;
     }
@@ -646,10 +743,19 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
     private static BaseCellStyle createColumnHeaderCellStyle() {
 
         BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setHorizontalAlignment(BaseLabel.CENTER);
-        cellStyle.setVerticalAlignment(BaseLabel.CENTER);
+        //IV-V1-2-1 修正開始
+        //cellStyle.setHorizontalAlignment(BaseLabel.CENTER);
+        //cellStyle.setVerticalAlignment(BaseLabel.CENTER);
+        cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+        cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+        //IV-V1-2-1 修正終了
         cellStyle.setEditable(false);
-        cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        //IV-V1-2-1 修正開始
+        //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        MyBevelBorder cellBorder = null;
+        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
 
         return cellStyle;
     }
@@ -713,12 +819,23 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
             BaseTableRow tableRow = new BaseTableRow(COLUMN_LENGTH);
 
             // 選択セルに選択チェックボックスを設定
-            tableRow.setValueAt(getPanelSelection(), column);
+            //IV-V1-2-1 修正開始
+            //tableRow.setValueAt(getPanelSelection(), column);
+            BaseCheckBox equipChkBox = new BaseCheckBox();
+            equipChkBox.setOpaque(false);
+            tableRow.setValueAt(equipChkBox, column);
+            //IV-V1-2-1 修正終了
             tableRow.setCellStyleAt(createCellStyle(row, column), column);
             column++;
 
             // 保護セルに保護トグルボタンを設定
-            tableRow.setValueAt(getPanelHogo(initInfo.getSetubiStateHogoKbn()[row]), column);
+            //IV-V1-2-1 修正開始
+            //tableRow.setValueAt(getPanelHogo(initInfo.getSetubiStateHogoKbn()[row]), column);
+            //BaseCheckBox hoGoChkBox = new BaseCheckBox();
+            BaseToggleButton hoGoToggleButton = new BaseToggleButton();
+            hoGoToggleButton.setOpaque(false);
+            tableRow.setValueAt(hoGoToggleButton, column);
+            //IV-V1-2-1 修正終了
             tableRow.setCellStyleAt(createCellStyle(row, column), column);
             column++;
 
@@ -744,6 +861,13 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
 
             // テーブルに行を追加
             table.addTableRowGroup(tableRow);
+            //IV-V1-2-1 追加開始
+            table.getColumnModel().getColumn(0).setCellRenderer(new BaseTableCheckBoxRenderer());
+            table.getColumnModel().getColumn(0).setCellEditor(new DefaultCellEditor(new JCheckBox()));
+            //table.getColumnModel().getColumn(1).setCellRenderer(new BaseTableCheckBoxRenderer());
+            table.getColumnModel().getColumn(1).setCellRenderer(new BaseTableToggleButtonRenderer());
+            //table.getColumnModel().getColumn(1).setCellEditor(new DefaultCellEditor(new JCheckBox()));
+            //IV-V1-2-1 追加終了
 
         }
 
@@ -764,10 +888,17 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
 
         BaseCellStyle style = new BaseCellStyle();
         if (column == 0 || column == 1) {
-            style.setVerticalAlignment(BaseLabel.CENTER);
+        	//IV-V1-2-1 修正行
+        	//style.setVerticalAlignment(BaseLabel.CENTER);
+            style.setVerticalAlignment(SwingConstants.CENTER);
         } else {
-            style.setVerticalAlignment(BaseLabel.LEFT);
+        	//IV-V1-2-1 削除行
+        	//style.setVerticalAlignment(BaseLabel.LEFT);
         }
+        //IV-V1-2-1 追加開始
+        MyBevelBorder cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true,true,true,true);
+        style.setBorder(cellBorder);
+        //IV-V1-2-1 追加終了
 
         style.setEditable(false);
         return style;
@@ -781,37 +912,40 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
      * @return 選択パネル
      */
     private BasePanel getPanelSelection() {
-
         // 選択パネルを作成
-        BasePanel panelSelection = new BasePanel();
-        panelSelection.setLayout(null);
-        panelSelection.setOpaque(false);
-        EquipStatSelCellLayout layout = new EquipStatSelCellLayout();
-        layout.setHorizontalAlignment(SwingConstants.CENTER);
-        layout.setVerticalAlignment(SwingConstants.CENTER);
-        panelSelection.setLayout(layout);
+        //IV-V1-2-1 削除開始
+        //BasePanel panelSelection = new BasePanel();
+        //panelSelection.setLayout(null);
+        //panelSelection.setOpaque(false);
+        //EquipStatSelCellLayout layout = new EquipStatSelCellLayout();
+        //layout.setHorizontalAlignment(SwingConstants.CENTER);
+        //layout.setVerticalAlignment(SwingConstants.CENTER);
+        //panelSelection.setLayout(layout);
+        //IV-V1-2-1 削除終了
 
         // 選択チェックボックスを作成
-        BaseCheckBox chkBox = new BaseCheckBox();
+        // BaseCheckBox chkBox = new BaseCheckBox();
         // 選択チェックボックスのアクションを設定
-        chkBox.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                chkBoxActnPerformed(e);
-            }
-        });
+        //chkBox.addActionListener(new ActionListener() {
+        //    public void actionPerformed(ActionEvent e) {
+        //        chkBoxActnPerformed(e);
+        //    }
+        //});
         // 選択チェックボックスのサイズを設定
-        chkBox.setSize(20, 20);
+        //chkBox.setSize(20, 20);
         // 選択チェックボックスを非選択状態に設定
-        chkBox.setSelected(false);
+        //chkBox.setSelected(false);
         // 選択チェックボックスを透明化に設定
-        chkBox.setOpaque(false);
+        //chkBox.setOpaque(false);
         // 選択チェックボックスをパネルに設定
-        panelSelection.add(chkBox);
-
-        return panelSelection;
+        //IV-V1-2-1 削除行
+        //panelSelection.add(chkBox);
+        //IV-V1-2-1 修正行
+        //return panelSelection;
+        return null;
     }
 
-
+    // IV-V1-2-1 削除開始
     /**
      * <p>[概 要] 保護パネルを返します。</p>
      * <p>[詳 細] 保護セルに設定する保護トグルボタンのパネルを返します。</p>
@@ -822,38 +956,45 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
     private BasePanel getPanelHogo(int hogoStat) {
 
         // 選択パネルを作成
-        BasePanel panelHogo = new BasePanel();
-        panelHogo.setLayout(null);
-        panelHogo.setOpaque(false);
-        EquipStatSelCellLayout layout = new EquipStatSelCellLayout();
-        layout.setHorizontalAlignment(SwingConstants.CENTER);
-        layout.setVerticalAlignment(SwingConstants.CENTER);
-        panelHogo.setLayout(layout);
+        //IV-V1-2-1 削除開始
+        //BasePanel panelHogo = new BasePanel();
+        //panelHogo.setLayout(null);
+        //panelHogo.setOpaque(false);
+        //EquipStatSelCellLayout layout = new EquipStatSelCellLayout();
+        //layout.setHorizontalAlignment(SwingConstants.CENTER);
+        //layout.setVerticalAlignment(SwingConstants.CENTER);
+        //panelHogo.setLayout(layout);
+        //IV-V1-2-1 削除終了
 
         // 保護トグルボタンを作成
-        BaseToggleButton toggleBtn = new BaseToggleButton();
+        //BaseToggleButton toggleBtn = new BaseToggleButton();
         // 保護トグルボタンのアクションを設定
-        toggleBtn.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                toggleButtonActnPerformed(e);
-            }
-        });
+        //toggleBtn.addActionListener(new ActionListener() {
+        //    public void actionPerformed(ActionEvent e) {
+        //        toggleButtonActnPerformed(e);
+        //    }
+        //});
         // 保護トグルボタンのサイズを設定
-        toggleBtn.setSize(10, 10);
+        //toggleBtn.setSize(10, 10);
         // 保護トグルボタンを透明化に設定
-        toggleBtn.setOpaque(false);
-        if (hogoStat == DelTaishoFlgConstants.FLAG_OFF) {
+        //toggleBtn.setOpaque(false);
+        //if (hogoStat == DelTaishoFlgConstants.FLAG_OFF) {
             // 削除対象外の場合、保護トグルボタンを選択状態に設定
-            toggleBtn.setSelected(true);
-        } else {
+        //    toggleBtn.setSelected(true);
+        //} else {
             // 削除対象の場合、保護トグルボタンを非選択状態に設定
-            toggleBtn.setSelected(false);
-        }
+        //    toggleBtn.setSelected(false);
+        //}
         // 保護トグルボタンをパネルに設定
-        panelHogo.add(toggleBtn);
+        //IV-V1-2-1 削除行
+        //panelHogo.add(toggleBtn);
 
-        return panelHogo;
+        //IV-V1-2-1 修正開始
+        //return panelHogo;
+        return null;
+        //IV-V1-2-1 修正終了
     }
+    // IV-V1-2-1 削除終了
 
 
     /**
@@ -862,51 +1003,52 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
      * <p>[備 考] 特にありません。</p>
      * @param e アクションイベント
      */
-    private void chkBoxActnPerformed(ActionEvent e) {
-
-        BaseCheckBox selected = (BaseCheckBox) e.getSource();   // 選択されたチェックボックス
-        int count = 0;
-
-        for (int row = 0; row < setubiStateCount; row++) {
-
-            // 選択チェックボックスのパネルを取得
-            BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(0);
-
-            if (panel != null && 1 == panel.getComponentCount()) {
-
-                // パネルからチェックボックスを取得
-                BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
-
-                if (chkBox.isSelected()) {
-                    // 選択状態のチェックボックスの数をカウントする
-                    count++;
-                }
-            }
-        }
-
-        if (count < 2) {
-            // 選択箇所が2箇所未満の場合、実行ボタンを非活性に設定する
-            executeBtn.setEnabled(false);
-        } else if (count == 2) {
-            // 選択箇所が2箇所の場合、実行ボタンを活性に設定する
-            executeBtn.setEnabled(true);
-        } else {
-            // 上記以外の場合、ダイアログ表示
-            BaseDialog dialog = BaseDialog.createDialog(this,
-                            FUNCTION_NAME, (String) null,
-                            DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_WARNING,
-                            MESSAGE_ID_SELECT);
-            // ダイアログを表示
-            dialog.showDialog();
-            // 選択されたチェックボックスを非選択状態に戻す
-            selected.setSelected(false);
-        }
-
-        executeBtnFlg = executeBtn.isEnabled();
-    }
-
-
+    //IV-V1-2-1 削除開始
+//    private void chkBoxActnPerformed(ActionEvent e) {
+//        //BaseCheckBox selected = (BaseCheckBox) e.getSource();   // 選択されたチェックボックス
+//        //int count = 0;
+//
+//        //for (int row = 0; row < setubiStateCount; row++) {
+//
+//            // 選択チェックボックスのパネルを取得
+//            //BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(0);
+//
+//            //if (panel != null && 1 == panel.getComponentCount()) {
+//
+//                // パネルからチェックボックスを取得
+//                //BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
+//
+//                //if (chkBox.isSelected()) {
+//                    // 選択状態のチェックボックスの数をカウントする
+//                    //count++;
+//                //}
+//            //}
+//        //}
+//
+//        //if (count < 2) {
+//            // 選択箇所が2箇所未満の場合、実行ボタンを非活性に設定する
+//            //executeBtn.setEnabled(false);
+//        //} else if (count == 2) {
+//            // 選択箇所が2箇所の場合、実行ボタンを活性に設定する
+//            //executeBtn.setEnabled(true);
+//        //} else {
+//            // 上記以外の場合、ダイアログ表示
+//            //BaseDialog dialog = BaseDialog.createDialog(this,
+//            //                FUNCTION_NAME, (String) null,
+//            //                DialogConstants.BUTTON_KIND_OK,
+//            //                DialogConstants.MESSAGE_KIND_WARNING,
+//            //                MESSAGE_ID_SELECT);
+//            // ダイアログを表示
+//            //dialog.showDialog();
+//            // 選択されたチェックボックスを非選択状態に戻す
+//            //selected.setSelected(false);
+//        //}
+//
+//        //executeBtnFlg = executeBtn.isEnabled();
+//    }
+    //IV-V1-2-1 削除終了
+    
+    // IV-V1-2-1 削除開始
     /**
      * <p>[概 要] 保護トグルボタンのアクションイベントです。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -916,41 +1058,42 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
     private void toggleButtonActnPerformed(ActionEvent e) {
         MHH.debug("削除対象フラグ更新処理を実行します");
 
-        BaseToggleButton selected = (BaseToggleButton) e.getSource();   // 押下されたトグルボタン
+        //BaseToggleButton selected = (BaseToggleButton) e.getSource();   // 押下されたトグルボタン
 
-        for (int row = 0; row < setubiStateCount; row++) {
+        //for (int row = 0; row < setubiStateCount; row++) {
 
             // 保護トグルボタンのパネルを取得
-            BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(1);
+            //BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(1);
 
-            if (panel != null && 1 == panel.getComponentCount()) {
+            //if (panel != null && 1 == panel.getComponentCount()) {
 
                 // パネルからトグルボタンを取得
-                BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
+            //    BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
 
-                if (toggleBtn == selected) {
+            //    if (toggleBtn == selected) {
                     // 押下された保護トグルボタンの行インデックスを設定
-                    selectedIdxHogo = row;
-                    break;
-                }
-            }
-        }
+            //        selectedIdxHogo = row;
+            //        break;
+            //    }
+            //}
+        //}
 
         // 押下された保護トグルボタンの選択状態により保護区分を設定
-        if (selected.isSelected()) {
+        //if (selected.isSelected()) {
             // 選択状態の場合、削除対象外(0)を設定
-            hogoKbn = DelTaishoFlgConstants.FLAG_OFF;
-        } else {
+        //    hogoKbn = DelTaishoFlgConstants.FLAG_OFF;
+        //} else {
             // 非選択状態の場合、削除対象(1)を設定
-            hogoKbn = DelTaishoFlgConstants.FLAG_ON;
-        }
+        //    hogoKbn = DelTaishoFlgConstants.FLAG_ON;
+        //}
 
         // 削除対象フラグ更新処理
         // イベント処理を非同期で行うスレッド
-        DelTaishoFlgUpdEventThread updThrd = new DelTaishoFlgUpdEventThread(this);
-        updThrd.start();
+        //DelTaishoFlgUpdEventThread updThrd = new DelTaishoFlgUpdEventThread(this);
+        //updThrd.start();
 
     }
+    // IV-V1-2-1 削除終了
 
 
     /**
@@ -1059,25 +1202,34 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
         // 選択チェックボックスがチェックされている２行を取得
         for (int row = 0; row < setubiStateCount; row++) {
 
+            //IV-V1-2-1 削除開始
             // 選択チェックボックスのパネルを取得
-            BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(0);
+            //BasePanel panel = (BasePanel) table.getTableRowGroup(row).getTableRow(0).getValueAt(0);
 
-            if (panel != null && 1 == panel.getComponentCount()) {
+            //if (panel != null && 1 == panel.getComponentCount()) {
 
                 // パネルからチェックボックスを取得
-                BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
-
-                if (chkBox.isSelected()) {
-                    // 選択状態のチェックボックスの行インデックスを取得
-                    if (count == 0) {
-                        selectedIdx1 = row;
-                    } else {
-                        selectedIdx2 = row;
-                        break;
-                    }
-                    count++;
+                //BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
+                //IV-V1-2-1 削除終了
+                //IV-V1-2-1 修正開始
+                //if (chkBox.isSelected()) {
+            BaseTableDataModel tableDataModel = null;
+            tableDataModel = (BaseTableDataModel)getTable(this).getModel();
+            IBaseTableRow tableRow = tableDataModel.getTableRow(row);
+            IBaseTableRowGroup tableRowGroup = tableRow.getTableRowGroup();
+            BaseCheckBox checkBox = (BaseCheckBox) tableRowGroup.getTableRow(0).getValueAt(0);
+            if(checkBox.isSelected()) {
+                // 選択状態のチェックボックスの行インデックスを取得
+                if (count == 0) {
+                    selectedIdx1 = row;
+                } else {
+                    selectedIdx2 = row;
+                    break;
                 }
+                count++;
+                //}
             }
+            //IV-V1-2-1 修正終了
         }
 
         // チェックされた２行の記録日時を取得
@@ -1143,16 +1295,16 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
     public void setSelectedToggleBtn() {
 
         // 設定対象の保護トグルボタンのパネルを取得
-        BasePanel panel = (BasePanel) table.getTableRowGroup(selectedIdxHogo).getTableRow(0).getValueAt(1);
+        //BasePanel panel = (BasePanel) table.getTableRowGroup(selectedIdxHogo).getTableRow(0).getValueAt(1);
 
-        if (panel != null && 1 == panel.getComponentCount()) {
+        //if (panel != null && 1 == panel.getComponentCount()) {
 
             // パネルからトグルボタンを取得
-            BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
+            //BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
 
             // 押下状態を元に戻します
-            toggleBtn.setSelected(!(toggleBtn.isSelected()));
-        }
+            //toggleBtn.setSelected(!(toggleBtn.isSelected()));
+        //}
     }
 
 
@@ -1176,27 +1328,29 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
 
         // 選択チェックボックス、保護トグルボタン
         for (int row = 0; row < setubiStateCount; row++) {
-
-            IBaseTableRow tableRow = table.getTableRowGroup(row).getTableRow(0);
+            // IV-V1-2-1 削除行
+            //IBaseTableRow tableRow = table.getTableRowGroup(row).getTableRow(0);
+            //IV-V1-2-1 削除開始
             // 選択チェックボックスのパネルを取得
-           BasePanel panel = (BasePanel) tableRow.getValueAt(0);
+            //BasePanel panel = (BasePanel) tableRow.getValueAt(0);
 
-            if (panel != null && 1 == panel.getComponentCount()) {
+            //if (panel != null && 1 == panel.getComponentCount()) {
 
                 // パネルからチェックボックスを取得
-                BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
-                chkBox.setEnabled(enabled);
-            }
+                //BaseCheckBox chkBox = (BaseCheckBox) panel.getComponent(0);
+                //chkBox.setEnabled(enabled);
+            //}
 
             // 保護トグルボタンのパネルを取得
-            panel = (BasePanel) tableRow.getValueAt(1);
+            //BasePanel panel = (BasePanel) tableRow.getValueAt(1);
 
-            if (panel != null && 1 == panel.getComponentCount()) {
+            //if (panel != null && 1 == panel.getComponentCount()) {
 
                 // パネルからトグルボタンを取得
-                BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
-                toggleBtn.setEnabled(enabled);
-            }
+                //BaseToggleButton toggleBtn = (BaseToggleButton) panel.getComponent(0);
+                //toggleBtn.setEnabled(enabled);
+            //}
+            //IV-V1-2-1 削除終了
         }
 
     }
@@ -1255,7 +1409,138 @@ public final class EquipStatSelCL extends AbstractOperationFrame {
         return year + "/" + month + "/" + day + SPACE_HAN + hour + ":" + minute;
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 選択チェックボックスのチェック数を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public int checkSelectedCount() {
 
+        int count = 0;
+        for (int i = 0; i < table.getRowCount(); i++) {
+            BaseTableDataModel tableDataModel = null;
+            tableDataModel = (BaseTableDataModel)getTable(this).getModel();
+            IBaseTableRow row = tableDataModel.getTableRow(i);
+            IBaseTableRowGroup group = row.getTableRowGroup();
+            BaseCheckBox checkBox = (BaseCheckBox) group.getTableRow(0).getValueAt(0);
+            Boolean checked = checkBox.isSelected();
+            if (checked != null && checked) {
+                count++;
+            }
+        }
+        return count;
+    }
+    
+    /**
+     * <p>[概 要] ダイアログメッセージを表示します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    public void createMsg() {
+        BaseDialog dialog = BaseDialog.createDialog(this,
+          FUNCTION_NAME, (String) null,
+          DialogConstants.BUTTON_KIND_OK,
+          DialogConstants.MESSAGE_KIND_WARNING,
+          MESSAGE_ID_SELECT);
+        // ダイアログを表示
+        dialog.showDialog();
+    }
+    
+
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * 
+         */
+        public void mouseLeftClickActnPerformed(MouseEvent event, EquipStatSelCL equipStatSel) {
+
+            Point cp = event.getPoint();
+
+            BaseTable table = (BaseTable) equipStatSel.getTable(equipStatSel);
+
+            int cpRow = getTable(equipStatSel).rowAtPoint(cp);
+            int cpColumn = getTable(equipStatSel).columnAtPoint(cp);
+
+                if (cpRow >= 0 && cpRow < table.getRowCount() && cpColumn >= 0
+                        && cpColumn < table.getColumnCount()) {
+                    if (cpColumn == 0) {
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                        if (value instanceof JCheckBox) {
+                            JCheckBox checkBox = (JCheckBox) value;
+                            
+                            
+                            //チェックボックスが活性化された場合だけチェック処理を行う
+                            if(checkBox.isEnabled()) {
+                                int selectedCount = checkSelectedCount();
+                                if(checkBox.isSelected() || selectedCount <= 1) {
+                                  checkBox.setSelected(!checkBox.isSelected());
+                                  if((selectedCount + 1) == 2 && checkBox.isSelected()) {
+                                    executeBtnFlg = true;
+                                    setEnabledFrameComponents(true);
+                                  } else {
+                                    executeBtnFlg = false;
+                                    setEnabledFrameComponents(true);
+                                  }
+                                }else {
+                                    createMsg();
+                                }
+                            }
+                            
+                            BaseTableDataModel tableDataModel =
+                                    (BaseTableDataModel) table.getModel();
+                            // IV-V1-2-1 削除行
+                            //Object value2 = tableDataModel.getValueAt(cpRow, cpColumn);
+                            if (cpRow < tableDataModel.getRowCount()) {
+                                ((BaseTableDataModel) table.getModel())
+                                        .fireTableCellUpdated(cpRow, cpColumn);
+                                table.setValueAt(checkBox, cpRow, cpColumn);
+                            }
+                        }
+                    } else if (cpColumn == 1) {
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                        if (value instanceof JToggleButton) {
+                            BaseToggleButton toggleButton = (BaseToggleButton) value;
+                            toggleButton.setSelected(!toggleButton.isSelected());
+                            equipStatSel.selectedIdxHogo = cpRow;
+                            // 押下された保護トグルボタンの選択状態により保護区分を設定
+                            if (toggleButton.isSelected()) {
+                            // 選択状態の場合、削除対象外(0)を設定
+                                equipStatSel.hogoKbn = DelTaishoFlgConstants.FLAG_OFF;
+                            } else {
+                                // 非選択状態の場合、削除対象(1)を設定
+                                equipStatSel.hogoKbn = DelTaishoFlgConstants.FLAG_ON;
+                            }
+                            // 削除対象フラグ更新処理
+                            // イベント処理を非同期で行うスレッド
+                            DelTaishoFlgUpdEventThread updThrd = new DelTaishoFlgUpdEventThread(equipStatSel);
+                            updThrd.start();
+                            //}
+                            int selectCount = 0;
+                            for (int row = 0; row < setubiStateCount; row++) {
+                                BaseToggleButton toggleButtons = (BaseToggleButton) table.getValueAt(row, 1);
+                                if(toggleButtons.isSelected()){
+                                    selectCount++;
+                                }
+                            }
+                            if (selectCount == 4) {
+                                toggleButton.setSelected(!toggleButton.isSelected());
+                            }
+                          
+                            BaseTableDataModel tableDataModel =
+                                    (BaseTableDataModel) table.getModel();
+                            // IV-V1-2-1 削除行
+                            //Object value2 = tableDataModel.getValueAt(cpRow, cpColumn);
+                            if (cpRow < tableDataModel.getRowCount()) {
+                                ((BaseTableDataModel) table.getModel())
+                                        .fireTableCellUpdated(cpRow, cpColumn);
+                                table.setValueAt(toggleButton, cpRow, cpColumn);
+                            }
+                        }
+                    }
+                }
+        }
 }
 
 

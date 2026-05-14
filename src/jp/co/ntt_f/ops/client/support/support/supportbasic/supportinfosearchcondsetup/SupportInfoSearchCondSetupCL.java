@@ -30,7 +30,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
@@ -42,6 +44,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuItemCreation;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // II-V1-5-7 削除開始
 //import jp.co.ntt_f.ops.client.common.mapsys.IEmScrDispReqBO;
@@ -58,13 +62,17 @@ import jp.co.ntt_f.ops.client.support.general.bilsrch.bilsrch.BilDataCP;
 import jp.co.ntt_f.ops.client.support.general.bilsrch.bilsrch.BilSrchCL;
 import jp.co.ntt_f.ops.client.support.general.bilsrch.bilsrch.BilSrchCP;
 import jp.co.ntt_f.ops.client.support.general.bilsrch.bilsrch.IBilSrchCallBack;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchCL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchinfoCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.ICustSearchCallBack;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchCL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchDelivCP;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchTransferCP;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchTransferCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.IExbizEquipSrchCallBack;
+
 import jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfosrchlist.SupportInfoSrchListCL;
 import jp.co.ntt_f.ops.common.constants.JohoKbnCdConstants;
 import jp.co.ntt_f.ops.common.constants.JohosbtCdConstants;
@@ -88,14 +96,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報検索条件設定画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/22 リソース改善 対応。
  *            2006/05/19 CWK2-0106SP 対応。
  *            2006/08/21 CWK2-0030FC2 対応。
  *            2006/12/26 v2_2-32,49,50 変更。
  *            2008/02/19 v3_2-35 変更。
- *            2012/06/25 II-V1-5-7 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/06/25 II-V1-5-7 変更。
+ *            2026/03/09 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 平野 学 初版
  * @author 2006/2/22 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -104,6 +113,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/12/26 田中 正晃 v2_2-32,49,50 変更
  * @author 2008/02/19 阿部 雄太 v3_2-35 変更
  * @author 2012/06/25 林 範そく II-V1-5-7 変更
+ * @author 2026/03/09 西川 徹   IV-V1-2-1 削除
  */
 public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
                                             // II-V1-5-7 変更開始
@@ -199,12 +209,12 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      * お客様検索の子画面から受け取った遷移パラメータです。
      */
     private List delivListCust = null;
-
-    /**
-     * 業拡設備検索の子画面から受け取った遷移パラメータです。
-     */
-    private List delivListEx = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 業拡設備検索の子画面から受け取った遷移パラメータです。
+    // */
+    //private List delivListEx = null;
+    // IV-V1-2-1 削除終了
     /**
      * 顧客IDです。
      */
@@ -358,12 +368,14 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
     /**
      * お客様検索ボタンです。
      */
-    private BaseButton baseButton2 = null;
+    // IV-V1-2-1 削除行
+    // private BaseButton baseButton2 = null;
 
     /**
      * 業拡設備検索ボタンです。
      */
-    private BaseButton baseButton3 = null;
+    // IV-V1-2-1 削除行
+    // private BaseButton baseButton3 = null;
 
     /**
      * クリアボタンです。
@@ -773,22 +785,22 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      * 画面間パラメータです。
      */
     private SupportInfoSearchCondSetupCP cp = null;
-
-    /**
-     * お客様検索画面です。
-     */
-    private CustSearchCL custSearchCL = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * お客様検索画面です。
+    // */
+    //private CustSearchCL custSearchCL = null;
+    // IV-V1-2-1 削除終了
     /**
      * ビル検索画面です。
      */
     private BilSrchCL bilSearchCL = null;
-
-    /**
-     * 業拡設備検索画面です。
-     */
-    private ExbizEquipSrchCL exbizEquipSrchCL = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 業拡設備検索画面です。
+    // */
+    //private ExbizEquipSrchCL exbizEquipSrchCL = null;
+    // IV-V1-2-1 削除終了
     // CWK2-0106SP 削除開始
 //    /**
 //     * ダイアログの結果です。
@@ -1122,7 +1134,10 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
         this.setTitle("対応情報検索条件設定");
 
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 680));
+        //IV-V1-2-1 修正行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 680));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 680 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         // 東西OPC識別CDを設定します。
         // デフォルトは共通端末情報から取得します。
@@ -1249,8 +1264,10 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
             jContentPane.add(baseLabel6, null);
             jContentPane.add(getBaseComboBox51(), null);
             jContentPane.add(getBaseButton1(), null);
-            jContentPane.add(getBaseButton2(), null);
-            jContentPane.add(getBaseButton3(), null);
+            // IV-V1-2-1 削除開始
+            // jContentPane.add(getBaseButton2(), null);
+            // jContentPane.add(getBaseButton3(), null);
+            // IV-V1-2-1 削除終了
             jContentPane.add(getBaseButton4(), null);
             jContentPane.add(getJPanel3(), null);
             jContentPane.add(baseLabel12, null);
@@ -2263,13 +2280,15 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void setEnableOfCustSrchButton() {
-        if (baseButton2 != null && baseComboBox1 != null) {
-            if (baseComboBox1.getSelectedItem().toString().equals("業拡（監視対象外）")) {
-                baseButton2.setEnabled(true);
-            } else {
-                baseButton2.setEnabled(false);
-            }
-        }
+      // IV-V1-2-1 削除開始
+//        if (baseButton2 != null && baseComboBox1 != null) {
+//            if (baseComboBox1.getSelectedItem().toString().equals("業拡（監視対象外）")) {
+//                baseButton2.setEnabled(true);
+//            } else {
+//                baseButton2.setEnabled(false);
+//            }
+//        }
+      // IV-V1-2-1 削除開始
     }
 
     /**
@@ -2278,13 +2297,15 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void setEnableOfExSrchButton() {
-        if (baseButton3 != null && baseComboBox1 != null) {
-            if (baseComboBox1.getSelectedItem().toString().equals("業拡（監視対象外）")) {
-                baseButton3.setEnabled(true);
-            } else {
-                baseButton3.setEnabled(false);
-            }
-        }
+      // IV-V1-2-1 削除開始
+//        if (baseButton3 != null && baseComboBox1 != null) {
+//            if (baseComboBox1.getSelectedItem().toString().equals("業拡（監視対象外）")) {
+//                baseButton3.setEnabled(true);
+//            } else {
+//                baseButton3.setEnabled(false);
+//            }
+//        }
+      // IV-V1-2-1 削除終了  
     }
 
     /**
@@ -2541,40 +2562,43 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      *
      * @return BaseButton お客様検索ボタン
      */
-    private BaseButton getBaseButton2() {
-        if (baseButton2 == null) {
-            baseButton2 = new BaseButton();
-            baseButton2.setLocation(888, 106);
-            baseButton2.setText("お客様検索");
-            baseButton2.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    if (custSearchCL != null) {
-                        if (custSearchCL.isDisplayable()) {
-                            return;
-                        }
-                    }
-                    custSearchinfo();
-                }
-            });
-        }
-        return baseButton2;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseButton getBaseButton2() {
+//        if (baseButton2 == null) {
+//            baseButton2 = new BaseButton();
+//            baseButton2.setLocation(888, 106);
+//            baseButton2.setText("お客様検索");
+//            baseButton2.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    if (custSearchCL != null) {
+//                        if (custSearchCL.isDisplayable()) {
+//                            return;
+//                        }
+//                    }
+//                    custSearchinfo();
+//                }
+//            });
+//        }
+//
+//      return baseButton2;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] お客様検索画面を呼び出します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void custSearchinfo() {
-        // 子画面から遷移パラメータです。
-        if (delivListCust == null) {
-            delivListCust = new ArrayList();
-        }
-        // お客様検索画面を呼び出します
-        this.custSearchCL = new CustSearchCL(this, null);
-        this.custSearchCL.setVisible(true);
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void custSearchinfo() {
+//        // 子画面から遷移パラメータです。
+//        if (delivListCust == null) {
+//            delivListCust = new ArrayList();
+//        }
+//        // お客様検索画面を呼び出します
+//        this.custSearchCL = new CustSearchCL(this, null);
+//        this.custSearchCL.setVisible(true);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 業拡設備検索ボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2582,41 +2606,44 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      *
      * @return BaseButton 業拡設備検索ボタン
      */
-    private BaseButton getBaseButton3() {
-        if (baseButton3 == null) {
-            baseButton3 = new BaseButton();
-            baseButton3.setLocation(888, 131);
-            baseButton3.setText("業拡設備検索");
-            baseButton3.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    if (exbizEquipSrchCL != null) {
-                        if (exbizEquipSrchCL.isDisplayable()) {
-                            return;
-                        }
-                    }
-                    exbizEquipSrch();
-                }
-            });
-        }
-        return baseButton3;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseButton getBaseButton3() {
+//        if (baseButton3 == null) {
+//            baseButton3 = new BaseButton();
+//            baseButton3.setLocation(888, 131);
+//            baseButton3.setText("業拡設備検索");
+//            baseButton3.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    if (exbizEquipSrchCL != null) {
+//                        if (exbizEquipSrchCL.isDisplayable()) {
+//                            return;
+//                        }
+//                    }
+//                    exbizEquipSrch();
+//                }
+//            });
+//       }
+//      
+//      return baseButton3;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 業拡設備検索画面を呼び出します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void exbizEquipSrch() {
-        // 子画面から遷移パラメータです。
-        if (delivListEx == null) {
-            delivListEx = new ArrayList();
-        }
+    // IV-V1-2-1 削除開始
+//    private void exbizEquipSrch() {
+//        // 子画面から遷移パラメータです。
+//        if (delivListEx == null) {
+//            delivListEx = new ArrayList();
+//        }
 
-        // 業拡設備検索画面を呼び出します。
-        this.exbizEquipSrchCL = new ExbizEquipSrchCL(this, getExbizEquipSrchCP());
-        exbizEquipSrchCL.setVisible(true);
-    }
-
+//        // 業拡設備検索画面を呼び出します。
+//        this.exbizEquipSrchCL = new ExbizEquipSrchCL(this, getExbizEquipSrchCP());
+//        exbizEquipSrchCL.setVisible(true);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 業拡設備検索画面への引渡しパラメータを設定します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2624,55 +2651,56 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
      *
      * @return ExbizEquipSrchTransferCP 業拡設備検索引渡しパラメータ
      */
-    private ExbizEquipSrchTransferCP getExbizEquipSrchCP() {
-        // 業拡設備検索引渡しパラメータを設定します。
-        ExbizEquipSrchTransferCP nextFrameCp = new ExbizEquipSrchTransferCP();
-
-        // 東西OPC判別フラグを設定します。
-        nextFrameCp.setOpcCd(opcSbtCd);
-        // 顧客ＩＤを設定します。
-        nextFrameCp.setKkkId(this.kokyakuId);
-        // お客様会社名称を設定します。
-        if (delivListCust != null && delivListCust.size() > 0) {
-            CustSearchinfoCP custSearchinfoCp = (CustSearchinfoCP) delivListCust.get(0);
-            if (custSearchinfoCp.getCostomerNm() != null) {
-                nextFrameCp.setSisnkaiNm(custSearchinfoCp.getCostomerNm());
-            }
-        }
-
-        if (isCombo(areaComboBox)) {
-            // ブロック支店CDを設定します。
-            String sitenCd = areaComboBox.getSelectedCode();
-            nextFrameCp.setSitenCd(parseInt(sitenCd.substring(1)));
-            // ブロック支店名称
-            nextFrameCp.setSitenNm(areaComboBox.getSelectedItem().toString());
-        }
-        if (isCombo(kenikiComboBox)) {
-            // 県域支店CDを設定します。
-            nextFrameCp.setEigyoCd(parseInt(kenikiComboBox.getSelectedCode()));
-            // 県域支店名称を設定します。
-            nextFrameCp.setEigyoNm(kenikiComboBox.getSelectedItem().toString());
-        }
-        if (isCombo(scComboBox)) {
-            // サービスセンタCDを設定します。
-            nextFrameCp.setScCd(parseInt(scComboBox.getSelectedCode()));
-            // サービスセンタ名称を設定します。
-            nextFrameCp.setScNm(scComboBox.getSelectedItem().toString());
-        }
-        if (billComboBox != null && billComboBox.getSelectedIndex() > 0) {
-            // ビルIDを設定します。
-            nextFrameCp.setBillId(billComboBox.getSelectedCode());
-            // ビル名称を設定します。
-            nextFrameCp.setBillNm(billComboBox.getSelectedItem().toString().trim());
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("業拡設備検索引渡しパラメータ:" + nextFrameCp.toString());
-        }
-
-        return nextFrameCp;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private ExbizEquipSrchTransferCP getExbizEquipSrchCP() {
+//        // 業拡設備検索引渡しパラメータを設定します。
+//        ExbizEquipSrchTransferCP nextFrameCp = new ExbizEquipSrchTransferCP();
+//
+//        // 東西OPC判別フラグを設定します。
+//        nextFrameCp.setOpcCd(opcSbtCd);
+//        // 顧客ＩＤを設定します。
+//        nextFrameCp.setKkkId(this.kokyakuId);
+//        // お客様会社名称を設定します。
+//        if (delivListCust != null && delivListCust.size() > 0) {
+//            CustSearchinfoCP custSearchinfoCp = (CustSearchinfoCP) delivListCust.get(0);
+//            if (custSearchinfoCp.getCostomerNm() != null) {
+//                nextFrameCp.setSisnkaiNm(custSearchinfoCp.getCostomerNm());
+//            }
+//        }
+//
+//        if (isCombo(areaComboBox)) {
+//            // ブロック支店CDを設定します。
+//            String sitenCd = areaComboBox.getSelectedCode();
+//            nextFrameCp.setSitenCd(parseInt(sitenCd.substring(1)));
+//            // ブロック支店名称
+//            nextFrameCp.setSitenNm(areaComboBox.getSelectedItem().toString());
+//        }
+//        if (isCombo(kenikiComboBox)) {
+//            // 県域支店CDを設定します。
+//            nextFrameCp.setEigyoCd(parseInt(kenikiComboBox.getSelectedCode()));
+//            // 県域支店名称を設定します。
+//            nextFrameCp.setEigyoNm(kenikiComboBox.getSelectedItem().toString());
+//        }
+//        if (isCombo(scComboBox)) {
+//            // サービスセンタCDを設定します。
+//            nextFrameCp.setScCd(parseInt(scComboBox.getSelectedCode()));
+//            // サービスセンタ名称を設定します。
+//            nextFrameCp.setScNm(scComboBox.getSelectedItem().toString());
+//        }
+//        if (billComboBox != null && billComboBox.getSelectedIndex() > 0) {
+//            // ビルIDを設定します。
+//            nextFrameCp.setBillId(billComboBox.getSelectedCode());
+//            // ビル名称を設定します。
+//            nextFrameCp.setBillNm(billComboBox.getSelectedItem().toString().trim());
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("業拡設備検索引渡しパラメータ:" + nextFrameCp.toString());
+//        }
+//
+//        return nextFrameCp;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] クリアボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -3711,6 +3739,23 @@ public final class SupportInfoSearchCondSetupCL extends AbstractSupportFrame
             doDisplaySupportInfoSearchCondSetupCL();
         }
     }
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 前画面のインスタンスとパラメータを受けます。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param parentFrame 前画面のインスタンス
+     * @param parameter 前画面から受け取った画面間パラメータ
+     */
+    public void receiveSearchParameter(AbstractFrame parentFrame, Object parameter) {
+
+        this.cp = (SupportInfoSearchCondSetupCP) parameter;
+
+        // コンボボックスを初期表示する。
+        doDisplaySupportInfoSearchCondSetupCL();
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] 前画面からパラメータを受けます。</p>

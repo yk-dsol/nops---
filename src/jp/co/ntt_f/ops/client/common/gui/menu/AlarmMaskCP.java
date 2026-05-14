@@ -7,10 +7,12 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[概 要] 保守支援WebB・警報マスク受取パラメータです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8</p>
+ * <p>[履 歴] 2026/02/09 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
+ * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
  */
 public class AlarmMaskCP implements IAlarmMaskCP {
 
@@ -28,6 +30,13 @@ public class AlarmMaskCP implements IAlarmMaskCP {
      * 県域支店CDです。
      */
     private int eigyoCd = NullValueConstants.INT_NULL;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 東西ＯＰＣ識別ＣＤです。
+     */
+    private String opcsbtCd;
+    // IV-V1-2-1 追加終了
 
     /**
      * 外部システムを URL 起動処理の例外及びエラーを通知する対象です。
@@ -116,6 +125,46 @@ public class AlarmMaskCP implements IAlarmMaskCP {
 
         eigyoCd = newEigyoCd;
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 東西OPC識別CDを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 東西OPC識別CD
+     */
+    public String getOpcsbtCd() {
+
+        return opcsbtCd;
+    }
+
+
+    /**
+     * <p>[概 要] 東西OPC識別CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newOpcsbtCd 東西OPC識別CD
+     */
+    public void setOpcsbtCd(String newOpcsbtCd) {
+
+        opcsbtCd = newOpcsbtCd;
+    }
+    
+    /**
+     * <p>[概 要] 東西OPC識別CDを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newOpcsbtCd 東西OPC識別CD
+     */
+    public void setOpcsbtCd(int newOpcsbtCd) {
+
+        if (newOpcsbtCd == NullValueConstants.INT_NULL) {
+            opcsbtCd = null;
+        } else {
+            opcsbtCd = String.valueOf(newOpcsbtCd);
+        }
+    }
+    // IV-V1-2-1 追加終了
 
 
     /**

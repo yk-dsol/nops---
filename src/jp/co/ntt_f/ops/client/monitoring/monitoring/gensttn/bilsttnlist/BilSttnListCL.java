@@ -3,6 +3,15 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlist;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+// IV-V1-2-3 追加開始
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionListener;
+import java.awt.Rectangle;
+// IV-V1-2-3 追加終了
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -11,8 +20,20 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+// IV-V1-2-3 追加開始
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+// IV-V1-2-3 追加終了
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+// IV-V1-2-3 追加行
+import javax.swing.ImageIcon;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 // CWK2-0268SI4 追加行
@@ -21,16 +42,29 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
@@ -42,7 +76,9 @@ import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AsyncEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.CommonAlarmEventParameters;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IFilterParentFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.KeihoMskChangeEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskSetEventParameters;
@@ -51,29 +87,51 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.StateChangeEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.TokuteiFlgEventParameters;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheException;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheManager;
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmInfo;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.BillInfo;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.EquipOpeStatInfo;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.IAlarmInfoFinder;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.UdgenAlarmInfo;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.MonitoringScreenManager;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlist.BilSttnListRowGroup.FirstTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlist.BilSttnListRowGroup.SecondTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlistfilter.BilSttnListFilterCL;
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlistfilter.BilSttnListFilterBillInfoCacheReader;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlistfilter.BilSttnListFilterDetailInfo;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.client.support.general.menuindicator.menuindicator.MenuIndicatorCL;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.ISortCondInputCallBack;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCL;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCP;
 import jp.co.ntt_f.ops.common.constants.EngineFlgConstants;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.common.constants.EngBatSbtCdConstants;
+import jp.co.ntt_f.ops.common.constants.TikiTansiSbtCdConstants;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
 import jp.co.ntt_f.ops.common.constants.XslFileNameConstants;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備監視システム ビル状況一覧機能の画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/05/02 CWK2-0148 SP  対応。
  *            2006/05/04 CWK2-0233 SI4 対応。
  *            2006/06/05 CWK2-0268 SI4 対応。
@@ -83,8 +141,10 @@ import com.klg.jclass.table.JCTableEnum;
  *            2006/10/13 CWK2-0136 MA  対応。
  *            2006/12/20 v2_2-15 変更。</p>
  *            2007/09/20 v3_1-99 変更。
- *            2008/03/14 CW31-0368SI 修正。</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/03/14 CW31-0368SI 修正。
+ *            2026/02/09 IV-V1-2-1 変更。
+ *            2026/02/09 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/02 橋本 浩一 CWK2-0148 SP  バグ修正
@@ -97,6 +157,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/12/20 鄭林琳 v2_2-15 変更
  * @author 2007/09/20 方頴慧 v3_1-99 変更
  * @author 2008/03/14 方頴慧 CW31-0368SI 修正
+ * @author 2026/02/09 石井 大樹 IV-V1-2-1 変更
+ * @author 2026/02/09 石井 大樹 IV-V1-2-3 変更
  */
 public class BilSttnListCL extends AbstractAsyncFrame
     implements ISortCondInputCallBack, IFilterParentFrame, IDoubleBufferedTableOwner {
@@ -122,8 +184,10 @@ public class BilSttnListCL extends AbstractAsyncFrame
     //v2_2-15変更行
     //public static final int[] TABLE_COLUMN_WIDTH = {0, 0, 0, 140,
     //        0, 262, 0, 21, 30, 16, 50, 50, 50, 50, 21, 85, 23, 23, 23, 60, 21, 60, 0, 0, 0, 0, 0, 0, 0, 0};
-    public static final int[] TABLE_COLUMN_WIDTH = {0, 0, 0, 140,
-            0, 254, 0, 21, 21, 16, 50, 50, 50, 50, 21, 102, 23, 23, 23, 60, 21, 60, 0, 0, 0, 0, 0, 0, 0, 0};
+    // IV-V1-2-1 変更行    
+    //public static final int[] TABLE_COLUMN_WIDTH = {0, 0, 0, 140,
+    //        0, 254, 0, 21, 21, 16, 50, 50, 50, 50, 21, 102, 23, 23, 23, 60, 21, 60, 0, 0, 0, 0, 0, 0, 0, 0};
+    public static final int[] TABLE_COLUMN_WIDTH = {140, 254, 25, 21, 21, 16, 50, 50, 50, 50, 21, 102, 23, 23, 23, 60, 21, 80};
 
     /**
      * ブラウザの表示に失敗した際に使用するメッセージ ID です。
@@ -255,6 +319,33 @@ public class BilSttnListCL extends AbstractAsyncFrame
      */
     private BaseTable bufferTableSrcList = null;
 
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+
+    /**
+     *  スクロールペインです。
+     */
+    private JScrollPane sPane;
+
+    /**
+     *  画面の横幅（リサイズ不可のため固定）です。
+     */
+    private static final int FRAME_WIDTH = 1069;
+
+    /**
+     *  画面の初期状態の高さです。
+     */
+    private static final int FRAME_HEIGHT = 505;
+
+    /**
+     *  画面幅固定用（縦方向のみリサイズ可能にする）です。
+     */
+    private int fixedFrameWidth = -1;
+    // IV-V1-2-1 追加終了
+
     /**
      * 並べ替え条件入力画面です。
      */
@@ -289,7 +380,9 @@ public class BilSttnListCL extends AbstractAsyncFrame
      */
     public BilSttnListCL() {
 
-        super(true, true, 1024);
+        // IV-V1-2-1 変更行
+        // super(true, true, 1024);
+        super(true, true, FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -305,7 +398,35 @@ public class BilSttnListCL extends AbstractAsyncFrame
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 505));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 505));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT,
+                        FRAME_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM).x,
+                       ClientUtil.getKeepRectangle(FUNCTION_ID, FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 
+                        FRAME_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM).y,
+                       FRAME_WIDTH  + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT,
+                       FRAME_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
+        // IV-V1-2-1 追加開始
+        // 縦方向のみリサイズ可（幅固定）
+        fixedFrameWidth = FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT;
+        this.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                if (fixedFrameWidth <= 0) {
+                    return;
+                }
+                Rectangle r = getBounds();
+                if (r.width != fixedFrameWidth) {
+                    // 幅だけ元に戻す（高さはユーザー操作を許容）
+                    setBounds(r.x, r.y, fixedFrameWidth, r.height);
+                }
+            }
+        });
+
+        // 過縮小防止の設定
+        this.setMinimumSize(new Dimension(fixedFrameWidth, 130));
+        this.setMaximumSize(new Dimension(FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, Integer.MAX_VALUE));
+        // IV-V1-2-1 追加終了
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フィルタボタンを活性化または非活性化に設定
@@ -393,30 +514,86 @@ public class BilSttnListCL extends AbstractAsyncFrame
 
             panelMain = new BasePanel();
             panelMain.setLayout(null);
+            // IV-V1-2-1 追加行0407
+            // panelMain 自体の初期サイズを明示
+            panelMain.setSize(FRAME_WIDTH, 610);
             panelMain.add(getHeaderPanel(), null);
-            panelMain.add(getTableSrcList(), null);
-            panelMain.add(getBufferTableSrcList(), null);
+            // IV-V1-2-1 削除開始
+            // panelMain.add(getTableSrcList(), null);
+            // panelMain.add(getBufferTableSrcList(), null);
+            // IV-V1-2-1 削除終了            
             panelMain.add(getFooterPanel(), null);
+
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定（垂直は表示、水平は非表示）
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(8, 98);
+            sPane.setSize(1044, 470);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+            
+            // ヘッダーテーブル作成
+            headerTable = createTable();
+            
+            // カラムヘッダーを生成
+            IBaseTableRowGroup columnHeader = BilSttnListRowGroup.createColumnHeader();
+            
+            // ヘッダーテーブルにカラムヘッダーを設定
+            headerTable.setColumnHeader(columnHeader);
+            headerTable.setLocation(8,35);
+            headerTable.setSize(1052, 63);
+            
+            // ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 35);
+            sPaneHeader.setSize(1052, 63);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            panelMain.add(sPaneHeader,null);
+            
+            // テーブル作成
+            getTableSrcList();
+            
+            // バッファーテーブル作成
+            getBufferTableSrcList();
+
+            // 初期表示はテーブルを viewport に設定
+            sPane.setViewportView(tableSrcList);
+            
+            panelMain.add(sPane,null);
+            // IV-V1-2-1 追加終了
 
             // コンテントペインコンポーネントリスナーを生成
             ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
             // 描画する領域の高さを設定
-            cpca.setViewHeight(470);
+            // IV-V1-2-1 変更開始
+            // cpca.setViewHeight(470);
+            cpca.setViewHeight(panelMain.getHeight());
             // ヘッダ区画の高さを設定
-            cpca.setHeaderHeight(35);
+            // cpca.setHeaderHeight(35);
+            cpca.setHeaderHeight(98);
             // リサイズコンポネント区画の最低描画の高さを設定
-            cpca.setMinimumResizeHeight(110);
+            //cpca.setMinimumResizeHeight(110);
+            cpca.setMinimumResizeHeight(50);
             // フッタ区画の高さを設定
             cpca.setFooterHeight(35);
             // ビル状況一覧テーブルのリサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(tableSrcList);
-            // ビル状況一覧バッファーテーブルのリサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(bufferTableSrcList);
+            // cpca.addResizeComponent(tableSrcList);
+            cpca.addResizeComponent(sPane);
+            // // ビル状況一覧バッファーテーブルのリサイズと再配置するコンポーネントを登録
+            // cpca.addResizeComponent(bufferTableSrcList);
+            // IV-V1-2-1 変更終了
             // 再配置するコンポーネントを登録(リサイズしない)
             cpca.addRelocationComponent(footerPanel);
-
+            
             // メインパネルにコンテントペインコンポーネントリスナーを登録
             panelMain.addComponentListener(cpca);
+
         }
         return panelMain;
     }
@@ -432,8 +609,11 @@ public class BilSttnListCL extends AbstractAsyncFrame
         if (headerPanel == null) {
 
             headerPanel = new BasePanel();
+            
             headerPanel.setLocation(0, 0);
-            headerPanel.setSize(1024, 30);
+            // IV-V1-2-1 変更行
+            // headerPanel.setSize(1024, 30);
+            headerPanel.setSize(FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 30);
             headerPanel.setLayout(null);
             headerPanel.add(getButtonSort(), null);
             headerPanel.add(getButtonPrint(), null);
@@ -454,8 +634,12 @@ public class BilSttnListCL extends AbstractAsyncFrame
         if (footerPanel == null) {
 
             footerPanel = new BasePanel();
-            footerPanel.setLocation(0, 440);
-            footerPanel.setSize(1020, 30);
+            // IV-V1-2-1 変更開始
+            //footerPanel.setLocation(0, 440);
+            footerPanel.setLocation(0, 580);
+            // footerPanel.setSize(1020, 30);
+            footerPanel.setSize(FRAME_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 30);
+            // IV-V1-2-1 変更終了
             footerPanel.setLayout(null);
             footerPanel.add(getButtonClose(), null);
         }
@@ -712,7 +896,9 @@ public class BilSttnListCL extends AbstractAsyncFrame
         if (buttonClose == null) {
 
             buttonClose = new BaseButton();
-            buttonClose.setLocation(894, 0);
+            // IV-V1-2-1 変更行
+            //buttonClose.setLocation(894, 0);
+            buttonClose.setLocation(930, 0);
             buttonClose.setText("閉じる");
             // 閉じるボタンのアダプター設定
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
@@ -750,8 +936,11 @@ public class BilSttnListCL extends AbstractAsyncFrame
 
             tableSrcList = createTable();
             // テーブルのサイズと位置を設定
-            tableSrcList.setLocation(10, 35);
-            tableSrcList.setSize(1006, 398);
+            // IV-V1-2-1 変更行
+            //tableSrcList.setLocation(10, 35);
+            tableSrcList.setLocation(0, 0);
+            // IV-V1-2-1 削除行
+            //tableSrcList.setSize(1006, 398);
             // テーブルを表示に設定
             tableSrcList.setVisible(true);
         }
@@ -770,8 +959,11 @@ public class BilSttnListCL extends AbstractAsyncFrame
 
             bufferTableSrcList = createTable();
             // バッファテーブルのサイズと位置を設定
-            bufferTableSrcList.setLocation(10, 35);
-            bufferTableSrcList.setSize(1006, 398);
+            //IV-V1-2-1 変更行
+            //bufferTableSrcList.setLocation(10, 35);
+            bufferTableSrcList.setLocation(0, 0);
+            // IV-V1-2-1 削除行
+            //bufferTableSrcList.setSize(1006, 398);
             // バッファテーブルを非表示に設定
             bufferTableSrcList.setVisible(false);
         }
@@ -786,72 +978,356 @@ public class BilSttnListCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
-        BaseTable table = new BaseTable();
+        // IV-V1-2-1 変更開始
+        // BaseTable table = new BaseTable();
 
-        // 垂直方向のスクロールバーを常に表示するよう設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-        // テーブルの行の高さを21ピクセルで設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-        // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH) {
+            // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+        
+                Object value = getValueAt(row,col);
+                
+                // 特異情報有りマークが表示されている場合
+                if(value instanceof ImageIcon) {
+                    return TextHelper.createTokuiInfoToolTipText();
+                }
+                
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(row);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+                
+                
+                // 蓄電池最短保持時間の詳細情報表示
+                if (col == BilSttnListRowGroup.DISCHARTIM_COL) {
+                    // ツールチップ表示
+                    String detail;
+                    
+                    // 最短保持時間表示有無判断
+                    boolean isRowNotBlank = value != null && !value.toString().trim().isEmpty();
+                    
+                    try {
+                        // 最短保持時間が表示されている場合
+                        if(isRowNotBlank) {
+                            detail = buildToolTipTable(group);
+                            return detail;
+                        }
+                      
+                    } catch (AlarmCacheException event) {
+                        // 例外が存在しない場合及びインスタンスが InterruptedException 以外の場合
+                        if (!(event.getCause() != null && event.getCause() instanceof InterruptedException)) {
 
-        // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = BilSttnListRowGroup.createColumnHeader();
+                            // システム異常ログを出力
+                            writeFatalErroLog(ID_SYSTEM_ERROR_LOG, event);
 
-        // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, TABLE_COLUMN_WIDTH);
+                            // 画面終了フラグを終了に設定
+                            setFrameEndFlag(true);
 
-        // テーブルのカラムヘッダーのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 2, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+                            // エラーダイアログを表示
+                            showErrorDialog(ID_SYSTEM_ERROR);
+                        }
+                    }
+                } else {
+                    // ツールチップ非表示
+                    setToolTipText(null);
+                }
+                
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
+        // IV-V1-2-1 変更終了
 
-        table.addSpannedRange(new JCCellRange(0, 6, 2, 6));
-        table.addSpannedRange(new JCCellRange(0, 7, 2, 7));
-        table.addSpannedRange(new JCCellRange(0, 8, 2, 8));
-        table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
-        table.addSpannedRange(new JCCellRange(0, 10, 1, 12));
-        table.addSpannedRange(new JCCellRange(0, 13, 2, 13));
-        table.addSpannedRange(new JCCellRange(0, 14, 0, 14));
-        table.addSpannedRange(new JCCellRange(0, 16, 0, 19));
+        // IV-V1-2-1 削除開始
+        // // 垂直方向のスクロールバーを常に表示するよう設定
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // // テーブルの行の高さを21ピクセルで設定
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
+        // // セルタイプを設定
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
-        table.addSpannedRange(new JCCellRange(0, 20, 0, 21));
-        table.addSpannedRange(new JCCellRange(1, 20, 2, 20));
-        table.addSpannedRange(new JCCellRange(1, 21, 2, 21));
+        // // カラムヘッダーを生成
+        // IBaseTableRowGroup columnHeader = BilSttnListRowGroup.createColumnHeader();
 
-        table.addSpannedRange(new JCCellRange(0, 22, 2, 22));
-        table.addSpannedRange(new JCCellRange(0, 23, 2, 23));
-        table.addSpannedRange(new JCCellRange(0, 24, 2, 24));
-        table.addSpannedRange(new JCCellRange(0, 25, 2, 25));
-        table.addSpannedRange(new JCCellRange(0, 26, 2, 26));
-        table.addSpannedRange(new JCCellRange(0, 27, 2, 27));
-        table.addSpannedRange(new JCCellRange(0, 28, 2, 28));
-        table.addSpannedRange(new JCCellRange(0, 29, 2, 29));
+        // // テーブルにカラムヘッダーを設定
+        // table.setColumnHeader(columnHeader, TABLE_COLUMN_WIDTH);
 
-        table.addSpannedRange(new JCCellRange(2, 10, 2, 10));
-        table.addSpannedRange(new JCCellRange(2, 11, 2, 11));
-        table.addSpannedRange(new JCCellRange(2, 12, 2, 12));
-        table.addSpannedRange(new JCCellRange(1, 14, 2, 14));
-        table.addSpannedRange(new JCCellRange(1, 15, 1, 15));
-        table.addSpannedRange(new JCCellRange(2, 15, 2, 15));
+        // // テーブルのカラムヘッダーのスパン(マージ)を設定
+        // table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        // table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        // table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+        // table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        // table.addSpannedRange(new JCCellRange(0, 4, 2, 4));
+        // table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
 
-        table.addSpannedRange(new JCCellRange(1, 16, 2, 16));
-        table.addSpannedRange(new JCCellRange(1, 17, 2, 17));
-        table.addSpannedRange(new JCCellRange(1, 18, 2, 18));
-        table.addSpannedRange(new JCCellRange(1, 19, 2, 19));
+        // table.addSpannedRange(new JCCellRange(0, 6, 2, 6));
+        // table.addSpannedRange(new JCCellRange(0, 7, 2, 7));
+        // table.addSpannedRange(new JCCellRange(0, 8, 2, 8));
+        // table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
+        // table.addSpannedRange(new JCCellRange(0, 10, 1, 12));
+        // table.addSpannedRange(new JCCellRange(0, 13, 2, 13));
+        // table.addSpannedRange(new JCCellRange(0, 14, 0, 14));
+        // table.addSpannedRange(new JCCellRange(0, 16, 0, 19));
+
+        // table.addSpannedRange(new JCCellRange(0, 20, 0, 21));
+        // table.addSpannedRange(new JCCellRange(1, 20, 2, 20));
+        // table.addSpannedRange(new JCCellRange(1, 21, 2, 21));
+
+        // table.addSpannedRange(new JCCellRange(0, 22, 2, 22));
+        // table.addSpannedRange(new JCCellRange(0, 23, 2, 23));
+        // table.addSpannedRange(new JCCellRange(0, 24, 2, 24));
+        // table.addSpannedRange(new JCCellRange(0, 25, 2, 25));
+        // table.addSpannedRange(new JCCellRange(0, 26, 2, 26));
+        // table.addSpannedRange(new JCCellRange(0, 27, 2, 27));
+        // table.addSpannedRange(new JCCellRange(0, 28, 2, 28));
+        // table.addSpannedRange(new JCCellRange(0, 29, 2, 29));
+
+        // table.addSpannedRange(new JCCellRange(2, 10, 2, 10));
+        // table.addSpannedRange(new JCCellRange(2, 11, 2, 11));
+        // table.addSpannedRange(new JCCellRange(2, 12, 2, 12));
+        // table.addSpannedRange(new JCCellRange(1, 14, 2, 14));
+        // table.addSpannedRange(new JCCellRange(1, 15, 1, 15));
+        // table.addSpannedRange(new JCCellRange(2, 15, 2, 15));
+
+        // table.addSpannedRange(new JCCellRange(1, 16, 2, 16));
+        // table.addSpannedRange(new JCCellRange(1, 17, 2, 17));
+        // table.addSpannedRange(new JCCellRange(1, 18, 2, 18));
+        // table.addSpannedRange(new JCCellRange(1, 19, 2, 19));
+        // IV-V1-2-1 削除終了
 
         // マウスアダプタを登録
         // CWK2-0050 PT3 削除行
 //        BilSttnListMouseAdapter mouseAdapter = new BilSttnListMouseAdapter(this);
         table.addMouseListener(mouseAdapter);
+
+        // IV-V1-2-3 追加開始
+        table.addMouseMotionListener(new MouseMotionListener() {
+
+            public void mouseDragged(MouseEvent event) {
+            }
+
+            public void mouseMoved(MouseEvent event) {
+
+                // テーブルからデータソースを取得
+                BaseTable table = (BaseTable) event.getComponent();
+
+                // マウスのポイントされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                int cpRow = table.rowAtPoint(event.getPoint());
+                int cpColumn = table.columnAtPoint(event.getPoint());
+
+                if (cpRow == -1) {
+                    return;
+                }
+
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(cpRow);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+
+                // デフォルトのカーソルタイプを設定
+                int cursorType = Cursor.getDefaultCursor().getType();
+
+                // いったんツールチップは消す（必要な列のときだけ後で設定する）
+                table.setToolTipText(null);
+
+                // マウスポイントされた行がビル状況一覧の行グループの場合
+                if (group instanceof BilSttnListRowGroup) {
+
+                    // ビル特異情報
+                    if (cpColumn == BilSttnListRowGroup.BLINM_COL_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                                .getValueAt(BilSttnListRowGroup.BLINM_COL_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                          cursorType = Cursor.HAND_CURSOR;
+                        }
+                    }    
+                }
+                // マウスカーソルを設定
+                table.setCursor(new Cursor(cursorType));
+            }
+        });
+        // IV-V1-2-3 追加終了
         // CWK2-0050 PT3 削除行
 //        table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
 
         return table;
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 蓄電池最短保持時間の詳細情報表示用HTMLテーブル文字列を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param group ビル状況一覧フィルタ機能で使用する行グループ
+     * @return 詳細情報表示用HTMLテーブル文字列
+     * @throws AlarmCacheException 
+     */
+    private String buildToolTipTable(IBaseTableRowGroup group) throws AlarmCacheException {
+      
+        // 詳細情報表示用HTMLテーブル文字列
+        StringBuilder tooltip = new StringBuilder();
+        
+        BilSttnListRowGroup rowGroup = (BilSttnListRowGroup) group;
+        BilSttnListAlarmInfo alarmInfo = rowGroup.getAlarmInfo();
+
+        // ビルＩＤ取得
+        String bilId = alarmInfo.getBillId();
+
+        // ビル情報を格納するリスト
+        List billInfoList = new ArrayList();
+
+        // 蓄電池最短保持時間の詳細情報表示処理で使用するビル情報取得処理のオブジェクトを生成
+        BilSttnListFilterBillInfoCacheReader reader = new BilSttnListFilterBillInfoCacheReader();
+        // ビル情報取得マネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // ビル情報の取得処理を実行
+        billInfoList = (List) manager.readCache(reader, bilId);
+        BillInfo billInfo = (BillInfo) billInfoList.get(0);
+
+        // ビル情報から設備運転状態情報を取得
+        List equipOpeStatInfoList = new ArrayList();
+        equipOpeStatInfoList = billInfo.getEquipOpeStatInfoList();
+
+        // ビル情報から発生中警報情報を取得
+        UdgenAlarmInfo udgenAlarmInfo = billInfo.getUdgenAlarmInfo();
+
+        // 詳細情報表示用ＭＡＰを作成
+        Map<Integer, BilSttnListFilterDetailInfo> detailInfomap = new HashMap<Integer, BilSttnListFilterDetailInfo>();
+
+        // 詳細情報表示パラメータを作成
+        BilSttnListFilterDetailInfo detailInfo = new BilSttnListFilterDetailInfo();
+
+        int equipOpeStatInfoListCount = equipOpeStatInfoList.size();
+      
+        // 設備運転状態情報の数分ループを開始
+        for (int i = 0; i < equipOpeStatInfoListCount; i++) {
+
+            // 発生中警報情報の蓄電池放電中件数が0件以下の場合、以降の処理をスキップし、次のループ処理に移る
+            if (udgenAlarmInfo.getAccumuDischgCnt() < 0) {
+                continue;
+            }
+
+            // ビル情報から発生・復旧識別が発生かつ、地気端子種別が「蓄電池放電」の警報情報を取得
+            List alarmInfoList = billInfo.findAlarmInfoList(new BilSttnListTargetFinder());
+
+            // 取得した警報情報の数分ループ処理を開始
+            int alarmInfoListCount = alarmInfoList.size();
+        
+            for (int j = 0; j < alarmInfoListCount; j++) {
+
+                // 警報情報
+                AlarmInfo cacheAlarmInfo = (AlarmInfo) alarmInfoList.get(j);
+          
+                // 設備運転状態情報
+                EquipOpeStatInfo equipOpeStatInfo = (EquipOpeStatInfo) equipOpeStatInfoList.get(i);
+
+                // 警報情報の監視装置ＩＤと/設備運転状態情報の監視装置ＩＤが同じ場合
+                if (cacheAlarmInfo.getSotiId().equals(equipOpeStatInfo.getSotiId())) {
+
+                    // 設備運転状態情報のエンジン・蓄電池ＣＤが蓄電池（－４８Ｖ系）だった場合
+                    if (equipOpeStatInfo.getEngbatsbtCd().equals(EngBatSbtCdConstants.BAT_48V)) {
+
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
+
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
+
+                            // 詳細情報表示パラメータの最短保持時間(-48V)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTime48() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(-48V)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                            }
+                        } else {
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                        }
+                    } else {
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
+
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
+
+                            // 詳細情報表示パラメータの最短保持時間(その他)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTimeOth() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(その他)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),detailInfo);
+                            }
+                        } else {
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                        }
+                    }
+                }
+            }
+            
+            if(detailInfomap.isEmpty()) {
+                continue;
+            }
+
+            // 詳細情報表示用ＭＡＰをキー（資産管理会社ＣＤ）の昇順にソート
+            Map<Integer, BilSttnListFilterDetailInfo> sortedDetailInfomap = new TreeMap(detailInfomap);
+
+            // 詳細情報表示用の表作成
+            tooltip.append("<html>");
+            tooltip.append("<table border='1' cellpadding='3' cellspacing='0'>");
+
+            // 詳細情報表示用ＭＡＰの要素数分ループを開始
+            for(BilSttnListFilterDetailInfo sortedDetailInfo : sortedDetailInfomap.values()) {
+        
+                 // 詳細情報表示パラメータの最短保持時間(-48V)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「-48V」、3列目に詳細情報表示パラメータの最短保持時間(-48V)を設定する。
+                if (sortedDetailInfo.getMinHoldingTime48() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>-48V</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTime48())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+                // 詳細情報表示パラメータの最短保持時間(その他)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「その他」、3列目に詳細情報表示パラメータの最短保持時間(その他)を設定する。
+                if (sortedDetailInfo.getMinHoldingTimeOth() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>その他</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTimeOth())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+            }
+            tooltip.append("</table>");
+            tooltip.append("</html>");
+        }
+        
+        // 詳細情報表示用の表をツールチップに設定
+        if(!tooltip.isEmpty()) {
+            return tooltip.toString();
+        } else {
+            return null;
+        }
+      
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] ファイル出力ボタンを押下すると呼び出されます。</p>
@@ -1713,6 +2189,8 @@ public class BilSttnListCL extends AbstractAsyncFrame
 
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -2134,86 +2612,89 @@ public class BilSttnListCL extends AbstractAsyncFrame
                                             FirstTableRow firstRow) {
 
         // セルスタイル
-        BaseCellStyle cellStyle;
+        // IV-V1-2-1 削除行
+        // BaseCellStyle cellStyle;
 
-        // セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.BLINM_COL);
-        // 特定作業中フラグが特定作業有りだった場合
-        if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
+        // IV-V1-2-1 削除開始
+        // // セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.BLINM_COL);
+        // // 特定作業中フラグが特定作業有りだった場合
+        // if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
 
-            // 垂直位置設定(下)
-            cellStyle.setVerticalAlignment(JLabel.BOTTOM);
-            // 特定作業用赤色に設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
-            // セル文字サイズ
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        // 特定作業中フラグが特定作業無しだった場合
-        } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
+        //     // 垂直位置設定(下)
+        //     cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+        //     // 特定作業用赤色に設定
+        //     cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
+        //     // セル文字サイズ
+        //     cellStyle.setFont(FontFactory.getDefaultBoldFont());
+        // // 特定作業中フラグが特定作業無しだった場合
+        // } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
 
-            // 垂直位置設定(下)
-            cellStyle.setVerticalAlignment(JLabel.BOTTOM);
-            // 特定作業用黒色に設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-            // セル文字サイズ
-            cellStyle.setFont(FontFactory.getDefaultPlainFont());
-        }
+        //     // 垂直位置設定(下)
+        //     cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+        //     // 特定作業用黒色に設定
+        //     cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
+        //     // セル文字サイズ
+        //     cellStyle.setFont(FontFactory.getDefaultPlainFont());
+        // }
 
-        // SMJ(M系)セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.SMJ_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_SMJ,
-                     alarmInfo.getSmjMnCnt());
+        // // SMJ(M系)セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.SMJ_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_SMJ,
+        //              alarmInfo.getSmjMnCnt());
 
-        // MJ(M系)セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.MJ_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_MJ,
-                     alarmInfo.getMjMnCnt());
+        // // MJ(M系)セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.MJ_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_MJ,
+        //              alarmInfo.getMjMnCnt());
 
-        // MN(M系)セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.MN_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_MN,
-                     alarmInfo.getMnMnCnt());
+        // // MN(M系)セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.MN_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_MN,
+        //              alarmInfo.getMnMnCnt());
 
-        // 通信異常(M系)セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.COMMTBMN_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_COMM_TRBL,
-                     alarmInfo.getCommTrblMnCnt() + alarmInfo.getCommTrblComCnt());
+        // // 通信異常(M系)セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.COMMTBMN_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_COMM_TRBL,
+        //              alarmInfo.getCommTrblMnCnt() + alarmInfo.getCommTrblComCnt());
 
-        // 停電(M系)セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.POWER_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_POWERFAIL,
-                     alarmInfo.getPowerFailMnCnt() + alarmInfo.getPowerFailComCnt());
+        // // 停電(M系)セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.POWER_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_POWERFAIL,
+        //              alarmInfo.getPowerFailMnCnt() + alarmInfo.getPowerFailComCnt());
 
-        // ENG台数セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGNUM_COL);
-        // セルカラー設定
-        setEngCellColor(cellStyle,
-                     alarmInfo.getEngFlag(),
-                     ScreenColorConstants.BACK_ENG_PIECE,
-                     alarmInfo.getEngCnt() + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
+        // // ENG台数セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGNUM_COL);
+        // // セルカラー設定
+        // setEngCellColor(cellStyle,
+        //              alarmInfo.getEngFlag(),
+        //              ScreenColorConstants.BACK_ENG_PIECE,
+        //              alarmInfo.getEngCnt() + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
 
-        // ENG運転セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGOPT_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_ENG_OPE,
-                     alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
+        // // ENG運転セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGOPT_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_ENG_OPE,
+        //              alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
 
-        // ENG故障セルスタイルを取得
-        cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGTBL_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_ENG_TRBL,
-                     alarmInfo.getEngTrblCnt() + alarmInfo.getEngTrblComCnt());
+        // // ENG故障セルスタイルを取得
+        // cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.ENGTBL_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_ENG_TRBL,
+        //              alarmInfo.getEngTrblCnt() + alarmInfo.getEngTrblComCnt());
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2227,53 +2708,56 @@ public class BilSttnListCL extends AbstractAsyncFrame
                                              SecondTableRow secondRow) {
 
         // セルスタイル
-        BaseCellStyle cellStyle;
+        // IV-V1-2-1 削除行
+        // BaseCellStyle cellStyle;
 
-        // MJ(B系)セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.MJ_COL);
-        // セルカラー設定
-        // MJ(B系)件数が0件以下且つMJ(B系)(共有)警報が1件以上の場合は背景色設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_MJ,
-                     alarmInfo.getMjBCnt() > 0 ? 0 : alarmInfo.getMjBComCnt());
+        // IV-V1-2-1 削除開始
+        // // MJ(B系)セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.MJ_COL);
+        // // セルカラー設定
+        // // MJ(B系)件数が0件以下且つMJ(B系)(共有)警報が1件以上の場合は背景色設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_MJ,
+        //              alarmInfo.getMjBCnt() > 0 ? 0 : alarmInfo.getMjBComCnt());
 
-        // MN(B系)セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.MN_COL);
-        // セルカラー設定
-        // MN(B系)件数が0件以下且つMN(B系)(共有)警報が1件以上の場合は背景色設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_MN,
-                     alarmInfo.getMnBCnt() > 0 ? 0 : alarmInfo.getMnBComCnt());
+        // // MN(B系)セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.MN_COL);
+        // // セルカラー設定
+        // // MN(B系)件数が0件以下且つMN(B系)(共有)警報が1件以上の場合は背景色設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_MN,
+        //              alarmInfo.getMnBCnt() > 0 ? 0 : alarmInfo.getMnBComCnt());
 
-        // 通信異常(B系)セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.COMMTBMN_COL);
-        // セルカラー設定
-        // 通信異常(B系)件数が0件以下且つ通信異常(B系)(共有)警報が1件以上の場合は背景色設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_COMM_TRBL,
-                     alarmInfo.getCommTrblBCnt() > 0 ? 0 : alarmInfo.getCommTrblBComCnt());
+        // // 通信異常(B系)セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.COMMTBMN_COL);
+        // // セルカラー設定
+        // // 通信異常(B系)件数が0件以下且つ通信異常(B系)(共有)警報が1件以上の場合は背景色設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_COMM_TRBL,
+        //              alarmInfo.getCommTrblBCnt() > 0 ? 0 : alarmInfo.getCommTrblBComCnt());
 
-        // ENG台数セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGNUM_COL);
-        // セルカラー設定
-        setEngCellColor(cellStyle,
-                     alarmInfo.getEngFlag(),
-                     ScreenColorConstants.BACK_ENG_PIECE,
-                     alarmInfo.getEngCnt() + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
+        // // ENG台数セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGNUM_COL);
+        // // セルカラー設定
+        // setEngCellColor(cellStyle,
+        //              alarmInfo.getEngFlag(),
+        //              ScreenColorConstants.BACK_ENG_PIECE,
+        //              alarmInfo.getEngCnt() + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
 
-        // ENG運転セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGOPT_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_ENG_OPE,
-                     alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
+        // // ENG運転セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGOPT_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_ENG_OPE,
+        //              alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
 
-        // ENG故障セルスタイルを取得
-        cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGTBL_COL);
-        // セルカラー設定
-        setCellColor(cellStyle,
-                     ScreenColorConstants.BACK_ENG_TRBL,
-                     alarmInfo.getEngTrblCnt() + alarmInfo.getEngTrblComCnt());
+        // // ENG故障セルスタイルを取得
+        // cellStyle = secondRow.getCellStyleAt(BilSttnListRowGroup.ENGTBL_COL);
+        // // セルカラー設定
+        // setCellColor(cellStyle,
+        //              ScreenColorConstants.BACK_ENG_TRBL,
+        //              alarmInfo.getEngTrblCnt() + alarmInfo.getEngTrblComCnt());
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2284,26 +2768,28 @@ public class BilSttnListCL extends AbstractAsyncFrame
      * @param newColor   背景色
      * @param keihoCount 警報件数
      */
-    private void setCellColor(BaseCellStyle cellStyle,
-                                Color newColor,
-                                int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // 警報件数が0件より上の場合
-            if (keihoCount > 0) {
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
+    // IV-V1-2-1 削除開始
+//    private void setCellColor(BaseCellStyle cellStyle,
+//                                Color newColor,
+//                                int keihoCount) {
+//
+//        // グレーアウトでない場合
+//        if (cellStyle.getBackground() == null
+//                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
+//
+//            // 警報件数が0件より上の場合
+//            if (keihoCount > 0) {
+//
+//                //セル背景色設定
+//                cellStyle.setBackground(newColor);
+//            } else {
+//
+//                // セルのデフォルト背景色を設定
+//                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+//            }
+//        }
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] テーブル更新時にＥＮＧ台数のセルの背景色を設定をします。</p>
@@ -2314,33 +2800,35 @@ public class BilSttnListCL extends AbstractAsyncFrame
      * @param newColor   背景色
      * @param keihoCount 警報件数
      */
-    private void setEngCellColor(BaseCellStyle cellStyle,
-                                int engFlag,
-                                Color newColor,
-                                int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // CWK2-0233 SI4 修正開始
-            //// 警報件数が0件より上の場合ないしはエンジン無(共有)の場合
-            //if (keihoCount > 0 || (engFlag == EngineFlgConstants.NONE_COMMON)) {
-            // ＥＮＧ有 または ＥＮＧ有（共有） または ＥＮＧ無（共有）の場合
-            if (engFlag == EngineFlgConstants.EXIST
-                    || engFlag == EngineFlgConstants.EXIST_COMMON
-                    || engFlag == EngineFlgConstants.NONE_COMMON) {
-            // CWK2-0233 SI4 修正終了
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
+    // IV-V1-2-1 削除開始
+//    private void setEngCellColor(BaseCellStyle cellStyle,
+//                                int engFlag,
+//                                Color newColor,
+//                                int keihoCount) {
+//
+//        // グレーアウトでない場合
+//        if (cellStyle.getBackground() == null
+//                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
+//
+//            // CWK2-0233 SI4 修正開始
+//            //// 警報件数が0件より上の場合ないしはエンジン無(共有)の場合
+//            //if (keihoCount > 0 || (engFlag == EngineFlgConstants.NONE_COMMON)) {
+//            // ＥＮＧ有 または ＥＮＧ有（共有） または ＥＮＧ無（共有）の場合
+//            if (engFlag == EngineFlgConstants.EXIST
+//                    || engFlag == EngineFlgConstants.EXIST_COMMON
+//                    || engFlag == EngineFlgConstants.NONE_COMMON) {
+//            // CWK2-0233 SI4 修正終了
+//
+//                //セル背景色設定
+//                cellStyle.setBackground(newColor);
+//            } else {
+//
+//                // セルのデフォルト背景色を設定
+//                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+//            }
+//        }
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] イベント取得データを行グループと比較し削除します。</p>
@@ -2406,11 +2894,14 @@ public class BilSttnListCL extends AbstractAsyncFrame
                 if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
 
                     // テーブル行の1行目
-                    FirstTableRow firstRow =
-                        (FirstTableRow) rowGroup.getTableRow(BilSttnListRowGroup.FIRST_TABLE_ROW);
-
+                    // IV-V1-2-1 削除開始
+//                    FirstTableRow firstRow =
+//                        (FirstTableRow) rowGroup.getTableRow(BilSttnListRowGroup.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除終了
                     // セルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.BLINM_COL);
+                    // IV-V1-2-1 変更行
+                    //BaseCellStyle cellStyle = firstRow.getCellStyleAt(BilSttnListRowGroup.BLINM_COL);
+                    BaseCellStyle cellStyle = new BaseCellStyle();
 
                     // 特定作業中フラグが特定作業有りだった場合
                     if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
@@ -2611,6 +3102,45 @@ public class BilSttnListCL extends AbstractAsyncFrame
         logHelper.setException(exception);
         logHelper.writeLog();
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] ビル状況一覧フィルタ機能で使用する警報情報抽出条件です。</p>
+     * <p>[詳 細] 蓄電池最短保持時間の詳細情報表示処理の際に使用されます。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * @author 石井 大樹
+     */
+    private static final class BilSttnListTargetFinder implements IAlarmInfoFinder {
+
+        /**
+         * <p>[概 要] コンストラクタです。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         */
+        private BilSttnListTargetFinder() {
+        }
+
+        /**
+         * <p>[概 要] 指定された警報情報が抽出条件に一致するかどうかを返します。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * @param alarmInfo 警報情報
+         * @return 抽出条件に一致する場合は true、そうでなければ false
+         */
+        public boolean isTargetAlarmInfo(AlarmInfo alarmInfo) {
+
+            // 発生・復旧識別が発生かつ、地気端子種別が蓄電池放電の場合
+            if (alarmInfo != null
+                    && alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+                    && alarmInfo.getTikitansisbtCd() == TikiTansiSbtCdConstants.BATTERY_DISCHARGE) {
+                return true;
+            }
+            return false;
+        }
+    }
+    // IV-V1-2-3 追加終了
 }
 
 /*

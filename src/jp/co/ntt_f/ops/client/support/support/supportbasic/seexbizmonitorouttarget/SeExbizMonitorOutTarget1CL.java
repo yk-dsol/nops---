@@ -6,7 +6,8 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
+// IV-V1-2-1 削除行
+//import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -26,7 +27,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+//IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -38,6 +41,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
@@ -45,12 +50,15 @@ import jp.co.ntt_f.ops.client.support.common.IParameterReceiver;
 import jp.co.ntt_f.ops.client.support.common.SComEventThread;
 import jp.co.ntt_f.ops.client.support.common.SComMonitoringAreaParamSetter;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.common.SupportEntryCP;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchCL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.CustSearchinfoCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.custsearch.ICustSearchCallBack;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchCL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchDelivCP;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchTransferCP;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.ExbizEquipSrchTransferCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.exbizequipsrch.IExbizEquipSrchCallBack;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfoentrydivsel.SupportInfoEntryDivSelCL;
 import jp.co.ntt_f.ops.common.constants.GekijinFlgConstants;
@@ -74,7 +82,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報登録(業拡[監視対象外])1/2画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/21 リソース改善 対応。
  *            2006/5/16 CWK2-0013 FC バグ修正。
  *            2006/5/19 CWK2-0103 FC バグ修正。
@@ -85,8 +93,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2006/08/21 CWK2-0030FC2 対応。
  *            2006/09/07 CWK2-0143MA 対応。
  *            2008/01/23 v3_2-35 削除。
- *            2012/03/30 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/03/30 II-V1-4 変更。
+ *            2026/03/06 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 柳 立川 初版
  * @author 2006/2/22 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -100,6 +109,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/09/07 内海 淳 CWK2-0143MA 対応
  * @author 2008/01/23 阿部 雄太 v3_2-35 削除
  * @author 2012/03/30 水野 陽一 II-V1-4 変更
+ * @author 2026/03/06 西川 徹   IV-V1-2-1 削除
  */
 public class SeExbizMonitorOutTarget1CL
         extends AbstractSupportFrame
@@ -416,15 +426,19 @@ public class SeExbizMonitorOutTarget1CL
      */
     private BaseLabel generationDate2Label = null;
 
+    // IV-V1-2-1 削除開始
     /**
      * お客様設備検索ボタンです。
      */
-    private BaseButton userSearchButton = null;
+    // private BaseButton userSearchButton = null;
+    // IV-V1-2-1 削除終了
 
+    // IV-V1-2-1 削除開始
     /**
      * 業拡設備検索ボタンです。
      */
-    private BaseButton gyokakuSearchButton = null;
+    // private BaseButton gyokakuSearchButton = null;
+    // IV-V1-2-1 削除削除 
 
     /**
      * クリアボタンです。
@@ -511,12 +525,12 @@ public class SeExbizMonitorOutTarget1CL
      * お客様検索の子画面から受け取った遷移パラメータです。
      */
     private List delivListCust = null;
-
-    /**
-     * お客様検索の子画面です。
-     */
-    private CustSearchCL custSearchCL = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * お客様検索の子画面です。
+    // */
+    //private CustSearchCL custSearchCL = null;
+    // IV-V1-2-1 削除終了
     /**
      * 業拡設備検索の子画面から遷移パラメータを受けるためのインターフェースです。
      */
@@ -526,12 +540,12 @@ public class SeExbizMonitorOutTarget1CL
      * 業拡設備検索の子画面から受け取った遷移パラメータです。
      */
     private ExbizEquipSrchDelivCP delivCp = null;
-
-    /**
-     * 業拡設備検索の子画面です。
-     */
-    private ExbizEquipSrchCL exbizEquipSrchCL = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 業拡設備検索の子画面です。
+    // */
+    //private ExbizEquipSrchCL exbizEquipSrchCL = null;
+    // IV-V1-2-1 削除終了
     /**
      * デバッグログの出力を行うための MessageHandlingHelper です。
      */
@@ -561,7 +575,10 @@ public class SeExbizMonitorOutTarget1CL
         this.setTitle(FUNCTION_NAME);
 
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 585));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 585));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 585 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
 
         // フォーカスのセット
@@ -576,14 +593,22 @@ public class SeExbizMonitorOutTarget1CL
         order.addOrderComponent(getUserKaiText());
         // お客様部署テキストフィールドフォーカスのセット
         order.addOrderComponent(getUserBusyoText());
-        // お客様検索ボタンフォーカスのセット
-        order.addOrderComponent(getUserSearchButton());
+        
+        // IV-V1-2-1 削除開始
+//        // お客様検索ボタンフォーカスのセット
+//        order.addOrderComponent(getUserSearchButton());
+        // IV-V1-2-1 削除終了
+        
         // エリアコンボボックスフォーカスのセット
         order.addOrderComponent(getAreaComboBox());
         // 県域コンボボックスフォーカスのセット
         order.addOrderComponent(getKenikiComboBox());
-        // 業拡設備検索ボタンフォーカスのセット
-        order.addOrderComponent(getGyokakuSearchButton());
+        
+        // IV-V1-2-1 削除開始
+//        // 業拡設備検索ボタンフォーカスのセット
+//        order.addOrderComponent(getGyokakuSearchButton());
+        // IV-V1-2-1 削除終了
+        
         // サービスセンタコンボボックスフォーカスのセット
         order.addOrderComponent(getScComboBox());
         // クリアボタンフォーカスのセット
@@ -622,8 +647,14 @@ public class SeExbizMonitorOutTarget1CL
         // ボタンの非活性
         clearButton.setEnabled(false);
         nextButton.setEnabled(false);
-        userSearchButton.setEnabled(false);
-        gyokakuSearchButton.setEnabled(false);
+        
+        // IV-V1-2-1 削除開始
+        // userSearchButton.setEnabled(false);
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 削除開始
+        // gyokakuSearchButton.setEnabled(false);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -657,8 +688,10 @@ public class SeExbizMonitorOutTarget1CL
             getInitData();
 
             // ボタンを解除します
-            userSearchButton.setEnabled(true);
-            gyokakuSearchButton.setEnabled(true);
+            // IV-V1-2-1 削除開始
+            // userSearchButton.setEnabled(true);
+            // gyokakuSearchButton.setEnabled(true);
+            // IV-V1-2-1 削除開始
             clearButton.setEnabled(true);
             nextButton.setEnabled(true);
         }
@@ -2312,40 +2345,45 @@ public class SeExbizMonitorOutTarget1CL
      * <p>[備 考] 特にありません。</p>
      * @return お客様検索ボタン
      */
-    private BaseButton getUserSearchButton() {
-        if (userSearchButton == null) {
-            userSearchButton = new BaseButton();
-            userSearchButton.setBounds(660, 10, 110, 25);
-            userSearchButton.setText("お客様検索");
-            userSearchButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent newE) {
-                    callCustSearch();
-                }
-            });
-        }
-        return userSearchButton;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseButton getUserSearchButton() {
+//        if (userSearchButton == null) {
+//            userSearchButton = new BaseButton();
+//            userSearchButton.setBounds(660, 10, 110, 25);
+//            userSearchButton.setText("お客様検索");
+//            userSearchButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent newE) {
+//                    callCustSearch();
+//                }
+//            });
+//        }
+//
+//     return userSearchButton;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 業拡設備検索ボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      * @return 業拡設備検索ボタン
      */
-    private BaseButton getGyokakuSearchButton() {
-        if (gyokakuSearchButton == null) {
-            gyokakuSearchButton = new BaseButton();
-            gyokakuSearchButton.setBounds(660, 15, 110, 25);
-            gyokakuSearchButton.setText("業拡設備検索");
-            gyokakuSearchButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent newE) {
-                    callExbizEquipSrch();
-                }
-            });
-        }
-        return gyokakuSearchButton;
-    }
-
+      // IV-V1-2-1 削除開始
+//    private BaseButton getGyokakuSearchButton() {
+//
+//        if (gyokakuSearchButton == null) {
+//            gyokakuSearchButton = new BaseButton();
+//            gyokakuSearchButton.setBounds(660, 15, 110, 25);
+//            gyokakuSearchButton.setText("業拡設備検索");
+//            gyokakuSearchButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent newE) {
+//                    callExbizEquipSrch();
+//                }
+//            });
+//        }
+    
+//    return gyokakuSearchButton;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] クリアボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2501,7 +2539,8 @@ public class SeExbizMonitorOutTarget1CL
             userPanel.add(getUserBusyoLabel(), null);
             userPanel.add(getUserKaiText(), null);
             userPanel.add(getUserBusyoText(), null);
-            userPanel.add(getUserSearchButton(), null);
+            //  IV-V1-2-1 削除行
+            // userPanel.add(getUserSearchButton(), null);
         }
         return userPanel;
     }
@@ -2541,7 +2580,8 @@ public class SeExbizMonitorOutTarget1CL
             // CWK2-0103 FC 追加開始
             areaPanel.add(getGoukiText(), null);
             // CWK2-0103 FC 追加終了
-            areaPanel.add(getGyokakuSearchButton(), null);
+            // IV-V1-2-1 削除行
+            // areaPanel.add(getGyokakuSearchButton(), null);
             areaPanel.add(getClearButton(), null);
         }
         return areaPanel;
@@ -2799,125 +2839,127 @@ public class SeExbizMonitorOutTarget1CL
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void callCustSearch() {
-        if (custSearchCL != null) {
-            if (custSearchCL.isDisplayable()) {
-                return;
-            }
-        }
-        // 子画面から遷移パラメータです。
-        if (delivListCust == null) {
-            delivListCust = new ArrayList();
-        }
-        CustSearchinfoCP newCp = new CustSearchinfoCP();
-        String wkStr = trimAll(userKaiText.getText());
-        if (wkStr != null) {
-            // お客様会社名称を設定します。
-            newCp.setCostomerNm(wkStr);
-        }
-        wkStr = trimAll(userBusyoText.getText());
-        if (wkStr != null) {
-            // お客様部署名称を設定します。
-            newCp.setBusyoNm(wkStr);
-        }
-        // 客様検索画面を生成
-        custSearchCL = new CustSearchCL(callBackCust, newCp);
-
-        // 客様検索画面を表示
-        custSearchCL.setVisible(true);
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void callCustSearch() {
+//        if (custSearchCL != null) {
+//            if (custSearchCL.isDisplayable()) {
+//                return;
+//            }
+//        }
+//        // 子画面から遷移パラメータです。
+//        if (delivListCust == null) {
+//            delivListCust = new ArrayList();
+//        }
+//        CustSearchinfoCP newCp = new CustSearchinfoCP();
+//        String wkStr = trimAll(userKaiText.getText());
+//        if (wkStr != null) {
+//            // お客様会社名称を設定します。
+//            newCp.setCostomerNm(wkStr);
+//        }
+//        wkStr = trimAll(userBusyoText.getText());
+//        if (wkStr != null) {
+//            // お客様部署名称を設定します。
+//            newCp.setBusyoNm(wkStr);
+//        }
+//        // 客様検索画面を生成
+//        custSearchCL = new CustSearchCL(callBackCust, newCp);
+//
+//        // 客様検索画面を表示
+//        custSearchCL.setVisible(true);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 業拡設備検索画面を呼び出します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void callExbizEquipSrch() {
-        if (exbizEquipSrchCL != null) {
-            if (exbizEquipSrchCL.isDisplayable()) {
-                return;
-            }
-        }
-        if (delivCp == null) {
-            delivCp = new ExbizEquipSrchDelivCP();
-        }
-        exbizEquipSrchCL = new ExbizEquipSrchCL();
-        ExbizEquipSrchTransferCP newCp = new ExbizEquipSrchTransferCP();
-
-        // 支店の東西OPC識別CDを取得します。
-        String sitendCdSel = areaComboBox.getSelectedCode();
-        String opcCd = "";
-        if (sitendCdSel != null && sitendCdSel.length() > 0) {
-            opcCd = sitendCdSel.substring(0, 1);
-        }
-
-        // 東西OPC判別フラグを設定します。
-        if (opcCd.length() > 0) {
-            // エリアが選択されている場合
-            newCp.setOpcCd(Integer.parseInt(opcCd));
-        } else {
-            newCp.setOpcCd(opcKbn);
-        }
-        if (areaComboBox.getItemCount() > 0
-                && areaComboBox.getSelectedIndex() > 0) {
-            // ブロック支店CDを設定します。
-            String sitenCd = areaComboBox.getSelectedCode();
-            if (sitenCd != null && sitenCd.length() > 0) {
-                newCp.setSitenCd(parseInt(sitenCd.substring(1)));
-            }
-            // ブロック支店名称
-            newCp.setSitenNm(areaComboBox.getSelectedItem().toString());
-        }
-        if (kenikiComboBox.getItemCount() > 0
-                && kenikiComboBox.getSelectedIndex() > 0) {
-            // 県域支店CDを設定します。
-            newCp.setEigyoCd(parseInt(kenikiComboBox.getSelectedCode()));
-            // 県域支店名称を設定します。
-            newCp.setEigyoNm(kenikiComboBox.getSelectedItem().toString());
-        }
-        if (scComboBox.getItemCount() > 0 && scComboBox.getSelectedIndex() > 0) {
-            // サービスセンタCDを設定します。
-            newCp.setScCd(parseInt(scComboBox.getSelectedCode()));
-            // サービスセンタ名称を設定します。
-            newCp.setScNm(scComboBox.getSelectedItem().toString());
-        }
-        String wkStr = trimAll(billText.getText());
-        if (wkStr != null) {
-            // ビル名称を設定します。
-            newCp.setBillNm(wkStr);
-        }
-        // 業拡設備検索した場合
-        String bkBillNm = "";
-        if (delivCp != null && delivCp.getBillNm() != null) {
-            bkBillNm = trimAll(delivCp.getBillNm());
-        }
-        newCp.setBillId(null);
-        if (isStrEquals(bkBillNm, wkStr)) {
-            if (delivCp != null && delivCp.getBillId() != null) {
-                newCp.setBillId(delivCp.getBillId());
-            }
-        }
-
-        wkStr = trimAll(userKaiText.getText());
-        if (wkStr != null) {
-            // お客様会社名称を設定します。
-            newCp.setSisnkaiNm(wkStr);
-        }
-
-        // 顧客IDをセットします。
-        if (delivListCust != null && delivListCust.size() > 0) {
-            CustSearchinfoCP custDataCp = (CustSearchinfoCP) delivListCust.get(0);
-            if (isStrEquals(trimAll(custDataCp.getCostomerNm()), wkStr)) {
-                newCp.setKkkId(custDataCp.getKokyakuId());
-            }
-        }
-        // 画面IDをセットします。
-        newCp.setGamenId(FUNCTION_ID);
-
-        exbizEquipSrchCL.receiveParentParameter(callBackExbiz, newCp);
-        exbizEquipSrchCL.setVisible(true);
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void callExbizEquipSrch() {
+//        if (exbizEquipSrchCL != null) {
+//            if (exbizEquipSrchCL.isDisplayable()) {
+//                return;
+//            }
+//        }
+//        if (delivCp == null) {
+//            delivCp = new ExbizEquipSrchDelivCP();
+//        }
+//        exbizEquipSrchCL = new ExbizEquipSrchCL();
+//        ExbizEquipSrchTransferCP newCp = new ExbizEquipSrchTransferCP();
+//
+//        // 支店の東西OPC識別CDを取得します。
+//        String sitendCdSel = areaComboBox.getSelectedCode();
+//        String opcCd = "";
+//        if (sitendCdSel != null && sitendCdSel.length() > 0) {
+//            opcCd = sitendCdSel.substring(0, 1);
+//        }
+//
+//        // 東西OPC判別フラグを設定します。
+//        if (opcCd.length() > 0) {
+//            // エリアが選択されている場合
+//            newCp.setOpcCd(Integer.parseInt(opcCd));
+//        } else {
+//            newCp.setOpcCd(opcKbn);
+//        }
+//        if (areaComboBox.getItemCount() > 0
+//                && areaComboBox.getSelectedIndex() > 0) {
+//            // ブロック支店CDを設定します。
+//            String sitenCd = areaComboBox.getSelectedCode();
+//            if (sitenCd != null && sitenCd.length() > 0) {
+//                newCp.setSitenCd(parseInt(sitenCd.substring(1)));
+//            }
+//            // ブロック支店名称
+//            newCp.setSitenNm(areaComboBox.getSelectedItem().toString());
+//        }
+//        if (kenikiComboBox.getItemCount() > 0
+//                && kenikiComboBox.getSelectedIndex() > 0) {
+//            // 県域支店CDを設定します。
+//            newCp.setEigyoCd(parseInt(kenikiComboBox.getSelectedCode()));
+//            // 県域支店名称を設定します。
+//            newCp.setEigyoNm(kenikiComboBox.getSelectedItem().toString());
+//        }
+//        if (scComboBox.getItemCount() > 0 && scComboBox.getSelectedIndex() > 0) {
+//            // サービスセンタCDを設定します。
+//            newCp.setScCd(parseInt(scComboBox.getSelectedCode()));
+//            // サービスセンタ名称を設定します。
+//            newCp.setScNm(scComboBox.getSelectedItem().toString());
+//        }
+//        String wkStr = trimAll(billText.getText());
+//        if (wkStr != null) {
+//            // ビル名称を設定します。
+//            newCp.setBillNm(wkStr);
+//        }
+//        // 業拡設備検索した場合
+//        String bkBillNm = "";
+//        if (delivCp != null && delivCp.getBillNm() != null) {
+//            bkBillNm = trimAll(delivCp.getBillNm());
+//        }
+//        newCp.setBillId(null);
+//        if (isStrEquals(bkBillNm, wkStr)) {
+//            if (delivCp != null && delivCp.getBillId() != null) {
+//                newCp.setBillId(delivCp.getBillId());
+//            }
+//        }
+//
+//        wkStr = trimAll(userKaiText.getText());
+//        if (wkStr != null) {
+//            // お客様会社名称を設定します。
+//            newCp.setSisnkaiNm(wkStr);
+//        }
+//
+//        // 顧客IDをセットします。
+//        if (delivListCust != null && delivListCust.size() > 0) {
+//            CustSearchinfoCP custDataCp = (CustSearchinfoCP) delivListCust.get(0);
+//            if (isStrEquals(trimAll(custDataCp.getCostomerNm()), wkStr)) {
+//                newCp.setKkkId(custDataCp.getKokyakuId());
+//            }
+//        }
+//        // 画面IDをセットします。
+//        newCp.setGamenId(FUNCTION_ID);
+//
+//        exbizEquipSrchCL.receiveParentParameter(callBackExbiz, newCp);
+//        exbizEquipSrchCL.setVisible(true);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 子画面から遷移パラメータを受けます。</p>
      * <p>[詳 細] 特にありません。</p>

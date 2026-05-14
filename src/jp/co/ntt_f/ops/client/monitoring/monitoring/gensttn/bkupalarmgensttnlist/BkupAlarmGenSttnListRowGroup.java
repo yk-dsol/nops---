@@ -2,26 +2,49 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlis
 
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
-
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-3 追加行
+import javax.swing.ImageIcon;
+// IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 //v3_1-43 追加開始
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 //v3_1-43 追加終了
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListAlarmInfo;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListRowGroup;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListRowGroup;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComAlarmKindInfo;
 import jp.co.ntt_f.ops.common.constants.KeihouSbtCdConstants;
+//IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.common.constants.TokuiFlgConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加行
+import java.awt.Color;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] B系警報発生状況一覧機能で使用する行グループです。</p>
@@ -29,12 +52,16 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>[履 歴] 2007/10/31 v3_1-43 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2007/10/31 v3_1-43 変更
+ *            2026/02/20 IV-V1-2-1 変更。
+ *            2026/02/20 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 梶村 健太
  * @author 2007/10/31 宮澤 宇寛 v3_1-43 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-3 変更
  */
 final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
 
@@ -53,26 +80,52 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      */
     static final int CELL_BILL = 1;
 
+    //IV-V1-2-1 追加行
+    /**
+     * ビル、フロア特異情報項目の列番です。
+     */
+    static final int CELL_BILL_TOKUI = 2;
+
     /**
      * 設備・号器、資産管理会社項目の列番です。
      */
-    static final int CELL_EQUIP = 2;
+    //IV-V1-2-1 変更行
+    //static final int CELL_EQUIP = 2;
+    static final int CELL_EQUIP = 3;
+
+    //IV-V1-2-1 追加行
+    /**
+     * 設備・号器、資産管理会社特異情報項目の列番です。
+     */
+    static final int CELL_EQUIP_TOKUI = 4;
 
     /**
      * 警報種別・発生日時、警報内容項目の列番です。
      */
-    static final int CELL_ALARM = 3;
+    //IV-V1-2-1 変更行
+    //static final int CELL_ALARM = 3;
+    static final int CELL_ALARM = 5;
+
+    //IV-V1-2-1 追加行
+    /**
+     * 警報種別・発生日時、警報内容特異情報項目の列番です。
+     */
+    static final int CELL_ALARM_TOKUI = 6;
 
     /**
      * マスク情報(多発)項目の列番です。
      */
-    static final int CELL_MASK_MANY = 4;
+    //IV-V1-2-1 変更行
+    //static final int CELL_MASK_MANY = 4;
+    static final int CELL_MASK_MANY = 7;
 
     //v3_1-43 追加開始
     /**
      * 項目の最大数です。
      */
-    static final int CELL_MAX_COL = 5;
+    //IV-V1-2-1 変更行
+    //static final int CELL_MAX_COL = 5;
+    static final int CELL_MAX_COL = 8;
 
     /**
      * ＲＥ状態(Ｂ系監視中)の判定用文字列です。
@@ -87,13 +140,17 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
     /**
      * テーブルカラムヘッダーの値です。
      */
+    // IV-V1-2-1 変更開始
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            {"エリア\n県域\nサービスセンタ", "ビル\nフロア\n", "設備・号器\n資産管理会社\n",
-                "警報種別・発生日時\n警報内容\n", "マスク"},
-               {"", "", "", "", "情報"},
-               {"", "", "", "", "多発"}
+            //{"エリア\n県域\nサービスセンタ", "ビル\nフロア\n", "設備・号器\n資産管理会社\n",
+            //    "警報種別・発生日時\n警報内容\n", "マスク"},
+            //   {"", "", "", "", "情報"},
+            //   {"", "", "", "", "多発"}
+          {"エリア","ビル", "","設備・号器","","警報種別・発生日時","","マスク"},
+          {"県域","フロア","", "資産管理会社","","警報内容","","情報"},
+          {"サービスセンタ","", "", "","","","","多発"}
     };
-
+    // IV-V1-2-1 変更終了
     /**
      * テーブルカラムヘッダーの列数です。
      */
@@ -107,7 +164,21 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
     /**
      * テーブルカラムヘッダーのカラムの幅です。
      */
-    public static final int[] TABLE_COLUMN_WIDTH = {135, 220, 251, 253, 45};
+    // IV-V1-2-1 変更行
+    //public static final int[] TABLE_COLUMN_WIDTH = {135, 220, 251, 253, 45};
+    public static final int[] TABLE_COLUMN_WIDTH = {135, 220, 25, 251, 25, 253, 25, 45};
+
+    // IV-V1-2-1 追加行
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 23;
+
+    // IV-V1-2-1 追加行
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 23;
 
     /**
      * B系警報発生状況一覧機能で使用する警報情報です。
@@ -123,6 +194,16 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * 発生状況一覧用の警報・端子種別設定情報です。
      */
     private GenSttnListComAlarmKindInfo genComAlarmKindInfo = GenSttnListComAlarmKindInfo.getInstance();
+
+    // IV-V1-2-3 追加開始
+    /**
+     * 特異情報有りマークです。
+     */
+    private static final ImageIcon IMAGE_ICON_UPDATE =
+        new ImageIcon(ClientCommonPathConstants.IMAGE_PATH
+                                + ClientUtil.FILE_SEPARATOR
+                                + "tokui_mark_s.gif");
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -157,6 +238,26 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
         firstRow.setArea(this.alarmInfo.getTableSitenNm());
         // ビル設定
         firstRow.setBill(this.alarmInfo.getTableBillRk() + this.alarmInfo.getTableBillNm());
+        // IV-V1-2-3 追加開始
+        // ビル名称・資産管理会社名称特異情報を設定
+        if (this.alarmInfo.getBillTokuiFlag() == TokuiFlgConstants.FLG_ON) {
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, CELL_BILL_TOKUI);
+        } else {
+            firstRow.setValueAt("", CELL_BILL_TOKUI);
+        }
+        // 設備・号器、資産管理会社特異情報を設定
+        if (this.alarmInfo.getSotiTokuiFlag() == TokuiFlgConstants.FLG_ON) {
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, CELL_EQUIP_TOKUI);
+        } else {
+            firstRow.setValueAt("", CELL_EQUIP_TOKUI);
+        }
+        // 警報種別・発生日時、警報内容特異情報を設定
+        if (this.alarmInfo.getGenTokuiFlag() == TokuiFlgConstants.FLG_ON) {
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, CELL_ALARM_TOKUI);
+        } else {
+            firstRow.setValueAt("", CELL_ALARM_TOKUI);
+        }
+        // IV-V1-2-3 追加終了
         // 設備名(共有)､号器設定
         firstRow.setEquipAndGoki(this.alarmInfo.getTableNewestSotNm1() + this.alarmInfo.getTableNewestGoki());
         // 警報種別、共有フラグ、発生日時設定
@@ -221,11 +322,17 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
         int rowCount = this.getGroupRowCount();
 
         // ツールチップ文字列を設定
-        this.addToolTipText(new JCCellRange(0, CELL_BILL, rowCount - 1, CELL_BILL),
-                TextHelper.createBilToolTip(alarmInfo.getBillKnm(), alarmInfo.getKSisnkaiNm()));
+        // IV-V1-2-1 変更開始
+        //this.addToolTipText(new JCCellRange(0, CELL_BILL, rowCount - 1, CELL_BILL),
+                //TextHelper.createBilToolTip(alarmInfo.getBillKnm(), alarmInfo.getKSisnkaiNm()));
+        this.addToolTipText(new BaseTableCellRange(0, CELL_BILL, rowCount - 1, CELL_BILL),
+            TextHelper.createBilToolTip(alarmInfo.getBillKnm(), alarmInfo.getKSisnkaiNm()));
 
-        this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
-                TextHelper.createEquipToolTipText(alarmInfo.getNewestSisnjgshNm()));
+        //this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
+                //TextHelper.createEquipToolTipText(alarmInfo.getNewestSisnjgshNm()));
+        this.addToolTipText(new BaseTableCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
+            TextHelper.createEquipToolTipText(alarmInfo.getNewestSisnjgshNm()));
+        // IV-V1-2-1 変更終了
     }
     /**
      * <p>[概 要] M系異常のセルの色設定処理を行います。</p>
@@ -248,7 +355,12 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
                 //警報種別・発生日時、警報内容項目の列以外のセルに、
                 //最新Ｍ系異常中フラグの状態に関わらず、背景色（薄黄色）を設定
                 if (i != CELL_ALARM) {
-                    setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                    // IV-V1-2-3 変更開始
+                    //setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                    if (i != CELL_ALARM_TOKUI) {
+                        setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                    }
+                    // IV-V1-2-3 変更終了
                 }
             }
         //多発警報マスクが設定されていない場合
@@ -261,7 +373,12 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
                 for (int i = 0; i < CELL_MAX_COL; i++) {
 
                     if (i != CELL_ALARM) {
-                        setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                        // IV-V1-2-3 変更開始
+                        //setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                        if (i != CELL_ALARM_TOKUI) {
+                            setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                        }
+                        // IV-V1-2-3 変更終了
                     }
                 }
             } else {
@@ -269,8 +386,13 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
                 //警報種別・発生日時、警報内容項目の列以外のセルに背景色（淡灰色）を設定
                 for (int i = 0; i < CELL_MAX_COL; i++) {
 
-                    if (i != CELL_ALARM) {
-                        setCellColorbyCellStyleNotM(row.getCellStyleAt(i));
+                    if (i != CELL_ALARM ) {
+                        // IV-V1-2-3 変更開始
+                        //setCellColorbyCellStyleNotM(row.getCellStyleAt(i));
+                        if (i != CELL_ALARM_TOKUI) {
+                            setCellColorStyleBkupMonitoring(row.getCellStyleAt(i));
+                        }
+                        // IV-V1-2-3 変更終了
                     }
                 }
             }
@@ -294,9 +416,11 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * <p>[履 歴] v3_1-43 追加</p>
      * @param cellStyleAt セル
      */
-    private static void setCellColorbyCellStyleNotM(BaseCellStyle cellStyleAt) {
-        cellStyleAt.setBackground(ScreenColorConstants.BACK_MAIN_MONITORING_LINE);
-    }
+    // IV-V1-2-1 削除開始
+//    private static void setCellColorbyCellStyleNotM(BaseCellStyle cellStyleAt) {
+//        cellStyleAt.setBackground(ScreenColorConstants.BACK_MAIN_MONITORING_LINE);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 警報種別、警報内容のセルの色設定処理を行います。</p>
      * <p>[詳 細] 警報種別CDによって、文字色、背景色の設定を行います。</p>
@@ -394,6 +518,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
         // カラムヘッダーを生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        
         // 行の数だけループ
         int rowMaxSize = TABLE_COLUMN_HEDAER.length;
         for (int rowloop = 0; rowloop < rowMaxSize; rowloop++) {
@@ -401,6 +529,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // 行オブジェクトを生成
             BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
 
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
+            
             // 列の数だけループ
             for (int colloop = 0; colloop < TABLE_COLUMN_SIZE; colloop++) {
 
@@ -408,43 +540,185 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
                 colRow.setValueAt(TABLE_COLUMN_HEDAER[rowloop][colloop], colloop);
                 // セルスタイルを生成
                 BaseCellStyle cellStyle = new BaseCellStyle();
+                // IV-V1-2-1 削除行
                 // 編集不可を設定
-                cellStyle.setEditable(false);
+                // cellStyle.setEditable(false);
 
                 // ボーダーサイドを生成
-                int cellBorderSide = 0;
+                // IV-V1-2-1 削除行
+                //int cellBorderSide = 0;
                 // 左及び右側にボーダーを設定
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1 追加開始
+                // 1列目：エリア、県域、サービスセンタ
+                if(colloop == CELL_AREA) {
+                  
+                    if(rowloop == 0) {
+                 
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+                  
+                    } else if(rowloop == 1){
+                  
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+                    
+                    } else if(rowloop == 2) {
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                    }
+                  
+                // 2列目：ビル、フロア
+                }else if(colloop == CELL_BILL) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
 
+                    }else if(rowloop == 1){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+
+                    }else if(rowloop == 2){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                    
+                    }
+                  
+                // 3列目：ビル、フロア特異情報項目
+                }else if(colloop == CELL_BILL_TOKUI) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+
+                    }else if(rowloop == 1){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+
+                    }else if(rowloop == 2){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                    
+                    }
+                // 4列目：設備・号器、資産管理会社
+                }else if(colloop == CELL_EQUIP) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
+
+                    }else if(rowloop == 1){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+
+                    }else if(rowloop == 2){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                   
+                    }
+                  
+                // 5列目：設備・号器、資産管理会社特異情報項目
+                }else if(colloop == CELL_EQUIP_TOKUI) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+
+                    }else if(rowloop == 1){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+
+                    }else if(rowloop == 2){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                   
+                    }
+                // 6列目：警報種別・発生日時、警報内容
+                }else if(colloop == CELL_ALARM) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
+
+                    }else if(rowloop == 1){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+                    }else if(rowloop == 2){
+                  
+                       cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                    }
+                  
+                // 7列目：警報種別・発生日時、警報内容特異情報項目
+                }else if(colloop == CELL_ALARM_TOKUI) {
+                  
+                    if(rowloop == 0){
+                    
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+
+                    }else if(rowloop == 1){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+
+                    }else if(rowloop == 2){
+                   
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                   
+                    }
+                // 8例目：マスク情報 多発
+                }else if(colloop == CELL_MASK_MANY){
+                  
+                    if(rowloop == 0){
+                      
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+
+                    }else if(rowloop == 1){
+                      
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+
+                    }else if(rowloop == 2){
+                      
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                      
+                    }
+                }
+                // IV-V1-2-1 追加終了
+                // IV-V1-2-1 削除開始
                 // 1行目の場合
-                if (rowloop == 0) {
+                //if (rowloop == 0) {
 
                     // 5列目の場合("マスク\n情報", "", "多発")
-                    if (colloop == CELL_MASK_MANY) {
+                    //if (colloop == CELL_MASK_MANY) {
 
                         // 上側にボーダーを設定
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
                     // 上記以外の場合
-                    } else {
+                    //} else {
 
                         // 上及び下側にボーダーを設定
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                        | JCTableEnum.BORDERSIDE_BOTTOM;
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+                        //| JCTableEnum.BORDERSIDE_BOTTOM;
 
-                    }
+                    //}
                 // 3行目又は2行6列目以降の場合
-                } else if (rowloop == 2 || colloop >= CELL_MASK_MANY && rowloop == 1) {
+                //} else if (rowloop == 2 || colloop >= CELL_MASK_MANY && rowloop == 1) {
 
                     // 下側にボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
-                }
-
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                //}
+                // IV-V1-2-1 削除終了
                 // セルスタイルにセルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                cellStyle.setBorder(cellBorder);
+                cellStyle.setBackground(new Color(205, 205, 205)); // 背景色を設定
+                // IV-V1-2-1 変更行
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 変更行
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 削除行
                 // セルスタイルにセルボーダーを設定
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+                //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
                 // 行オブジェクトにセルボーダーを設定
                 colRow.setCellStyleAt(cellStyle, colloop);
             }
@@ -469,10 +743,14 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * <p>[概 要] 行グループ内の1行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更。
+     *            2026/02/20 IV-V1-2-3 変更。</p>
+     * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 梶村 健太
+     * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
+     * @author 2026/02/20 申 晙燮 IV-V1-2-3 変更     
      */
     final class FirstTableRow extends BaseTableRow {
 
@@ -509,13 +787,19 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル変数定義
             BaseCellStyle cellStyle;
 
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
+            
             // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                                         | JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+                                         //| JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_AREA);
 
@@ -523,9 +807,11 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                                         | JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+                                         //| JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // 特定作業中の場合
             if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
 
@@ -539,22 +825,46 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_BILL);
 
-            // 3列目(設備・号器/資産管理会社)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 3列目(ビル/フロア)特異情報セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                                         | JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_BILL_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 4列目(設備・号器/資産管理会社)セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+                                         //| JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
 
-            // 4列目(警報種別・発生日時/警報内容)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 5列目(設備・号器/資産管理会社)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 6列目(警報種別・発生日時/警報内容)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 上、左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                                         | JCTableEnum.BORDERSIDE_LEFT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+                                         //| JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // 垂直位置設定(中央)
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // 太字に設定
@@ -564,13 +874,29 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_ALARM);
 
-            // 5列目(マスク設定(多発))セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 7列目(警報種別・発生日時/警報内容)特異情報セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                                         | JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            // 太字に設定
+            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // セル色設定処理呼び出し
+            BkupAlarmGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_ALARM_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 8列目(マスク設定(多発))セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+                                         //| JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // セル文字色設定
@@ -657,6 +983,19 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             this.setValueAt("", CELL_BILL);
         }
 
+        // IV-V1-2-3 追加開始
+        /**
+         * <p>[概 要] ビル特異情報セルを消去します。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         */
+        void setBillTokuiErase() {
+
+            this.setValueAt("", CELL_BILL_TOKUI);
+        }
+        // IV-V1-2-3 追加終了
+
+
         /**
          * <p>[概 要] 設備(共有)、号器セルを消去します。</p>
          * <p>[詳 細] 特にありません。</p>
@@ -672,10 +1011,14 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * <p>[概 要] 行グループ内の2行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更。
+     *            2026/02/20 IV-V1-2-3 変更。</p>
+     * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 梶村 健太
+     * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
+     * @author 2026/02/20 申 晙燮 IV-V1-2-3 変更
      */
     final class SecondTableRow extends BaseTableRow {
 
@@ -708,6 +1051,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          */
         private void createCell(int newKeihousbtCd) {
 
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
+          
             // セルスタイル設定処理
             BaseCellStyle cellStyle;
 
@@ -715,8 +1062,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_AREA);
 
@@ -724,25 +1073,51 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_BILL);
 
-            // 3列目(設備・号器/資産管理会社)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 3列目(ビル/フロア)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_BILL_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 4列目(設備・号器/資産管理会社)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
 
-            // 4列目(警報種別・発生日時/警報内容)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 5列目(設備・号器/資産管理会社)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 6列目(警報種別・発生日時/警報内容)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // 垂直位置設定(中央)
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // 太字に設定
@@ -752,12 +1127,26 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_ALARM);
 
-            // 5列目(マスク設定(多発))セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 7列目(警報種別・発生日時/警報内容)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
+            // セル色設定処理呼び出し
+            BkupAlarmGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_ALARM_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 8列目(マスク設定(多発))セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // セル文字色設定
@@ -850,10 +1239,14 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * <p>[概 要] 行グループ内の3行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+     * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更。
+     *            2026/02/20 IV-V1-2-3 変更。</p>
      * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 梶村 健太
+     * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
+     * @author 2026/02/20 申 晙燮 IV-V1-2-3 変更
      */
     final class ThirdTableRow extends BaseTableRow {
 
@@ -886,6 +1279,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          */
         private void createCell(int newKeihousbtCd) {
 
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
+            
             // セルスタイル設定処理
             BaseCellStyle cellStyle;    // セルスタイル変数定義
 
@@ -893,8 +1290,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_AREA);
 
@@ -902,8 +1301,10 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, false));
             // 垂直位置設定(中央)
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セル文字色設定
@@ -911,20 +1312,44 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_BILL);
 
-            // 3列目(設備・号器/資産管理会社)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 3列目(ビル/フロア)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, true, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_BILL_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 4列目(設備・号器/資産管理会社)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
 
-            // 4列目(警報種別・発生日時/警報内容)セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 5列目(設備・号器/資産管理会社)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, true, true));
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 6列目(警報種別・発生日時/警報内容)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, false));
             // 垂直位置設定(中央)
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // 太字に設定
@@ -934,12 +1359,26 @@ final class BkupAlarmGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_ALARM);
 
-            // 5列目(マスク設定(多発))セルスタイル設定処理
+            // IV-V1-2-3 追加開始
+            // 7列目(警報種別・発生日時/警報内容)特異情報セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 上、左、右にボーダ設定
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, true, true));
+            // セル色設定処理呼び出し
+            BkupAlarmGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, CELL_ALARM_TOKUI);
+            // IV-V1-2-3 追加終了
+
+            // 8列目(マスク設定(多発))セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+                                         //| JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // セル文字色設定

@@ -9,19 +9,23 @@ import jp.co.ntt_f.ops.client.base.gui.AbstractDialog;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
 /**
  * <p>[概 要] ユーザ選択ダイアログを作成します。</p>
  * <p>[詳 細] ダイアログのアクション及びキーイベントを通知します。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/07/25 CWK2-0252PT2 対応。</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/16 IV-V1-2-1 対応</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 遠藤 充浩
  * @author 2006/07/25 西村 正英 CWK2-0252PT2 対応
+ * @author 2026/03/16 久保田 萌実 IV-V1-2-1 対応
  */
 public class UserDistingDialog extends AbstractDialog {
 

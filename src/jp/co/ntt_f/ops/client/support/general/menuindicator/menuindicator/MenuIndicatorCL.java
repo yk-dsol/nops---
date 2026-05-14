@@ -57,10 +57,21 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除開始
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.net.CommunicationClient;
 import jp.co.ntt_f.ops.client.base.net.IStationedPathDisconnectEvent;
@@ -106,13 +117,16 @@ import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorsttnmo
 import jp.co.ntt_f.ops.client.operation.equipinfoget.opestatinfodisp.opestatinfosetup.OpeStatInfoSetupCL;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispCL;
 import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlpswdinput.RemoteCtrlPswdInputCL;
-import jp.co.ntt_f.ops.client.operation.test.systemalarmtest.systemalarmtest.SystemAlarmTestCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.operation.test.systemalarmtest.systemalarmtest.SystemAlarmTestCL;
 //CWK2-0084MA 追加行
 import jp.co.ntt_f.ops.client.support.common.IDialogCallBack;
 //CWK2-0084MA 追加行
 import jp.co.ntt_f.ops.client.support.common.SComCallBackDialog;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCL;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCL;
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
+// IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.support.control.MenuIndicatorCsMessageDispatcher;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCL;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
@@ -150,7 +164,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
 // II-V1-5-7 追加行
 import jp.co.nttf.sso.common.SSOConst;
 import jp.co.nttf.sso.wrapper.SSOFacade;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
 // v3_2-35 追加開始
 import jp.co.ntt_f.ops.client.support.operatorfirstactionsupport.noticeinfo.NoticeInfoManage;
 // v3_2-35 追加終了
@@ -159,7 +175,7 @@ import jp.co.ntt_f.ops.client.support.operatorfirstactionsupport.noticeinfo.Noti
  * <p>[概 要] メニューインジケータです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, WebLogic 12.2.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/01/11 CWK2-0167PT  対応。
  *            2006/01/24 CWK2-0529SI2 対応。
  *            2006/02/14 CWK2-0259PT  対応。
@@ -181,8 +197,9 @@ import jp.co.ntt_f.ops.client.support.operatorfirstactionsupport.noticeinfo.Noti
  *            2008/01/23 v3_2-035 変更
  *            2012/06/18 II-V1-5-7 変更
  *            2017/06/06 III-V1-5-1 変更
- *            2022/12/06 CWIII-2060 対応</p>
- * <p>Copyright(c) 2005,2022 NTT FACILITIES. All rights reserved.</p>
+ *            2022/12/06 CWIII-2060 対応
+ *            2026/03/16 IV-V1-2-1 対応</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.9 $</p>
  * @author 李 昭連  初版
  * @author 2006/01/24 鈴木 崇夫 CWK2-0529SI2 対応
@@ -206,6 +223,7 @@ import jp.co.ntt_f.ops.client.support.operatorfirstactionsupport.noticeinfo.Noti
  * @author 2012/06/18 林 範そく II-V1-5-7 変更
  * @author 2017/06/06 田頭 翼 III-V1-5-1 変更
  * @author 2022/12/06 松山 勝彦 CWIII-2060 対応
+ * @author 2026/03/16 久保田 萌実 IV-V1-2-1 対応
  */
 public final class MenuIndicatorCL extends AbstractAsyncFrame
 // CWK2-0084MA 修正開始
@@ -573,14 +591,14 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
     private static final Icon[] ICON_POWERFAIL_TROUBLE =
         {new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_2_1.gif"),
          new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_2_1.gif")};
-
-    /**
-     * 停電発生通知インジケータ異常・一般警報発生のアイコンです。
-     */
-    private static final Icon[] ICON_POWERFAIL_MASK =
-        {new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_3_1.gif"),
-         new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_3_1.gif")};
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 停電発生通知インジケータ異常・一般警報発生のアイコンです。
+    // */
+    //private static final Icon[] ICON_POWERFAIL_MASK =
+        //{new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_3_1.gif"),
+         //new ImageIcon(ClientCommonPathConstants.IMAGE_PATH + ClientUtil.FILE_SEPARATOR + "powerfail_3_1.gif")};
+    // IV-V1-2-1 削除開始
     /**
      * 通信異常発生通知インジケータ正常のアイコンです。
      */
@@ -1111,12 +1129,12 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      * 遠隔制御のメニューです。
      */
     private static BaseMenuItem remoteCtrlMenu = null;
-
-    /**
-     * 連絡先一覧のメニューです。
-     */
-    private static BaseMenuItem contactListMenu = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 連絡先一覧のメニューです。
+    // */
+    //private static BaseMenuItem contactListMenu = null;
+    // IV-V1-2-1 削除終了
     /**
      * 地図情報のメニューです。
      */
@@ -1156,11 +1174,12 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      */
     private static BaseMenuItem opsfstactsptlistSetupMenu = null;
     // v3_2-035  変更終了
-    /**
-     * システム警報試験のメニューです。
-     */
-    private static BaseMenuItem systemConfirmTestMenu = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * システム警報試験のメニューです。
+    // */
+    //private static BaseMenuItem systemConfirmTestMenu = null;
+    // IV-V1-2-1 削除終了
     /**
      * 激甚切替/切戻しのメニューです。
      */
@@ -1586,7 +1605,9 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
         // タイトルバーを消去
         this.setUndecorated(true);
         // 位置とサイズを設定
-        this.setBounds(getDefaultX(), getDefaultY(), getDefaultWidth(), getDefaultHeight());
+        // IV-V1-2-1 変更行        
+        //this.setBounds(getDefaultX(), getDefaultY(), getDefaultWidth(), getDefaultHeight());
+        this.setBounds(getDefaultX(), getDefaultY(), getDefaultWidth() + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, getDefaultHeight() + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // メインパネルをコンテンツに設定
@@ -2589,8 +2610,10 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                 popupMenu.add(getRemoteCtrMenu());
                 popupMenu.addSeparator();
                 // 連絡情報配信の表示
-                popupMenu.add(getContactListMenu());
-                popupMenu.addSeparator();
+                // IV-V1-2-1 削除開始
+                //popupMenu.add(getContactListMenu());
+                //popupMenu.addSeparator();
+                // IV-V1-2-1 削除終了
                 // 地図情報の表示
                 // II-V1-5-7 変更開始
                 //if (comInfo.isMapSystemFlag()) {
@@ -2615,9 +2638,11 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                 // オペレータ初動サポート
                 popupMenu.add(getOpsfstactsptlistSetupMenu());
                 // v3_2-035  変更終了
-                popupMenu.addSeparator();
+                // IV-V1-2-1 削除開始
+                //popupMenu.addSeparator();
                 // システム警報試験
-                popupMenu.add(getSystemConfirmTestMenu());
+                //popupMenu.add(getSystemConfirmTestMenu());
+                // IV-V1-2-1 削除終了
             // ユーザ区分が統制措置者端末の場合
             } else if (UserInfoUtil.isRegulationTerminalUser(comInfo.getUserKbnCd())) {
                 // 監視端末管理
@@ -2632,10 +2657,12 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                 // オペレータ初動サポート
                 popupMenu.add(getOpsfstactsptlistSetupMenu());
                 // v3_2-035  変更終了
-                popupMenu.addSeparator();
-                // システム警報試験
-                popupMenu.add(getSystemConfirmTestMenu());
-                popupMenu.addSeparator();
+                // IV-V1-2-1 削除開始
+//                popupMenu.addSeparator();
+//                // システム警報試験
+//                popupMenu.add(getSystemConfirmTestMenu());
+//                popupMenu.addSeparator();
+                // IV-V1-2-1 削除終了
                 // III-V1-5-1 削除開始
                 //// 激甚切替
                 //popupMenu.add(getSvreChangeMenu());
@@ -2649,9 +2676,11 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                     || comInfo.getUserKbnCd() == UserDivCdConstants.CUSTOMER_MONITORING_TERMINAL_USER) {
                 // 監視区域表示（災対・お客様監視)
                 popupMenu.add(getMonitorTargetSetupMenu3());
-                popupMenu.addSeparator();
-                // システム警報試験
-                popupMenu.add(getSystemConfirmTestMenu());
+                // IV-V1-2-1 削除開始
+//                popupMenu.addSeparator();
+//                // システム警報試験
+//                popupMenu.add(getSystemConfirmTestMenu());
+                // IV-V1-2-1 削除終了
             }
         //v2_2-18 追加開始
         } else {
@@ -3197,22 +3226,23 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      * @return 連絡情報配信のメニュー
      */
-    private BaseMenuItem getContactListMenu() {
-        if (contactListMenu == null) {
-            contactListMenu = new BaseMenuItem();
-            contactListMenu.setText("連絡情報配信");
-            contactListMenu.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    ContactListCL frame = new ContactListCL();
-                    ContactListCP cp = new ContactListCP();
-                    frame.receiveParameter(cp);
-                    frame.setVisible(true);
-                }
-            });
-        }
-        return contactListMenu;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseMenuItem getContactListMenu() {
+//        if (contactListMenu == null) {
+//            contactListMenu = new BaseMenuItem();
+//            contactListMenu.setText("連絡情報配信");
+//            contactListMenu.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    ContactListCL frame = new ContactListCL();
+//                    ContactListCP cp = new ContactListCP();
+//                    frame.receiveParameter(cp);
+//                    frame.setVisible(true);
+//                }
+//            });
+//        }
+//        return contactListMenu;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 地図情報表示のメニューを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -3587,21 +3617,22 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      * @return システム警報試験のメニュー
      */
-    private BaseMenuItem getSystemConfirmTestMenu() {
-        if (systemConfirmTestMenu == null) {
-            systemConfirmTestMenu = new BaseMenuItem();
-            systemConfirmTestMenu.setText("システム警報試験");
-            systemConfirmTestMenu.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    SystemAlarmTestCL frame = new SystemAlarmTestCL();
-                    frame.setVisible(true);
-                    frame.displaySystemAlarmTest();
-                }
-            });
-        }
-        return systemConfirmTestMenu;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseMenuItem getSystemConfirmTestMenu() {
+//        if (systemConfirmTestMenu == null) {
+//            systemConfirmTestMenu = new BaseMenuItem();
+//            systemConfirmTestMenu.setText("システム警報試験");
+//            systemConfirmTestMenu.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    SystemAlarmTestCL frame = new SystemAlarmTestCL();
+//                    frame.setVisible(true);
+//                    frame.displaySystemAlarmTest();
+//                }
+//            });
+//        }
+//        return systemConfirmTestMenu;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 激甚切替のメニューを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -4372,7 +4403,10 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
     private void selectUserDisting(String selectUserInitial) {
 
         // ユーザ一覧テーブルにデータが1件以上存在するか
-        if (getUserDistingTable(selectUserInitial).getNumRows() > 0) {
+        // IV-V1-2-1 変更開始
+        //if (getUserDistingTable(selectUserInitial).getNumRows() > 0) {
+        if (getUserDistingTable(selectUserInitial).getBaseTableDataModel().getNumRows() > 0) {
+        // IV-V1-2-1 変更終了
 
             // ユーザ識別ボタンを非活性化
             getUserDistingButton().setEnabled(false);
@@ -4417,19 +4451,39 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      */
     private BaseTable getUserDistingTable(String selectUserInitial) {
         if (userDistingTable == null) {
-            userDistingTable = new BaseTable();
+            // IV-V1-2-1 削除開始
+            //userDistingTable = new BaseTable();
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {0, 250, 0};
+            userDistingTable = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
             // 位置とサイズを指定
             userDistingTable.setBounds(20, 30, 280, 210);
-            userDistingTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
+            // IV-V1-2-1 削除開始
+            //userDistingTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
+            // IV-V1-2-1 削除終了
             userDistingTable.addMouseListener(new MouseAdapter() {
                 // マウスをリリース時に動作
                 public void mouseReleased(MouseEvent mouseEvent) {
                     // 選択行が1以上の時 = 行が選択されているとき
-                    if (getUserDistingTable(null).getSelectedTableRowGroup().size() >= 1) {
+                    // IV-V1-2-1 削除開始
+                    //if (getUserDistingTable(null).getSelectedTableRowGroup().size() >= 1) {
+                    // IV-V1-2-1 削除終了
+                    // IV-V1-2-1 追加開始
+                    int selectedRow = getUserDistingTable(null).getSelectedRow();
+                    if (selectedRow >= 0) {
+                    // IV-V1-2-1 追加終了
                         // 選択テーブルグループを文字列で取得
-                        String selectUserStr = getUserDistingTable(null)
-                                               .getSelectedTableRowGroup().get(0).toString();
-
+                        // IV-V1-2-1 削除開始
+                        //String selectUserStr = getUserDistingTable(null)
+                                               //.getSelectedTableRowGroup().get(0).toString();
+                        // IV-V1-2-1 削除終了
+                        // IV-V1-2-1 追加開始
+                        IBaseTableRow row = getUserDistingTable(null).getTableRow(selectedRow);
+                        String selectUserStr = row.toString();
+                        // IV-V1-2-1 追加終了
                         // デバッグログ出力
                         if (MHH.isDebug()) {
                             MHH.debug(selectUserStr.substring(1, selectUserStr.length() - 2));
@@ -4474,10 +4528,17 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
 
             // 対象ユーザリストのふりがな1文字目を格納
             String listInitial = null;
-
-            userListTable.setVertSBAttachment(JCTableEnum.SIZE_TO_CELLS);
-            userListTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
-            userListTable.setColumnHeader(null, new int[] {0, 250, 0});
+            // IV-V1-2-1 削除開始
+            //userListTable.setVertSBAttachment(JCTableEnum.SIZE_TO_CELLS);
+            //userListTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
+            //userListTable.setColumnHeader(null, new int[] {0, 250, 0});
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            int[] columnWidth = {0, 250, 0};
+            for (int i = 0; i < columnWidth.length; i++) {
+              userListTable.getColumnModel().getColumn(i).setPreferredWidth(columnWidth[i]);
+            }
+            // IV-V1-2-1 追加終了
 
             // 1文字ずつに分割
             String[] userInitials = selectUserInitial.split(",");
@@ -4506,7 +4567,10 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                         // 追加するデータが空白か判定
                         if (userList[i][ARRAYNUM_FURIGANA].trim().length() != 0) {
                             // 現在のテーブル内で次のデータの方が前か調べる
-                            for (k = 0; k < userListTable.getNumRows(); k++) {
+                            // IV-V1-2-1 変更開始
+                            //for (k = 0; k < userListTable.getNumRows(); k++) {
+                            for (k = 0; k < userListTable.getBaseTableDataModel().getNumRows(); k++) {
+                            // IV-V1-2-1 変更終了
                                 // 空白かどうか判定
                                 if (userListTable.getTableRowGroup(k).getTableRow(0).toString().
                                         split(",")[ARRAYNUM_FURIGANA].toString().trim().length() != 0) {
@@ -4523,7 +4587,10 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                             }
                         } else {
                             // 空白の場合はテーブルの最後に追加
-                            k = userListTable.getNumRows();
+                            // IV-V1-2-1 変更開始
+                            //k = userListTable.getNumRows();
+                            k = userListTable.getBaseTableDataModel().getNumRows();
+                            // IV-V1-2-1 変更終了
                         }
                         BaseTableRowGroup userListTableRowGroup = new BaseTableRowGroup(1);
                         BaseTableRow userListTableRow = new BaseTableRow(3);
@@ -4533,7 +4600,10 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
                         userListTableRow.setValueAt(userList[i][ARRAYNUM_FURIGANA], ARRAYNUM_FURIGANA);
                         userListTableRowGroup.addTableRow(userListTableRow);
                         // 検索件数kとテーブル件数が同じか判定
-                        if (k == userListTable.getNumRows()) {
+                        // IV-V1-2-1 変更開始
+                        //if (k == userListTable.getNumRows()) {
+                        if (k == userListTable.getBaseTableDataModel().getNumRows()) {
+                        // IV-V1-2-1 変更終了
                             // 最後の行に追加
                             userListTable.addTableRowGroup(userListTableRowGroup);
                         } else {
@@ -5754,34 +5824,35 @@ public final class MenuIndicatorCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      * @return 接続区分
      */
-    private int getTermOpcKbn() {
-
-        // CWK2-0226PT 修正行
+    // IV-V1-2-1 削除開始
+//    private int getTermOpcKbn() {
+//
+//        // CWK2-0226PT 修正行
+////        if (UserInfoUtil.isAllAreasClient(comInfo.getSitenCd(),
+////                                          comInfo.getEastOpcSvreFlag(),
+////                                          comInfo.getWestOpcSvreFlag(),
+////                                          comInfo.getUserKbnCd())) {
 //        if (UserInfoUtil.isAllAreasClient(comInfo.getSitenCd(),
-//                                          comInfo.getEastOpcSvreFlag(),
-//                                          comInfo.getWestOpcSvreFlag(),
-//                                          comInfo.getUserKbnCd())) {
-        if (UserInfoUtil.isAllAreasClient(comInfo.getSitenCd(),
-                comInfo.getEastOpcSvreFlag(),
-                comInfo.getWestOpcSvreFlag(),
-                comInfo.getUserKbnCd())
-                || (comInfo.getEastOpcSvreFlag() == GekijinFlgConstants.SEVERE_OPERATION
-                    || comInfo.getWestOpcSvreFlag() == GekijinFlgConstants.SEVERE_OPERATION)) {
-            // 全国もしくは、激甚中の場合
-            return OPC_KBN_ALL;
-        } else if (Integer.parseInt(comInfo.getConnOpcKbn()) == OpsSbtCdConstants.EAST) {
-            // 東OPC接続
-            return  OPC_KBN_EAST;
-
-        } else if (Integer.parseInt(comInfo.getConnOpcKbn()) == OpsSbtCdConstants.WEST) {
-            // 西OPC接続
-            return OPC_KBN_WEST;
-
-        } else {
-            return -1;
-        }
-    }
-
+//                comInfo.getEastOpcSvreFlag(),
+//                comInfo.getWestOpcSvreFlag(),
+//                comInfo.getUserKbnCd())
+//                || (comInfo.getEastOpcSvreFlag() == GekijinFlgConstants.SEVERE_OPERATION
+//                    || comInfo.getWestOpcSvreFlag() == GekijinFlgConstants.SEVERE_OPERATION)) {
+//            // 全国もしくは、激甚中の場合
+//            return OPC_KBN_ALL;
+//        } else if (Integer.parseInt(comInfo.getConnOpcKbn()) == OpsSbtCdConstants.EAST) {
+//            // 東OPC接続
+//            return  OPC_KBN_EAST;
+//
+//        } else if (Integer.parseInt(comInfo.getConnOpcKbn()) == OpsSbtCdConstants.WEST) {
+//            // 西OPC接続
+//            return OPC_KBN_WEST;
+//
+//        } else {
+//            return -1;
+//        }
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] 監視状態インジケータのツールチップテキストを更新します。</p>

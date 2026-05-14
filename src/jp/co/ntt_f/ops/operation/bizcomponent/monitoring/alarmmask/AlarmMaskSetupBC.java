@@ -3,6 +3,7 @@ package jp.co.ntt_f.ops.operation.bizcomponent.monitoring.alarmmask;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentContext;
 import jp.co.ntt_f.ops.base.bizcomponent.BusinessComponentException;
@@ -23,10 +24,12 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 警報マスク設定編集処理クラスです。</p>
  * <p>[詳 細] 電文により取得したデータを警報マスク設定テーブルに反映します。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>[履 歴] IV-V1-2-1 対応。</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鈴木 貞祥
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
 
@@ -109,10 +112,14 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                     throw new EscapeBusinessComponentException();
                 }
 
-                String[] sotiId = alarmMaskSetupReqBO.getSotiId();
+                // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+                //String[] sotiId = alarmMaskSetupReqBO.getSotiId();
+                List<String> sotiId = alarmMaskSetupReqBO.getSotiId().getSotiId();
 
                 //終了日時削除処理用の監視装置IDを格納
-                alarmMaskSetupEndYmdDeleteBO.setSotiId(sotiId);
+                //alarmMaskSetupEndYmdDeleteBO.setSotiId(sotiId);
+                alarmMaskSetupEndYmdDeleteBO.getSotiId().setSotiId(sotiId);
+                // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
                 context.put(AlarmMaskSetupEndYmdDeleteBO.MESSAGE_KEY, alarmMaskSetupEndYmdDeleteBO);
 
                 //DBの作成
@@ -136,7 +143,10 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                     MHH.debug("採番した警報マスクID=" + lngKeihoMskId);
 
                     //監視装置IDを取得
-                    alarmMaskSetupInsertBO.setInsSotiId(sotiId[i]);
+                    // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+                    //alarmMaskSetupInsertBO.setInsSotiId(sotiId[i]);
+                    alarmMaskSetupInsertBO.setInsSotiId(sotiId.get(i));
+                    // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
                     // 登録処理
                     alarmMaskSetInsertDAO.insert(conn, alarmMaskSetupInsertBO);
                 }
@@ -144,10 +154,14 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
             //変更の場合
             } else if (updKind == AlarmMaskUpdKindConstants.UPDATE) {
 
-                String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+                // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                //String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+                List<String> keihoMskId = alarmMaskSetupReqBO.getKeihoMskId().getkeihoMskId();
 
                 //終了日時削除処理用の警報マスク設定IDを格納
-                alarmMaskSetupEndYmdDeleteBO.setKeihoMskId(keihoMskId);
+                //alarmMaskSetupEndYmdDeleteBO.setKeihoMskId(keihoMskId);
+                alarmMaskSetupEndYmdDeleteBO.getKeihoMskId().setKeihoMskId(keihoMskId);
+                // IV-V1-2-1 変更終了　String[]→KeihoMskArrayBO
 
                 //DBの作成
                 AlarmMaskSetupUpdDAO alarmMaskSetupUpdDAO
@@ -159,17 +173,24 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                     //警報マスク設定応答電文の設定
                     setAlarmMaskSetupReplyBO(context, AlarmMaskResultConstants.MONITORING_EQUIP_LOGICALERR);
                     //ログの設定
-                    setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), keihoMskId[0]);
+                    // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                    //setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), keihoMskId[0]);
+                    setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), (String)keihoMskId.get(0));
+                    // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
                     throw new EscapeBusinessComponentException();
                 }
 
             //削除の場合
             } else if (updKind == AlarmMaskUpdKindConstants.DELETE) {
 
-                String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+                // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                //String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+                List<String> keihoMskId = alarmMaskSetupReqBO.getKeihoMskId().getkeihoMskId();
 
                 //終了日時削除処理用の警報マスク設定IDを格納
-                alarmMaskSetupEndYmdDeleteBO.setKeihoMskId(keihoMskId);
+                //alarmMaskSetupEndYmdDeleteBO.setKeihoMskId(keihoMskId);
+                alarmMaskSetupEndYmdDeleteBO.getKeihoMskId().setKeihoMskId(keihoMskId);
+                // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
 
                 // DBの作成
                 AlarmMaskSetupDeleteDAO alarmMaskSetupDeleteDAO
@@ -184,7 +205,10 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                 for (int i = 0; i < Integer.valueOf(alarmMaskSetupReqBO.getRepeatKeihoMskId().trim()).intValue(); i++) {
 
                     //警報マスク設定IDを取得
-                    alarmMaskSetupDeleteBO.setDelKeihoMskId(keihoMskId[i]);
+                    // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                    //alarmMaskSetupDeleteBO.setDelKeihoMskId(keihoMskId[i]);
+                    alarmMaskSetupDeleteBO.setDelKeihoMskId(keihoMskId.get(i));
+                    // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO 
 
                     // 論理削除処理
                     int count = alarmMaskSetupDeleteDAO.update(conn, alarmMaskSetupDeleteBO);
@@ -192,7 +216,10 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                         //警報マスク設定応答電文の設定
                         setAlarmMaskSetupReplyBO(context, AlarmMaskResultConstants.MONITORING_EQUIP_LOGICALERR);
                         //ログの設定
-                        setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), keihoMskId[i]);
+                        // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                        //setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), keihoMskId[i]);
+                        setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), keihoMskId.get(i));
+                        // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
                         throw new EscapeBusinessComponentException();
                     }
                 }
@@ -212,15 +239,22 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                     = new AlarmMaskSetupSotiIdSelectDAO(alarmMaskSetupReqBO.getUserId());
 
                 //終了日削除処理用警報マスク設定IDの取得
-                String[] endKeihoMskId = alarmMaskSetupEndYmdDeleteBO.getKeihoMskId();
+                // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                //String[] endKeihoMskId = alarmMaskSetupEndYmdDeleteBO.getKeihoMskId();
+                List<String> endKeihoMskId = alarmMaskSetupEndYmdDeleteBO.getKeihoMskId().getkeihoMskId();
+                // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
 
                 ArrayList sotiIdList = new ArrayList();
 
-                String[] endSotiId = null;
                 //警報マスク設定ID分繰り返し
-                for (int i = 0; i < endKeihoMskId.length; i++) {
-
-                    alarmMaskSetupEndYmdDeleteBO.setEndYmdKeihoMaskId(endKeihoMskId[i]);
+                // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                // String[] endSotiId = null;
+                List<String> endSotiId = null;
+                // for (int i = 0; i < endKeihoMskId.length; i++) {
+                //     alarmMaskSetupEndYmdDeleteBO.setEndYmdKeihoMaskId(endKeihoMskId[i]);
+                for (int i = 0; i < endKeihoMskId.size(); i++) {
+                    alarmMaskSetupEndYmdDeleteBO.setEndYmdKeihoMaskId(endKeihoMskId.get(i));
+                    // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
 
                     //検索処理
                     Iterator it = alarmMaskSetupSotiIdSelectDAO.select(conn, alarmMaskSetupEndYmdDeleteBO).iterator();
@@ -233,22 +267,30 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                         //警報マスク設定応答電文の設定
                         setAlarmMaskSetupReplyBO(context, AlarmMaskResultConstants.DBERR);
                         //ログの設定
-                        setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), endKeihoMskId[i]);
+                        // IV-V1-2-1 変更開始　String[]→keihoMskIdArrayBO
+                        // setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), endKeihoMskId[i]);
+                        setErrorLogHelper(alarmMaskSetupReqBO.getUserId(), endKeihoMskId.get(i));
+                        // IV-V1-2-1 変更終了　String[]→keihoMskIdArrayBO
                         throw new EscapeBusinessComponentException();
                     }
 
                 }
 
-                int ii = 0;
-                endSotiId = new String[sotiIdList.size()];
-                Iterator endSotiIdRow = sotiIdList.iterator();
-                while (endSotiIdRow.hasNext()) {
-                    endSotiId[ii] = endSotiIdRow.next().toString();
-                    ii++;
-                }
+                // IV-V1-2-1 変更開始　String[]→SotiIdIdArrayBO
+                // int ii = 0;
+                // endSotiId = new String[sotiIdList.size()];
+                // endSotiId = new ArrayList<String>();
+                // Iterator endSotiIdRow = sotiIdList.iterator();
+                // while (endSotiIdRow.hasNext()) {
+                //     endSotiId[ii] = endSotiIdRow.next().toString();
+                //     ii++;
+                // }
 
                 //終了日削除処理用監視装置IDの設定
-                alarmMaskSetupEndYmdDeleteBO.setSotiId(endSotiId);
+                // alarmMaskSetupEndYmdDeleteBO.setSotiId(endSotiId);
+                alarmMaskSetupEndYmdDeleteBO.getSotiId().setSotiId(sotiIdList);
+                // IV-V1-2-1 変更終了　String[]→SotiIdIdArrayBO
+
                 context.put(AlarmMaskSetupEndYmdDeleteBO.MESSAGE_KEY, alarmMaskSetupEndYmdDeleteBO);
             }
 
@@ -258,12 +300,18 @@ final class AlarmMaskSetupBC extends AbstractOperationBusinessComponent {
                 = new AlarmMaskSetupDeleteEndDAO(alarmMaskSetupReqBO.getUserId());
 
             //終了日削除処理用監視装置IDの取得
-            String[] delSotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+            // IV-V1-2-1 変更開始　String[]→SotiIdIdArrayBO
+            // String[] delSotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+            List<String> delSotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId();
 
             //監視装置ID分繰り返し
-            for (int i = 0; i < delSotiId.length; i++) {
+            // for (int i = 0; i < delSotiId.length; i++) {
 
-                alarmMaskSetupEndYmdDeleteBO.setEndYmdSotiId(delSotiId[i]);
+            //     alarmMaskSetupEndYmdDeleteBO.setEndYmdSotiId(delSotiId[i]);
+            for (int i = 0; i < delSotiId.size(); i++) {
+
+                alarmMaskSetupEndYmdDeleteBO.setEndYmdSotiId(delSotiId.get(i));
+            // IV-V1-2-1 変更終了　String[]→SotiIdIdArrayBO
 
                 alarmMaskSetupDeleteEndDAO.delete(conn, alarmMaskSetupEndYmdDeleteBO);
             }

@@ -2,6 +2,12 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+//IV-V1-2-3 追加開始
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionListener;
+//IV-V1-2-3 追加終了
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -10,52 +16,83 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+//IV-V1-2-3 追加行
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
+import javax.swing.border.LineBorder;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IFilterParentFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
+//IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskUnLockEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.TokuteiFlgEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.DoubleBufferingJuge;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.UdgenScrDispFlgConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheException;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheManager;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.MonitoringScreenManager;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComparator;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListCsvWriter;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComparator;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListNewestAlarmInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListNewestStatCreator;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListPrinter;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListSystemDefaultSorter;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.constants.GenSttnRowGroupConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist.CommTrblGenSttnListRowGroup.FirstTableRow;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist.CommTrblGenSttnListRowGroup.SecondTableRow;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist.CommTrblGenSttnListRowGroup.FourthTableRow;
 // CWK2-0232PT2 削除行
 //import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist.CommTrblGenSttnListRowGroup.FourthTableRow;
 // CWK2-0189SI4 削除行
@@ -65,24 +102,30 @@ import jp.co.ntt_f.ops.client.support.general.menuindicator.menuindicator.MenuIn
 import jp.co.ntt_f.ops.client.support.general.sort.sort.ISortCondInputCallBack;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCL;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCP;
+//IV-V1-2-3 追加行
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
-
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 /**
  * <p>[概 要] 設備監視システム 通信異常発生状況一覧機能です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/02/15 CWK2-0089 SI3 対応。
  *            2006/04/20 CWK2-0189 SI4 対応。
  *            2006/06/21 CWK2-0232 PT2 対応。
  *            2006/08/23 CWK2-0087 FC2 対応。
- *            2006/09/07 CWK2-0050 PT3 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/09/07 CWK2-0050 PT3 対応。
+ *            2026/03/16 IV-V1-2-1 変更
+ *            2026/03/16 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/02/15 橋本 浩一 CWK2-0089 SI3 バグ修正
@@ -90,6 +133,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/06/21 梶村 健太 CWK2-0232 PT2 バグ修正
  * @author 2006/08/23 鈴木 加奈 CWK2-0087 FC2 メッセージ変更
  * @author 2006/09/07 西村 正英 CWK2-0050 PT3 バグ修正
+ * @author 2026/03/16 申 晙燮 IV-V1-2-1 変更
+ * @author 2026/03/16 申 晙燮 IV-V1-2-3 変更
  */
 public class CommTrblGenSttnListCL extends AbstractAsyncFrame
     implements IDoubleBufferedTableOwner, IFilterParentFrame, ISortCondInputCallBack {
@@ -135,6 +180,18 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
      */
     private static final String ID_SYSTEM_ERROR_LOG = "LZ00104";
     // CWK2-0087 FC2 追加終了
+
+    // IV-V1-2-1 追加開始
+    /**
+     * スクロールペインです。
+     */
+    private JScrollPane sPane;
+
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 並べ替え条件入力画面に設定する優先されるキーのリスト項目の値です。
@@ -236,6 +293,19 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
      */
     private String[] priorityCode;
 
+    // IV-V1-2-3 追加開始
+    /**
+     * 項目の最大数です。
+     */
+    static final int CELL_MAX_COL = 13;
+
+
+    /**
+     * 警報種別・発生日時、警報内容項目の列番です。
+     */
+    static final int CELL_ALARM = 5;
+    // IV-V1-2-3 追加終了
+
     /**
      * 優先されるキーの昇順・降順条件です。
      */
@@ -248,7 +318,9 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
      */
     public CommTrblGenSttnListCL() {
 
-        super(1024);
+        // IV-V1-2-1 変更行
+        //super(1024);
+        super(1099  + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT);
         initialize();
     }
 
@@ -264,7 +336,10 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1099  + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT
+        , 700 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フィルタボタンを活性化または非活性化に設定
@@ -299,23 +374,75 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
             panelMain = new BasePanel();
             panelMain.setLayout(null);
             panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTableCommTrblGenSttnList(), null);
-            panelMain.add(getBufferTableCommTrblGenSttnList(), null);
+            // IV-V1-2-1 削除開始
+            //panelMain.add(getTableCommTrblGenSttnList(), null);
+            //panelMain.add(getBufferTableCommTrblGenSttnList(), null);
+            //panelMain.add(getPanelFooter(), null);
+            // IV-V1-2-1 削除終了
+
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            sPane.setLocation(8, 109);
+            sPane.setSize(1077, 500);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+            
+            // ヘッダーテーブル作成
+            headerTable = createTable();
+            
+            // カラムヘッダーを生成
+            IBaseTableRowGroup columnHeader = CommTrblGenSttnListRowGroup.createColumnHeader(this);
+            
+            // ヘッダーテーブルにカラムヘッダーを設定
+            headerTable.setColumnHeader(columnHeader);
+            headerTable.setLocation(8, 40);
+            headerTable.setSize(1120, 69);
+            
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 40);
+            sPaneHeader.setSize(1077, 69);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            panelMain.add(sPaneHeader,null);
+            
+            // テーブル作成
+            getTableCommTrblGenSttnList();
+           
+            // バッファーテーブル作成
+            getBufferTableCommTrblGenSttnList();
+           
+            panelMain.add(sPane,null);
+            // IV-V1-2-1 追加終了
             panelMain.add(getPanelFooter(), null);
 
             // コンテントペインコンポーネントリスナーを生成
             ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
             // 描画する領域の高さを設定
             cpca.setViewHeight(665);
+            // IV-V1-2-1 変更開始
             // ヘッダ区画の高さを設定
-            cpca.setHeaderHeight(40);
+            //cpca.setHeaderHeight(40);
+            cpca.setHeaderHeight(109);
             // リサイズコンポネント区画の最低描画の高さを設定
-            cpca.setMinimumResizeHeight(161);
+            //cpca.setMinimumResizeHeight(161);
+            cpca.setMinimumResizeHeight(80);
+            // IV-V1-2-1 変更終了
             // フッタ区画の高さを設定
             cpca.setFooterHeight(40);
+            // IV-V1-2-1 削除開始
             // リサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(getTableCommTrblGenSttnList());
-            cpca.addResizeComponent(getBufferTableCommTrblGenSttnList());
+            //cpca.addResizeComponent(getTableCommTrblGenSttnList());
+            //cpca.addResizeComponent(getBufferTableCommTrblGenSttnList());
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加行
+            cpca.addResizeComponent(sPane);
             // 再配置するコンポーネントを登録(再配置のみでリサイズしない)
             cpca.addRelocationComponent(getPanelFooter());
 
@@ -360,7 +487,9 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
             panelFooter = new BasePanel();
             panelFooter.setLayout(null);
             panelFooter.setLocation(8, 635);
-            panelFooter.setSize(1002, 30);
+            // IV-V1-2-1 変更行
+            //panelFooter.setSize(1002, 30);
+            panelFooter.setSize(1075, 30);
             panelFooter.add(getButtonClose(), null);
         }
         return panelFooter;
@@ -530,8 +659,11 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
 
             tableCommTrblGenSttnList = createTable();
             // テーブルのサイズと位置を設定
-            tableCommTrblGenSttnList.setLocation(8, 40);
-            tableCommTrblGenSttnList.setSize(1002, 585);
+            // IV-V1-2-1 変更行
+            //tableCommTrblGenSttnList.setLocation(8, 40);
+            tableCommTrblGenSttnList.setLocation(0, 0);
+            // IV-V1-2-1 削除行
+            //tableCommTrblGenSttnList.setSize(1002, 585);
             // テーブルを表示に設定
             tableCommTrblGenSttnList.setVisible(true);
         }
@@ -550,8 +682,11 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
 
             bufferTableCommTrblGenSttnList = createTable();
             // バッファテーブルのサイズと位置を設定
-            bufferTableCommTrblGenSttnList.setLocation(8, 40);
-            bufferTableCommTrblGenSttnList.setSize(1002, 585);
+            // IV-V1-2-1 変更行
+            //bufferTableCommTrblGenSttnList.setLocation(8, 40);
+            bufferTableCommTrblGenSttnList.setLocation(0, 0);
+            // IV-V1-2-1 削除行
+            //bufferTableCommTrblGenSttnList.setSize(1002, 585);
             // バッファテーブルを非表示に設定
             bufferTableCommTrblGenSttnList.setVisible(false);
         }
@@ -566,34 +701,57 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
+        // IV-V1-2-1 削除開始
         // テーブルを生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
 
         // テーブルの行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 23);
+        //table.setPixelHeight(JCTableEnum.ALL, 23);
 
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = CommTrblGenSttnListRowGroup.createColumnHeader(this);
+        //IBaseTableRowGroup columnHeader = CommTrblGenSttnListRowGroup.createColumnHeader(this);
 
         // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, CommTrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH);
+        //table.setColumnHeader(columnHeader, CommTrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH);
 
         // テーブルのカラムヘッダーのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
-        table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
-        table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
-        table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
-        table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        //table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        //table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        //table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+        //table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        //table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+        //table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+        //table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
+        //table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
+        //table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
+        //table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
+        //table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        // IV-V1-2-1 削除終了
 
+        // IV-V1-2-3 追加開始
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, CommTrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH) {
+            // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+        
+                Object value = getValueAt(row,col);
+            
+                // 特異情報有りマークが表示されている場合
+                if(value instanceof ImageIcon) {
+                    return TextHelper.createTokuiInfoToolTipText();
+                }
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
+        // IV-V1-2-3 追加終了
         // テーブルにマウスリスナを登録
         // CWK2-0050 PT3 削除行
 //        CommTrblGenSttnListMouseAdapter mouseAdapter = new CommTrblGenSttnListMouseAdapter(this);
@@ -601,6 +759,69 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         // CWK2-0050 PT3 削除行
 //        table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
 
+        // IV-V1-2-3 追加開始
+        table.addMouseMotionListener(new MouseMotionListener() {
+
+            public void mouseDragged(MouseEvent event) {
+            }
+
+            public void mouseMoved(MouseEvent event) {
+
+                // テーブルからデータソースを取得
+                BaseTable table = (BaseTable) event.getComponent();
+
+                // マウスのポイントされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                int cpRow = table.rowAtPoint(event.getPoint());
+                int cpColumn = table.columnAtPoint(event.getPoint());
+
+                if (cpRow == -1) {
+                    return;
+                }
+
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(cpRow);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+            
+                // デフォルトのカーソルタイプを設定
+                int cursorType = Cursor.getDefaultCursor().getType();
+
+                // テーブルのヘッダ行の場合は除外
+                if (group instanceof CommTrblGenSttnListRowGroup) {
+
+                    // ビル特異情報
+                    if (cpColumn == CommTrblGenSttnListRowGroup.CELL_BILL_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(CommTrblGenSttnListRowGroup.CELL_BILL_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    // 監視装置特異情報
+                    } else if (cpColumn == CommTrblGenSttnListRowGroup.CELL_EQUIP_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(CommTrblGenSttnListRowGroup.CELL_EQUIP_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    // 警報特異情報
+                    } else if (cpColumn == CommTrblGenSttnListRowGroup.CELL_ALARM_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(CommTrblGenSttnListRowGroup.CELL_ALARM_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    }
+                }
+                // マウスカーソルを設定
+                table.setCursor(new Cursor(cursorType));
+            }
+        });
+        // IV-V1-2-3 追加終了
         return table;
     }
 
@@ -615,7 +836,9 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         if (buttonClose == null) {
 
             buttonClose = new BaseButton("閉じる");
-            buttonClose.setLocation(892, 0);
+            // IV-V1-2-1 変更行
+            //buttonClose.setLocation(892, 0);
+            buttonClose.setLocation(960, 0);
             // 閉じるボタン専用のアクションリスナーを登録
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
         }
@@ -807,13 +1030,18 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         BaseTable visibleTable = getVisibleTable();
 
         // スナップショットを取得
-        List snapshot = visibleTable.getSnapShotGroupRowList();
+        // IV-V1-2-1 削除行
+        //List snapshot = visibleTable.getSnapShotGroupRowList();
 
-        int maxSize = snapshot.size();
+        // IV-V1-2-1 変更行
+        //int maxSize = snapshot.size();
+        int maxSize = visibleTable.getBaseTableDataModel().getNumRows();
         for (int i = 0; i < maxSize; i++) {
 
             // 行グループを取得
-            IBaseTableRowGroup tableRowGroup = (IBaseTableRowGroup) snapshot.get(i);
+            // IV-V1-2-1 変更行
+            // IBaseTableRowGroup tableRowGroup = (IBaseTableRowGroup) snapshot.get(i);
+            IBaseTableRowGroup tableRowGroup = visibleTable.getTableRowGroup(i);
             // 行グループの行数を取得
             int rowCount = tableRowGroup.getGroupRowCount();
             // 行グループの行数を判定(3行以上の場合は、詳細行有り)
@@ -822,37 +1050,54 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                 // 行グループより1番目の行を取得
                 IBaseTableRow tablerow = tableRowGroup.getTableRow(0);
                 // 1番目の行に詳細行表示ボタン又は詳細行非表示ボタンがある場合
-                if (!tablerow.getValueAt(4).equals("")) {
+                // IV-V1-2-1 変更行
+                //if (!tablerow.getValueAt(4).equals("")) {
+                if (!tablerow.getValueAt(7).equals("")) {
 
                     // 1番目の行より詳細行表示ボタン又は詳細行非表示ボタンを取得
-                    BaseButton button = (BaseButton) tablerow.getValueAt(4);
+                    // IV-V1-2-1 変更行
+                    //BaseButton button = (BaseButton) tablerow.getValueAt(4);
+                    BaseButton button = (BaseButton) tablerow.getValueAt(7);
 
                     // 詳細行表示の場合
                     if (!hiddenFlag) {
 
                         button.setText("▲");
+                        // IV-V1-2-1 追加開始
+                        ((CommTrblGenSttnListRowGroup)tableRowGroup).rowOpenAction(rowCount, hiddenFlag, visibleTable);
+                        
+                        i += (rowCount - 1);
+                        // IV-V1-2-1 追加終了
                     } else {
 
                         button.setText("▼");
+                        // IV-V1-2-1 追加開始
+                        // 行展開処理呼び出し
+                        ((CommTrblGenSttnListRowGroup)tableRowGroup).rowCloseAction(rowCount, hiddenFlag, visibleTable);
+                        
+                        i += (rowCount - 1);
+                        // IV-V1-2-1 追加終了
                     }
                 }
 
+                // IV-V1-2-1 削除開始
                 // データヴューを取得
-                BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
-                int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
-                if (0 <= viewRowIndex) {
+                //BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
+                //int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
+                //if (0 <= viewRowIndex) {
 
-                    for (int j = CommTrblGenSttnListRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
+                    //for (int j = CommTrblGenSttnListRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
 
-                        int index = viewRowIndex + j;
+                        //int index = viewRowIndex + j;
                         // 行グループより行を取得
-                        tablerow = tableRowGroup.getTableRow(j);
+                        //tablerow = tableRowGroup.getTableRow(j);
                         // 行の表示フラグを設定
-                        tablerow.setHidden(hiddenFlag);
+                        //tablerow.setHidden(hiddenFlag);
                         // 行グループの表示フラグを設定
-                        visibleTable.setRowHidden(index, tablerow.isHidden());
-                    }
-                }
+                        //visibleTable.setRowHidden(index, tablerow.isHidden());
+                    //}
+                //}
+                // IV-V1-2-1 削除終了
             }
         }
     }
@@ -952,6 +1197,8 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -1169,6 +1416,22 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                     // テーブル更新フラグを更新に設定
                     tableUpdateFlag = true;
                     break;
+
+                // IV-V1-2-3 追加開始
+                case MonitoringEvent.MASK_ON:
+                    // マスク設定通知
+                    evtMaskOn(event[i].getEventParameters(), snapShot);
+                    // テーブル更新フラグを更新に設定
+                    tableUpdateFlag = true;
+                    break;
+
+                case MonitoringEvent.MASK_OFF:
+                    // マスク解除通知
+                    evtMaskOff(event[i].getEventParameters(), snapShot);
+                    // テーブル更新フラグを更新に設定
+                    tableUpdateFlag = true;
+                    break;
+                // IV-V1-2-3 追加終了
                 default:
 
                     break;
@@ -1225,7 +1488,10 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
-                    bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -1279,6 +1545,20 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                     // 特定作業中フラグ更新通知
                     evtUpdTokutei((TokuteiFlgEventParameters) event.getEventParameters());
                     break;
+                // IV-V1-2-3 追加開始
+                // イベントIDがマスク設定通知の場合
+                case MonitoringEvent.MASK_ON:
+
+                    // マスク設定通知
+                    evtMaskOn(event.getEventParameters());
+                    break;
+                // イベントIDがマスク解除通知の場合
+                case MonitoringEvent.MASK_OFF:
+
+                    // マスク解除通知
+                    evtMaskOff(event.getEventParameters());
+                    break;
+                // IV-V1-2-3 追加終了
                 default:
 
                     break;
@@ -1814,6 +2094,14 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                         // 行グループ内の警報情報の最新停電マスク中フラグを設定
                         rowGroup.getAlarmInfo().setNewestTidenmskcFlg(alarmInfo.getNewestTidenmskcFlg());
 
+                        // IV-V1-2-3 追加開始
+                        // マスク設定(多発)を設定
+                        firstRow.setMaskMany(alarmInfo.getTableNewestManyMaskFlg());
+
+                        // 行グループ内の警報情報の最新多発警報マスク中フラグを設定
+                        rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+                        // IV-V1-2-3 追加終了
+
                         // CWK2-0189SI4 追加開始
                         // 行グループ内の警報情報の最新RE試験中フラグを設定
                         rowGroup.getAlarmInfo().setNewestResikenFlg(alarmInfo.getNewestResikenFlg());
@@ -1943,6 +2231,13 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
                         // マスク設定(停電)を設定
                         firstRow.setMaskPowerFail(alarmInfo.getTableNewestTidenmskcFlg());
 
+                        // IV-V1-2-3 追加開始 
+                        // マスク設定(多発)を設定
+                        firstRow.setMaskMany(alarmInfo.getTableNewestManyMaskFlg());
+                        // 行グループ内の警報情報の最新多発警報マスク中フラグを設定
+                        rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+                        // IV-V1-2-3 追加終了
+
                         // 行グループ内の警報情報の最新警報マスク中フラグを設定
                         rowGroup.getAlarmInfo().setNewestKeihoMskcFlg(alarmInfo.getNewestKeihoMskcFlg());
                         // 行グループ内の警報情報の最新停電マスク中フラグを設定
@@ -1995,6 +2290,449 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         setTableBillInfo(rowGroupList, readHelper);
     }
 
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 多発マスク設定イベントが発生した場合に呼ばれます。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] ダブルバッファリングしなかった場合の処理です。</p>
+     * <p>[履 歴] IV-V1-2-3 追加。</p>
+     * @param readHelper 警報キャッシュを参照する際に使用するヘルパーオブジェクト
+     * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
+     */
+    private void evtMaskOn(Object readHelper) throws AlarmCacheException {
+
+        if (MHH.isDebug()) {
+            MHH.debug("多発マスク設定イベント処理開始");
+        }
+        // 通信異常発生状況一覧機能で使用する警報情報リスト
+        List alarmInfoList = null;
+        // 表示されているテーブルを取得
+        BaseTable visibleTable = getVisibleTable();
+        // 通信異常発生状況一覧機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        CommTrblGenSttnListCacheReader reader = new CommTrblGenSttnListCacheReader();
+        // 警報キャッシュマネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // 警報キャッシュの参照処理を実行
+        alarmInfoList = (List) manager.readCache(reader, readHelper);
+        // 表示されているテーブルより行グループリストを取得
+        List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // 通信異常警報発生状況一覧機能で使用する警報情報
+        CommTrblGenSttnListAlarmInfo alarmInfo;
+
+        // 並べ替え条件が変更されていない場合
+        if (priorityCode[0] == LIST_ITEM_VALUE[0][1]
+            && priorityCode[1] == LIST_ITEM_VALUE[0][1]
+            && priorityCode[2] == LIST_ITEM_VALUE[0][1]) {
+
+            int alarmInfoListCount = alarmInfoList.size();
+            for (int i = 0; i < alarmInfoListCount; i++) {
+
+                // 警報情報リストより警報情報を取得
+                alarmInfo = (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(i);
+
+                // 発生中画面表示フラグが「表示」の場合
+                if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+
+                    // 警報ID一致フラグ
+                    boolean isFinder = false;
+
+                    int rowGroupListCount = rowGroupList.size();
+                    for (int j = 0; j < rowGroupListCount; j++) {
+
+                        // 行グループリストより行グループを取得
+                        CommTrblGenSttnListRowGroup rowGroup = (CommTrblGenSttnListRowGroup) rowGroupList.get(j);
+
+                        // 発生警報IDが一致した場合
+                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+
+                            // 警報情報に多発警報マスクフラグを設定
+                            rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+                            
+                            // 行グループリストの指定位置の行グループを更新
+                            rowGroupList.set(j, rowGroup);
+                            
+                            // 行グループより1行目の行を取得
+                            FirstTableRow firstRow =
+                                (FirstTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.FIRST_TABLE_ROW);
+                            // マスク設定(多発)を設定
+                            firstRow.setMaskMany(rowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
+                            // 行グループより２行目の行を取得
+                            SecondTableRow secondRow =
+                                (SecondTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.SECOND_TABLE_ROW);
+                            // ＲＥ状態を消去する
+                            secondRow.setFloorErase();
+                            // 行グループより４行目の行を取得
+                            FourthTableRow fourthRow =
+                                (FourthTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.FORTH_TABLE_ROW);
+                            // 設備状態を消去する
+                            fourthRow.setEquipStateErase();
+                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                            CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
+                            
+                            isFinder = true;
+                            break;
+                        }
+                    }
+
+                    // 警報ID一致フラグが一致しなかった場合
+                    if (!isFinder) {
+
+                        // 警報情報より行グループを生成
+                        CommTrblGenSttnListRowGroup rowGroup = new CommTrblGenSttnListRowGroup(this, alarmInfo);
+                        // 追加する行グループの位置を取得
+                        int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+                        // 行グループリストの指定位置に行グループを追加
+                        rowGroupList.add(rowIndex, rowGroup);
+                        // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                        CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+                        // 表示されているテーブルの指定位置に行グループを挿入
+                        visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+                    }
+                }
+            }
+        // 並べ替え条件が変更されている場合
+        } else {
+
+            // ソート用比較オブジェクトを設定
+            visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
+
+            int alarmInfoListCount = alarmInfoList.size();
+            for (int i = 0; i < alarmInfoListCount; i++) {
+
+                // 警報情報リストより警報情報を取得
+                alarmInfo = (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(i);
+
+                // 発生中画面表示フラグが「表示」の場合
+                if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+
+                    // 警報ID一致フラグ
+                    boolean genIdChkFlg = false;
+
+                    int rowGroupListCount = rowGroupList.size();
+                    for (int j = 0; j < rowGroupListCount; j++) {
+
+                        // 行グループリストより行グループを取得
+                        CommTrblGenSttnListRowGroup rowGroup = (CommTrblGenSttnListRowGroup) rowGroupList.get(j);
+
+                        // 発生警報IDが一致する場合
+                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+
+                            // 警報情報に多発警報マスクフラグを設定
+                            rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+                            // 行グループリストの指定位置の行グループを更新
+                            rowGroupList.set(j, rowGroup);
+                            // 行グループより1行目の行を取得
+                            FirstTableRow firstRow =
+                                (FirstTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.FIRST_TABLE_ROW);
+                            // マスク設定(多発)を設定
+                            firstRow.setMaskMany(rowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
+                            // 行グループより２行目の行を取得
+                            SecondTableRow secondRow =
+                                (SecondTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.SECOND_TABLE_ROW);
+                            // ＲＥ状態を消去する
+                            secondRow.setFloorErase();
+                            // 行グループより４行目の行を取得
+                            FourthTableRow fourthRow =
+                                (FourthTableRow) rowGroup.getTableRow(CommTrblGenSttnListRowGroup.FORTH_TABLE_ROW);
+                            // 設備状態を消去する
+                            fourthRow.setEquipStateErase();
+                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                            CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
+                            genIdChkFlg = true;
+                            break;
+                        }
+                    }
+
+                    // 警報ID一致フラグが一致しなかった場合
+                    if (!genIdChkFlg) {
+
+                        // 警報情報より行グループを生成
+                        CommTrblGenSttnListRowGroup rowGroup = new CommTrblGenSttnListRowGroup(this, alarmInfo);
+                        // 追加する行グループの位置を取得
+                        int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+                        // 行グループリストの指定位置に行グループを追加
+                        rowGroupList.add(rowIndex, rowGroup);
+                        // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                        CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+                        // 表示されているテーブルの指定位置に行グループを挿入
+                        visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * <p>[概 要] 多発マスク設定イベントが発生した場合に呼ばれます。</p>
+     * <p>[詳 細] テーブルの描画に関する処理をダブルバッファリングで実装します。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-3 追加。</p>
+     * @param readHelper 警報キャッシュを参照する際に使用するヘルパーオブジェクト
+     * @param rowGroupList 行グループリスト
+     * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
+     */
+    private void evtMaskOn(Object readHelper, List rowGroupList) throws AlarmCacheException {
+
+        if (MHH.isDebug()) {
+            MHH.debug("多発マスク設定イベント処理開始");
+        }
+        // 通信異常発生状況一覧機能で使用する警報情報リスト
+        List alarmInfoList = null;
+        // 通信異常発生状況一覧機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        CommTrblGenSttnListCacheReader reader = new CommTrblGenSttnListCacheReader();
+        // 警報キャッシュマネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // 警報キャッシュの参照処理を実行
+        alarmInfoList = (List) manager.readCache(reader, readHelper);
+        // 通信異常警報発生状況一覧機能で使用する警報情報
+        CommTrblGenSttnListAlarmInfo alarmInfo;
+
+        int alarmInfoListCount = alarmInfoList.size();
+        for (int i = 0; i < alarmInfoListCount; i++) {
+
+            // 警報情報リストより警報情報を取得
+            alarmInfo = (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(i);
+
+            // 発生中画面表示フラグが「表示」の場合
+            if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+
+                // 警報ID一致フラグ
+                boolean isFinder = false;
+
+                int rowGroupListCount = rowGroupList.size();
+                for (int j = 0; j < rowGroupListCount; j++) {
+
+                    // 行グループリストより行グループを取得
+                    CommTrblGenSttnListRowGroup rowGroup = (CommTrblGenSttnListRowGroup) rowGroupList.get(j);
+
+                    // 発生警報IDが一致した場合
+                    if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+
+                        rowGroupList.set(j, new CommTrblGenSttnListRowGroup(this, alarmInfo));
+                        isFinder = true;
+                        break;
+                    }
+                }
+
+                // 警報ID一致フラグが一致しなかった場合
+                if (!isFinder) {
+
+                    // 警報情報より行グループを生成
+                    CommTrblGenSttnListRowGroup rowGroup = new CommTrblGenSttnListRowGroup(this, alarmInfo);
+                    // 行グループリストに行グループを追加
+                    rowGroupList.add(rowGroup);
+                }
+            }
+        }
+    }
+
+    /**
+     * <p>[概 要] 多発マスク解除イベントが発生した場合に呼ばれます。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] ダブルバッファリングしなかった場合の処理です。</p>
+     * <p>[履 歴] IV-V1-2-3 追加。</p>
+     * @param readHelper 警報キャッシュを参照する際に使用するヘルパーオブジェクト
+     * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
+     */
+    private void evtMaskOff(Object readHelper) throws AlarmCacheException {
+
+        if (MHH.isDebug()) {
+            MHH.debug("多発マスク解除イベント処理開始");
+        }
+        // 通信異常発生状況一覧機能で使用する警報情報リスト
+        List alarmInfoList = null;
+        // 表示されているテーブルを取得
+        final BaseTable visibleTable = getVisibleTable();
+        // 通信異常発生状況一覧機能多発マスク解除イベントで使用する警報キャッシュの参照処理のオブジェクトを生成
+        ManyAlrmMskUnLockCacheReader reader = new ManyAlrmMskUnLockCacheReader();
+        // 警報キャッシュマネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // 警報キャッシュの参照処理を実行
+        alarmInfoList = (List) manager.readCache(reader, readHelper);
+        // 多発マスク解除通知イベントのパラメータ情報を取得
+        ManyAlrmMskUnLockEventParameters parameters = (ManyAlrmMskUnLockEventParameters) readHelper;
+        // 表示されているテーブルより行グループリストを取得
+        final List rowGroupList = visibleTable.getSnapShotGroupRowList();
+
+        // 画面上に多発マスク解除の警報情報が存在するかを判定するフラグ
+        boolean isFinder = false;
+
+        // 多発マスク解除イベントのパラメータ情報より発生警報IDを取得
+        long genId = parameters.getGenIdList()[0];
+
+        int rowGroupListCount = rowGroupList.size();
+        for (int i = 0; i < rowGroupListCount; i++) {
+
+            // 行グループリストより行グループを取得
+            CommTrblGenSttnListRowGroup rowGroup = (CommTrblGenSttnListRowGroup) rowGroupList.get(i);
+            // この行グループに紐付く警報情報を取得
+            // IV-V1-2-1 削除行
+            // CommTrblGenSttnListAlarmInfo alarmInfo = (CommTrblGenSttnListAlarmInfo) rowGroup.getAlarmInfo();
+
+            // 発生警報IDが一致した場合
+            if (genId == rowGroup.getAlarmInfo().getGenId()) {
+
+                // キャッシュから取得した項目が0件の場合
+                if (alarmInfoList.isEmpty()) {
+
+                    // 行グループリストより行グループを削除
+                    IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(i);
+                    // テーブルより行グループを削除
+                    visibleTable.removeTableRowGroup(removeTarget);
+
+                } else {
+
+                    // 警報情報より行グループを作成
+                    final CommTrblGenSttnListRowGroup newRowGroup = new CommTrblGenSttnListRowGroup(this,
+                            (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(0));
+
+                    // 行グループリストの行グループを更新
+                    rowGroupList.set(i, newRowGroup);
+                    // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                    CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, i);
+
+                    final int index = i;
+
+                    try {
+
+                        // AWTイベントディスパッチスレッドで非同期的に実行
+                        SwingUtilities.invokeAndWait(new Runnable() {
+                            public void run() {
+                                // 表示されているテーブルより行グループを削除
+                                visibleTable.removeTableRowGroup(index);
+                                // 表示されているテーブルの指定位置に行グループを挿入
+                                visibleTable.insertTableRowGroup(newRowGroup, index);
+                            }
+                        });
+                    } catch (InterruptedException e) {
+
+                    // 対応する必要はありません
+                    } catch (InvocationTargetException e) {
+
+                    // 対応する必要はありません
+                    }
+                }
+                isFinder = true;
+                break;
+            }
+        }
+
+        // 画面上にマスク解除の警報情報が存在しない場合
+        if (!isFinder && !alarmInfoList.isEmpty()) {
+
+            // 警報情報リストより通信異常警報発生状況一覧機能で使用する警報情報を取得
+            CommTrblGenSttnListAlarmInfo alarmInfo =
+                (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(0);
+
+            // 警報情報より行グループを作成
+            CommTrblGenSttnListRowGroup rowGroup =
+                new CommTrblGenSttnListRowGroup(this, alarmInfo);
+
+            // 並べ替え条件が変更されていない場合
+            if (priorityCode[0] == CommTrblGenSttnListCL.LIST_ITEM_VALUE[0][1]
+                && priorityCode[1] == CommTrblGenSttnListCL.LIST_ITEM_VALUE[0][1]
+                && priorityCode[2] == CommTrblGenSttnListCL.LIST_ITEM_VALUE[0][1]
+                && priorityCode[3] == CommTrblGenSttnListCL.LIST_ITEM_VALUE[0][1]) {
+
+                // 追加する行グループの位置を取得
+                int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+                // 行グループリストの指定位置に行グループを追加
+                rowGroupList.add(rowIndex, rowGroup);
+                // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+                // 表示されているテーブルの指定位置に行グループを挿入
+                visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+
+            } else {
+
+                // 追加する行グループの位置を取得
+                int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+                // 行グループリストの指定位置に行グループを追加
+                rowGroupList.add(rowIndex, rowGroup);
+                // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+                CommTrblGenSttnListCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+                // 表示されているテーブルの指定位置に行グループを挿入
+                visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+            }
+        }
+    }
+
+    /**
+     * <p>[概 要] 多発マスク解除イベントが発生した場合に呼ばれます。</p>
+     * <p>[詳 細] テーブルの描画に関する処理をダブルバッファリングで実装します。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-3 追加。</p>
+     * @param readHelper   警報キャッシュを参照する際に使用するヘルパーオブジェクト
+     * @param rowGroupList 行グループリスト
+     * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
+     */
+    private void evtMaskOff(Object readHelper, List rowGroupList) throws AlarmCacheException {
+
+        if (MHH.isDebug()) {
+            MHH.debug("多発マスク解除イベント処理開始");
+        }
+        // 通信異常発生状況一覧機能で使用する警報情報リスト
+        List alarmInfoList = null;
+        // 通信異常発生状況一覧機能多発マスク解除イベントで使用する警報キャッシュの参照処理のオブジェクトを生成
+        ManyAlrmMskUnLockCacheReader reader = new ManyAlrmMskUnLockCacheReader();
+        // 警報キャッシュマネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // 警報キャッシュの参照処理を実行
+        alarmInfoList = (List) manager.readCache(reader, readHelper);
+        // 多発マスク解除通知イベントのパラメータ情報を取得
+        ManyAlrmMskUnLockEventParameters parameters = (ManyAlrmMskUnLockEventParameters) readHelper;
+        // 画面上に多発マスク解除の警報情報が存在するかを判定するフラグ
+        boolean isFinder = false;
+
+        // 多発マスク解除イベントのパラメータ情報より発生警報IDを取得
+        long genId = parameters.getGenIdList()[0];
+
+        int rowGroupListCount = rowGroupList.size();
+        for (int i = 0; i < rowGroupListCount; i++) {
+
+            // 行グループリストより行グループを取得
+            CommTrblGenSttnListRowGroup rowGroup = (CommTrblGenSttnListRowGroup) rowGroupList.get(i);
+
+            // 発生警報IDが一致した場合
+            if (genId == rowGroup.getAlarmInfo().getGenId()) {
+
+                // キャッシュから取得した項目が0件の場合
+                if (alarmInfoList.isEmpty()) {
+
+                    // 行グループリストより行グループを削除
+                    rowGroupList.remove(i);
+
+                } else {
+
+                    // 警報情報より行グループを生成
+                    rowGroup = new CommTrblGenSttnListRowGroup(
+                        this, (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(0));
+
+                    // 行グループリストの行グループを更新
+                    rowGroupList.set(i, rowGroup);
+                }
+
+                isFinder = true;
+                break;
+            }
+        }
+
+        // 画面上にマスク解除の警報情報が存在しない場合
+        if (!isFinder && !alarmInfoList.isEmpty()) {
+
+            // 警報情報リストより通信異常警報発生状況一覧機能で使用する警報情報を取得
+            CommTrblGenSttnListAlarmInfo alarmInfo =
+                (CommTrblGenSttnListAlarmInfo) alarmInfoList.get(0);
+
+            // 警報情報より行グループを作成
+            CommTrblGenSttnListRowGroup rowGroup =
+                new CommTrblGenSttnListRowGroup(this, alarmInfo);
+
+            // 行グループリストに行グループを追加
+            rowGroupList.add(rowGroup);
+        }
+    }
+    // IV-V1-2-3 追加終了
     /**
      * <p>[概 要] 特定作業中更新イベントが発生した場合に呼ばれます。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2381,6 +3119,7 @@ public class CommTrblGenSttnListCL extends AbstractAsyncFrame
         logHelper.setException(exception);
         logHelper.writeLog();
     }
+
 }
 
 /*

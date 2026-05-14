@@ -2,9 +2,26 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.bkupequipinfo.bkupequipinfo
 
 import java.util.List;
 import java.util.ArrayList;
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+// IV-V1-2-1 追加開始
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+// IV-V1-2-1 追加終了
+
+// IV-V1-2-1 追加行
+import javax.swing.JButton;
 import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
@@ -13,17 +30,32 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
@@ -33,21 +65,29 @@ import jp.co.ntt_f.ops.message.cs.monitoring.bkupequipinfo.bkupequipinfo.BkupEqu
 import jp.co.ntt_f.ops.message.cs.monitoring.bkupequipinfo.bkupequipinfo.BkupEquipInfoRsltMsgBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.bkupequipinfo.bkupequipinfo.BkupEquipInfoRsltMsgHeaderBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] Ｂ系装置情報クラスです。</p>
  * <p>[詳 細] Ｂ系装置情報の画面表示を実現するためのクラスです。</p>
  * <p>[備 考] このクラスはサーバ側と間接的に通信を行い、表示項目に対応する
  *            値を取得します。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1
  * <p>[履 歴] 2006/3/17 CWK2-0026 SI4 対応。</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ *            2026/03/02 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 橋本 浩一
  * @author 2006/3/17 橋本 浩一 CWK2-0026 SI4 バグ修正
+ * @author 2026/03/02 閔 太盈 IV-V1-2-1 変更
  */
 public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 
@@ -90,27 +130,39 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      * 検索結果が取得できない場合の代替文字("－")です。
      */
     private static final String RES_NULL = "－";
-
+    
+    // IV-V1-2-1 変更開始 
     /**
      * Ｂ系設備テーブルカラムヘッダのデータです。
      */
+    // private static final String[][] BKUP_TABLE_COLUMN_HEDAER = {
+    //     {"ビル名" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //         "フロア",
+    //         "設備・号器"  + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
+    //     {"", "", ""}
+    //     };
+    
     private static final String[][] BKUP_TABLE_COLUMN_HEDAER = {
-            {"ビル名" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "フロア",
-                "設備・号器"  + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
-            {"", "", ""}
-            };
+            {"ビル名", "フロア", "設備・号器"}, 
+            {"資産管理会社", "", "資産管理会社"}
+        };
 
     /**
      * 対象設備テーブルカラムヘッダのデータです。
      */
+    // private static final String[][] TABLE_COLUMN_HEDAER = {
+    //      {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //          "フロア",
+    //          "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
+    //      {"", "", ""}
+    //      };
+    
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
-            {"", "", ""}
-            };
-
+            {"ビル", "フロア", "設備・号器"},
+            {"資産管理会社", "", "資産管理会社"}    
+        };
+    // IV-V1-2-1 変更終了
+    
     /**
      * ヘッダ情報項目数です。
      */
@@ -208,7 +260,48 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      * メッセージ表示ダイアログです。
      */
     private BaseDialog dialog = null;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 対象設備一覧画面テーブルです。
+     */
+    private BaseTable tableSrcListData = null;
+    
+    /**
+     *  対象設備一覧画面データテーブルクロールペインです。
+     */
+    private JScrollPane tableSrcListDataSPane;
 
+    /**
+     * Ｂ系設備情報画面テーブルです。
+     */
+    private BaseTable tableSrcListBkupData = null;
+    
+    /**
+     * ヘッダテーブルの背景色です。
+     */
+    private Color headerColor = new Color(205, 205, 205);
+    
+    /**
+     * B系設備情報カラムテーブルの列幅です。
+     */
+    private int[] tableSrcListBkupColumnWidth = {258, 66, 258};
+    
+    /**
+     * Ｂ系設備情報データの横幅サイズです。
+     */
+    private int tableSrcListBkupHorSize = 582;
+    
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+    // IV-V1-2-1 追加終了
     /**
      * <p>[概 要] コンストラクタです。</p>
      * <p>[詳 細] 初期化を行います。</p>
@@ -232,7 +325,11 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 628, 543));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 628, 543));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 628 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 543 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+        
+        
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フォーカスオーダの設定
@@ -446,16 +543,36 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      * @return Ｂ系設備情報テーブル
      */
     private BaseTable getBkupTableSrcList() {
-        if (tableSrcListBkup == null) {
+        // IV-V1-2-1 変更行
+        // if (tableSrcListBkup == null) {
+        if (tableSrcListBkupData == null) {
             //テーブルの生成
-            tableSrcListBkup = new BaseTable();
-            tableSrcListBkup.setLocation(10, 60);
-            tableSrcListBkup.setSize(598, 120);
-            tableSrcListBkup.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 削除行  
+            // tableSrcListBkup = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcListBkupData = new BaseTable(model, tableSrcListBkupColumnWidth);
+            // IV-V1-2-1 追加終了
+          
+            // IV-V1-2-1 変更開始
+            // tableSrcListBkup.setLocation(10, 60);
+            tableSrcListBkupData.setLocation(10, 60 + (BKUP_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT));
+            // tableSrcListBkup.setSize(598, 120);
+            tableSrcListBkupData.setSize(tableSrcListBkupHorSize, TABLE_ROW_HEIGHT * 3);
+            // IV-V1-2-1 変更終了
+            
+            // IV-V1-2-1 削除行
+            // tableSrcListBkup.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            
+            // IV-V1-2-1 削除行
             //カラムヘッダ行グループの生成
-            tableSrcListBkup.setVertSBDisplay(2);
+            // tableSrcListBkup.setVertSBDisplay(2);
+            
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(BKUP_TABLE_COLUMN_SIZE);
-            tableSrcListBkup.setPixelHeight(JCTableEnum.ALL, 22);
+            
+            // IV-V1-2-1 削除行
+            // tableSrcListBkup.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < BKUP_TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -469,32 +586,46 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
+                    
                     colRow.setCellStyleAt(cellStyle, rowloop);
                 }
                 //カラムヘッダ行グループに追加
                 columnHeader.addTableRow(colRow);
             }
+            
             //列幅
-            int[] columnWidth = {258, 66, 258};
+            // IV-V1-2-1 削除行
+            // int[] columnWidth = {258, 66, 258};
+  
             //テーブルへヘッダ行の設定
-            tableSrcListBkup.setColumnHeader(columnHeader, columnWidth);
+            // IV-V1-2-1 削除行
+            // tableSrcListBkup.setColumnHeader(columnHeader, columnWidth);
 
+            // IV-V1-2-1 削除開始
             //カラムヘッダのスパン(マージ)を設定。
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-         }
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // IV-V1-2-1 削除終了 
+        }
         //詳細行を設定
         ArrayList cellRowData = setDataBkup();
         int iLoop = cellRowData.size();
         for (int detailloop = 0; detailloop < iLoop; detailloop += 4) {
-            tableSrcListBkup.addTableRowGroup(makeGroupBkup(detailloop, cellRowData));
+            // IV-V1-2-1 変更開始  
+            // tableSrcListBkup.addTableRowGroup(makeGroupBkup(detailloop, cellRowData));
+            tableSrcListBkupData.addTableRowGroup(makeGroupBkup(detailloop, cellRowData));
         }
-
-        return tableSrcListBkup;
+        // IV-V1-2-1 追加行
+        tableSrcListBkupData.addMouseListener(new BkupEquipInfoMouseAdapter());
+        
+        // IV-V1-2-1 変更開始
+        // return tableSrcListBkup;
+        return tableSrcListBkupData;
     }
 
     /**
@@ -505,15 +636,30 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      */
     private BaseTable getBkupTableSrcListDefault() {
         if (tableSrcListBkup == null) {
+            
             //テーブルの生成
-            tableSrcListBkup = new BaseTable();
+            // IV-V1-2-1 削除行
+            // tableSrcListBkup = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcListBkup = new BaseTable(model, tableSrcListBkupColumnWidth);
+            // IV-V1-2-1 追加終了
+          
             tableSrcListBkup.setLocation(10, 60);
-            tableSrcListBkup.setSize(598, 120);
-            tableSrcListBkup.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 変更行
+            // tableSrcListBkup.setSize(598, 120);
+            tableSrcListBkup.setSize(tableSrcListBkupHorSize, BKUP_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT);
+            
+            // IV-V1-2-1 削除行          
+            // tableSrcListBkup.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            
             //カラムヘッダ行グループの生成
-            tableSrcListBkup.setVertSBDisplay(2);
+            // IV-V1-2-1 削除行
+            // tableSrcListBkup.setVertSBDisplay(2);
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(BKUP_TABLE_COLUMN_SIZE);
-            tableSrcListBkup.setPixelHeight(JCTableEnum.ALL, 22);
+            // IV-V1-2-1 削除行          
+            // tableSrcListBkup.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < BKUP_TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -526,8 +672,22 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
+                    // IV-V1-2-1 追加開始
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行                 
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -535,16 +695,22 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 //カラムヘッダ行グループに追加
                 columnHeader.addTableRow(colRow);
             }
+                  
             //列幅
-            int[] columnWidth = {258, 66, 258};
-            //テーブルへヘッダ行の設定
-            tableSrcListBkup.setColumnHeader(columnHeader, columnWidth);
-
+            // IV-V1-2-1 削除開始  
+            // int[] columnWidth = {258, 66, 258};
+            
+            //テーブルへヘッダ行の設定       
+            // tableSrcListBkup.setColumnHeader(columnHeader, columnWidth);
             //カラムヘッダのスパン(マージ)を設定。
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcListBkup.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-         }
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcListBkup.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加行
+            tableSrcListBkup.setColumnHeader(columnHeader);
+        }
 
         return tableSrcListBkup;
     }
@@ -556,17 +722,33 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      * @return 対象設備一覧テーブル
      */
     private BaseTable getTableSrcList() {
-        if (tableSrcList == null) {
+        // IV-V1-2-1 変更行   
+        // if (tableSrcList == null) {
+        if (tableSrcListData == null) {
             //テーブルの生成
-            tableSrcList = new BaseTable();
-            tableSrcList.setLocation(10, 194);
-            tableSrcList.setSize(598, 280);
-            tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 削除行     
+            // tableSrcList = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcListData = new BaseTable(model, tableSrcListBkupColumnWidth);
+            // IV-V1-2-1 追加終了
+            
+            // IV-V1-2-1 削除開始
+            // tableSrcList.setLocation(10, 194);
+            // tableSrcList.setSize(598, 280
+            
+            // tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo
+            
             //サイズ変更不可カラム数
-            tableSrcList.setFrozenColumns(3);
+            // tableSrcList.setFrozenColumns(3);
+            // IV-V1-2-1 削除終了
+            
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-            tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            
+            // IV-V1-2-1 削除行
+            // tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -580,7 +762,8 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行                  
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -588,20 +771,28 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 //カラムヘッダ行グループに追加する
                 columnHeader.addTableRow(colRow);
             }
+            // IV-V1-2-1 削除開始
             //列幅
-            int[] columnWidth = {258, 66, 258};
-            //テーブルへヘッダ行の設定
-            tableSrcList.setColumnHeader(columnHeader, columnWidth);
+            // int[] columnWidth = {258, 66, 258};
+            
+            //テーブルへヘッダ行の設定        
+            // tableSrcList.setColumnHeader(columnHeader, columnWidth);
 
             //カラムヘッダのスパン(マージ)を設定。
-            tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // IV-V1-2-1 削除終了
         }
         // データが無いときは何もしない
         if (setData() == null) {
-            tableSrcList.repaint();
-            return tableSrcList;
+            // IV-V1-2-1 変更開始
+            // tableSrcList.repaint();
+            // return tableSrcList;
+            tableSrcListData.repaint();
+            return tableSrcListData;
+            // IV-V1-2-1 変更終了
+            
         }
         // 詳細行を設定する
         ArrayList cellRowData = setData();
@@ -609,10 +800,16 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
         // CWK2-0026 SI4 修正行
         // for (int detailloop = 0; detailloop < iSetCnt; detailloop += 5) {
         for (int detailloop = 0; detailloop < iSetCnt; detailloop += 4) {
-           tableSrcList.addTableRowGroup(makeGroup(detailloop, cellRowData));
+           // IV-V1-2-1 変更行
+           // tableSrcList.addTableRowGroup(makeGroup(detailloop, cellRowData));
+           tableSrcListData.addTableRowGroup(makeGroup(detailloop, cellRowData));
         }
-
-        return tableSrcList;
+        // IV-V1-2-1 追加行
+        tableSrcListData.addMouseListener(new BkupEquipInfoMouseAdapter());
+        
+        // IV-V1-2-1 変更開始
+        // return tableSrcList;
+        return tableSrcListData;
 
     }
 
@@ -624,16 +821,32 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableSrcListDefault() {
         if (tableSrcList == null) {
+            // IV-V1-2-1 削除行
             //テーブルの生成
-            tableSrcList = new BaseTable();
+            // tableSrcList = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcList = new BaseTable(model, tableSrcListBkupColumnWidth);
+            // IV-V1-2-1 追加終了
+          
             tableSrcList.setLocation(10, 194);
-            tableSrcList.setSize(598, 280);
-            tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 変更行
+            // tableSrcList.setSize(598, 280);
+            tableSrcList.setSize(tableSrcListBkupHorSize, BKUP_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT);
+            
+            
+            // IV-V1-2-1 削除開始
+            // tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            
             //サイズ変更不可カラム数
-            tableSrcList.setFrozenColumns(3);
+            // tableSrcList.setFrozenColumns(3);
+            // IV-V1-2-1 削除終了
+            
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-            tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            // IV-V1-2-1 削除行
+            // tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -646,8 +859,22 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
+                    // IV-V1-2-1 追加開始
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -655,15 +882,21 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 //カラムヘッダ行グループに追加する
                 columnHeader.addTableRow(colRow);
             }
+                     
             //列幅
-            int[] columnWidth = {258, 66, 258};
+            // IV-V1-2-1 削除開始
+            // int[] columnWidth = {258, 66, 258};
             //テーブルへヘッダ行の設定
-            tableSrcList.setColumnHeader(columnHeader, columnWidth);
-
+            // tableSrcList.setColumnHeader(columnHeader, columnWidth);
+            
             //カラムヘッダのスパン(マージ)を設定。
-            tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // IV-V1-2-1 削除終了         
+            
+            // IV-V1-2-1 追加行
+            tableSrcList.setColumnHeader(columnHeader);
          }
 
          return tableSrcList;
@@ -685,6 +918,12 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow1 = new BaseTableRow(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow2 = new BaseTableRow(TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
 
         // 一段目の行
         ArrayList newRowList = (ArrayList) cellRowData.get(grouploop);
@@ -749,6 +988,12 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
         BaseTableRow detailRow2 = new BaseTableRow(TABLE_COLUMN_SIZE);
         // CWK2-0026 SI4 削除行
         // BaseTableRow detailRow3 = new BaseTableRow(TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
 
         // 一段目の行
         ArrayList setDataWk = (ArrayList)setData.get(1);
@@ -818,6 +1063,8 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
         // CWK2-0026 SI4 削除行
         // detailRowGroup.addTableRow(detailRow3);
 
+        
+        
        //テーブルに行グループを設定
         return detailRowGroup;
     }
@@ -835,7 +1082,10 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 
         // セルの編集不可に設定
         cellStyle.setEditable(false);
-
+        
+        // IV-V1-2-1 追加行
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        
         // セルボーダーサイド
         int cellBorderSide = 0;
         switch (col) {
@@ -856,23 +1106,25 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 // //                    cellStyle.setCellBorderSides(JCTableEnum.PLACE_TOP);
 // //                }
                 // CWK2-0026 SI4 削除終了
-                if (row == 0) {
+                // IV-V1-2-1 削除開始
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
-                } else if (row == 3) {
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
+                
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1 削除終了
                 break;
             case 1: //フロア
                 // 水平位置設定(左)
@@ -891,23 +1143,24 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 // //                    cellStyle.setCellBorderSides(JCTableEnum.PLACE_TOP);
 // //                }
                 // CWK2-0026 SI4 削除終了
-                if (row == 0) {
+                // IV-V1-2-1 削除開始
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
-                } else if (row == 3) {
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1 削除終了
                 break;
             case 2: //設備・号器 資産管理会社
                 // 水平位置設定(中央)
@@ -926,31 +1179,54 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
 // //                    cellStyle.setCellBorderSides(JCTableEnum.PLACE_TOP);
 // //                }
                 // CWK2-0026 SI4 削除終了
-                if (row == 0) {
+                // IV-V1-2-1 削除開始
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
-                } else if (row == 3) {
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //      | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1 削除終了
+                
                 break;
 
             default:
                break;
         }
-
+        
+        // IV-V1-2-1 追加開始
+        switch (row) {
+            case 1: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                
+                break;
+            
+            case 2: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                
+                break;
+            
+            case 3: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+              
+                break;
+          
+        }
+        // IV-V1-2-1 追加終了
+        
+        // IV-V1-2-1 削除行
         // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
+        // cellStyle.setCellBorderSides(cellBorderSide);
         return cellStyle;
     }
 
@@ -980,29 +1256,34 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 if (select.equals(COLOR_XFER)) {
                     // セル背景色設定
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
+                // IV-V1-2-1追加開始
+                } else {
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1追加終了
+                
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                // IV-V1-2-1削除開始
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 // CWK2-0026 SI4 修正行
                 // } else if (row == 4) {
-                } else if (row == 3) {
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1削除終了
                 break;
             case 1: //フロア
                 // 水平位置設定(左)
@@ -1012,29 +1293,34 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 if (select.equals(COLOR_XFER)) {
                     // セル背景色設定
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
+                // IV-V1-2-1追加開始
+                } else {
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1追加終了
+                
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                // IV-V1-2-1削除開始              
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 // CWK2-0026 SI4 修正行
                 // } else if (row == 4) {
-                } else if (row == 3) {
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1削除終了
                 break;
             case 2: //設備・号器 資産管理会社
                 // 水平位置設定(中央)
@@ -1044,37 +1330,62 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
                 if (select.equals(COLOR_XFER)) {
                     // セル背景色設定
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
+                // IV-V1-2-1追加開始
+                } else {
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1追加終了
+                
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                // IV-V1-2-1削除開始
+                // if (row == 0) {
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // } else if (row == 1) {
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 // CWK2-0026 SI4 修正行
                 // } else if (row == 4) {
-                } else if (row == 3) {
+                // } else if (row == 3) {
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-                } else {
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // } else {
                     // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
-                }
+                    // cellBorderSide = 0;
+                // }
+               
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
+                // IV-V1-2-1削除終了
                 break;
 
             default:
                 break;
         }
-
+        // IV-V1-2-1 追加開始
+        switch (row) {
+            case 1: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                
+                break;
+            
+            case 2: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                
+                break;
+            
+            case 3: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+              
+                break;
+          
+        }
+        // IV-V1-2-1 追加終了
+        // IV-V1-2-1削除行
         // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
+        // cellStyle.setCellBorderSides(cellBorderSide);
         return cellStyle;
     }
 
@@ -1372,18 +1683,37 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
             BkupEquipInfoRsltMsgBO bkEinfoRslt = (BkupEquipInfoRsltMsgBO) rslt;
             bkRslt = rslt;
 
+            // IV-V1-2-1 削除開始
             // Ｂ系設備情報画面テーブル作成
-            BaseTable newtableSrcListBkup = getBkupTableSrcList();
-            tableSrcListBkup = newtableSrcListBkup;
+            // BaseTable newtableSrcListBkup = getBkupTableSrcList();
+            // tableSrcListBkup = newtableSrcListBkup;
 
             // 対象設備一覧画面テーブル作成
-            BaseTable newtableSrcList = getTableSrcList();
-            tableSrcList = newtableSrcList;
-
+            // BaseTable newtableSrcList = getTableSrcList();
+            // tableSrcList = newtableSrcList;
             // Ｂ系設備情報画面テーブルと
             // 対象設備一覧画面テーブルを表示
-            tableSrcListBkup.repaint();
-            tableSrcList.repaint();
+            // tableSrcListBkup.repaint();
+            // tableSrcList.repaint();
+            // IV-V1-2-1 削除開始
+            
+            // IV-V1-2-1 追加開始
+            tableSrcListDataSPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED , JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            // tableSrcListDataSPane.setSize(tableSrcListBkupHorSize + 18, 235);
+            tableSrcListDataSPane.setSize(tableSrcListBkupHorSize + 18, TABLE_ROW_HEIGHT * 11);
+            tableSrcListDataSPane.setLocation(10, 30 + 59 + ((BKUP_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT) * 2) + (TABLE_ROW_HEIGHT * 3));
+            
+            tableSrcListDataSPane.setViewportView(getTableSrcList());
+            tableSrcListDataSPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            tableSrcListDataSPane.setBorder(new LineBorder(Color.BLACK, 0));
+            tableSrcListDataSPane.setVisible(true);
+            
+            panelMain.add(getBkupTableSrcList(), null);
+            panelMain.add(tableSrcListDataSPane, null);
+            
+            panelMain.repaint();
+            // IV-V1-2-1 追加終了
+            
             buttonOutPut.setEnabled(true);
 
             BkupEquipInfoRsltMsgHeaderBO bkSetRslt = bkEinfoRslt.getBeInfoRsltHeaderBO();
@@ -1422,6 +1752,79 @@ public class BkupEquipInfoCL extends AbstractMonitoringFrame {
             throw e;
         }
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 収容情報詳細表示画面のマウスアダプタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/03/09 IV-V1-2-1 追加</p>
+     */
+    private class BkupEquipInfoMouseAdapter extends MouseAdapter { 
+
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] マウスのクリックされたX,Y座標から
+         *            テーブルのセルの行インデックス、列インデックスを取得し、
+         *        選択行を決定します。</p>
+         * <p>[備 考] 選択行を決定し、MaMaskTableRowGroupクラスを呼び出します。</p>
+         * 
+         * @param event マウスイベント
+         */
+        public void mouseClicked(MouseEvent event) {
+            // 右クリックされたとき
+            try {
+                if(event.getButton() == MouseEvent.BUTTON1) {
+                    // ポップアップメニューが表示されていたら消去する
+                    BaseTable table = (BaseTable) event.getComponent();
+                    
+                    // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                    Point pt = event.getPoint();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    
+                    if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                        return;
+                    }
+                    
+                    // マウスクリックを通知する処理
+                    if (cpRow < table.getRowCount() && cpRow >= 0 &&
+                          cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                  
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                  
+                        // クリックされたオブジェクトがボタンか否かを判定
+                        if (value instanceof JButton) {
+                            if(((JButton)value).isVisible()) {
+                                ((JButton)value).doClick();
+                            }
+                        }
+                 
+                        // テーブルからデータソースを取得
+                        BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                        // マウスでクリックされたテーブル行のインスタンスを取得
+                        IBaseTableRow tableRowGroup = tableDataModel1.getTableRowView(cpRow);
+
+                        // 行が所属する行グループを取得
+                        IBaseTableRowGroup group1 = tableRowGroup.getTableRowGroup();
+                        
+                        if (group1 != null && !group1.isSelected()) {
+                          table.setSelection(group1);
+                        }
+                    }
+                    
+                    // カーソルが変更されていなければ処理しない
+                    if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                setErrorMsgDlg(e, CSV_ERROR_DIALOG, CSV_ERROR_DIALOG);
+            }
+        }
+    }
+    // IV-V1-2-1 追加終了
 
 }
 

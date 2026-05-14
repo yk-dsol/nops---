@@ -5,6 +5,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+//IV-V1-2-1 追加開始
+import java.awt.Point;
+import java.awt.Color;
+//IV-V1-2-1 追加終了
 //CWK2-0277SI4 追加開始
 import java.lang.reflect.InvocationTargetException;
 //CWK2-0277SI4 追加終了
@@ -12,24 +16,46 @@ import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+//IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
@@ -40,22 +66,23 @@ import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorsttnmo
 import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.setupmonitorpattern.SetupMonitorPatternCL;
 import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.setuptermcompose.SetupTermComposeCL;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setuptermgroup.SetupTermGroupBO;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableEnum;
-
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 /**
  * <p>[概 要] 端末グループ設定機能の端末管理画面クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/23 CWK2-0032SP 対応。
  *            2006/04/25 CWK2-0129FC 対応。
  *            2006/05/16 CWK2-0277SI4 対応。
  *            2006/08/23 CWK2-0127MA 対応。
- *            2012/03/29 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/03/29 II-V1-4 変更。
+ *            2026/03/09 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 木下 章子
  * @author 2006/03/23 瀧宮 善正 CWK2-0032SP バグ修正
@@ -63,6 +90,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/05/16 瀧宮 善正 CWK2-0277SI4 ダブルバッファ対応
  * @author 2006/08/23 西村 正英 CWK2-0127MA 二重押下防止対応
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/03/09 彭 淮靖 IV-V1-2-1 変更
  */
 public final class SetupTermGroupCL extends AbstractMonitoringFrame {
 
@@ -102,6 +130,13 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      * テーブルカラムヘッダグループの列数です。
      */
     private static final int TABLE_COLUMN_SIZE = TABLE_COLUMN_HEDAER[0].length;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 行グループにマウスでクリックされた行グループの位置です。
+     */
+    private static int selectedRow = -1;
+    // IV-V1-2-1 追加終了
 
     //CWK2-0277SI4 削除開始
 //    /**
@@ -149,7 +184,14 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      * バッファテーブルです。
      */
     private BaseTable bufferTable = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブルのヘッダーテーブルです。        
+     */
+    private BaseTable groupHeaderTable = null;
+    // IV-V1-2-1 追加終了
+    
     /**
      * ポップアップメニューです。
      */
@@ -234,7 +276,24 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      */
     private boolean isWindowClose = false;
     //CWK2-0129FC 修正終了
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブルのスクロールペインです。
+     */
+    private JScrollPane sPane = null;
+    
+    /**
+     * テーブルカラムヘッダーのサイズです。
+     */
+    private static final int[] TABLE_COLUMN_WIDTH = {25, 200};
+    
+    /**
+     * テーブルの行のサイズです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
+    
     /**
      * <p>[概 要] コンストラクタです。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -254,7 +313,9 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
         //機能IDを設定する
         this.setFunctionId(FUNCTION_ID);
         this.setTitle("端末グループ設定");
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 330, 489));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 330, 489));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 330 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 489 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         this.setFocusTraversalPolicy(addFocus());
         //子画面受け渡し用フレームをセットする。
@@ -293,8 +354,26 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
             mainPanel.add(getPatternTextField(), null);
             mainPanel.add(getNewMakeButton(), null);
             mainPanel.add(getCloseButton(), null);
-            mainPanel.add(getTable(), null);
-            mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除開始
+            // mainPanel.add(getTable(), null);
+            // mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加開始
+            // テーブルのヘッダーテーブルさくせい
+            groupHeaderTable = createTable();
+            
+            // テーブルのヘッダーテーブル用のスクロールペインを作成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(40, 65);
+            sPaneHeader.setSize(225, 21);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(groupHeaderTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPaneHeader,null);
+            // IV-V1-2-1 追加終了
             this.getPopupMenu();
         }
         return mainPanel;
@@ -396,11 +475,19 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      */
     private BaseTable getBufferTable() {
 
-        if (bufferTable == null) {
-            bufferTable = createTable();
-        }
-        return bufferTable;
-    }
+      if (bufferTable == null) {
+          // IV-V1-2-1 変更開始
+          // bufferTable = createTable();
+          BaseTableDataModel model = new BaseTableDataModel();
+          bufferTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+          //マウスリスナーを登録する
+          TermGroupTableMouseListener mouseListener = new TermGroupTableMouseListener();
+          bufferTable.addMouseListener(mouseListener);
+          // IV-V1-2-1 変更終了
+          
+      }
+      return bufferTable;
+  }
 
     /**
      * <p>[概 要] テーブルを返します。</p>
@@ -411,7 +498,14 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
     private BaseTable getTable() {
 
         if (termTable == null) {
-            termTable = createTable();
+            // IV-V1-2-1 変更開始
+            //termTable = createTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            termTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+            //マウスリスナーを登録する
+            TermGroupTableMouseListener mouseListener = new TermGroupTableMouseListener();
+            termTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             termTable.setVisible(false);
         }
         return termTable;
@@ -424,45 +518,81 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      * @return 端末グループ一覧テーブル
      */
     private BaseTable createTable() {
-        //テーブルの生成
-        BaseTable table = new BaseTable();
-        //セルの選択状態を暗くする。
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+      
+        // IV-V1-2-1 変更開始
+        ////テーブルの生成
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+        
+        // IV-V1-2-1 削除開始
+        //// 選択状態を暗くする
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         //カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
+        
         //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // IV-V1-2-1 削除行
+        //table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        
         for (int groupLoop = 0; groupLoop < TABLE_COLUMN_HEDAER.length; groupLoop++) {
             //カラムヘッダ行の生成
             BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
             for (int rowLoop = 0; rowLoop < TABLE_COLUMN_SIZE; rowLoop++) {
                 //カラムヘッダセルの値を設定
                 colRow.setValueAt(TABLE_COLUMN_HEDAER[groupLoop][rowLoop], rowLoop);
+                // IV-V1-2-1 追加行
+                // 行の高さを設定
+                colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
 
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true));
+                // IV-V1-2-1 追加開始
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 追加終了
+                
+                // IV-V1-2-1 削除開始
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 削除終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //カラムヘッダ行グループに追加する
             columnHeader.addTableRow(colRow);
         }
+        //IV-V1-2-1 削除開始
         //列幅
-        int[] columnWidth = {25, 200, 0, 0};
-        //テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-        //テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(40, 65);
-        table.setSize(250, 357);
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-
+        //int[] columnWidth = {25, 200, 0, 0};
+        ////テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, columnWidth);
+        ////テーブルの設定
+        //table.setEnabled(true);
+        //table.setLocation(40, 65);
+        //table.setSize(250, 357);
+        //table.setPixelHeight(JCTableEnum.ALL, 21);
+        //IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
+        // IV-V1-2-1 削除開始
         //マウスリスナの登録
-        TermGroupTableMouseListener mouseListener = new TermGroupTableMouseListener();
-        table.addMouseListener(mouseListener);
+        //TermGroupTableMouseListener mouseListener = new TermGroupTableMouseListener();
+        //table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除終了
         return table;
     }
 
@@ -477,6 +607,10 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
     private BaseTableRowGroup makeGroup(SetupTermGroupBO rowValue, int detailloop) {
 
         PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(TABLE_COLUMN_SIZE);
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        
         //グループ行内ループ
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
         //列ループ
@@ -501,20 +635,29 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
             //セルスタイルの設定
             BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成()
             cellStyle.setEditable(false);                                        //セル編集可否設定()
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
             if (rowLoop == 0) {
                 //No.のカラムを右詰に設定する
                 cellStyle.setHorizontalAlignment(JLabel.RIGHT);                  //水平位置設定(左詰)
             }
             cellStyle.setVerticalAlignment(JLabel.CENTER);                       //垂直位置設定(中央)
             cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);                                //セル文字色設定(黒)
+            
+            // IV-V1-2-1 追加開始
+            cellStyle.setBorder(cellBorder);                
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
 
             //行にスタイルを設定
             detailRow.setCellStyleAt(cellStyle, rowLoop);
         }
         //行グループに行を設定
         detailRowGroup.addTableRow(detailRow);
-
+        // IV-V1-2-1 追加行
+        // 行の高さを設定
+        detailRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
         return detailRowGroup;
     }
 
@@ -621,6 +764,20 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      * @param resMessage 結果電文
      */
     protected void executeInfoDisp(SetupTermGroupBO resMessage) {
+        // IV-V1-2-1 追加開始
+        if(sPane == null) {
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平は表示しないを設定します。
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(40, 86);
+            sPane.setSize(242, 337);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+            mainPanel.add(sPane,null); 
+            sPane.setViewportView(getBufferTable());
+        }
+        // IV-V1-2-1 追加終了
         //CWK2-0129FC 修正開始
         //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
         if (nowFirstOpen) {
@@ -694,7 +851,8 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
         visibleTable.setEnabled(false);    //テーブル情報
 
 //        termTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-        visibleTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除行
+        // visibleTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
 
         // テーブルに登録されているMouseListenerを破棄する。
 //        MouseListener[] lisner = termTable.getMouseListeners();
@@ -764,8 +922,17 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
                     //CWK2-0277SI4 修正開始
 //                    IBaseTableRowGroup paramTableRowGroup =
 //                        (IBaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0);
-                    IBaseTableRowGroup paramTableRowGroup =
-                        (IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+                    // IV-V1-2-1 削除開始
+                    //IBaseTableRowGroup paramTableRowGroup =
+                    //    (IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+                    // IV-V1-2-1 削除終了
+                    // IV-V1-2-1 追加開始
+                    BaseTableRowGroup paramTableRowGroup = (BaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup(selectedRow);
+                    // テーブルからデータソースを取得
+                    BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
+                    IBaseTableRow cntRow = tableDataModel.getTableRow(selectedRow);
+                    IBaseTableRowGroup delTableRowGroup = cntRow.getTableRowGroup();
+                    // IV-V1-2-1 追加終了
                     //CWK2-0277SI4 修正終了
                     //端末グループ名称をセット
                     param.setTermGroupName((String)paramTableRowGroup.getTableRow(0).getValueAt(1));
@@ -850,6 +1017,9 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    sPane.setViewportView(notVisibleTable);
+                    // IV-V1-2-1 追加終了
                     if (flag) {
                         patternTextField.setText(param.getMonitorPtnName());
                     }
@@ -946,6 +1116,11 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
 //                popupMenu.show(termTable, event.getX(), event.getY());
                 popupMenu.show(getVisibleTable(), event.getX(), event.getY());
                 // CWK2-0277SI4 修正終了
+                // IV-V1-2-1 追加開始
+                selectedRow = getVisibleTable().rowAtPoint(event.getPoint());
+                getVisibleTable().setRowSelectionInterval(selectedRow, selectedRow);
+                getVisibleTable().requestFocus();                
+                // IV-V1-2-1 追加終了
             }
         }
     }
@@ -954,12 +1129,14 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
      * <p>[概 要] テーブルのマウスリスナークラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-1 変更</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 木下 章子
+     * @author 2026/03/09 彭 淮靖 IV-V1-2-1 変更
      */
     protected final class TermGroupTableMouseListener extends MouseAdapter {
 
@@ -975,10 +1152,16 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
             // 列インデックスを取得
             // CWK2-0277SI4 修正開始
 //            JCCellPosition cp = termTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 削除行
+            //JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
             // CWK2-0277SI4 修正終了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            // IV-V1-2-1 変更開始
+            //int cpRow = cp.row;
+            //int cpColumn = cp.column;
+            Point pt = event.getPoint();
+            int cpRow = getVisibleTable().rowAtPoint(pt);
+            int cpColumn = getVisibleTable().columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -986,7 +1169,9 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             // CWK2-0277SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
             // CWK2-0277SI4 修正終了
 
             // マウスで選択された行を取得
@@ -994,6 +1179,8 @@ public final class SetupTermGroupCL extends AbstractMonitoringFrame {
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            // IV-V1-2-1 追加行
+            getVisibleTable().setSelection(group);
 
             if (group != null && group instanceof PopupTableRowGroup) {
                 if (group.getTableRow(0).getValueAt(1) != null) {

@@ -1,5 +1,8 @@
 package jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.generalequipremotectrl;
 
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+// IV-V1-2-1 追加終了
 import java.awt.Component;
 // v3_2-365 追加行
 import java.awt.Cursor;
@@ -29,14 +32,21 @@ import java.util.List;
 import java.util.Timer;
 
 import javax.swing.BorderFactory;
-import javax.swing.JLabel;
+// IV-V1-2-1 削除行
+//import javax.swing.JLabel;
 import javax.swing.JScrollBar;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+// IV-V1-2-1 追加終了
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 //CWK2-0227PT2 削除開始
 //import javax.swing.ToolTipManager;
 //CWK2-0227PT2 削除終了
 import javax.swing.border.BevelBorder;
+// IV-V1-2-1 追加行
+import javax.swing.table.TableColumn;
 
 import jp.co.ntt_f.ops.base.message.cs.AbstractCsMessage;
 import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
@@ -45,25 +55,44 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 修正開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 修正終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // v3_2-365 追加行
 import jp.co.ntt_f.ops.client.common.constants.ImageIconConstants;
@@ -71,7 +100,8 @@ import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.IBilInfoCP;
@@ -100,7 +130,8 @@ import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdi
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup.RemoteCtrlSetupCL;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -151,16 +182,16 @@ import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.generalequipremotec
 import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.generalequipremotectrl.StrgbatNmInfo;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.common.SSOConst;
-
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
-
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 一般設備遠隔制御画面クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8 WebLogic12.2.1</p>
+ * <p>[環 境] JDK21.0.8 WebLogic14.1.2</p>
  * <p>[履 歴] 2005/11/16 CWK2-0101 PT 対応</p>
  * <p>[履 歴] 2006/04/11 CWK2-0012 PT 対応</p>
  * <p>[履 歴] 2006/05/02 CWK2-0230 SI4 対応</p>
@@ -175,7 +206,8 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[履 歴] 2007/11/01 v3_1-99,v3_2-365 変更</p>
  * <p>[履 歴] 2017/05/26 III-V1-5-10 変更</p>
  * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/06 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 伊藤 正顕
  * @author 2006/04/11 伊藤 正顕 CWK2-0012 SP 故障改修
@@ -191,6 +223,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/11/01 原口 雅則 v3_1-99,v3_2-365 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+ * @author 2026/03/06 竹村 昇丸 IV-V1-2-1 変更
  */
 public final class GeneralEquipRemoteCtrlCL extends AbstractOperationFrame implements
 IContactListFilterMenuTarget, IEventHistoryFilterMenuTarget, ISortCondInputCallBack,
@@ -530,6 +563,13 @@ IExternalSystemUrlCallBack {
      */
     private GeneralEquipRemoteCtrlDialog dialog = null;
 
+    // IV-V1-2-1 追加開始
+    /**
+     * ビル警報表示テーブルヘッダです。
+     */
+    private SeigyoEquipExecuteMultiScrollTable billKeihoTableHeader = null;
+    // IV-V1-2-1 追加終了
+
     /**
      * ビル警報表示テーブルです。
      */
@@ -574,6 +614,13 @@ IExternalSystemUrlCallBack {
 
     // △△△ フィールド(汎用部品) △△△
     // ▽▽▽ フィールド(個別部品) ▽▽▽
+    // IV-V1-2-1 追加開始
+    /**
+     * 遠隔制御装置実施前テーブルヘッダです。
+     */
+    private SeigyoEquipExecuteMultiScrollTable beforeSeigyoEquipExecuteTableHeader = null;
+    // IV-V1-2-1 追加終了
+
     /**
      * 遠隔制御装置実施前テーブルです。
      */
@@ -588,6 +635,13 @@ IExternalSystemUrlCallBack {
      * CSV出力用に遠隔制御装置実施前情報を格納するマップです。
      */
     private HashMap remoteCtrlEquipBeforeActMap = new HashMap();
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 遠隔制御装置実施後テーブルヘッダです。
+     */
+    private SeigyoEquipExecuteMultiScrollTable afterSeigyoEquipExecuteTableHeader = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 遠隔制御装置実施後テーブルです。
@@ -962,7 +1016,9 @@ IExternalSystemUrlCallBack {
      */
     public GeneralEquipRemoteCtrlCL() {
 
-        super(false, true, 1000);
+        //IV-V1-2-1 削除行
+        //super(false, true, 1000);
+        super(false, true, 1000 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         // 画目の初期処理
         this.initialize();
     }
@@ -1045,7 +1101,8 @@ IExternalSystemUrlCallBack {
         // 連絡・配信のアイテムを設定
         //CWK2-0307PT2 修正開始
         //contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
+        //IV-V1-2-1 削除行
+        //contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
         //CWK2-0307PT2 修正終了
 
         // イベント履歴のアイテムを設定
@@ -1062,7 +1119,8 @@ IExternalSystemUrlCallBack {
         //contextMenu.addFilterPopupMenuItemCreator(new WorkPlanListDispFilterPopupMenuItemCreator());
 
         // 周知連絡(他システム)のアイテムを設定
-        contextMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //IV-V1-2-1 削除行
+        //contextMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
 
         // 定間隔計測画面間パラメータの設定
         regIntMeasDispCP = new RegIntMeasDispCP();
@@ -1094,13 +1152,15 @@ IExternalSystemUrlCallBack {
         }
 
         // 連絡・配信画面間パラメータの設定
-        contactListCP = new ContactListCP();
-        contactListCP.setOpcSbtCd(receParamCP.getOpssbtCd());
-        contactListCP.setGamenId(FUNCTION_ID);
-        contactListCP.setSitenCd(billEquipRelInfo.getSitenCdKikiBill());
-        contactListCP.setEigyoCd(billEquipRelInfo.getEigyoCdKikiBill());
-        contactListCP.setScCd(billEquipRelInfo.getScCdKikiBill());
-        contactListCP.setBillId(billEquipRelInfo.getBillIdKikiBill());
+        //IV-V1-2-1 削除開始
+        //contactListCP = new ContactListCP();
+        //contactListCP.setOpcSbtCd(receParamCP.getOpssbtCd());
+        //contactListCP.setGamenId(FUNCTION_ID);
+        //contactListCP.setSitenCd(billEquipRelInfo.getSitenCdKikiBill());
+        //contactListCP.setEigyoCd(billEquipRelInfo.getEigyoCdKikiBill());
+        //contactListCP.setScCd(billEquipRelInfo.getScCdKikiBill());
+        //contactListCP.setBillId(billEquipRelInfo.getBillIdKikiBill());
+        //IV-V1-2-1 削除終了
 
         // イベント履歴画面間パラメータの設定
         eventHistorySrchCP = new EventHistorySrchCP();
@@ -1141,11 +1201,13 @@ IExternalSystemUrlCallBack {
         workPlanListDispCP.setBillId(billEquipRelInfo.getBillIdKikiBill());
 
         // 周知連絡(他システム)画面間パラメータの設定
-        comknowRgltInfoCP = new ComknowRgltInfoCP();
-        comknowRgltInfoCP.setExternalSystemUrlCallBack(this);
-        comknowRgltInfoCP.setEigyoCd(billEquipRelInfo.getEigyoCdKikiBill());
-        comknowRgltInfoCP.setBillId(billEquipRelInfo.getBillIdKikiBill());
-        comknowRgltInfoCP.setSotiId(billEquipRelInfo.getSotiIdSoti());
+        //IV-V1-2-1 削除開始
+        //comknowRgltInfoCP = new ComknowRgltInfoCP();
+        //comknowRgltInfoCP.setExternalSystemUrlCallBack(this);
+        //comknowRgltInfoCP.setEigyoCd(billEquipRelInfo.getEigyoCdKikiBill());
+        //comknowRgltInfoCP.setBillId(billEquipRelInfo.getBillIdKikiBill());
+        //comknowRgltInfoCP.setSotiId(billEquipRelInfo.getSotiIdSoti());
+        //IV-V1-2-1 削除終了
 
         // コンテキストメニューを表示
         contextMenu.show(this, (Component) e.getSource(), e.getX(), e.getY());
@@ -1245,12 +1307,18 @@ IExternalSystemUrlCallBack {
 //          mainPanel.add(getBeforeSeigyoEquipExecuteTable2(), null);
 //          mainPanel.add(getAfterSeigyoEquipExecuteTable1(), null);
 //          mainPanel.add(getAfterSeigyoEquipExecuteTable2(), null);
+            //IV-V1-2-1 追加行
+            mainPanel.add(getAfterSeigyoEquipExecuteTableHeader(), null);
             mainPanel.add(getAfterSeigyoEquipExecuteTable1(), null);
             mainPanel.add(getAfterSeigyoEquipExecuteTable2(), null);
+            //IV-V1-2-1 追加行
+            mainPanel.add(getBeforeSeigyoEquipExecuteTableHeader(), null);
             mainPanel.add(getBeforeSeigyoEquipExecuteTable1(), null);
             mainPanel.add(getBeforeSeigyoEquipExecuteTable2(), null);
             //CWK2-0227PT2 修正終了
             mainPanel.add(getBillKeihoLbl(), null);
+            //IV-V1-2-1 追加行
+            mainPanel.add(getBillKeihoTableHeader(), null);
             mainPanel.add(getBillKeihoTable1(), null);
             mainPanel.add(getBillKeihoTable2(), null);
             mainPanel.add(getCloseBtn(), null);
@@ -1279,6 +1347,13 @@ IExternalSystemUrlCallBack {
             cpca.addComponent(getBillKeihoTable2(), GeneralEquipRemoteCtrlComponentAdapter.BILLKEIHOTABLE2);
             cpca.addComponent(getCloseBtn(), GeneralEquipRemoteCtrlComponentAdapter.CLOSEBTN);
             cpca.addComponent(getMessageTxtFld(), GeneralEquipRemoteCtrlComponentAdapter.MSGTXTFLD);
+            //IV-V1-2-1 追加開始
+            cpca.addComponent(getAfterSeigyoEquipExecuteTableHeader(),
+                GeneralEquipRemoteCtrlComponentAdapter.AFTERSEIGYOTABLEHEADER);
+            cpca.addComponent(getBeforeSeigyoEquipExecuteTableHeader(),
+                GeneralEquipRemoteCtrlComponentAdapter.BEFORESEIGYOTABLEHEADER);
+            cpca.addComponent(getBillKeihoTableHeader(),GeneralEquipRemoteCtrlComponentAdapter.BILLKEIHOTABLEHEADER);
+            //IV-V1-2-1 追加終了
             // コンテントペインコンポーネントリスナーを登録
             mainPanel.addComponentListener(cpca);
         }
@@ -2099,6 +2174,69 @@ IExternalSystemUrlCallBack {
     }
 
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 遠隔制御装置実施前テーブルヘッダを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 遠隔制御装置実施前テーブル
+     */
+    private SeigyoEquipExecuteMultiScrollTable getBeforeSeigyoEquipExecuteTableHeader() {
+
+        if (beforeSeigyoEquipExecuteTableHeader == null) {
+            // テーブル生成
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー情報
+            String[] tableHeader = {"遠隔制御装置実施前"};
+            // テーブルヘッダー列幅
+            int[] columnWidth = {465};
+            beforeSeigyoEquipExecuteTableHeader = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            beforeSeigyoEquipExecuteTableHeader.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            beforeSeigyoEquipExecuteTableHeader.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            // テーブルヘッダー初期化
+            BaseTableRow columnHeader = null;
+            // セルスタイル初期化
+            BaseCellStyle cellStyle = null;
+            //セルボーダー
+            MyBevelBorder cellBorder = null;
+            // テーブルヘッダー生成
+            columnHeader = new BaseTableRow(tableHeader.length);
+            columnHeader.setHeight(21);
+
+            for (int i = 0; i < tableHeader.length; i++) {
+                // テーブルヘッダーに値を設定
+                columnHeader.setValueAt(tableHeader[i], i);
+                // セルスタイル生成
+                cellStyle = new BaseCellStyle();
+                // セル編集を不可に設定
+                cellStyle.setEditable(false);
+                // セルボーダーを設定
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                cellStyle.setBorder(cellBorder);
+                // セルの水平位置を右側に設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルの垂直位置を中央に設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+
+                // セルスタイルの反映
+                columnHeader.setCellStyleAt(cellStyle, i);
+            }
+            // カラムヘッダをテーブルへ追加
+            beforeSeigyoEquipExecuteTableHeader.setColumnHeader(columnHeader);
+            beforeSeigyoEquipExecuteTableHeader.setBackground(Color.LIGHT_GRAY);
+            beforeSeigyoEquipExecuteTableHeader.setBounds(23, 210, 465, 21);
+            // 最適化サイズを設定
+            beforeSeigyoEquipExecuteTableHeader.setPreferredSize(new Dimension(465, 21));
+
+        }
+        // テーブルの再描画
+        beforeSeigyoEquipExecuteTableHeader.repaint();
+        beforeSeigyoEquipExecuteTableHeader.setVisible(true);
+        return beforeSeigyoEquipExecuteTableHeader;
+    }
+    //IV-V1-2-1 追加終了
+
     /**
      * <p>[概 要] 遠隔制御装置実施前テーブルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2108,46 +2246,73 @@ IExternalSystemUrlCallBack {
     private SeigyoEquipExecuteMultiScrollTable getBeforeSeigyoEquipExecuteTable1() {
 
         if (beforeSeigyoEquipExecuteTable1 == null) {
+            //IV-V1-2-1 修正開始
             // テーブル生成
-            beforeSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable();
-            // 選択情報の設定
-            beforeSeigyoEquipExecuteTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-            // スクロールバーを非活性に設定
-            beforeSeigyoEquipExecuteTable1.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
-            // セル情報を設定
-            beforeSeigyoEquipExecuteTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-            // テーブルヘッダー情報
-            String[] tableHeader = {"遠隔制御装置実施前"};
+            //beforeSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable();
+            BaseTableDataModel model = new BaseTableDataModel();
             // テーブルヘッダー列幅
             int[] columnWidth = {465};
+            beforeSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            
+            // 選択情報の設定
+            //beforeSeigyoEquipExecuteTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            beforeSeigyoEquipExecuteTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            //beforeSeigyoEquipExecuteTable1.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
+            beforeSeigyoEquipExecuteTable1.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除開始
+            // セル情報を設定
+            //beforeSeigyoEquipExecuteTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // テーブルヘッダー情報
+            //String[] tableHeader = {"遠隔制御装置実施前"};
+            // テーブルヘッダー列幅
+            //int[] columnWidth = {465};
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            //BaseTableRow columnHeader = null;
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            //IV-V1-2-1 削除終了
+            // IV-V1-2-1 削除行
+            //BaseCellStyle cellStyle = null;
+            //IV-V1-2-1 追加行
+            //セルボーダー
+            MyBevelBorder cellBorder = null;
+            //IV-V1-2-1 削除開始
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
+                // セルボーダーを設定
+                //cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                //cellStyle.setBorder(cellBorder);
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(SwingConstants.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
             // カラムヘッダをテーブルへ追加
-            beforeSeigyoEquipExecuteTable1.setColumnHeader(columnHeader, columnWidth);
-            beforeSeigyoEquipExecuteTable1.setBounds(23, 210, 485, 249);
+            //beforeSeigyoEquipExecuteTable1.setColumnHeader(columnHeader, columnWidth);
+            //beforeSeigyoEquipExecuteTable1.setColumnHeader(columnHeader);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //beforeSeigyoEquipExecuteTable1.setBounds(23, 210, 485, 249);
+            beforeSeigyoEquipExecuteTable1.setBounds(23, 231, 465, 228);
             // 最適化サイズを設定
-            beforeSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(485, 249));
+            //beforeSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(485, 249));
+            beforeSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(465, 228));
+            //IV-V1-2-1 修正終了
 
             //CWK2-0227PT2 削除開始
 //            // ToolTipManagerに登録
@@ -2173,45 +2338,59 @@ IExternalSystemUrlCallBack {
 
         if (beforeSeigyoEquipExecuteTable2 == null) {
             // テーブル生成
-            beforeSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable();
-            // 選択情報の設定
-            beforeSeigyoEquipExecuteTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-            // スクロールバーを非活性に設定
-            beforeSeigyoEquipExecuteTable2.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
-            // セル情報を設定
-            beforeSeigyoEquipExecuteTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-            // テーブルヘッダー情報
-            String[] tableHeader = {"遠隔制御装置実施前"};
+            //IV-V1-2-1 修正開始
+            BaseTableDataModel model = new BaseTableDataModel();
             // テーブルヘッダー列幅
             int[] columnWidth = {465};
+            //beforeSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable();
+            beforeSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable(model, columnWidth);
+            // 選択情報の設定
+            //beforeSeigyoEquipExecuteTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            beforeSeigyoEquipExecuteTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            //beforeSeigyoEquipExecuteTable2.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
+            beforeSeigyoEquipExecuteTable2.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除開始
+            // セル情報を設定
+            //beforeSeigyoEquipExecuteTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // テーブルヘッダー情報
+            //String[] tableHeader = {"遠隔制御装置実施前"};
+            // テーブルヘッダー列幅
+            //int[] columnWidth = {465};
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            //BaseTableRow columnHeader = null;
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            //BaseCellStyle cellStyle = null;
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
             // カラムヘッダをテーブルへ追加
-            beforeSeigyoEquipExecuteTable2.setColumnHeader(columnHeader, columnWidth);
-            beforeSeigyoEquipExecuteTable2.setBounds(23, 210, 485, 249);
+            //beforeSeigyoEquipExecuteTable2.setColumnHeader(columnHeader, columnWidth);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //beforeSeigyoEquipExecuteTable2.setBounds(23, 210, 485, 249);
+            beforeSeigyoEquipExecuteTable2.setBounds(23, 231, 485, 228);
             // 最適化サイズを設定
-            beforeSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 249));
+            //beforeSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 249));
+            beforeSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 228));
+            //IV-V1-2-1 修正終了
 
             //CWK2-0227PT2 削除開始
 //          // ToolTipManagerに登録
@@ -2257,6 +2436,73 @@ IExternalSystemUrlCallBack {
         }
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 遠隔制御装置実施後テーブルヘッダを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 遠隔制御装置実施後テーブル
+     */
+    private SeigyoEquipExecuteMultiScrollTable getAfterSeigyoEquipExecuteTableHeader() {
+
+        if (afterSeigyoEquipExecuteTableHeader == null) {
+            // テーブル生成
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            int[] columnWidth = {465};
+            afterSeigyoEquipExecuteTableHeader = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            // 選択情報の設定
+            afterSeigyoEquipExecuteTableHeader.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            afterSeigyoEquipExecuteTableHeader.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            // テーブルヘッダー情報
+            String[] tableHeader = {"遠隔制御装置実施後"};
+
+            // テーブルヘッダー初期化
+            BaseTableRow columnHeader = null;
+            // セルスタイル初期化
+            BaseCellStyle cellStyle = null;
+            //セルボーダー
+            MyBevelBorder cellBorder = null;
+            // テーブルヘッダー生成
+            columnHeader = new BaseTableRow(tableHeader.length);
+            columnHeader.setHeight(21);
+
+            for (int i = 0; i < tableHeader.length; i++) {
+                // テーブルヘッダーに値を設定
+                columnHeader.setValueAt(tableHeader[i], i);
+                // セルスタイル生成
+                cellStyle = new BaseCellStyle();
+                // セル編集を不可に設定
+                cellStyle.setEditable(false);
+                // セルボーダーを設定
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                cellStyle.setBorder(cellBorder);
+                // セルの水平位置を右側に設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルの垂直位置を中央に設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+
+                // セルスタイルの反映
+                columnHeader.setCellStyleAt(cellStyle, i);
+            }
+
+            // カラムヘッダをテーブルへ追加
+            afterSeigyoEquipExecuteTableHeader.setColumnHeader(columnHeader);
+            afterSeigyoEquipExecuteTableHeader.setBackground(Color.LIGHT_GRAY);
+            afterSeigyoEquipExecuteTableHeader.setBounds(488, 210, 485, 21);
+            // 最適化サイズを設定
+            afterSeigyoEquipExecuteTableHeader.setPreferredSize(new Dimension(485, 21));
+        }
+        // マウスホイールリスナーの登録
+        afterSeigyoEquipExecuteTableHeader.addMouseWheelListener(new WheelListener());
+        // テーブルの再描画
+        afterSeigyoEquipExecuteTableHeader.repaint();
+        afterSeigyoEquipExecuteTableHeader.setVisible(true);
+        return afterSeigyoEquipExecuteTableHeader;
+    }
+    //IV-V1-2-1 追加終了
+
     /**
      * <p>[概 要] 遠隔制御装置実施後テーブルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2267,46 +2513,65 @@ IExternalSystemUrlCallBack {
 
         if (afterSeigyoEquipExecuteTable1 == null) {
             // テーブル生成
-            afterSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable();
-            // 選択情報の設定
-            afterSeigyoEquipExecuteTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-            // スクロールバーを非活性に設定
-            afterSeigyoEquipExecuteTable1.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
-            // セル情報を設定
-            afterSeigyoEquipExecuteTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-            // テーブルヘッダー情報
-            String[] tableHeader = {"遠隔制御装置実施後"};
+            //IV-V1-2-1 修正開始
+            BaseTableDataModel model = new BaseTableDataModel();
             // テーブルヘッダー列幅
             int[] columnWidth = {465};
+            //afterSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable();
+            afterSeigyoEquipExecuteTable1 = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            // 選択情報の設定
+            //afterSeigyoEquipExecuteTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            afterSeigyoEquipExecuteTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            //afterSeigyoEquipExecuteTable1.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
+            afterSeigyoEquipExecuteTable1.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除開始
+            // セル情報を設定
+            //afterSeigyoEquipExecuteTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // テーブルヘッダー情報
+            //String[] tableHeader = {"遠隔制御装置実施後"};
+            // テーブルヘッダー列幅
+            //int[] columnWidth = {465};
+            //IV-V1-2-1 削除終了
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            // IV-V1-2-1 削除行
+            //BaseTableRow columnHeader = null;
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            // IV-V1-2-1 削除行
+            //BaseCellStyle cellStyle = null;
+            //セルボーダー
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //IV-V1-2-1 削除開始
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
 
             // カラムヘッダをテーブルへ追加
-            afterSeigyoEquipExecuteTable1.setColumnHeader(columnHeader, columnWidth);
-            afterSeigyoEquipExecuteTable1.setBounds(488, 210, 485, 249);
+            //afterSeigyoEquipExecuteTable1.setColumnHeader(columnHeader, columnWidth);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //afterSeigyoEquipExecuteTable1.setBounds(488, 210, 485, 249);
+            afterSeigyoEquipExecuteTable1.setBounds(488, 231, 485, 228);
             // 最適化サイズを設定
-            afterSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(485, 249));
+            //afterSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(485, 249));
+            afterSeigyoEquipExecuteTable1.setPreferredSize(new Dimension(485, 228));
+            //IV-V1-2-1 修正終了
             //CWK2-0227PT2 削除開始
 //          // ToolTipManagerに登録
 //          ToolTipManager ttm = ToolTipManager.sharedInstance();
@@ -2331,46 +2596,64 @@ IExternalSystemUrlCallBack {
 
         if (afterSeigyoEquipExecuteTable2 == null) {
             // テーブル生成
-            afterSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable();
-            // 選択情報の設定
-            afterSeigyoEquipExecuteTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-            // スクロールバーを非活性に設定
-            afterSeigyoEquipExecuteTable2.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
-            // セル情報を設定
-            afterSeigyoEquipExecuteTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-            // テーブルヘッダー情報
-            String[] tableHeader = {"遠隔制御装置実施後"};
+            //IV-V1-2-1 修正開始
+            BaseTableDataModel model = new BaseTableDataModel();
             // テーブルヘッダー列幅
             int[] columnWidth = {465};
+            //afterSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable();
+            afterSeigyoEquipExecuteTable2 = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            // 選択情報の設定
+            //afterSeigyoEquipExecuteTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            afterSeigyoEquipExecuteTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            //afterSeigyoEquipExecuteTable2.setVertSBDisplay(JCTableEnum.SCROLLBAR_NEVER);
+            afterSeigyoEquipExecuteTable2.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            //IV-V1-2-1 修正終了
+            // セル情報を設定
+            //IV-V1-2-1 削除開始
+            //afterSeigyoEquipExecuteTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // テーブルヘッダー情報
+            //String[] tableHeader = {"遠隔制御装置実施後"};
+            // テーブルヘッダー列幅
+            //int[] columnWidth = {465};
+            //IV-V1-2-1 削除終了
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            // IV-V1-2-1 削除行
+            //BaseTableRow columnHeader = null;
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            // IV-V1-2-1 削除行
+            //BaseCellStyle cellStyle = null;
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //IV-V1-2-1 削除開始
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
 
             // カラムヘッダをテーブルへ追加
-            afterSeigyoEquipExecuteTable2.setColumnHeader(columnHeader, columnWidth);
-            afterSeigyoEquipExecuteTable2.setBounds(488, 210, 485, 249);
+            //afterSeigyoEquipExecuteTable2.setColumnHeader(columnHeader, columnWidth);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //afterSeigyoEquipExecuteTable2.setBounds(488, 210, 485, 249);
+            afterSeigyoEquipExecuteTable2.setBounds(488, 231, 485, 228);
             // 最適化サイズを設定
-            afterSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 249));
+            //afterSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 249));
+            afterSeigyoEquipExecuteTable2.setPreferredSize(new Dimension(485, 228));
+            //IV-V1-2-1 修正終了
 
             //CWK2-0227PT2 削除開始
 //          // ToolTipManagerに登録
@@ -2491,6 +2774,85 @@ IExternalSystemUrlCallBack {
         //CWK2-0227PT2 追加終了
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] ビル警報表示テーブルヘッダを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return BaseTable ビル警報表示テーブル
+     */
+    private SeigyoEquipExecuteMultiScrollTable getBillKeihoTableHeader() {
+
+        if (billKeihoTableHeader == null) {
+            // テーブル生成
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
+            billKeihoTableHeader = new SeigyoEquipExecuteMultiScrollTable(model,columnWidth);
+            // 選択情報の設定
+            billKeihoTableHeader.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            // スクロールバーを非活性に設定
+            billKeihoTableHeader.setVertSBDisplay(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+            
+            // テーブルヘッダー情報
+            String[] tableHeader = {"フロア", "設備・号器", "号器", "警報種別", "警報内容・対応分類", "警報発生日時", "区分", "資産管理会社", "制御対象",
+                            "警報発生日時", "設置フロアＣＤ", "機器品名ＣＤ", "号器", "警報種別ＣＤ", "警報内容ＣＤ", "発生復旧フラグ"};
+            // テーブルヘッダー初期化
+            BaseTableRow columnHeader = null;
+            // セルスタイル初期化
+            BaseCellStyle cellStyle = null;
+            // ボーダーサイド初期化
+            // IV-V1-2-1 削除行
+            //int cellBorderSide = 0;
+            MyBevelBorder cellBorder = null;
+
+            // テーブルヘッダー生成
+            columnHeader = new BaseTableRow(tableHeader.length);
+
+            for (int i = 0; i < tableHeader.length; i++) {
+                // テーブルヘッダーに値を設定
+                columnHeader.setValueAt(tableHeader[i], i);
+                columnHeader.setHeight(21);
+                // セルスタイル生成
+                cellStyle = new BaseCellStyle();
+                // セル編集を不可に設定
+                cellStyle.setEditable(false);
+                // セルボーダーを設定
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                cellStyle.setBorder(cellBorder);
+
+                // セルの水平位置を右側に設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルの垂直位置を中央に設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+
+                // セルスタイルの反映
+                columnHeader.setCellStyleAt(cellStyle, i);
+                
+                int[] array = {2, 7, 8, 9, 10, 11, 12, 13, 14};
+                for(int k : array) {
+                    if(k == i) {
+                        TableColumn column = billKeihoTableHeader.getColumnModel().getColumn(i);
+                        column.setMinWidth(0);
+                        column.setMaxWidth(0);
+                        column.setPreferredWidth(0);
+                    }
+                }
+            }
+            // カラムヘッダをテーブルへ追加
+            billKeihoTableHeader.setColumnHeader(columnHeader);
+            billKeihoTableHeader.setBackground(Color.LIGHT_GRAY);
+            // カラムヘッダのスパン(マージ)を設定
+            billKeihoTableHeader.setBounds(23, 440, 950, 21);
+            // 最適化サイズを設定
+            billKeihoTableHeader.setPreferredSize(new Dimension(950, 21));
+        }
+        // テーブルの再描画
+        billKeihoTableHeader.repaint();
+        billKeihoTableHeader.setVisible(true);
+        return billKeihoTableHeader;
+    }
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] ビル警報表示テーブルを返します。</p>
@@ -2502,56 +2864,72 @@ IExternalSystemUrlCallBack {
 
         if (billKeihoTable1 == null) {
             // テーブル生成
-            billKeihoTable1 = new BaseTable();
+            //IV-V1-2-1 修正開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
+            //billKeihoTable1 = new BaseTable();
+            billKeihoTable1 = new BaseTable(model,columnWidth);
             // 選択情報の設定
-            billKeihoTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //billKeihoTable1.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            billKeihoTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            //IV-V1-2-1 修正終了
             // セル情報を設定
-            billKeihoTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            //IV-V1-2-1 削除開始
+            //billKeihoTable1.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // テーブルヘッダー情報
-            String[] tableHeader = {"フロア", "設備・号器", "号器", "警報種別", "警報内容・対応分類", "警報発生日時", "区分", "資産管理会社", "制御対象",
-                            "警報発生日時", "設置フロアＣＤ", "機器品名ＣＤ", "号器", "警報種別ＣＤ", "警報内容ＣＤ", "発生復旧フラグ"};
+            //String[] tableHeader = {"フロア", "設備・号器", "号器", "警報種別", "警報内容・対応分類", "警報発生日時", "区分", "資産管理会社", "制御対象",
+            //                "警報発生日時", "設置フロアＣＤ", "機器品名ＣＤ", "号器", "警報種別ＣＤ", "警報内容ＣＤ", "発生復旧フラグ"};
             // テーブルヘッダー列幅
             //v2_2-15 変更行
             //int[] columnWidth = {70, 252, 30, 70, 368, 105, 35, 0, 0, 0, 0, 0, 0, 0, 0};
-            int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
+            //int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            //BaseTableRow columnHeader = null;
+            //IV-V1-2-1 削除終了
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            // IV-V1-2-1 削除行
+            //BaseCellStyle cellStyle = null;
             // ボーダーサイド初期化
-            int cellBorderSide = 0;
+            // IV-V1-2-1 削除行
+            //int cellBorderSide = 0;
 
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
                 // ボーダーサイドを設定
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                //cellStyle.setCellBorderSides(cellBorderSide);
 
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
             // カラムヘッダをテーブルへ追加
-            billKeihoTable1.setColumnHeader(columnHeader, columnWidth);
+            //billKeihoTable1.setColumnHeader(columnHeader, columnWidth);
             // カラムヘッダのスパン(マージ)を設定
-            billKeihoTable1.addSpannedRange(new JCCellRange(0, 1, 0, 2));
-            billKeihoTable1.setBounds(23, 484, 950, 123);
+            //billKeihoTable1.addSpannedRange(new JCCellRange(0, 1, 0, 2));
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //billKeihoTable1.setBounds(23, 484, 950, 123);
+            billKeihoTable1.setBounds(23, 506, 950, 102);
             // 最適化サイズを設定
-            billKeihoTable1.setPreferredSize(new Dimension(950, 123));
+            //billKeihoTable1.setPreferredSize(new Dimension(950, 123));
+            billKeihoTable1.setPreferredSize(new Dimension(950, 102));
+            //IV-V1-2-1 修正終了
         }
         // テーブルの再描画
         billKeihoTable1.repaint();
@@ -2570,56 +2948,73 @@ IExternalSystemUrlCallBack {
 
         if (billKeihoTable2 == null) {
             // テーブル生成
-            billKeihoTable2 = new BaseTable();
+            //IV-V1-2-1 修正開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
+            //billKeihoTable2 = new BaseTable();
+            billKeihoTable2 = new BaseTable(model,columnWidth);
             // 選択情報の設定
-            billKeihoTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //billKeihoTable2.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            billKeihoTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            //IV-V1-2-1 修正終了
             // セル情報を設定
-            billKeihoTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            //IV-V1-2-1 削除開始
+            //billKeihoTable2.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // テーブルヘッダー情報
-            String[] tableHeader = {"フロア", "設備・号器", "号器", "警報種別", "警報内容・対応分類", "警報発生日時", "区分", "資産管理会社", "制御対象",
-                            "警報発生日時", "設置フロアＣＤ", "機器品名ＣＤ", "号器", "警報種別ＣＤ", "警報内容ＣＤ", "発生復旧フラグ"};
+            //String[] tableHeader = {"フロア", "設備・号器", "号器", "警報種別", "警報内容・対応分類", "警報発生日時", "区分", "資産管理会社", "制御対象",
+            //                "警報発生日時", "設置フロアＣＤ", "機器品名ＣＤ", "号器", "警報種別ＣＤ", "警報内容ＣＤ", "発生復旧フラグ"};
             // テーブルヘッダー列幅
             //v2_2-15 変更行
             //int[] columnWidth = {70, 252, 30, 70, 368, 105, 35, 0, 0, 0, 0, 0, 0, 0, 0};
-            int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
+            //int[] columnWidth = {70, 252, 30, 70, 335, 138, 35, 0, 0, 0, 0, 0, 0, 0, 0};
 
             // テーブルヘッダー初期化
-            BaseTableRow columnHeader = null;
+            //BaseTableRow columnHeader = null;
+            //IV-V1-2-1 削除終了
             // セルスタイル初期化
-            BaseCellStyle cellStyle = null;
+            // IV-V1-2-1 削除行
+            //BaseCellStyle cellStyle = null;
             // ボーダーサイド初期化
-            int cellBorderSide = 0;
-
+            // IV-V1-2-1 削除行
+            //int cellBorderSide = 0;
+            
+            //IV-V1-2-1 削除開始
             // テーブルヘッダー生成
-            columnHeader = new BaseTableRow(tableHeader.length);
+            //columnHeader = new BaseTableRow(tableHeader.length);
 
-            for (int i = 0; i < tableHeader.length; i++) {
+            //for (int i = 0; i < tableHeader.length; i++) {
                 // テーブルヘッダーに値を設定
-                columnHeader.setValueAt(tableHeader[i], i);
+                //columnHeader.setValueAt(tableHeader[i], i);
                 // セルスタイル生成
-                cellStyle = new BaseCellStyle();
+                //cellStyle = new BaseCellStyle();
                 // セル編集を不可に設定
-                cellStyle.setEditable(false);
+                //cellStyle.setEditable(false);
                 // ボーダーサイドを設定
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                //cellStyle.setCellBorderSides(cellBorderSide);
 
                 // セルの水平位置を右側に設定
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 // セルの垂直位置を中央に設定
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
 
                 // セルスタイルの反映
-                columnHeader.setCellStyleAt(cellStyle, i);
-            }
+                //columnHeader.setCellStyleAt(cellStyle, i);
+            //}
             // カラムヘッダをテーブルへ追加
-            billKeihoTable2.setColumnHeader(columnHeader, columnWidth);
+            //billKeihoTable2.setColumnHeader(columnHeader, columnWidth);
             // カラムヘッダのスパン(マージ)を設定
-            billKeihoTable2.addSpannedRange(new JCCellRange(0, 1, 0, 2));
-            billKeihoTable2.setBounds(23, 484, 950, 123);
+            //billKeihoTable2.addSpannedRange(new JCCellRange(0, 1, 0, 2));
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //billKeihoTable2.setBounds(23, 484, 950, 102);
+            billKeihoTable2.setBounds(23, 506, 950, 102);
             // 最適化サイズを設定
-            billKeihoTable2.setPreferredSize(new Dimension(950, 123));
+            //billKeihoTable2.setPreferredSize(new Dimension(950, 123));
+            billKeihoTable2.setPreferredSize(new Dimension(950, 102));
+            //IV-V1-2-1 修正終了
         }
         // テーブルの再描画
         billKeihoTable2.repaint();
@@ -2946,7 +3341,10 @@ IExternalSystemUrlCallBack {
 
             BaseCellStyle cellStyle = null; // セルスタイル
             BaseTableRow tableRow = null; // 行
-            int cellBorderSide = 0; // セルボーダーサイド
+            // IV-V1-2-1 削除行
+            //int cellBorderSide = 0; // セルボーダーサイド
+            //IV-V1-2-1 追加行
+            MyBevelBorder cellBorder = null;
             // テーブルの行グループを作成
             BaseTableRowGroup tableRowGroup = new BaseTableRowGroup(BILLKEIHOTABLE_COLUMN_SIZE,
                             BILLKEIHOTABLE_ROWSPAN_SIZE, 0) {
@@ -2961,7 +3359,9 @@ IExternalSystemUrlCallBack {
             sisnkaiTooltipText.append("設備資産管理会社：");
             sisnkaiTooltipText.append(billAlarmDispInfo[i].getSisnkaiNm());
             sisnkaiTooltipText.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
-            tableRowGroup.addToolTipText(new JCCellRange(0, 1, 1, 2), sisnkaiTooltipText.toString());
+            //IV-V1-2-1 修正行
+            //tableRowGroup.addToolTipText(new JCCellRange(0, 1, 1, 2), sisnkaiTooltipText.toString());
+            tableRowGroup.addToolTipText(new BaseTableCellRange(0, 1, 1, 2), sisnkaiTooltipText.toString());
 
             // 制御対象装置の判定
             boolean ctrlTargetSotiFlg = sotiId.equals(billAlarmDispInfo[i].getSotiId());
@@ -2987,31 +3387,52 @@ IExternalSystemUrlCallBack {
 
                     // セルスタイルにセルの水平位置を設定
                     if (column == 2) {
-                        cellStyle.setHorizontalAlignment(JLabel.RIGHT);
+                    	//IV-V1-2-1 修正行
+                        //cellStyle.setHorizontalAlignment(JLabel.RIGHT);
+                        cellStyle.setHorizontalAlignment(SwingConstants.RIGHT);
                     } else {
-                        cellStyle.setHorizontalAlignment(JLabel.LEFT);
+                    	//IV-V1-2-1 修正行
+                        //cellStyle.setHorizontalAlignment(JLabel.LEFT);
+                        cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
                     }
                     // セルスタイルにセルの垂直位置を設定
-                    cellStyle.setVerticalAlignment(JLabel.CENTER);
+                    //IV-V1-2-1 修正行
+                    //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                    cellStyle.setVerticalAlignment(SwingConstants.CENTER);
                     // 編集不可の設定
                     cellStyle.setEditable(false);
 
                     // 上下のセルボーダーサイドの設定
                     if (row == 0) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+                    	//IV-V1-2-1 修正行
+                        //cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, false);
                     } else {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    	//IV-V1-2-1 修正行
+                        //cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, false);
                     }
                     // 左右のセルボーダーサイドの設定
                     if (column == 1) {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                    	//IV-V1-2-1 修正行
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, cellBorder.isTopDrawFlag(),
+                            true, cellBorder.isBottomDrawFlag(), false);
                     } else if (column == 2) {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    	//IV-V1-2-1 修正行
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, cellBorder.isTopDrawFlag(),
+                            false, cellBorder.isBottomDrawFlag(), true);
                     } else {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                    	//IV-V1-2-1 修正行
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, cellBorder.isTopDrawFlag(),
+                            true, cellBorder.isBottomDrawFlag(), true);
                     }
                     // セルボーダーサイドを設定
-                    cellStyle.setCellBorderSides(cellBorderSide);
+                    //IV-V1-2-1 修正行
+                    //cellStyle.setCellBorderSides(cellBorderSide);
+                    cellStyle.setBorder(cellBorder);
 
                     // ビル警報情報を挿入
                     if (row == 0) {
@@ -3498,7 +3919,9 @@ IExternalSystemUrlCallBack {
                 // ツールチップテキストの設定
                 for (int i = 0; i < seigyoEquipExecuteTableList.size(); i++) {
                     BaseTableRowGroup group = (BaseTableRowGroup)seigyoEquipExecuteTableList.get(i);
-                    group.addToolTipText(new JCCellRange(0, 0, Integer.MAX_VALUE, 1), tooltipText.toString());
+                    //IV-V1-2-1 修正行
+                    //group.addToolTipText(new JCCellRange(0, 0, Integer.MAX_VALUE, 1), tooltipText.toString());
+                    group.addToolTipText(new BaseTableCellRange(0, 0, Integer.MAX_VALUE, 1), tooltipText.toString());
                 }
             }
             // 遠隔制御装置実施情報マップの設定
@@ -4682,7 +5105,10 @@ IExternalSystemUrlCallBack {
         this.setFunctionId(FUNCTION_ID);
 
         // 画面サイズの設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000, 669));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000, 669));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 669 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         // メインパネルをコンテンツに設定
         this.setContentPane(getMainPanel());
@@ -5266,7 +5692,8 @@ IExternalSystemUrlCallBack {
                             // 並び替えボタンの活性化
                             rowChangeBtn.setEnabled(true);
                             // スクロールバーの現在値を設定
-                            getVisibleKeihoTable().getVertSB().setValue(billKeihoScrollBarValue);
+                            //IV-V1-2-1 削除行
+                            //getVisibleKeihoTable().getVertSB().setValue(billKeihoScrollBarValue);
                         } else {
                             // ビル警報表示テーブルが0行の場合
                             // 並び替えボタンの非活性化
@@ -5561,7 +5988,8 @@ IExternalSystemUrlCallBack {
     void setScrollBarValue() {
 
         seigyoEquipExecuteScrollBarValue = seigyoEquipExecuteScrollBar.getValue();
-        billKeihoScrollBarValue = getVisibleKeihoTable().getVertSB().getValue();
+        //IV-V1-2-1 削除行
+        //billKeihoScrollBarValue = getVisibleKeihoTable().getVertSB().getValue();
     }
 
 

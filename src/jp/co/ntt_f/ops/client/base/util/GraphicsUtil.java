@@ -16,11 +16,13 @@ import jp.co.ntt_f.ops.client.support.general.menuindicator.menuindicator.MenuIn
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>[履 歴] 2006/12/25 v2_2-52 追加</p>
- * <p>Copyright(c) 2006 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2006/12/25 v2_2-52 追加
+ * 　　　　　　2026/04/07 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2006,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2006/12/25 重井 真 v2_2-52 追加
+ * @author 2026/04/07 金 スヒョン IV-V1-2-1 変更
  */
 public final class GraphicsUtil {
 
@@ -38,6 +40,28 @@ public final class GraphicsUtil {
      * 画面の最小高さです。
      */
     public static final int MIN_FRAME_HEIGHT = 34;
+
+    // IV-V1-2-1 追加開始
+    /**
+     * JAVA8とJAVA21の表示差異を補正するウィンドウ余白（右）です。
+     */
+    public static final int WINDOW_MARGIN_RIGHT = 5;
+
+    /**
+     * JAVA8とJAVA21の表示差異を補正するウィンドウ余白（左）です。
+     */
+    public static final int WINDOW_MARGIN_LEFT = 5;
+
+    /**
+     * JAVA8とJAVA21の表示差異を補正するウィンドウ余白（上）です。
+     */
+    public static final int WINDOW_MARGIN_TOP = 5;
+
+    /**
+     * JAVA8とJAVA21の表示差異を補正するウィンドウ余白（下）です。
+     */
+    public static final int WINDOW_MARGIN_BOTTOM = 5;
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>

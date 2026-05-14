@@ -18,16 +18,16 @@ import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
-//TODO IV-V1-2-1 変更開始（後でパッケージ名変更予定）
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 変更開始
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
-//TODO IV-V1-2-1 変更終了（後でパッケージ名変更予定）
+// IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // IV-V1-2-1 追加行
 import jp.co.ntt_f.ops.client.common.constants.SpecialtyInfoReqKindCdConstants;
@@ -38,7 +38,8 @@ import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.FixtimeMeasDispFuncCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.FixtimeMeasDispFuncFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.IAlarmMaskCP;
@@ -54,8 +55,6 @@ import jp.co.ntt_f.ops.client.common.gui.menu.IFixtimeMeasDispFuncCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.IFixtimeMeasDispFuncFilterMenuTarget;
 import jp.co.ntt_f.ops.client.common.gui.menu.IMapSysCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.IMapSysFilterMenuTarget;
-// IV-V1-2-1 追加開始
-import jp.co.ntt_f.ops.client.common.gui.menu.ISupportInfoSearchCondSetupCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.ISupportInfoSearchCondSetupFilterMenuTarget;
 import jp.co.ntt_f.ops.client.common.gui.menu.SupportInfoSearchCondSetupFilterPopupMenuItemCreator;
 // IV-V1-2-1 追加終了
@@ -97,14 +96,14 @@ import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdi
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispCP;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 // CWK2-0301 PT2 追加行
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCL;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.IEventHistoryFilterMenuTarget;
-// IV-V1-2-1 追加行
 import jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfosearchcondsetup.SupportInfoSearchCondSetupCP;
 import jp.co.ntt_f.ops.client.support.support.supportcontact.common.IContactListCP;
 // IV-V1-2-1 追加行
@@ -134,7 +133,7 @@ import jp.co.nttf.sso.common.SSOConst;
  * <p>[詳 細] ビル状況一覧画面の「テーブル」にマウスで右クリックされたときに
  *            ポップアップメニューを表示させます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/05/26 CWK2-0029 PT2 対応。<br>
  *            2006/05/26 CWK2-0061 PT2 対応。<br>
  *            2006/07/07 CWK2-0301 PT2 対応。<br>
@@ -146,8 +145,9 @@ import jp.co.nttf.sso.common.SSOConst;
  *            2012/06/18 II-V1-5-7 変更<br>
  *            2017/05/26 III-V1-5-10 変更<br>
  *            2017/12/06 III-V1-5-11 変更<br>
- *            2026/02/02 IV-V1-2-1 変更</p>
- * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
+ *            2026/02/09 IV-V1-2-1 変更<br>
+ *            2026/02/09 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 服部 真一
  * @author 2006/05/26 梶村 健太 CWK2-0029 PT2 バグ修正
@@ -161,7 +161,8 @@ import jp.co.nttf.sso.common.SSOConst;
  * @author 2012/06/18 林 範そく II-V1-5-7 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
- * @author 2026/02/02 金 スヒョン IV-V1-2-1 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-3 変更
  */
 final class BilSttnListFilterMouseAdapter extends MouseAdapter {
 
@@ -288,7 +289,6 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
                 
                 Point pt = event.getPoint();
                 int cpRow = table.rowAtPoint(pt);
-                int cpColumn = table.columnAtPoint(pt);
                 
                 if(cpRow == -1) {
                     return;
@@ -407,7 +407,7 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
      * <p>[概 要] 特異情報管理機能の呼び出し処理です。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[履 歴] v3_2-365 新規。</p>
+     * <p>[履 歴] IV-V1-2-3 新規。</p>
      * @param alarmInfo 警報情報
      * @param type 呼び出し種別
      */
@@ -480,11 +480,13 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
         // 「多発警報一覧」
         filterPopupMenu.addFilterPopupMenuItemCreator(new ManyAlarmMaskListFilterPopupMenuItemCreator());
 
+        // IV-V1-2-3 削除開始
         // 「連絡・配信」
         // CWK2-0301 PT2 修正開始
         //filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(frame));
+        //filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(frame));
         // CWK2-0301 PT2 修正終了
+        // IV-V1-2-3 削除終了
 
         // 「イベント履歴」
         filterPopupMenu.addFilterPopupMenuItemCreator(new EventHistorySrchFilterPopupMenuItemCreator(frame));
@@ -499,8 +501,10 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
         // 「警報マスク一覧」
         filterPopupMenu.addFilterPopupMenuItemCreator(new AlarmMaskFilterPopupMenuItemCreator());
 
+        // IV-V1-2-3 削除開始
         // 「周知連絡」
-        filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        // IV-V1-2-3 削除終了
 
         // 「定時計測」
         filterPopupMenu.addFilterPopupMenuItemCreator(new FixtimeMeasDispFuncFilterPopupMenuItemCreator());
@@ -520,12 +524,14 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
      * <p>[詳 細] マウスクリックされたビル状況一覧表示画面「テーブル」の行が対象となります。
      *            「テーブル」の行をラップしています。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] JavaSE8, Raspberry 1.4.1</p>
-     * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
-     * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。
+     *              2026/02/09 IV-V1-2-3 変更。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.4 $</p>
      * @author 服部 真一
      * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+     * @author 2026/02/09 金 スヒョン IV-V1-2-3 変更
      */
     private final class BilSttnListFilterMenuTarget implements
 
@@ -799,8 +805,9 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
             // II-V1-5-7 追加行
             cp.setExternalSystemUrlCallBack(this);
 
-            // ビルID
-            cp.setBillId(alarmInfo.getBillId());
+            // IV-V1-2-1 削除行
+            //// ビルID
+            //cp.setBillId(alarmInfo.getBillId());
 
             return cp;
         }
@@ -1502,6 +1509,9 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
             cp.setEigyoCd(alarmInfo.getEigyoCd());
             // ビルID
             cp.setBillId(alarmInfo.getBillId());
+            // IV-V1-2-1 追加行
+            // 東西ＯＰＣ識別ＣＤ
+            cp.setOpcsbtCd(CommonOpcInfoMap.getInstance().getOpssbtCd(alarmInfo.getSitenCd()));
 
             return cp;
         }
@@ -1627,7 +1637,7 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
          * <p>[備 考] 特にありません。</p>
          * @return 「対応情報検索」の表示可能フラグ
          */
-        public boolean canVisibleSupportInfoSearchCondSetup() {
+        public boolean canVisibleSupportInfoSearchCondSetupFilter() {
             return true;
         }
         
@@ -1635,9 +1645,9 @@ final class BilSttnListFilterMouseAdapter extends MouseAdapter {
          * <p>[概 要] 対応情報検索情報表示受取パラメータを取得します。</p>
          * <p>[詳 細] 特にありません。</p>
          * <p>[備 考] 特にありません。</p>
-         * @return 保守支援WebB・対応情報条件設定機能受取パラメータ
+         * @return 対応情報条件設定機能受取パラメータ
          */
-        public ISupportInfoSearchCondSetupCP getSupportInfoSearchCondSetupCP() {
+          public SupportInfoSearchCondSetupCP getSupportInfoSearchCondSetupFilterCP() {
             
             SupportInfoSearchCondSetupCP cp = new SupportInfoSearchCondSetupCP();
             

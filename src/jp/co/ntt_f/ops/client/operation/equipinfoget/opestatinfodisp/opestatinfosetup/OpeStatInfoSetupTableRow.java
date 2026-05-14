@@ -1,20 +1,28 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.opestatinfodisp.opestatinfosetup;
 
 import java.util.List;
-
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//IV-V1-2-1 追加終了
 
 /**
  * <p>[概 要] 運転状態情報設定スプレッドシート（テーブル）の１行です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] J2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>[履 歴] 2026/02/28 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 井澤 基紹
+ * @author 2026/02/28 竹村 昇丸 IV-V1-2-1 変更
  */
 public class OpeStatInfoSetupTableRow extends BaseTableRowGroup {
 
@@ -32,6 +40,13 @@ public class OpeStatInfoSetupTableRow extends BaseTableRowGroup {
      * 運転状態情報設定画面です。
      */
     private final OpeStatInfoSetupCL opeStatInfoSetupCL;
+
+    //IV-V1-2-1 追加開始
+    /**
+     * テーブルの行の表示、非表示の境界となる行数を表します。
+     */
+    public static final int DISP_ROW_BOUND = 2;
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 設備情報を設定します。</p>
@@ -111,18 +126,45 @@ public class OpeStatInfoSetupTableRow extends BaseTableRowGroup {
     private void setRowGroupHide(boolean hide) {
 
         BaseTable table = this.opeStatInfoSetupCL.getVisibleTable();
-        BaseTableDataModel dataSource = (BaseTableDataModel) table
-            .getDataSource();
-        int dataIndex = dataSource.getDataRowIndex(this);
-        final int rowCount = this.getGroupRowCount();
-        for (int i = 0; i < rowCount; i++) {
-            IBaseTableRow rowTmp = this.getTableRow(i);
-            rowTmp.setHidden(hide);
-            if (-1 < dataIndex) {
-                table.setRowHidden(dataIndex, hide);
-                dataIndex++;
+        //IV-V1-2-1 削除開始
+        //BaseTableDataModel dataSource = (BaseTableDataModel) table
+        //    .getDataSource();
+        //BaseTableDataModel dataSource = 
+        //int dataIndex = dataSource.getDataRowIndex(this);
+        //final int rowCount = this.getGroupRowCount();
+        //for (int i = 0; i < rowCount; i++) {
+        //    IBaseTableRow rowTmp = this.getTableRow(i);
+        //    rowTmp.setHidden(hide);
+        //    if (-1 < dataIndex) {
+        //        //table.setRowHidden(dataIndex, hide);
+        //        dataIndex++;
+        //    }
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 追加開始
+        if (hide) {
+            for (int i = 0; i < DISP_ROW_BOUND; i++) {
+
+                int index = table.getRowIndexView(this);
+                IBaseTableRow tableRow = this.getTableRow(i);
+
+                if (!tableRow.isHidden()) {
+                    tableRow.setHidden(true);
+                    table.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                }
+            }
+        } else {
+            for(int i = 0; i < DISP_ROW_BOUND; i ++) {
+                int index = table.getRowIndex(this) + i;
+                IBaseTableRow tableRow = this.getTableRow(i);
+          
+                if(tableRow.isHidden()) {
+                    tableRow.setHidden(false);
+                    table.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                }
             }
         }
+        //IV-V1-2-1 追加終了
     }
 }
 

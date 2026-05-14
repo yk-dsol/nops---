@@ -32,7 +32,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[—š —ğ] 2007/02/22 CW22-0041 SI C³</p>
  * <p>[—š —ğ] 2010/12/03 v4-02 ‘Î‰</p>
  * <p>[—š —ğ] 2026/02/13 IV-V1-2-1 •ÏX</p>
- * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author •Ÿˆä ‹I—² ‰”Å
  * @author 2006/07/11 ˆÉ“¡ ³Œ° CWK2-0306 PT2 ŒÌáC³

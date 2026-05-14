@@ -1,8 +1,9 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlistfilter;
 
 import java.util.List;
-
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComAlarmKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.constants.GenSttnRowGroupConstants;
@@ -31,8 +32,10 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  *            2006/10/12 CWK2-0091 MA  対応。
  *            2006/12/22 v2_2-14 変更
  *            2007/02/06 CW22-7006SI バグ修正
- *            2007/09/19 v3_1-20 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/09/19 v3_1-20 変更
+ *            2026/04/20 IV-V1-2-1 変更。
+ *            2026/04/20 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
  * @author 2006/03/27 原口 雅則 CWK2-0053 SP  バグ修正
@@ -41,6 +44,8 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * @author 2006/12/22 李 可 v2_2-14 変更
  * @author 2007/02/06 李 可 CW22-7006SI バグ修正
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
+ * @author 2026/04/20 曹 卓卿 IV-V1-2-1 変更
+ * @author 2026/04/20 曹 卓卿 IV-V1-2-3 変更
  */
 final class TrblGenSttnListFilterCellOnOff {
 
@@ -835,6 +840,9 @@ final class TrblGenSttnListFilterCellOnOff {
         secondTableRow.setFloorErase();
         // RE状態消去
         thirdTableRow.setReStateErase();
+        // IV-V1-2-3 追加行
+        // 特異情報セルを消去
+        firstTableRow.setBillTokuiErase();
     }
 
     /**

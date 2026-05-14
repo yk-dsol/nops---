@@ -15,29 +15,29 @@ import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
  * <p>[概 要] ビル状況一覧フィルタ機能で使用する警報情報を表現します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/05/22 CWK2-0021 PT2 対応。
  *            2006/09/26 CWK2-0119 MA  対応。
  *            2006/12/20 v2_2-15 変更。
  *            2007/04/6  CW22-0255SI バグ修正
  *            2007/09/18  v3_1-99 変更
- *            2026/02/02 IV-V1-2-3 変更 </p>
- * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision$</p>
+ *            2026/02/09 IV-V1-2-3 変更 </p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/22 原口 雅則 CWK2-0021 PT2 バグ修正
  * @author 2006/09/26 原口 雅則 CWK2-0119 MA  バグ修正
  * @author 2006/12/20 鄭林琳 v2_2-15 変更
  * @author 2007/04/6  田中 久夫 CW22-0255SI バグ修正
  * @author 2007/09/18 方 頴慧 v3_1-99 変更
- * @author 2026/02/02 金 スヒョン IV-V1-2-3 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-3 変更
  */
 final class BilSttnListFilterAlarmInfo {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id$";
+    private static final String rcsid = "$Id: BilSttnListFilterAlarmInfo.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * 県域名称の文字列長です。
@@ -272,12 +272,12 @@ final class BilSttnListFilterAlarmInfo {
      */
     private int keihoMskSetupFlg = NullValueConstants.INT_NULL;
     
-    // IV-V1-2-1 追加開始
+    // IV-V1-2-3 追加開始
     /**
      * ビル特異情報フラグです。
      */
     private int billTokuiFlag = NullValueConstants.INT_NULL;
-    // IV-V1-2-1 追加終了
+    // IV-V1-2-3 追加終了
 
     /**
      * 発生中警報情報のSMJ(M系)件数です。
@@ -2904,5 +2904,8 @@ final class BilSttnListFilterAlarmInfo {
 }
 
 /*
- * $Log$
+ * $Log: BilSttnListFilterAlarmInfo.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
  */

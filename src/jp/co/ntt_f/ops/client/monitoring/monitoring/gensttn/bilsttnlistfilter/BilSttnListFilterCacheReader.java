@@ -26,26 +26,26 @@ import jp.co.ntt_f.ops.common.constants.TikiTansiSbtCdConstants;
  * <p>[詳 細] 初期表示または非同期警報または状態変化警報または
  *            共有警報または多発マスク解除通知受信の際に使用されます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/12/19 CWK2-0334 PT 対応。
  *            2006/09/26 CWK2-0119 MA 対応。
  *            2007/04/6  CW22-0255SI バグ修正
  *            2007/09/20  v3_1-99 変更
- *            2026/02/02 IV-V1-2-3 変更</p>
- * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision$</p>
+ *            2026/02/09 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/09/26 原口 雅則 CWK2-0119 MA 対応
  * @author 2007/04/6 田中 久夫 CW22-0255SI バグ修正
  * @author 2007/09/20 方 頴慧 v3_1-99 変更
- * @author 2026/02/02 金 スヒョン IV-V1-2-3 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-3 変更
  */
 final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id$";
+    private static final String rcsid = "$Id: BilSttnListFilterCacheReader.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -139,7 +139,7 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
                     // 警報情報は取得しない
                     continue;
                 }
-
+                
                 // ビル状況一覧フィルタ機能で使用する警報情報を生成
                 BilSttnListFilterAlarmInfo bilSttnListAlarmInfo = new BilSttnListFilterAlarmInfo();
 
@@ -455,7 +455,7 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
      * <p>[備 考] 特にありません。</p>
      * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
      * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
-     * <p>$Revision$</p>
+     * <p>$Revision: 1.1.1.1 $</p>
      * @author 服部 真一
      */
     private static final class BilSttnListFilterTargetFinder implements IAlarmInfoFinder {
@@ -463,7 +463,7 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
         /**
          * 履歴情報格納変数です。
          */
-        private static final String rcsid = "$Id$";
+        private static final String rcsid = "$Id: BilSttnListFilterCacheReader.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -494,5 +494,8 @@ final class BilSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 }
 
 /*
- * $Log$
+ * $Log: BilSttnListFilterCacheReader.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
  */

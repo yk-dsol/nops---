@@ -3,19 +3,23 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.powerfailmonitor.powerfailm
 import java.awt.event.ComponentEvent;
 
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
 
 /**
  * <p>[概 要] 停電監視画面のコンポーネントアダプターです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/01/16 v2_2-18 新規</p>
  * <p>[履 歴] 2007/03/12 CW22-0167 SI 修正</p>
- * <p>Copyright(c) 2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/25 IV-V1-2-1 変更 </p>
+ * <p>Copyright(c) 2007,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2007/01/16 原口 雅則 初版
  * @author 2007/03/12 浅野 智博 CW22-0167SI バグ修正
+ * @author 2026/02/25 石井 大樹 IV-V1-2-1 変更
  */
 final class PowerfailMonitorComponentAdapter extends ContentPaneComponentAdapter {
 

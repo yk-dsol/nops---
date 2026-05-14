@@ -36,8 +36,10 @@ import javax.swing.border.BevelBorder;
 // v3_1-56 追加行
 import javax.swing.border.EtchedBorder;
 import javax.swing.JTextField;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 // v3_1-56 削除行
 //import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
@@ -55,18 +57,28 @@ import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 // v3_1-56 追加行
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 修正開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellInfo;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//IV-V1-2-1 修正終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 // v3_1-56 削除開始
 //import jp.co.ntt_f.ops.client.base.util.CsvHelper;
@@ -106,18 +118,20 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] システム警報試験画面です。</p>
  * <p>[詳 細] このクラスにコールバック機能はありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.3</p>
  * <p>[履 歴] 2006/07/27 CWK2-0054MA 対応。</p>
  * <p>[履 歴] 2007/01/12 v2_2-49 変更</p>
  * <p>[履 歴] 2007/11/08 v3_1-56 変更</p>
  * <p>[履 歴] 2008/02/15 CW31-0173 SI 修正</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/26 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision$</p>
  * @author 鎌田 佳代子
  * @author 2006/07/27 伊藤 正顕 CWK2-0054MA 故障修正
  * @author 2007/01/12 服部 俊平 v2_2-49 変更
  * @author 2007/11/08 原口 雅則 v3_1-56 変更
  * @author 2008/02/15 原口 雅則 CW31-0173 SI 修正
+ * @author 2026/02/26 竹村 昇丸 IV-V1-2-1 削除
  */
 public final class SystemAlarmTestCL extends AbstractOperationFrame implements
 // v3_1-56 変更開始
@@ -468,36 +482,38 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void initialize() {
 
-        this.setFunctionId(FUNCTION_ID);
-        this.setTitle(FUNCTION_NAME);
-
-        super.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-        // v3_2-365 修正行
-        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1015, 640));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1100, 700));
-
-        this.setContentPane(getJContentPane());
-
-        BaseFocusTraversalPolicy policy = new BaseFocusTraversalPolicy();
-        policy.addOrderComponent(getButtonBilSrch());
-        // v3_1-56 追加開始
-        policy.addOrderComponent(getCalendar().getDateTxtFld());
-        policy.addOrderComponent(getCalendar().getCalendarBtn());
-        policy.addOrderComponent(getButtonReadTBSEB());
-        policy.addOrderComponent(getButtonClear());
-        policy.addOrderComponent(getCheckBoxSkip());
-        // v3_1-56 追加終了
-        policy.addOrderComponent(getButtonAllSelect());
-        policy.addOrderComponent(getButtonAllCancel());
-        policy.addOrderComponent(getButtonSort());
-        policy.addOrderComponent(getButtonFileOutput());
-        // v3_1-56 追加行
-        policy.addOrderComponent(getCheckBoxNonDisp());
-        policy.addOrderComponent(getButtonExecute());
-        policy.addOrderComponent(getButtonCancel());
-        policy.addOrderComponent(getButtonStopResume());
-        policy.addOrderComponent(getButtonClose());
-        this.setFocusTraversalPolicy(policy);
+        //IV-V1-2-1 削除開始
+//        this.setFunctionId(FUNCTION_ID);
+//        this.setTitle(FUNCTION_NAME);
+//
+//        super.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+//        // v3_2-365 修正行
+//        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1015, 640));
+//        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1100, 700));
+//
+//        this.setContentPane(getJContentPane());
+//
+//        BaseFocusTraversalPolicy policy = new BaseFocusTraversalPolicy();
+//        policy.addOrderComponent(getButtonBilSrch());
+//        // v3_1-56 追加開始
+//        policy.addOrderComponent(getCalendar().getDateTxtFld());
+//        policy.addOrderComponent(getCalendar().getCalendarBtn());
+//        policy.addOrderComponent(getButtonReadTBSEB());
+//        policy.addOrderComponent(getButtonClear());
+//        policy.addOrderComponent(getCheckBoxSkip());
+//        // v3_1-56 追加終了
+//        policy.addOrderComponent(getButtonAllSelect());
+//        policy.addOrderComponent(getButtonAllCancel());
+//        policy.addOrderComponent(getButtonSort());
+//        policy.addOrderComponent(getButtonFileOutput());
+//        // v3_1-56 追加行
+//        policy.addOrderComponent(getCheckBoxNonDisp());
+//        policy.addOrderComponent(getButtonExecute());
+//        policy.addOrderComponent(getButtonCancel());
+//        policy.addOrderComponent(getButtonStopResume());
+//        policy.addOrderComponent(getButtonClose());
+//        this.setFocusTraversalPolicy(policy);
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -507,16 +523,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public void closeActionPerformed() {
 
-        if (MHH.isDebug()) {
-            MHH.debug("画面終了されます");
-        }
-
-        if (this.getButtonClose().isEnabled()) {
-            // 画面終了
-            this.dispose();
-            // 中止フラグをON
-            this.cancelFlg = true;
-        }
+        //IV-V1-2-1 削除開始
+//        if (MHH.isDebug()) {
+//            MHH.debug("画面終了されます");
+//        }
+//
+//        if (this.getButtonClose().isEnabled()) {
+//            // 画面終了
+//            this.dispose();
+//            // 中止フラグをON
+//            this.cancelFlg = true;
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -527,65 +545,67 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public void receiveDialogAnswer(int answer) {
 
-        if (initFlg) {
-            // 初期表示時のみ画面終了
-            this.dispose();
-            return;
-        }
-
-        // v3_1-56 追加開始
-        if (clearFlg) {
-            // クリアボタン押下時
-
-            if (MHH.isDebug()) {
-                MHH.debug("クリアボタン押下：" + answer);
-            }
-
-            if (answer == DialogConstants.YES_OPTION) {
-                // 「はい」押下時
-
-                // システム警報試験画面からスナップを取得
-                List tableRowList = getVisibleTable().getSnapShotGroupRowList();
-                int size = tableRowList.size();
-                for (int i = 0; i < size; i++) {
-                    SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) tableRowList.get(i);
-                    // 警報通知情報のクリア
-                    row.clearAlarmNotice();
-                    // TBSE-B情報読込日のクリア
-                    readInDate = null;
-                }
-                // テーブル再描画
-                getVisibleTable().repaint();
-            }
-            // 「いいえ」押下時は何もしないため、そのまま処理終了
-            clearFlg = false;
-            return;
-        }
-        // ↓ たぶん下は使われていないと思うが、念のため残しておく
-        // v3_1-56 追加終了
-
-        // システム警報試験続行確認ダイアログの場合
-        if (answer == DialogConstants.YES_OPTION) {
-            // 「はい」押下の場合
-            List list = getVisibleTable().getSnapShotGroupRowList();
-            // 試験実施制御処理を実行
-            SystemAlarmTestActCtrlEventThread eventThread
-                    = new SystemAlarmTestActCtrlEventThread(this, list, false);
-            eventThread.start();
-
-        } else if (answer == DialogConstants.NO_OPTION) {
-            // 「いいえ」押下の場合
-            // 選択チェックボックスを活性に設定
-            setEnabledSelChkBox(true);
-            // メッセージを表示
-            setMessage(MessageHandlerUtil.getMessage(MESSAGE_ID_TEST_CANCEL, null));
-            // ボタンの活性状態を設定
-            setEnabledButton(2);
-            // 実行ボタンにフォーカス移動
-            getButtonExecute().requestFocus();
-            // テーブル再描画
-            getVisibleTable().repaint();
-        }
+        //IV-V1-2-1 削除開始
+//        if (initFlg) {
+//            // 初期表示時のみ画面終了
+//            this.dispose();
+//            return;
+//        }
+//
+//        // v3_1-56 追加開始
+//        if (clearFlg) {
+//            // クリアボタン押下時
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("クリアボタン押下：" + answer);
+//            }
+//
+//            if (answer == DialogConstants.YES_OPTION) {
+//                // 「はい」押下時
+//
+//                // システム警報試験画面からスナップを取得
+//                List tableRowList = getVisibleTable().getSnapShotGroupRowList();
+//                int size = tableRowList.size();
+//                for (int i = 0; i < size; i++) {
+//                    SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) tableRowList.get(i);
+//                    // 警報通知情報のクリア
+//                    row.clearAlarmNotice();
+//                    // TBSE-B情報読込日のクリア
+//                    readInDate = null;
+//                }
+//                // テーブル再描画
+//                getVisibleTable().repaint();
+//            }
+//            // 「いいえ」押下時は何もしないため、そのまま処理終了
+//            clearFlg = false;
+//            return;
+//        }
+//        // ↓ たぶん下は使われていないと思うが、念のため残しておく
+//        // v3_1-56 追加終了
+//
+//        // システム警報試験続行確認ダイアログの場合
+//        if (answer == DialogConstants.YES_OPTION) {
+//            // 「はい」押下の場合
+//            List list = getVisibleTable().getSnapShotGroupRowList();
+//            // 試験実施制御処理を実行
+//            SystemAlarmTestActCtrlEventThread eventThread
+//                    = new SystemAlarmTestActCtrlEventThread(this, list, false);
+//            eventThread.start();
+//
+//        } else if (answer == DialogConstants.NO_OPTION) {
+//            // 「いいえ」押下の場合
+//            // 選択チェックボックスを活性に設定
+//            setEnabledSelChkBox(true);
+//            // メッセージを表示
+//            setMessage(MessageHandlerUtil.getMessage(MESSAGE_ID_TEST_CANCEL, null));
+//            // ボタンの活性状態を設定
+//            setEnabledButton(2);
+//            // 実行ボタンにフォーカス移動
+//            getButtonExecute().requestFocus();
+//            // テーブル再描画
+//            getVisibleTable().repaint();
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -595,8 +615,10 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public void displaySystemAlarmTest() {
 
-        InitInfoGetCtrlEventThread eventThread = new InitInfoGetCtrlEventThread(this);
-        eventThread.start();
+        //IV-V1-2-1 削除開始
+//        InitInfoGetCtrlEventThread eventThread = new InitInfoGetCtrlEventThread(this);
+//        eventThread.start();
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -608,9 +630,11 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void setMessage(String newText) {
 
-        if (newText != null) {
-            labelMessage.setText(newText);
-        }
+        //IV-V1-2-1 削除開始
+//        if (newText != null) {
+//            labelMessage.setText(newText);
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -621,115 +645,117 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public void bilSrchCallBack(List parameters) {
 
-        if (parameters != null && parameters.size() == 1) {
-
-            bilDataCP = (BilDataCP) parameters.get(0);
-            if (MHH.isDebug()) {
-                MHH.debug("ビル検索から結果を受け取りました 結果[" + bilDataCP.toString() + "]");
-            }
-
-            // v3_1-56 追加開始
-            // 日付変更チェックを行う
-            if (bilDataCP.getBillId() == null) {
-                // ＳＣが選択されている場合
-
-                if ("".equals(calendar.getDate())) {
-                    // 日付テキストフィールドが未設定の場合
-
-                    // オペレータ入力フラグをＯＦＦに設定する
-                    operInFlg = false;
-                    // 設定日付を未設定にする
-                    setDate = null;
-
-                } else {
-                    // 日付テキストフィールドが設定されている場合
-
-                    if (operInFlg) {
-                        // オペレータ入力フラグがＯＮの場合
-
-                        // 設定日付を更新する
-                        setDate = calendar.getDate();
-
-                    } else {
-                        // オペレータ入力フラグがＯＦＦの場合
-
-                        if ((setDate == null && !calendar.getDate().equals(""))
-                                || !setDate.equals(calendar.getDate())) {
-                            // 設定日付 ≠ 日付テキストフィールドの場合
-
-                            // オペレータ入力フラグをＯＮに設定する
-                            operInFlg = true;
-                            // 設定日付に日付テキストフィールドの内容を設定する
-                            setDate = calendar.getDate();
-                        }
-                    }
-                }
-
-            } else {
-                // ビルが選択されている場合
-
-                // オペレータ入力フラグをＯＦＦに設定する
-                operInFlg = false;
-                // 設定日付を未設定にする
-                setDate = null;
-            }
-            if (MHH.isDebug()) {
-                MHH.debug("オペレータ入力フラグ = " + operInFlg);
-                MHH.debug("設定日付 = " + setDate);
-            }
-
-            // 表示されているビル・サービスセンタとビル検索画面から返却された情報を比較し
-            // 変更がなければ以降の処理は不要
-            if (!checkParameter(bilInfoBO, bilDataCP)) {
-                if (MHH.isDebug()) {
-                    MHH.debug("変更無しのため処理終了");
-                }
-                this.show();
-                return;
-            }
-            // v3_1-56 追加終了
-
-            bilInfoBO = new BilInfoBO();
-            bilInfoBO.setSitenCd(bilDataCP.getSitenCd());
-            bilInfoBO.setSitenNm(bilDataCP.getSitenNm());
-            bilInfoBO.setEigyoCd(bilDataCP.getEigyoCd());
-            bilInfoBO.setEigyoNm(bilDataCP.getEigyoNm());
-            bilInfoBO.setScCd(bilDataCP.getScCd());
-            bilInfoBO.setScNm(bilDataCP.getScNm());
-            bilInfoBO.setBillId(bilDataCP.getBillId());
-            bilInfoBO.setBlrankCd(bilDataCP.getBillRank());
-            bilInfoBO.setBlrankNm(bilDataCP.getBillRankName());
-            bilInfoBO.setBillNm(bilDataCP.getBillNm());
-            bilInfoBO.setBillKnm(bilDataCP.getBillKnm());
-            bilInfoBO.setSisnkaiBiCd(bilDataCP.getSisnkaiCd());
-            bilInfoBO.setSisnkaiNm(bilDataCP.getSisnkaiNm());
-
-            // ビルパネルを更新
-            this.updateBillPanel(bilInfoBO);
-            this.getTextFieldJissiHyoujiReNum().setText("");
-
-            // v3_1-56 追加開始
-            // 日付テキストフィールドをクリア
-            getCalendar().getDateTxtFld().setText("");
-            // チェックボックスの選択を解除
-            getCheckBoxNonDisp().setSelected(false);
-            getCheckBoxSkip().setSelected(false);
-            // v3_1-56 追加終了
-
-            // ボタンの活性状態を設定
-            setEnabledButton(4);
-            // 情報転送装置情報件数を０件に設定
-            setInfoTransEquipInfoNum(0);
-            labelMessage.setText("");
-            getVisibleTable().removeAllData();
-
-            // 検索ボタンのイベント処理を非同期で行うスレッド
-            SrchButtonPushCtrlEventThread thrd = new SrchButtonPushCtrlEventThread(
-                this, bilDataCP);
-            thrd.start();
-        }
-
-        this.show();
+        //IV-V1-2-1 削除開始
+//        if (parameters != null && parameters.size() == 1) {
+//
+//            bilDataCP = (BilDataCP) parameters.get(0);
+//            if (MHH.isDebug()) {
+//                MHH.debug("ビル検索から結果を受け取りました 結果[" + bilDataCP.toString() + "]");
+//            }
+//
+//            // v3_1-56 追加開始
+//            // 日付変更チェックを行う
+//            if (bilDataCP.getBillId() == null) {
+//                // ＳＣが選択されている場合
+//
+//                if ("".equals(calendar.getDate())) {
+//                    // 日付テキストフィールドが未設定の場合
+//
+//                    // オペレータ入力フラグをＯＦＦに設定する
+//                    operInFlg = false;
+//                    // 設定日付を未設定にする
+//                    setDate = null;
+//
+//                } else {
+//                    // 日付テキストフィールドが設定されている場合
+//
+//                    if (operInFlg) {
+//                        // オペレータ入力フラグがＯＮの場合
+//
+//                        // 設定日付を更新する
+//                        setDate = calendar.getDate();
+//
+//                    } else {
+//                        // オペレータ入力フラグがＯＦＦの場合
+//
+//                        if ((setDate == null && !calendar.getDate().equals(""))
+//                                || !setDate.equals(calendar.getDate())) {
+//                            // 設定日付 ≠ 日付テキストフィールドの場合
+//
+//                            // オペレータ入力フラグをＯＮに設定する
+//                            operInFlg = true;
+//                            // 設定日付に日付テキストフィールドの内容を設定する
+//                            setDate = calendar.getDate();
+//                        }
+//                    }
+//                }
+//
+//            } else {
+//                // ビルが選択されている場合
+//
+//                // オペレータ入力フラグをＯＦＦに設定する
+//                operInFlg = false;
+//                // 設定日付を未設定にする
+//                setDate = null;
+//            }
+//            if (MHH.isDebug()) {
+//                MHH.debug("オペレータ入力フラグ = " + operInFlg);
+//                MHH.debug("設定日付 = " + setDate);
+//            }
+//
+//            // 表示されているビル・サービスセンタとビル検索画面から返却された情報を比較し
+//            // 変更がなければ以降の処理は不要
+//            if (!checkParameter(bilInfoBO, bilDataCP)) {
+//                if (MHH.isDebug()) {
+//                    MHH.debug("変更無しのため処理終了");
+//                }
+//                this.show();
+//                return;
+//            }
+//            // v3_1-56 追加終了
+//
+//            bilInfoBO = new BilInfoBO();
+//            bilInfoBO.setSitenCd(bilDataCP.getSitenCd());
+//            bilInfoBO.setSitenNm(bilDataCP.getSitenNm());
+//            bilInfoBO.setEigyoCd(bilDataCP.getEigyoCd());
+//            bilInfoBO.setEigyoNm(bilDataCP.getEigyoNm());
+//            bilInfoBO.setScCd(bilDataCP.getScCd());
+//            bilInfoBO.setScNm(bilDataCP.getScNm());
+//            bilInfoBO.setBillId(bilDataCP.getBillId());
+//            bilInfoBO.setBlrankCd(bilDataCP.getBillRank());
+//            bilInfoBO.setBlrankNm(bilDataCP.getBillRankName());
+//            bilInfoBO.setBillNm(bilDataCP.getBillNm());
+//            bilInfoBO.setBillKnm(bilDataCP.getBillKnm());
+//            bilInfoBO.setSisnkaiBiCd(bilDataCP.getSisnkaiCd());
+//            bilInfoBO.setSisnkaiNm(bilDataCP.getSisnkaiNm());
+//
+//            // ビルパネルを更新
+//            this.updateBillPanel(bilInfoBO);
+//            this.getTextFieldJissiHyoujiReNum().setText("");
+//
+//            // v3_1-56 追加開始
+//            // 日付テキストフィールドをクリア
+//            getCalendar().getDateTxtFld().setText("");
+//            // チェックボックスの選択を解除
+//            getCheckBoxNonDisp().setSelected(false);
+//            getCheckBoxSkip().setSelected(false);
+//            // v3_1-56 追加終了
+//
+//            // ボタンの活性状態を設定
+//            setEnabledButton(4);
+//            // 情報転送装置情報件数を０件に設定
+//            setInfoTransEquipInfoNum(0);
+//            labelMessage.setText("");
+//            getVisibleTable().removeAllData();
+//
+//            // 検索ボタンのイベント処理を非同期で行うスレッド
+//            SrchButtonPushCtrlEventThread thrd = new SrchButtonPushCtrlEventThread(
+//                this, bilDataCP);
+//            thrd.start();
+//        }
+//
+//        this.show();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -743,44 +769,47 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private boolean checkParameter(BilInfoBO bo, BilDataCP cp) {
 
-        // デフォルトは「情報取得する」
-        boolean checkFlg = true;
-
-        // CW31-0173 SI 追加開始
-        // 再読込判定
-        if (judgeReload()) {
-            return checkFlg;
-        }
-        // CW31-0173 SI 追加終了
-
-        if (bo != null) {
-
-            if (bo.getBillId() == null) {
-                // 表示されている試験単位：ＳＣ
-
-                if (cp.getBillId() == null) {
-                    // ＳＣを選択
-
-                    if (bo.getScCd() == cp.getScCd()) {
-                        // 同一ＳＣを選択
-                        checkFlg = false;
-                    }
-                }
-            } else {
-                // 表示されている試験単位：ビル
-
-                if (cp.getBillId() != null) {
-                    // ビルを選択
-
-                    if (bo.getBillId().equals(cp.getBillId())) {
-                        // 同一ビルを選択
-                        checkFlg = false;
-                    }
-                }
-            }
-        }
-
-        return checkFlg;
+        //IV-V1-2-1 削除開始
+//        // デフォルトは「情報取得する」
+//        boolean checkFlg = true;
+//
+//        // CW31-0173 SI 追加開始
+//        // 再読込判定
+//        if (judgeReload()) {
+//            return checkFlg;
+//        }
+//        // CW31-0173 SI 追加終了
+//
+//        if (bo != null) {
+//
+//            if (bo.getBillId() == null) {
+//                // 表示されている試験単位：ＳＣ
+//
+//                if (cp.getBillId() == null) {
+//                    // ＳＣを選択
+//
+//                    if (bo.getScCd() == cp.getScCd()) {
+//                        // 同一ＳＣを選択
+//                        checkFlg = false;
+//                    }
+//                }
+//            } else {
+//                // 表示されている試験単位：ビル
+//
+//                if (cp.getBillId() != null) {
+//                    // ビルを選択
+//
+//                    if (bo.getBillId().equals(cp.getBillId())) {
+//                        // 同一ビルを選択
+//                        checkFlg = false;
+//                    }
+//                }
+//            }
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return checkFlg;
+        return false;
     }
 
     /**
@@ -791,68 +820,70 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonBilSrchActionPerformed(ActionEvent event) {
 
-        //CWK2-0054MA 追加開始
-        // ビル検索画面が表示可能かを判定します。
-        if (bilSrchCL != null && bilSrchCL.isDisplayable()) {
-            return;
-        }
-        //CWK2-0054MA 追加終了
-
-        // ビル検索画面へのパラメータインスタンスを生成
-        BilSrchCP bilSrchCP = new BilSrchCP();
-
-        // 東西ＯＰＣ判別フラグ（４：基本エリア）を設定
-        bilSrchCP.setWeOpcFlg(4);
-
-        // 選択数判別フラグ（０：単一行）を設定
-        bilSrchCP.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_SINGLE);
-
-        // 業拡判断フラグ（０：業拡対応なし）を設定
-        bilSrchCP.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
-
-        // 必須選択項目（１：ＳＣ）を設定
-        bilSrchCP.setSelectItemDivision(BilSrchCP.SELECTITEMDIVISION_SC);
-
-        if (bilInfoBO != null) {
-            // ブロック支店ＣＤを設定
-            bilSrchCP.setSitenCd(bilInfoBO.getSitenCd());
-            // ブロック支店名称を設定
-            bilSrchCP.setSitenNm(bilInfoBO.getSitenNm());
-            // 県域支店ＣＤを設定
-            bilSrchCP.setEigyoCd(bilInfoBO.getEigyoCd());
-            // 県域支店名称を設定
-            bilSrchCP.setEigyoNm(bilInfoBO.getEigyoNm());
-            // サービスセンタＣＤを設定
-            bilSrchCP.setScCd(bilInfoBO.getScCd());
-            // サービスセンタ名称を設定
-            bilSrchCP.setScNm(bilInfoBO.getScNm());
-            //v2_2-49 削除開始
-            //// 資産管理会社ＣＤを設定
-            //bilSrchCP.setSisnkaiCd(bilInfoBO.getSisnkaiBiCd());
-            //// 資産管理会社名称を設定
-            //bilSrchCP.setSisnkaiNm(bilInfoBO.getSisnkaiNm());
-            //// ビルＩＤを設定
-            //bilSrchCP.setBillId(bilInfoBO.getBillId());
-            //// ビル名称を設定
-            //bilSrchCP.setBillNm(bilInfoBO.getBillNm());
-            //v2_2-49 削除終了
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("ビル検索画面へのパラメータ [" + bilSrchCP + "]");
-        }
-
-        // ビル検索画面を生成
-        //CWK2-0054MA 修正開始
-        //BilSrchCL bilSrchCL = new BilSrchCL(this);
-        bilSrchCL = new BilSrchCL(this);
-        //CWK2-0054MA 修正終了
-        // ビル検索画面を表示
-        bilSrchCL.setVisible(true);
-        // ビル検索画面に遷移パラメータ情報を譲渡
-        bilSrchCL.receiveParentParameter(bilSrchCP);
-        // ビル検索画面の初期情報表示処理を実行
-        bilSrchCL.displayBilSrch();
+        //IV-V1-2-1 削除開始
+//        //CWK2-0054MA 追加開始
+//        // ビル検索画面が表示可能かを判定します。
+//        if (bilSrchCL != null && bilSrchCL.isDisplayable()) {
+//            return;
+//        }
+//        //CWK2-0054MA 追加終了
+//
+//        // ビル検索画面へのパラメータインスタンスを生成
+//        BilSrchCP bilSrchCP = new BilSrchCP();
+//
+//        // 東西ＯＰＣ判別フラグ（４：基本エリア）を設定
+//        bilSrchCP.setWeOpcFlg(4);
+//
+//        // 選択数判別フラグ（０：単一行）を設定
+//        bilSrchCP.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_SINGLE);
+//
+//        // 業拡判断フラグ（０：業拡対応なし）を設定
+//        bilSrchCP.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
+//
+//        // 必須選択項目（１：ＳＣ）を設定
+//        bilSrchCP.setSelectItemDivision(BilSrchCP.SELECTITEMDIVISION_SC);
+//
+//        if (bilInfoBO != null) {
+//            // ブロック支店ＣＤを設定
+//            bilSrchCP.setSitenCd(bilInfoBO.getSitenCd());
+//            // ブロック支店名称を設定
+//            bilSrchCP.setSitenNm(bilInfoBO.getSitenNm());
+//            // 県域支店ＣＤを設定
+//            bilSrchCP.setEigyoCd(bilInfoBO.getEigyoCd());
+//            // 県域支店名称を設定
+//            bilSrchCP.setEigyoNm(bilInfoBO.getEigyoNm());
+//            // サービスセンタＣＤを設定
+//            bilSrchCP.setScCd(bilInfoBO.getScCd());
+//            // サービスセンタ名称を設定
+//            bilSrchCP.setScNm(bilInfoBO.getScNm());
+//            //v2_2-49 削除開始
+//            //// 資産管理会社ＣＤを設定
+//            //bilSrchCP.setSisnkaiCd(bilInfoBO.getSisnkaiBiCd());
+//            //// 資産管理会社名称を設定
+//            //bilSrchCP.setSisnkaiNm(bilInfoBO.getSisnkaiNm());
+//            //// ビルＩＤを設定
+//            //bilSrchCP.setBillId(bilInfoBO.getBillId());
+//            //// ビル名称を設定
+//            //bilSrchCP.setBillNm(bilInfoBO.getBillNm());
+//            //v2_2-49 削除終了
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("ビル検索画面へのパラメータ [" + bilSrchCP + "]");
+//        }
+//
+//        // ビル検索画面を生成
+//        //CWK2-0054MA 修正開始
+//        //BilSrchCL bilSrchCL = new BilSrchCL(this);
+//        bilSrchCL = new BilSrchCL(this);
+//        //CWK2-0054MA 修正終了
+//        // ビル検索画面を表示
+//        bilSrchCL.setVisible(true);
+//        // ビル検索画面に遷移パラメータ情報を譲渡
+//        bilSrchCL.receiveParentParameter(bilSrchCP);
+//        // ビル検索画面の初期情報表示処理を実行
+//        bilSrchCL.displayBilSrch();
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -864,36 +895,38 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonAllSelectActionPerformed(ActionEvent event) {
 
-        if (infoTransEquipInfoNum == 0) {
-            return;
-        }
-
-        // v3_1-56 追加開始
-        int dispRe = calcDispRe();
-        if (dispRe == 0) {
-            return;
-        }
-        selectedNum = dispRe;
-        // v3_1-56 追加終了
-
-        // 選択チェックボックスを全選択
-        setSelectedSelChkBox(true);
-
-        // テーブル再描画
-        getVisibleTable().repaint();
-
-        // v3_1-56 削除行
-        //selectedNum = infoTransEquipInfoNum;
-
-        if (getButtonStopResume().getText().equals("一時停止")) {
-            // 一時停止／再開ボタンのラベルが"一時停止"の場合
-            // 実行ボタン活性
-            getButtonExecute().setEnabled(true);
-        } else {
-            // 一時停止／再開ボタンのラベルが"再開"の場合
-            // 再開ボタン活性
-            getButtonStopResume().setEnabled(true);
-        }
+        //IV-V1-2-1 削除開始
+//        if (infoTransEquipInfoNum == 0) {
+//            return;
+//        }
+//
+//        // v3_1-56 追加開始
+//        int dispRe = calcDispRe();
+//        if (dispRe == 0) {
+//            return;
+//        }
+//        selectedNum = dispRe;
+//        // v3_1-56 追加終了
+//
+//        // 選択チェックボックスを全選択
+//        setSelectedSelChkBox(true);
+//
+//        // テーブル再描画
+//        getVisibleTable().repaint();
+//
+//        // v3_1-56 削除行
+//        //selectedNum = infoTransEquipInfoNum;
+//
+//        if (getButtonStopResume().getText().equals("一時停止")) {
+//            // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//            // 実行ボタン活性
+//            getButtonExecute().setEnabled(true);
+//        } else {
+//            // 一時停止／再開ボタンのラベルが"再開"の場合
+//            // 再開ボタン活性
+//            getButtonStopResume().setEnabled(true);
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -904,39 +937,41 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonAllCancelActionPerformed(ActionEvent event) {
 
-        if (infoTransEquipInfoNum == 0) {
-            return;
-        }
-
-        // 選択チェックボックスを全解除
-        setSelectedSelChkBox(false);
-
-        // v3_1-56 追加開始
-        if (checkboxNonDisp.isSelected()) {
-            // 「試験対象外は表示しない」選択状態の場合
-
-            // 試験対象外は表示しない場合の行の非表示は
-            // SystemAlarmTestTableRow.setSelectedSelChkBox で行っているため、ここでは処理しない
-
-            // 実施／表示ＲＥ数を更新
-            getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
-        }
-        // v3_1-56 追加終了
-
-        // テーブル再描画
-        getVisibleTable().repaint();
-
-        selectedNum = 0;
-
-        if (getButtonStopResume().getText().equals("一時停止")) {
-            // 一時停止／再開ボタンのラベルが"一時停止"の場合
-            // 実行ボタン非活性
-            getButtonExecute().setEnabled(false);
-        } else {
-            // 一時停止／再開ボタンのラベルが"再開"の場合
-            // 再開ボタン非活性
-            getButtonStopResume().setEnabled(false);
-        }
+        //IV-V1-2-1 削除開始
+//        if (infoTransEquipInfoNum == 0) {
+//            return;
+//        }
+//
+//        // 選択チェックボックスを全解除
+//        setSelectedSelChkBox(false);
+//
+//        // v3_1-56 追加開始
+//        if (checkboxNonDisp.isSelected()) {
+//            // 「試験対象外は表示しない」選択状態の場合
+//
+//            // 試験対象外は表示しない場合の行の非表示は
+//            // SystemAlarmTestTableRow.setSelectedSelChkBox で行っているため、ここでは処理しない
+//
+//            // 実施／表示ＲＥ数を更新
+//            getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
+//        }
+//        // v3_1-56 追加終了
+//
+//        // テーブル再描画
+//        getVisibleTable().repaint();
+//
+//        selectedNum = 0;
+//
+//        if (getButtonStopResume().getText().equals("一時停止")) {
+//            // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//            // 実行ボタン非活性
+//            getButtonExecute().setEnabled(false);
+//        } else {
+//            // 一時停止／再開ボタンのラベルが"再開"の場合
+//            // 再開ボタン非活性
+//            getButtonStopResume().setEnabled(false);
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -947,12 +982,16 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public SortCondInputCP getSortCondInputCP() {
 
-        // 遷移パラメータ情報がない場合
-        if (sortCondInputCP == null) {
-            // 遷移パラメータ情報を生成
-            sortCondInputCP = new SortCondInputCP();
-        }
-        return sortCondInputCP;
+        //IV-V1-2-1 削除開始
+//        // 遷移パラメータ情報がない場合
+//        if (sortCondInputCP == null) {
+//            // 遷移パラメータ情報を生成
+//            sortCondInputCP = new SortCondInputCP();
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sortCondInputCP;
+        return null;
     }
 
     /**
@@ -963,18 +1002,20 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     public void sortCondInputCallBack(SortCondInputCP newSortCondInputCP) {
 
-        // 前回の遷移パラメータ情報と同じ場合
-        if (!newSortCondInputCP.hasChanged()) {
-            return;
-        }
-        // 並べ替え条件入力画面から受け取った遷移パラメータ情報を設定
-        this.sortCondInputCP = newSortCondInputCP;
-        tableComparator = TableRowComparator.createComparator(sortCondInputCP);
-        if (MHH.isDebug()) {
-            MHH.debug("テーブルの並べ替えを行います1");
-        }
-
-        new SortEventThread(this).start();
+        //IV-V1-2-1 削除開始
+//        // 前回の遷移パラメータ情報と同じ場合
+//        if (!newSortCondInputCP.hasChanged()) {
+//            return;
+//        }
+//        // 並べ替え条件入力画面から受け取った遷移パラメータ情報を設定
+//        this.sortCondInputCP = newSortCondInputCP;
+//        tableComparator = TableRowComparator.createComparator(sortCondInputCP);
+//        if (MHH.isDebug()) {
+//            MHH.debug("テーブルの並べ替えを行います1");
+//        }
+//
+//        new SortEventThread(this).start();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -985,13 +1026,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonSortActionPerformed(ActionEvent event) {
 
-        if (infoTransEquipInfoNum == 0) {
-            return;
-        }
-
-        SortCondInputCL sortCondInputCL = new SortCondInputCL(this,
-                TableRowComparator.SORT_ITEM);
-        sortCondInputCL.displaySortCondInput();
+        //IV-V1-2-1 削除開始
+//        if (infoTransEquipInfoNum == 0) {
+//            return;
+//        }
+//
+//        SortCondInputCL sortCondInputCL = new SortCondInputCL(this,
+//                TableRowComparator.SORT_ITEM);
+//        sortCondInputCL.displaySortCondInput();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1002,39 +1045,41 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonFileOutputActionPerformed(ActionEvent event) {
 
-        // v3_1-56 変更開始
-        //try {
-        //    String fileName = FileNameMaker.makeCsvFileName(FUNCTION_NAME);
-        //    CsvHelper.saveFile(createCsvList(), this, fileName);
-        //
-        //} catch (CsvHelperException e) {
-        //
-        //    // システム異常ログを出力
-        //    FatalErrorLogHelper logHelper = new FatalErrorLogHelper();
-        //    logHelper.setExecutorName(FUNCTION_NAME);
-        //    logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-        //    logHelper.setMessageId(MESSAGE_ID_OUTPUT_EXCEPTION);
-        //    logHelper.setException(e);
-        //    logHelper.writeLog();
-        //
-        //    BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME,
-        //        (String) null, DialogConstants.BUTTON_KIND_OK,
-        //        DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_OUTPUT_EXCEPTION);
-        //
-        //    dialog.showDialog();
-        //}
-
-        // 日付の入力・有効範囲チェックを行う
-        // チェックエラーの場合、処理を中断する
-        if (!checkInputDate()) {
-            return;
-        }
-
-        // Excel出力のためのイベントスレッド起動
-        SystemAlarmTestExcelOutputEventThread thread = new SystemAlarmTestExcelOutputEventThread(this,
-                getVisibleTable().getSnapShotGroupRowList());
-        thread.start();
-        // v3_1-56 変更終了
+        //IV-V1-2-1 削除開始
+//        // v3_1-56 変更開始
+//        //try {
+//        //    String fileName = FileNameMaker.makeCsvFileName(FUNCTION_NAME);
+//        //    CsvHelper.saveFile(createCsvList(), this, fileName);
+//        //
+//        //} catch (CsvHelperException e) {
+//        //
+//        //    // システム異常ログを出力
+//        //    FatalErrorLogHelper logHelper = new FatalErrorLogHelper();
+//        //    logHelper.setExecutorName(FUNCTION_NAME);
+//        //    logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+//        //    logHelper.setMessageId(MESSAGE_ID_OUTPUT_EXCEPTION);
+//        //    logHelper.setException(e);
+//        //    logHelper.writeLog();
+//        //
+//        //    BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME,
+//        //        (String) null, DialogConstants.BUTTON_KIND_OK,
+//        //        DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_OUTPUT_EXCEPTION);
+//        //
+//        //    dialog.showDialog();
+//        //}
+//
+//        // 日付の入力・有効範囲チェックを行う
+//        // チェックエラーの場合、処理を中断する
+//        if (!checkInputDate()) {
+//            return;
+//        }
+//
+//        // Excel出力のためのイベントスレッド起動
+//        SystemAlarmTestExcelOutputEventThread thread = new SystemAlarmTestExcelOutputEventThread(this,
+//                getVisibleTable().getSnapShotGroupRowList());
+//        thread.start();
+//        // v3_1-56 変更終了
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1047,110 +1092,113 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     List createDataList(List tableRowList) {
 
-        int size = tableRowList.size();
-        // 帳票全体のデータを格納するリスト
-        List dataList = new ArrayList(size);
-        // １行分のデータを格納するリスト
-        List record = null;
-
-        // 明細部
-        for (int i = 0; i < size; i++) {
-
-            record = new ArrayList();
-
-            SystemAlarmTestTableRow tableRow = (SystemAlarmTestTableRow) tableRowList.get(i);
-            IBaseTableRow row1 = tableRow.getTableRow(0);
-
-            InfoTransEquipInfoBO equipInfo = tableRow.getInfoTransEquipInfoBO();
-            KeihorInfoBO keihorInfoMkei = tableRow.getKeihorInfoMKei();
-            KeihorInfoBO keihorInfoBkei = tableRow.getKeihorInfoBKei();
-            SystemAlarmTestTbseBInfo info = tableRow.getTbseBInfo();
-            SystemAlarmTestRsltInfo rsltInfo = tableRow.getRsltInfo();
-
-            // ビル
-            record.add(equipInfo.getBlrankNm() + equipInfo.getBillNm());
-            // フロア
-            record.add(equipInfo.getFloorNm());
-            // 設備
-            record.add(equipInfo.getXferCnm().trim() + "　" + equipInfo.getXferKnm().trim());
-            // 号器
-            String goki = "????";
-            if (equipInfo.getXferRid() != NullValueConstants.LONG_NULL) {
-                goki = String.valueOf(equipInfo.getGoki());
-            }
-            record.add(goki);
-            // Ｂ系種別
-            record.add(equipInfo.getBkeiSbt());
-
-            // 警報履歴情報・Ｍ系・発生復旧日時
-            record.add(createKhafuDt(keihorInfoMkei));
-            // 警報履歴情報・Ｍ系・日時識別
-            record.add(createKeihodtSbt(keihorInfoMkei));
-            // 警報履歴情報・Ｍ系・警報種別
-            record.add(getKeihousbtNm(keihorInfoMkei));
-
-            // 警報履歴情報・SIRU・発生復旧日時
-            record.add(createKhafuDt(keihorInfoBkei));
-            // 警報履歴情報・SIRU・警報種別
-            record.add(getKeihousbtNm(keihorInfoBkei));
-
-            if (info != null) {
-                // 警報履歴情報・TBSE-B・ＭＮ受信日時
-                record.add(listToString(info.getReceiveDateMn()));
-                // 警報履歴情報・TBSE-B・ＭＪ受信日時
-                record.add(listToString(info.getReceiveDateMj()));
-            } else {
-                record.add("");
-                record.add("");
-            }
-
-            String sikenkMjm = getCsvSikenkm(rsltInfo.getSknKekkaMjm());
-            String sikenkMnm = getCsvSikenkm(rsltInfo.getSknKekkaMnm());
-
-            if (sikenkMjm.equals("")) {
-                // Ｍ系ＭＪ試験結果が未設定の場合、Ｍ系ＭＮ試験結果を設定
-                sikenkMjm = sikenkMnm;
-            }
-
-            // 試験結果・Ｍ系・ＭＮ
-            record.add(sikenkMnm);
-            // 試験結果・Ｍ系・ＭＪ
-            record.add(sikenkMjm);
-
-            String sikenkMjb = getCsvSikenkb(rsltInfo.getSknKekkaMjb());
-            String sikenkMnb = getCsvSikenkb(rsltInfo.getSknKekkaMnb());
-
-            if (sikenkMjb.equals("")) {
-                // Ｂ系ＭＪ試験結果が未設定の場合、Ｂ系ＭＮ試験結果を設定
-                sikenkMjb = sikenkMnb;
-            }
-
-            // 試験結果・Ｂ系・ＭＮ
-            record.add(sikenkMnb);
-            // 試験結果・Ｂ系・ＭＪ
-            record.add(sikenkMjb);
-
-            // 発生中警報・Ｍ系・ＳＭＪ
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOSMJM)));
-            // 発生中警報・Ｍ系・ＭＪ
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJM)));
-            // 発生中警報・Ｍ系・停電
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOTEIM)));
-            // 発生中警報・Ｍ系・ＭＮ
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNM)));
-            // 発生中警報・Ｂ系・ＭＪ
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJB)));
-            // 発生中警報・Ｂ系・ＭＮ
-            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNB)));
-            // 試験状態
-            record.add(row1.getValueAt(SystemAlarmTestConstants.INDEX_SKNJIS));
-            // 試験実施日時
-            record.add(editMdt((String)(row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENMDT))));
-
-            dataList.add(record);
-        }
-
-        return dataList;
+        //IV-V1-2-1 削除開始
+//        int size = tableRowList.size();
+//        // 帳票全体のデータを格納するリスト
+//        List dataList = new ArrayList(size);
+//        // １行分のデータを格納するリスト
+//        List record = null;
+//
+//        // 明細部
+//        for (int i = 0; i < size; i++) {
+//
+//            record = new ArrayList();
+//
+//            SystemAlarmTestTableRow tableRow = (SystemAlarmTestTableRow) tableRowList.get(i);
+//            IBaseTableRow row1 = tableRow.getTableRow(0);
+//
+//            InfoTransEquipInfoBO equipInfo = tableRow.getInfoTransEquipInfoBO();
+//            KeihorInfoBO keihorInfoMkei = tableRow.getKeihorInfoMKei();
+//            KeihorInfoBO keihorInfoBkei = tableRow.getKeihorInfoBKei();
+//            SystemAlarmTestTbseBInfo info = tableRow.getTbseBInfo();
+//            SystemAlarmTestRsltInfo rsltInfo = tableRow.getRsltInfo();
+//
+//            // ビル
+//            record.add(equipInfo.getBlrankNm() + equipInfo.getBillNm());
+//            // フロア
+//            record.add(equipInfo.getFloorNm());
+//            // 設備
+//            record.add(equipInfo.getXferCnm().trim() + "　" + equipInfo.getXferKnm().trim());
+//            // 号器
+//            String goki = "????";
+//            if (equipInfo.getXferRid() != NullValueConstants.LONG_NULL) {
+//                goki = String.valueOf(equipInfo.getGoki());
+//            }
+//            record.add(goki);
+//            // Ｂ系種別
+//            record.add(equipInfo.getBkeiSbt());
+//
+//            // 警報履歴情報・Ｍ系・発生復旧日時
+//            record.add(createKhafuDt(keihorInfoMkei));
+//            // 警報履歴情報・Ｍ系・日時識別
+//            record.add(createKeihodtSbt(keihorInfoMkei));
+//            // 警報履歴情報・Ｍ系・警報種別
+//            record.add(getKeihousbtNm(keihorInfoMkei));
+//
+//            // 警報履歴情報・SIRU・発生復旧日時
+//            record.add(createKhafuDt(keihorInfoBkei));
+//            // 警報履歴情報・SIRU・警報種別
+//            record.add(getKeihousbtNm(keihorInfoBkei));
+//
+//            if (info != null) {
+//                // 警報履歴情報・TBSE-B・ＭＮ受信日時
+//                record.add(listToString(info.getReceiveDateMn()));
+//                // 警報履歴情報・TBSE-B・ＭＪ受信日時
+//                record.add(listToString(info.getReceiveDateMj()));
+//            } else {
+//                record.add("");
+//                record.add("");
+//            }
+//
+//            String sikenkMjm = getCsvSikenkm(rsltInfo.getSknKekkaMjm());
+//            String sikenkMnm = getCsvSikenkm(rsltInfo.getSknKekkaMnm());
+//
+//            if (sikenkMjm.equals("")) {
+//                // Ｍ系ＭＪ試験結果が未設定の場合、Ｍ系ＭＮ試験結果を設定
+//                sikenkMjm = sikenkMnm;
+//            }
+//
+//            // 試験結果・Ｍ系・ＭＮ
+//            record.add(sikenkMnm);
+//            // 試験結果・Ｍ系・ＭＪ
+//            record.add(sikenkMjm);
+//
+//            String sikenkMjb = getCsvSikenkb(rsltInfo.getSknKekkaMjb());
+//            String sikenkMnb = getCsvSikenkb(rsltInfo.getSknKekkaMnb());
+//
+//            if (sikenkMjb.equals("")) {
+//                // Ｂ系ＭＪ試験結果が未設定の場合、Ｂ系ＭＮ試験結果を設定
+//                sikenkMjb = sikenkMnb;
+//            }
+//
+//            // 試験結果・Ｂ系・ＭＮ
+//            record.add(sikenkMnb);
+//            // 試験結果・Ｂ系・ＭＪ
+//            record.add(sikenkMjb);
+//
+//            // 発生中警報・Ｍ系・ＳＭＪ
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOSMJM)));
+//            // 発生中警報・Ｍ系・ＭＪ
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJM)));
+//            // 発生中警報・Ｍ系・停電
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOTEIM)));
+//            // 発生中警報・Ｍ系・ＭＮ
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNM)));
+//            // 発生中警報・Ｂ系・ＭＪ
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJB)));
+//            // 発生中警報・Ｂ系・ＭＮ
+//            record.add(getCsvKeiho((String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNB)));
+//            // 試験状態
+//            record.add(row1.getValueAt(SystemAlarmTestConstants.INDEX_SKNJIS));
+//            // 試験実施日時
+//            record.add(editMdt((String)(row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENMDT))));
+//
+//            dataList.add(record);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return dataList;
+        return null;
     }
 
     /**
@@ -1288,16 +1336,19 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String getCsvSikenkm(String sikenkm) {
 
-        if (sikenkm == null) {
-            return "";
-        }
-        if (sikenkm.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
-            return "ＯＫ";
-        } else if (sikenkm.equals(SystemAlarmTestTableRow.TEXT_TRBL)) {
-            return "ＮＧ";
-        }
-
-        return sikenkm;
+        //IV-V1-2-1 削除開始
+//        if (sikenkm == null) {
+//            return "";
+//        }
+//        if (sikenkm.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
+//            return "ＯＫ";
+//        } else if (sikenkm.equals(SystemAlarmTestTableRow.TEXT_TRBL)) {
+//            return "ＮＧ";
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sikenkm;
+        return null;
 
     }
 
@@ -1309,23 +1360,26 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return CSV用Ｂ系試験結果
      */
     private String getCsvSikenkb(String sikenkb) {
-
-        if (sikenkb == null) {
-            return "";
-        }
-        if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
-            return "ＯＫ";
-        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_WHITE_CIRCLE)) {
-            return "ＯＫ（警報発生中）";
-        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_TRBL)) {
-            return "ＮＧ";
-        // v3_1-56 追加開始
-        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_TBSE_B)) {
-            return "";
-        // v3_1-56 追加終了
-        }
-
-        return sikenkb;
+      
+        //IV-V1-2-1 削除開始
+//        if (sikenkb == null) {
+//            return "";
+//        }
+//        if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
+//            return "ＯＫ";
+//        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_WHITE_CIRCLE)) {
+//            return "ＯＫ（警報発生中）";
+//        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_TRBL)) {
+//            return "ＮＧ";
+//        // v3_1-56 追加開始
+//        } else if (sikenkb.equals(SystemAlarmTestTableRow.TEXT_TBSE_B)) {
+//            return "";
+//        // v3_1-56 追加終了
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sikenkb;
+        return null;
 
     }
 
@@ -1338,14 +1392,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String getCsvKeiho(String keiho) {
 
-        if (keiho == null) {
-            return "";
-        }
-        if (keiho.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
-            return "発生中";
-        }
-
-        return keiho;
+        //IV-V1-2-1 削除開始
+//        if (keiho == null) {
+//            return "";
+//        }
+//        if (keiho.equals(SystemAlarmTestTableRow.TEXT_BLACK_CIRCLE)) {
+//            return "発生中";
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return keiho;
+        return null;
 
     }
 
@@ -1359,14 +1416,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String createKhafuDt(KeihorInfoBO bo) {
 
-        if (bo == null) {
-            return "";
-        }
-
-        // CW31-0173 SI 修正行
-        //SimpleDateFormat df = new SimpleDateFormat("MM/dd HH:mm");
-        SimpleDateFormat df = new SimpleDateFormat("MM/dd HH:mm:ss");
-        return formatDate(df.format(bo.getKhafuDt()));
+        //IV-V1-2-1 削除開始
+//        if (bo == null) {
+//            return "";
+//        }
+//
+//        // CW31-0173 SI 修正行
+//        //SimpleDateFormat df = new SimpleDateFormat("MM/dd HH:mm");
+//        SimpleDateFormat df = new SimpleDateFormat("MM/dd HH:mm:ss");
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return formatDate(df.format(bo.getKhafuDt()));
+        return null;
     }
 
     /**
@@ -1379,13 +1440,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String createKeihodtSbt(KeihorInfoBO bo) {
 
-        if (bo == null) {
-            return "";
-        }
-        if (bo.getKeihodtSbt() == KeihoDtSbtFlgConstants.INIT_INFO) {
-            return "不明";
-        }
-        return "";
+        //IV-V1-2-1 削除開始
+//        if (bo == null) {
+//            return "";
+//        }
+//        if (bo.getKeihodtSbt() == KeihoDtSbtFlgConstants.INIT_INFO) {
+//            return "不明";
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return "";
+        return null;
     }
 
     /**
@@ -1398,17 +1463,21 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String getKeihousbtNm(KeihorInfoBO bo) {
 
-        if (bo == null) {
-            return "";
-        }
-
-        StringBuffer sb = new StringBuffer(bo.getKeihousbtNm());
-        if (bo.getHeHuFlg() == HeHuFlgConstants.GENERATING) {
-            sb.append("発生");
-        } else {
-            sb.append("復旧");
-        }
-        return sb.toString();
+        //IV-V1-2-1 削除開始
+//        if (bo == null) {
+//            return "";
+//        }
+//
+//        StringBuffer sb = new StringBuffer(bo.getKeihousbtNm());
+//        if (bo.getHeHuFlg() == HeHuFlgConstants.GENERATING) {
+//            sb.append("発生");
+//        } else {
+//            sb.append("復旧");
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sb.toString();
+        return null;
     }
 
     /**
@@ -1420,17 +1489,20 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String editMdt(String strMdt) {
 
-        if (strMdt == null) {
-            return "";
-        }
-
-        int length = strMdt.length();
-
-        if (length < 16) {
-            return "";
-        }
-
-        return formatDate(strMdt.substring(5, length));
+        //IV-V1-2-1 削除開始
+//        if (strMdt == null) {
+//            return "";
+//        }
+//
+//        int length = strMdt.length();
+//
+//        if (length < 16) {
+//            return "";
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return formatDate(strMdt.substring(5, length));
+        return null;
     }
 
     /**
@@ -1441,66 +1513,68 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return チェック結果
      */
     private boolean checkInputDate() {
-
-        // チェック結果
-        boolean result = false;
-        // メッセージ種別
-        int messageKind = NullValueConstants.INT_NULL;
-        // 出力メッセージＩＤ
-        String messageId = null;
-        // メッセージ内容
-        String[] messageValue = null;
-
-        do {
-
-            // 日付テキストフィールドが未入力の場合
-            if ("".equals(calendar.getDate())) {
-                messageKind = DialogConstants.MESSAGE_KIND_INFORMATION;
-                messageId = SystemAlarmTestConstants.MESSAGE_ID_NO_INPUT;
-                messageValue = new String[] {"日付"};
-                break;
-            }
-
-            // 日付テキストフィールドよりチェック用日付を算出
-            SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd");
-            df.setLenient(true);
-            Date inputDate = null;
-            try {
-                inputDate = df.parse(calendar.getDate());
-            } catch (ParseException e) {
-                // 日付テキストフィールドにはフォーマットに不適合なデータは
-                // 入力できないはずなので例外は考慮しない
-            }
-
-            // 日付が有効範囲外の場合
-            if (!dateRangeCheck(inputDate)) {
-
-                // システム日付を取得
-                Calendar cal = Calendar.getInstance();
-                // システム日付と日付有効範囲よりチェック範囲の日付を算出
-                cal.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DATE), 0, 0, 0);
-                cal.add(Calendar.MONTH, initInfo.getDateEffectiveRangeSetupVal() * (-1));
-                Date bottomDate = cal.getTime();
-
-                messageKind = DialogConstants.MESSAGE_KIND_INFORMATION;
-                messageId = SystemAlarmTestConstants.MESSAGE_ID_OUT_OF_RANGE;
-                messageValue = new String[] {df.format(bottomDate)};
-                break;
-            }
-
-            result = true;
-
-        } while (false);
-
-        // チェックＮＧの場合
-        if (!result) {
-
-            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
-                    DialogConstants.BUTTON_KIND_OK, messageKind, messageId, messageValue);
-            dialog.show();
-        }
-
-        return result;
+        //IV-V1-2-1 削除開始
+//        // チェック結果
+//        boolean result = false;
+//        // メッセージ種別
+//        int messageKind = NullValueConstants.INT_NULL;
+//        // 出力メッセージＩＤ
+//        String messageId = null;
+//        // メッセージ内容
+//        String[] messageValue = null;
+//
+//        do {
+//
+//            // 日付テキストフィールドが未入力の場合
+//            if ("".equals(calendar.getDate())) {
+//                messageKind = DialogConstants.MESSAGE_KIND_INFORMATION;
+//                messageId = SystemAlarmTestConstants.MESSAGE_ID_NO_INPUT;
+//                messageValue = new String[] {"日付"};
+//                break;
+//            }
+//
+//            // 日付テキストフィールドよりチェック用日付を算出
+//            SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd");
+//            df.setLenient(true);
+//            Date inputDate = null;
+//            try {
+//                inputDate = df.parse(calendar.getDate());
+//            } catch (ParseException e) {
+//                // 日付テキストフィールドにはフォーマットに不適合なデータは
+//                // 入力できないはずなので例外は考慮しない
+//            }
+//
+//            // 日付が有効範囲外の場合
+//            if (!dateRangeCheck(inputDate)) {
+//
+//                // システム日付を取得
+//                Calendar cal = Calendar.getInstance();
+//                // システム日付と日付有効範囲よりチェック範囲の日付を算出
+//                cal.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DATE), 0, 0, 0);
+//                cal.add(Calendar.MONTH, initInfo.getDateEffectiveRangeSetupVal() * (-1));
+//                Date bottomDate = cal.getTime();
+//
+//                messageKind = DialogConstants.MESSAGE_KIND_INFORMATION;
+//                messageId = SystemAlarmTestConstants.MESSAGE_ID_OUT_OF_RANGE;
+//                messageValue = new String[] {df.format(bottomDate)};
+//                break;
+//            }
+//
+//            result = true;
+//
+//        } while (false);
+//
+//        // チェックＮＧの場合
+//        if (!result) {
+//
+//            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
+//                    DialogConstants.BUTTON_KIND_OK, messageKind, messageId, messageValue);
+//            dialog.show();
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return result;
+        return false;
     }
 
     /**
@@ -1511,25 +1585,27 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonExecuteActionPerformed(ActionEvent event) {
 
-        // v3_1-56 追加開始
-        // 日付の有効範囲チェックを行う
-        // 有効範囲エラーの場合、処理を中断する
-        if (!checkInputDate()) {
-            return;
-        }
-        // v3_1-56 追加終了
-
-        cancelFlg = false;
-        stopResumeFlg = false;
-
-        // 中止ボタンにフォーカス移動
-        getButtonCancel().requestFocus();
-
-        List list = getVisibleTable().getSnapShotGroupRowList();
-        // 試験実施制御処理の実行
-        SystemAlarmTestActCtrlExeEventThread eventThread
-                    = new SystemAlarmTestActCtrlExeEventThread(this, list, true);
-        eventThread.start();
+        //IV-V1-2-1 削除開始
+//        // v3_1-56 追加開始
+//        // 日付の有効範囲チェックを行う
+//        // 有効範囲エラーの場合、処理を中断する
+//        if (!checkInputDate()) {
+//            return;
+//        }
+//        // v3_1-56 追加終了
+//
+//        cancelFlg = false;
+//        stopResumeFlg = false;
+//
+//        // 中止ボタンにフォーカス移動
+//        getButtonCancel().requestFocus();
+//
+//        List list = getVisibleTable().getSnapShotGroupRowList();
+//        // 試験実施制御処理の実行
+//        SystemAlarmTestActCtrlExeEventThread eventThread
+//                    = new SystemAlarmTestActCtrlExeEventThread(this, list, true);
+//        eventThread.start();
+      //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1540,29 +1616,30 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonCancelActionPerformed(ActionEvent event) {
 
-        if (getButtonStopResume().getText().equals("一時停止")) {
-
-            // ボタンの活性状態を設定
-            setEnabledButton(3);
-            cancelFlg = true;
-        } else {
-            // 一時停止／再開ボタンのラベルを"一時停止"に設定
-            getButtonStopResume().setText("一時停止");
-            // ボタンの活性状態を設定
-            setEnabledButton(2);
-            // メッセージを表示
-            setMessage(MessageHandlerUtil.getMessage(
-                                    MESSAGE_ID_TEST_CANCEL, null));
-        }
-
-        if (selectedNum > 0) {
-            // 実行ボタンにフォーカス移動
-            getButtonExecute().requestFocus();
-        } else {
-            // 閉じるボタンにフォーカス移動
-            getButtonClose().requestFocus();
-        }
-
+        //IV-V1-2-1 削除開始
+//        if (getButtonStopResume().getText().equals("一時停止")) {
+//
+//            // ボタンの活性状態を設定
+//            setEnabledButton(3);
+//            cancelFlg = true;
+//        } else {
+//            // 一時停止／再開ボタンのラベルを"一時停止"に設定
+//            getButtonStopResume().setText("一時停止");
+//            // ボタンの活性状態を設定
+//            setEnabledButton(2);
+//            // メッセージを表示
+//            setMessage(MessageHandlerUtil.getMessage(
+//                                    MESSAGE_ID_TEST_CANCEL, null));
+//        }
+//
+//        if (selectedNum > 0) {
+//            // 実行ボタンにフォーカス移動
+//            getButtonExecute().requestFocus();
+//        } else {
+//            // 閉じるボタンにフォーカス移動
+//            getButtonClose().requestFocus();
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1573,33 +1650,35 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonStopResumeActionPerformed(ActionEvent event) {
 
-        if (getButtonStopResume().getText().equals("一時停止")) {
-            setEnabledButton(3);
-            stopResumeFlg = true;
-        } else {
-            stopResumeFlg = false;
-            getButtonStopResume().setText("一時停止");
-            // ボタンの活性状態を設定
-            setEnabledButton(1);
-            // 選択チェックボックスを非活性に設定
-            setEnabledSelChkBox(false);
-            // 実施／表示ＲＥ数を設定
-            // v3_1-56 変更開始
-            //getTextFieldJissiHyoujiReNum().setText(
-            //        getSelectedNum() + "／" + infoTransEquipInfoNum);
-            getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
-            // v3_1-56 変更終了
-            // メッセージを表示（空欄）
-            setMessage("");
-            // テーブル再描画
-            getVisibleTable().repaint();
-
-            // 試験実施制御処理を実行
-            List list = getVisibleTable().getSnapShotGroupRowList();
-            SystemAlarmTestActCtrlEventThread eventThread
-                    = new SystemAlarmTestActCtrlEventThread(this, list, false);
-            eventThread.start();
-        }
+        //IV-V1-2-1 削除開始
+//        if (getButtonStopResume().getText().equals("一時停止")) {
+//            setEnabledButton(3);
+//            stopResumeFlg = true;
+//        } else {
+//            stopResumeFlg = false;
+//            getButtonStopResume().setText("一時停止");
+//            // ボタンの活性状態を設定
+//            setEnabledButton(1);
+//            // 選択チェックボックスを非活性に設定
+//            setEnabledSelChkBox(false);
+//            // 実施／表示ＲＥ数を設定
+//            // v3_1-56 変更開始
+//            //getTextFieldJissiHyoujiReNum().setText(
+//            //        getSelectedNum() + "／" + infoTransEquipInfoNum);
+//            getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
+//            // v3_1-56 変更終了
+//            // メッセージを表示（空欄）
+//            setMessage("");
+//            // テーブル再描画
+//            getVisibleTable().repaint();
+//
+//            // 試験実施制御処理を実行
+//            List list = getVisibleTable().getSnapShotGroupRowList();
+//            SystemAlarmTestActCtrlEventThread eventThread
+//                    = new SystemAlarmTestActCtrlEventThread(this, list, false);
+//            eventThread.start();
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1611,12 +1690,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     String createJissiHyoujiReNum() {
 
-        StringBuffer sb = new StringBuffer();
-        sb.append(execReNum);
-        sb.append("／");
-        sb.append(calcDispRe());
-
-        return sb.toString();
+        //IV-V1-2-1 削除開始
+//        StringBuffer sb = new StringBuffer();
+//        sb.append(execReNum);
+//        sb.append("／");
+//        sb.append(calcDispRe());
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sb.toString();
+        return null;
     }
 
     /**
@@ -1632,78 +1714,79 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     void chkBoxActionPerformed(ActionEvent event, BaseCheckBox chkBox, SystemAlarmTestTableRow tableRow) {
     // v3_1-56 変更終了
 
-        if (MHH.isDebug()) {
-            MHH.debug("選択チェックボックスがチェックされました");
-        }
-
-        if (chkBox.isSelected()) {
-            selectedNum++;
-
-            if (getButtonStopResume().getText().equals("一時停止")) {
-                // 一時停止／再開ボタンのラベルが"一時停止"の場合
-                // 実行ボタン活性
-                getButtonExecute().setEnabled(true);
-                // 実行ボタンにフォーカス移動
-                getButtonExecute().requestFocus();
-            } else {
-                // 一時停止／再開ボタンのラベルが"再開"の場合
-                // 再開ボタン活性
-                getButtonStopResume().setEnabled(true);
-                // 再開ボタンにフォーカス移動
-                getButtonStopResume().requestFocus();
-            }
-
-        } else {
-            selectedNum--;
-
-            // v3_1-56 追加開始
-            // 試験対象外は表示しないが選択されている場合
-            if (checkboxNonDisp.isSelected()) {
-
-                // 行を非表示にする
-                tableRow.setHidden(true);
-
-                // 実施／表示ＲＥ数を更新
-                textFieldJissiHyoujiReNum.setText(createJissiHyoujiReNum());
-            }
-            // v3_1-56 追加終了
-
-            if (selectedNum == 0) {
-                // 全ての選択チェックボックスが非選択の場合
-
-                if (getButtonStopResume().getText().equals("一時停止")) {
-                    // 一時停止／再開ボタンのラベルが"一時停止"の場合
-                    // 実行ボタン非活性
-                    getButtonExecute().setEnabled(false);
-                    // 閉じるボタンにフォーカス移動
-                    getButtonClose().requestFocus();
-                } else {
-                    // 一時停止／再開ボタンのラベルが"再開"の場合
-                    // 再開ボタン非活性
-                    getButtonStopResume().setEnabled(false);
-                    // 中止ボタンにフォーカス移動
-                    getButtonCancel().requestFocus();
-                }
-            } else {
-                if (getButtonStopResume().getText().equals("一時停止")) {
-                    // 一時停止／再開ボタンのラベルが"一時停止"の場合
-                    // 実行ボタンにフォーカス移動
-                    getButtonExecute().requestFocus();
-                } else {
-                    // 一時停止／再開ボタンのラベルが"再開"の場合
-                    // 再開ボタンにフォーカス移動
-                    getButtonStopResume().requestFocus();
-                }
-            }
-        }
-
-        // 再描画の実行
-        getVisibleTable().repaint();
-
-        if (MHH.isDebug()) {
-            MHH.debug("チェック数 [" + selectedNum + "]");
-        }
-
+        //IV-V1-2-1 削除開始
+//        if (MHH.isDebug()) {
+//            MHH.debug("選択チェックボックスがチェックされました");
+//        }
+//
+//        if (chkBox.isSelected()) {
+//            selectedNum++;
+//
+//            if (getButtonStopResume().getText().equals("一時停止")) {
+//                // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//                // 実行ボタン活性
+//                getButtonExecute().setEnabled(true);
+//                // 実行ボタンにフォーカス移動
+//                getButtonExecute().requestFocus();
+//            } else {
+//                // 一時停止／再開ボタンのラベルが"再開"の場合
+//                // 再開ボタン活性
+//                getButtonStopResume().setEnabled(true);
+//                // 再開ボタンにフォーカス移動
+//                getButtonStopResume().requestFocus();
+//            }
+//
+//        } else {
+//            selectedNum--;
+//
+//            // v3_1-56 追加開始
+//            // 試験対象外は表示しないが選択されている場合
+//            if (checkboxNonDisp.isSelected()) {
+//
+//                // 行を非表示にする
+//                tableRow.setHidden(true);
+//
+//                // 実施／表示ＲＥ数を更新
+//                textFieldJissiHyoujiReNum.setText(createJissiHyoujiReNum());
+//            }
+//            // v3_1-56 追加終了
+//
+//            if (selectedNum == 0) {
+//                // 全ての選択チェックボックスが非選択の場合
+//
+//                if (getButtonStopResume().getText().equals("一時停止")) {
+//                    // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//                    // 実行ボタン非活性
+//                    getButtonExecute().setEnabled(false);
+//                    // 閉じるボタンにフォーカス移動
+//                    getButtonClose().requestFocus();
+//                } else {
+//                    // 一時停止／再開ボタンのラベルが"再開"の場合
+//                    // 再開ボタン非活性
+//                    getButtonStopResume().setEnabled(false);
+//                    // 中止ボタンにフォーカス移動
+//                    getButtonCancel().requestFocus();
+//                }
+//            } else {
+//                if (getButtonStopResume().getText().equals("一時停止")) {
+//                    // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//                    // 実行ボタンにフォーカス移動
+//                    getButtonExecute().requestFocus();
+//                } else {
+//                    // 一時停止／再開ボタンのラベルが"再開"の場合
+//                    // 再開ボタンにフォーカス移動
+//                    getButtonStopResume().requestFocus();
+//                }
+//            }
+//        }
+//
+//        // 再描画の実行
+//        getVisibleTable().repaint();
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("チェック数 [" + selectedNum + "]");
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1714,74 +1797,75 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @param file 選択されたファイル
      */
     public void fileChooserCallBack(File file) {
-
-        BufferedReader br = null;
-
-        if (MHH.isDebug()) {
-            MHH.debug("返却パラメータ：" + file.toString());
-        }
-
-        try {
-
-            // ファイル読込
-            br = new BufferedReader(new FileReader(file));
-            String str = br.readLine();
-
-            // １行目のフォーマットチェック
-            if (!SystemAlarmTestConstants.TBSE_B_FILE_HEADER.equals(str)) {
-
-                br.close();
-
-                // ダイアログ表示
-                BaseDialog dialog = BaseDialog.createDialog(this,
-                        FUNCTION_NAME,
-                        (String) null,
-                        DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_INFORMATION,
-                        SystemAlarmTestConstants.MESSAGE_ID_FILE_FORMAT_ERROR,
-                        new String[] {"TBSE-B情報"});
-                dialog.showDialog();
-
-                // 処理中断
-                return;
-            }
-
-            // 入力日付を設定
-            if ((readInDate == null)
-                    || (readInDate.compareTo(calendar.getDate()) > 0)) {
-                readInDate = calendar.getDate();
-            }
-
-            if (MHH.isDebug()) {
-                MHH.debug("TBSE-B情報読込日付：" + readInDate);
-            }
-
-            // ファイル読込・突合
-            SystemAlarmTestFileReadEventThread thread =
-                new SystemAlarmTestFileReadEventThread(this, br);
-            thread.start();
-
-        } catch (IOException e) {
-            // 選択したファイルが存在しない、またはファイル読込に失敗
-
-            if (br != null) {
-                try {
-                    br.close();
-                } catch (IOException ioe) {
-                    // closeに失敗した場合は何もできないので処理しない
-                }
-            }
-
-            // ダイアログ表示
-            BaseDialog dialog = BaseDialog.createDialog(this,
-                    FUNCTION_NAME,
-                    (String) null,
-                    DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING,
-                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND,
-                    new String[] {"TBSE-B情報"});
-            dialog.showDialog();
-        }
+        //IV-V1-2-1 削除開始
+//        BufferedReader br = null;
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("返却パラメータ：" + file.toString());
+//        }
+//
+//        try {
+//
+//            // ファイル読込
+//            br = new BufferedReader(new FileReader(file));
+//            String str = br.readLine();
+//
+//            // １行目のフォーマットチェック
+//            if (!SystemAlarmTestConstants.TBSE_B_FILE_HEADER.equals(str)) {
+//
+//                br.close();
+//
+//                // ダイアログ表示
+//                BaseDialog dialog = BaseDialog.createDialog(this,
+//                        FUNCTION_NAME,
+//                        (String) null,
+//                        DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_INFORMATION,
+//                        SystemAlarmTestConstants.MESSAGE_ID_FILE_FORMAT_ERROR,
+//                        new String[] {"TBSE-B情報"});
+//                dialog.showDialog();
+//
+//                // 処理中断
+//                return;
+//            }
+//
+//            // 入力日付を設定
+//            if ((readInDate == null)
+//                    || (readInDate.compareTo(calendar.getDate()) > 0)) {
+//                readInDate = calendar.getDate();
+//            }
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("TBSE-B情報読込日付：" + readInDate);
+//            }
+//
+//            // ファイル読込・突合
+//            SystemAlarmTestFileReadEventThread thread =
+//                new SystemAlarmTestFileReadEventThread(this, br);
+//            thread.start();
+//
+//        } catch (IOException e) {
+//            // 選択したファイルが存在しない、またはファイル読込に失敗
+//
+//            if (br != null) {
+//                try {
+//                    br.close();
+//                } catch (IOException ioe) {
+//                    // closeに失敗した場合は何もできないので処理しない
+//                }
+//            }
+//
+//            // ダイアログ表示
+//            BaseDialog dialog = BaseDialog.createDialog(this,
+//                    FUNCTION_NAME,
+//                    (String) null,
+//                    DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING,
+//                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND,
+//                    new String[] {"TBSE-B情報"});
+//            dialog.showDialog();
+//        }
+          //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1791,56 +1875,57 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     private void buttonReadTBSEBActionPerformed() {
-
-        // 日付の有効範囲チェックを行う
-        // 有効範囲エラーの場合、処理を中断する
-        if (!checkInputDate()) {
-            return;
-        }
-
-        // 設定ファイル取得
-        String iniFile = ClientCommonPathConstants.AP_CONFIG_PATH
-                    + ClientUtil.FILE_SEPARATOR
-                    + "SystemAlarmTest.xml";
-        String dir = null;
-
-        try {
-
-            // 指定された設定ファイルからファイルパスを取得する
-            ConfigInformation config = ConfigManager.loadConfig(iniFile);
-
-            // TBSE-B情報格納フォルダを取得
-            dir = config.getParameter(SystemAlarmTestConstants.TBSE_B_FILE_DIRECTORY);
-
-        } catch (ComwareConfigAccessException e) {
-
-            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
-                    DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING,
-                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND,
-                    new String[] {"端末設定"});
-            dialog.showDialog();
-
-            return;
-        }
-
-        // 設定ファイル上のフォルダが存在しなければエラー
-        File f = new File(dir);
-        if (!f.isDirectory()) {
-
-            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
-                    DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_INFORMATION,
-                    SystemAlarmTestConstants.MESSAGE_ID_DIRECTORY_NOT_EXISTS,
-                    new String[] {f.getAbsolutePath()});
-            dialog.showDialog();
-
-            return;
-        }
-
-        // ファイル選択ダイアログを起動する
-        SystemAlarmTestFileChooser fileChooser = new SystemAlarmTestFileChooser(this, dir);
-        fileChooser.showDialog();
+        //IV-V1-2-1 削除開始
+//        // 日付の有効範囲チェックを行う
+//        // 有効範囲エラーの場合、処理を中断する
+//        if (!checkInputDate()) {
+//            return;
+//        }
+//
+//        // 設定ファイル取得
+//        String iniFile = ClientCommonPathConstants.AP_CONFIG_PATH
+//                    + ClientUtil.FILE_SEPARATOR
+//                    + "SystemAlarmTest.xml";
+//        String dir = null;
+//
+//        try {
+//
+//            // 指定された設定ファイルからファイルパスを取得する
+//            ConfigInformation config = ConfigManager.loadConfig(iniFile);
+//
+//            // TBSE-B情報格納フォルダを取得
+//            dir = config.getParameter(SystemAlarmTestConstants.TBSE_B_FILE_DIRECTORY);
+//
+//        } catch (ComwareConfigAccessException e) {
+//
+//            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
+//                    DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING,
+//                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND,
+//                    new String[] {"端末設定"});
+//            dialog.showDialog();
+//
+//            return;
+//        }
+//
+//        // 設定ファイル上のフォルダが存在しなければエラー
+//        File f = new File(dir);
+//        if (!f.isDirectory()) {
+//
+//            BaseDialog dialog = BaseDialog.createDialog(this, FUNCTION_NAME, (String) null,
+//                    DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_INFORMATION,
+//                    SystemAlarmTestConstants.MESSAGE_ID_DIRECTORY_NOT_EXISTS,
+//                    new String[] {f.getAbsolutePath()});
+//            dialog.showDialog();
+//
+//            return;
+//        }
+//
+//        // ファイル選択ダイアログを起動する
+//        SystemAlarmTestFileChooser fileChooser = new SystemAlarmTestFileChooser(this, dir);
+//        fileChooser.showDialog();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1851,18 +1936,20 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void buttonClearActionPerformed() {
 
-        // クリアボタン押下時処理フラグを設定する
-        clearFlg = true;
-
-        // ＯＫ／キャンセルダイアログ生成
-        BaseDialog dialog = BaseDialog.createDialog(this,
-                FUNCTION_NAME,
-                null,
-                DialogConstants.BUTTON_KIND_YESNO,
-                DialogConstants.MESSAGE_KIND_QUESTION,
-                SystemAlarmTestConstants.MESSAGE_ID_CLEAR);
-
-        dialog.showDialog();
+        //IV-V1-2-1 削除開始
+//        // クリアボタン押下時処理フラグを設定する
+//        clearFlg = true;
+//
+//        // ＯＫ／キャンセルダイアログ生成
+//        BaseDialog dialog = BaseDialog.createDialog(this,
+//                FUNCTION_NAME,
+//                null,
+//                DialogConstants.BUTTON_KIND_YESNO,
+//                DialogConstants.MESSAGE_KIND_QUESTION,
+//                SystemAlarmTestConstants.MESSAGE_ID_CLEAR);
+//
+//        dialog.showDialog();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1873,36 +1960,38 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void checkboxNonDispActionPerformed() {
 
-        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
-        int size = tableRowList.size();
-
-        if (checkboxNonDisp.isSelected()) {
-            // 試験対象外は表示しないが選択された場合
-
-            for (int i = 0; i < size; i++) {
-
-                // 選択されている行以外は非表示にする
-                SystemAlarmTestTableRow row =
-                    (SystemAlarmTestTableRow) tableRowList.get(i);
-                if (!row.isSelectedSelChkBox()) {
-                    row.setHidden(true);
-                }
-            }
-
-        } else {
-            // 試験対象外は表示しないが選択解除された場合
-
-            for (int i = 0; i < size; i++) {
-
-                // システム警報試験対象外ＲＥを除き、すべて表示する
-                SystemAlarmTestTableRow row =
-                    (SystemAlarmTestTableRow) tableRowList.get(i);
-                row.setHidden(false);
-            }
-        }
-
-        // 実施／表示ＲＥ数を更新する
-        textFieldJissiHyoujiReNum.setText(createJissiHyoujiReNum());
+        //IV-V1-2-1 削除開始
+//        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
+//        int size = tableRowList.size();
+//
+//        if (checkboxNonDisp.isSelected()) {
+//            // 試験対象外は表示しないが選択された場合
+//
+//            for (int i = 0; i < size; i++) {
+//
+//                // 選択されている行以外は非表示にする
+//                SystemAlarmTestTableRow row =
+//                    (SystemAlarmTestTableRow) tableRowList.get(i);
+//                if (!row.isSelectedSelChkBox()) {
+//                    row.setHidden(true);
+//                }
+//            }
+//
+//        } else {
+//            // 試験対象外は表示しないが選択解除された場合
+//
+//            for (int i = 0; i < size; i++) {
+//
+//                // システム警報試験対象外ＲＥを除き、すべて表示する
+//                SystemAlarmTestTableRow row =
+//                    (SystemAlarmTestTableRow) tableRowList.get(i);
+//                row.setHidden(false);
+//            }
+//        }
+//
+//        // 実施／表示ＲＥ数を更新する
+//        textFieldJissiHyoujiReNum.setText(createJissiHyoujiReNum());
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1913,21 +2002,25 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonBilSrch() {
 
-        if (buttonBilSrch == null) {
-            buttonBilSrch = new BaseButton();
-            buttonBilSrch.setText("検索");
-            buttonBilSrch.setLocation(835, 15);
-            buttonBilSrch.setEnabled(true);
-            buttonBilSrch.addActionListener(new ActionListener() {
-
-                public void actionPerformed(ActionEvent event) {
-
-                    buttonBilSrchActionPerformed(event);
-
-                }
-            });
-        }
-        return buttonBilSrch;
+        //IV-V1-2-1 削除開始
+//        if (buttonBilSrch == null) {
+//            buttonBilSrch = new BaseButton();
+//            buttonBilSrch.setText("検索");
+//            buttonBilSrch.setLocation(835, 15);
+//            buttonBilSrch.setEnabled(true);
+//            buttonBilSrch.addActionListener(new ActionListener() {
+//
+//                public void actionPerformed(ActionEvent event) {
+//
+//                    buttonBilSrchActionPerformed(event);
+//
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonBilSrch;
+        return null;
     }
 
     /**
@@ -1938,22 +2031,26 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonAllSelect() {
 
-        if (buttonAllSelect == null) {
-            buttonAllSelect = new BaseButton();
-            // v3_1-56 修正行
-            //buttonAllSelect.setLocation(15, 65);
-            buttonAllSelect.setLocation(15, 110);
-            buttonAllSelect.setText("全選択");
-            buttonAllSelect.setEnabled(false);
-            buttonAllSelect.addActionListener(new ActionListener() {
-
-                public void actionPerformed(ActionEvent event) {
-
-                    buttonAllSelectActionPerformed(event);
-                }
-            });
-        }
-        return buttonAllSelect;
+        //IV-V1-2-1 削除開始
+//        if (buttonAllSelect == null) {
+//            buttonAllSelect = new BaseButton();
+//            // v3_1-56 修正行
+//            //buttonAllSelect.setLocation(15, 65);
+//            buttonAllSelect.setLocation(15, 110);
+//            buttonAllSelect.setText("全選択");
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllSelect.addActionListener(new ActionListener() {
+//
+//                public void actionPerformed(ActionEvent event) {
+//
+//                    buttonAllSelectActionPerformed(event);
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonAllSelect;
+        return null;
     }
 
     /**
@@ -1964,22 +2061,26 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonAllCancel() {
 
-        if (buttonAllCancel == null) {
-            buttonAllCancel = new BaseButton();
-            // v3_1-56 修正行
-            //buttonAllCancel.setLocation(130, 65);
-            buttonAllCancel.setLocation(130, 110);
-            buttonAllCancel.setText("全解除");
-            buttonAllCancel.setEnabled(false);
-            buttonAllCancel.addActionListener(new ActionListener() {
-
-                public void actionPerformed(ActionEvent event) {
-
-                    buttonAllCancelActionPerformed(event);
-                }
-            });
-        }
-        return buttonAllCancel;
+        //IV-V1-2-1 削除開始
+//        if (buttonAllCancel == null) {
+//            buttonAllCancel = new BaseButton();
+//            // v3_1-56 修正行
+//            //buttonAllCancel.setLocation(130, 65);
+//            buttonAllCancel.setLocation(130, 110);
+//            buttonAllCancel.setText("全解除");
+//            buttonAllCancel.setEnabled(false);
+//            buttonAllCancel.addActionListener(new ActionListener() {
+//
+//                public void actionPerformed(ActionEvent event) {
+//
+//                    buttonAllCancelActionPerformed(event);
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonAllCancel;
+        return null;
     }
 
     /**
@@ -1990,22 +2091,26 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonSort() {
 
-        if (buttonSort == null) {
-            buttonSort = new BaseButton();
-            // v3_1-56 修正行
-            //buttonSort.setLocation(245, 65);
-            buttonSort.setLocation(245, 110);
-            buttonSort.setText("並べ替え");
-            buttonSort.setEnabled(false);
-            buttonSort.addActionListener(new ActionListener() {
-
-                public void actionPerformed(ActionEvent event) {
-
-                    buttonSortActionPerformed(event);
-                }
-            });
-        }
-        return buttonSort;
+        //IV-V1-2-1 削除開始
+//        if (buttonSort == null) {
+//            buttonSort = new BaseButton();
+//            // v3_1-56 修正行
+//            //buttonSort.setLocation(245, 65);
+//            buttonSort.setLocation(245, 110);
+//            buttonSort.setText("並べ替え");
+//            buttonSort.setEnabled(false);
+//            buttonSort.addActionListener(new ActionListener() {
+//
+//                public void actionPerformed(ActionEvent event) {
+//
+//                    buttonSortActionPerformed(event);
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonSort;
+        return null;
     }
 
     /**
@@ -2016,24 +2121,28 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonFileOutput() {
 
-        if (buttonFileOutput == null) {
-            buttonFileOutput = new BaseButton();
-            // v3_2-365 修正行
-            //buttonFileOutput.setLocation(360, 65);
-            buttonFileOutput.setLocation(360, 110);
-            // v3_1-56 修正行
-            //buttonFileOutput.setText("ファイル出力");
-            buttonFileOutput.setText("EXCEL出力");
-            buttonFileOutput.setEnabled(false);
-            buttonFileOutput.addActionListener(new ActionListener() {
-
-                public void actionPerformed(ActionEvent event) {
-
-                    buttonFileOutputActionPerformed(event);
-                }
-            });
-        }
-        return buttonFileOutput;
+        //IV-V1-2-1 削除開始
+//        if (buttonFileOutput == null) {
+//            buttonFileOutput = new BaseButton();
+//            // v3_2-365 修正行
+//            //buttonFileOutput.setLocation(360, 65);
+//            buttonFileOutput.setLocation(360, 110);
+//            // v3_1-56 修正行
+//            //buttonFileOutput.setText("ファイル出力");
+//            buttonFileOutput.setText("EXCEL出力");
+//            buttonFileOutput.setEnabled(false);
+//            buttonFileOutput.addActionListener(new ActionListener() {
+//
+//                public void actionPerformed(ActionEvent event) {
+//
+//                    buttonFileOutputActionPerformed(event);
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonFileOutput;
+      return null;
     }
 
     /**
@@ -2044,6 +2153,7 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseButton getButtonExecute() {
 
+        //IV-V1-2-1 削除開始
         if (buttonExecute == null) {
             buttonExecute = new BaseButton();
             // v3_2-365 修正行
@@ -2059,7 +2169,10 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
                 }
             });
         }
-        return buttonExecute;
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonExecute;
+        return null;
     }
 
     /**
@@ -2070,6 +2183,7 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonCancel() {
 
+        //IV-V1-2-1 削除開始
         if (buttonCancel == null) {
             buttonCancel = new BaseButton();
             // v3_2-365 修正行
@@ -2085,7 +2199,10 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
                 }
             });
         }
-        return buttonCancel;
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonCancel;
+        return null;
     }
 
     /**
@@ -2096,6 +2213,7 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseButton getButtonStopResume() {
 
+        //IV-V1-2-1 削除開始
         if (buttonStopResume == null) {
             buttonStopResume = new BaseButton();
             // v3_2-365 修正行
@@ -2111,7 +2229,10 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
                 }
             });
         }
-        return buttonStopResume;
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonStopResume;
+        return null;
     }
 
     /**
@@ -2124,16 +2245,20 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     //BaseButton getButtonClose() {
     private BaseButton getButtonClose() {
 
-        if (buttonClose == null) {
-            buttonClose = new BaseButton();
-            // v3_2-365 修正行
-            //buttonClose.setLocation(870, 570);
-            buttonClose.setLocation(940, 600);
-            buttonClose.setText("閉じる");
-            buttonClose.setEnabled(true);
-            buttonClose.addActionListener(new CloseButtonActionAdapter(this));
-        }
-        return buttonClose;
+        //IV-V1-2-1 削除開始
+//        if (buttonClose == null) {
+//            buttonClose = new BaseButton();
+//            // v3_2-365 修正行
+//            //buttonClose.setLocation(870, 570);
+//            buttonClose.setLocation(940, 600);
+//            buttonClose.setText("閉じる");
+//            buttonClose.setEnabled(true);
+//            buttonClose.addActionListener(new CloseButtonActionAdapter(this));
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonClose;
+        return null;
     }
 
     /**
@@ -2145,19 +2270,23 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BasePanel getPanelReadInfo() {
 
-        if (panelReadInfo == null) {
-            panelReadInfo = new BasePanel();
-            panelReadInfo.setLayout(null);
-            panelReadInfo.setBounds(17, 65, 770, 40);
-            panelReadInfo.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED));
-
-            panelReadInfo.add(getCalendar(), null);
-            panelReadInfo.add(getLabelUntilToday(), null);
-            panelReadInfo.add(getButtonReadTBSEB(), null);
-            panelReadInfo.add(getButtonClear(), null);
-            panelReadInfo.add(getCheckBoxSkip(), null);
-        }
-        return panelReadInfo;
+        //IV-V1-2-1 削除開始
+//        if (panelReadInfo == null) {
+//            panelReadInfo = new BasePanel();
+//            panelReadInfo.setLayout(null);
+//            panelReadInfo.setBounds(17, 65, 770, 40);
+//            panelReadInfo.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED));
+//
+//            panelReadInfo.add(getCalendar(), null);
+//            panelReadInfo.add(getLabelUntilToday(), null);
+//            panelReadInfo.add(getButtonReadTBSEB(), null);
+//            panelReadInfo.add(getButtonClear(), null);
+//            panelReadInfo.add(getCheckBoxSkip(), null);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return panelReadInfo;
+        return null;
     }
 
     /**
@@ -2169,14 +2298,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseCalendarPanel getCalendar() {
 
-        if (calendar == null) {
-            calendar = new BaseCalendarPanel();
-            calendar.setLocation(5, 5);
-            calendar.setSize(160, 30);
-            calendar.getDateTxtFld().setEnabled(false);
-            calendar.getCalendarBtn().setEnabled(false);
-        }
-        return calendar;
+        //IV-V1-2-1 削除開始
+//        if (calendar == null) {
+//            calendar = new BaseCalendarPanel();
+//            calendar.setLocation(5, 5);
+//            calendar.setSize(160, 30);
+//            calendar.getDateTxtFld().setEnabled(false);
+//            calendar.getCalendarBtn().setEnabled(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return calendar;
+        return null;
     }
 
     /**
@@ -2188,12 +2321,16 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseLabel getLabelUntilToday() {
 
-        if (labelUntilToday == null) {
-            labelUntilToday = new BaseLabel();
-            labelUntilToday.setBounds(165, 7, 75, 25);
-            labelUntilToday.setText("～本日までの");
-        }
-        return labelUntilToday;
+        //IV-V1-2-1 削除開始
+//        if (labelUntilToday == null) {
+//            labelUntilToday = new BaseLabel();
+//            labelUntilToday.setBounds(165, 7, 75, 25);
+//            labelUntilToday.setText("～本日までの");
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return labelUntilToday;
+      return null;
     }
 
     /**
@@ -2205,19 +2342,23 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonReadTBSEB() {
 
-        if (buttonReadTBSEB == null) {
-            buttonReadTBSEB = new BaseButton("TBSE-B情報読込");
-            buttonReadTBSEB.setLocation(245, 8);
-            buttonReadTBSEB.setSize(120, 25);
-            buttonReadTBSEB.setEnabled(false);
-            buttonReadTBSEB.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    buttonReadTBSEBActionPerformed();
-                }
-            });
-            repaint();
-        }
-        return buttonReadTBSEB;
+        //IV-V1-2-1 削除開始
+//        if (buttonReadTBSEB == null) {
+//            buttonReadTBSEB = new BaseButton("TBSE-B情報読込");
+//            buttonReadTBSEB.setLocation(245, 8);
+//            buttonReadTBSEB.setSize(120, 25);
+//            buttonReadTBSEB.setEnabled(false);
+//            buttonReadTBSEB.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    buttonReadTBSEBActionPerformed();
+//                }
+//            });
+//            repaint();
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonReadTBSEB;
+        return null;
     }
 
     /**
@@ -2229,17 +2370,21 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseButton getButtonClear() {
 
-        if (buttonClear == null) {
-            buttonClear = new BaseButton("クリア");
-            buttonClear.setLocation(370, 8);
-            buttonClear.setEnabled(false);
-            buttonClear.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    buttonClearActionPerformed();
-                }
-            });
-        }
-        return buttonClear;
+        //IV-V1-2-1 削除開始
+//        if (buttonClear == null) {
+//            buttonClear = new BaseButton("クリア");
+//            buttonClear.setLocation(370, 8);
+//            buttonClear.setEnabled(false);
+//            buttonClear.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    buttonClearActionPerformed();
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return buttonClear;
+        return null;
     }
 
     /**
@@ -2251,20 +2396,24 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseCheckBox getCheckBoxNonDisp() {
 
-        if (checkboxNonDisp == null) {
-            checkboxNonDisp = new BaseCheckBox("試験対象外は表示しない");
-            checkboxNonDisp.setLocation(480, 110);
-            checkboxNonDisp.setSize(160, 25);
-            checkboxNonDisp.setEnabled(false);
-            checkboxNonDisp.setSelected(false);
-            checkboxNonDisp.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // チェックボックスの選択/非選択によるイベント制御を記述
-                    checkboxNonDispActionPerformed();
-                }
-            });
-        }
-        return checkboxNonDisp;
+        //IV-V1-2-1 削除開始
+//        if (checkboxNonDisp == null) {
+//            checkboxNonDisp = new BaseCheckBox("試験対象外は表示しない");
+//            checkboxNonDisp.setLocation(480, 110);
+//            checkboxNonDisp.setSize(160, 25);
+//            checkboxNonDisp.setEnabled(false);
+//            checkboxNonDisp.setSelected(false);
+//            checkboxNonDisp.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    // チェックボックスの選択/非選択によるイベント制御を記述
+//                    checkboxNonDispActionPerformed();
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return checkboxNonDisp;
+        return null;
     }
 
     /**
@@ -2276,14 +2425,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseCheckBox getCheckBoxSkip() {
 
-        if (checkboxSkip == null) {
-            checkboxSkip = new BaseCheckBox("M/Bの警報通知があったREは試験をスキップする");
-            checkboxSkip.setLocation(485, 8);
-            checkboxSkip.setSize(283, 25);
-            checkboxSkip.setEnabled(false);
-            checkboxSkip.setSelected(false);
-        }
-        return checkboxSkip;
+        //IV-V1-2-1 削除開始
+//        if (checkboxSkip == null) {
+//            checkboxSkip = new BaseCheckBox("M/Bの警報通知があったREは試験をスキップする");
+//            checkboxSkip.setLocation(485, 8);
+//            checkboxSkip.setSize(283, 25);
+//            checkboxSkip.setEnabled(false);
+//            checkboxSkip.setSelected(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return checkboxSkip;
+        return null;
     }
 
     /**
@@ -2294,76 +2447,80 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BasePanel getJContentPane() {
 
-        if (jContentPane == null) {
-            jContentPane = new BasePanel();
-            jContentPane.setLayout(null);
-
-            labelJissiHyoujiReNum = new BaseLabel();
-            // v3_2-365 修正行
-            //labelJissiHyoujiReNum.setBounds(785, 65, 100, 25);
-            labelJissiHyoujiReNum.setBounds(875, 110, 100, 25);
-            labelJissiHyoujiReNum.setPreferredSize(new Dimension(100, 25));
-            labelJissiHyoujiReNum.setText("実施／表示ＲＥ数");
-
-            labelMessage = new BaseLabel();
-            // v3_1-56 修正行
-            //labelMessage.setBounds(15, 605, 965, 25);
-            labelMessage.setBounds(15, 633, 1035, 25);
-            labelMessage.setPreferredSize(new Dimension(965, 25));
-            labelMessage.setText("");
-            labelMessage.setBorder(BorderFactory.createBevelBorder(BevelBorder.LOWERED));
-
-            jContentPane.add(getButtonAllSelect());
-            jContentPane.add(getButtonAllCancel());
-            jContentPane.add(getButtonSort());
-            jContentPane.add(getButtonFileOutput());
-            jContentPane.add(getButtonExecute());
-            jContentPane.add(getButtonCancel());
-            jContentPane.add(getButtonStopResume());
-            jContentPane.add(getButtonClose());
-            jContentPane.add(getPanelBillInfo(), null);
-            jContentPane.add(labelJissiHyoujiReNum, null);
-            jContentPane.add(getTextFieldJissiHyoujiReNum(), null);
-            jContentPane.add(getTablePanel(), null);
-            jContentPane.add(labelMessage, null);
-
-            // v3_1-56 追加開始
-            jContentPane.add(getPanelReadInfo(), null);
-            jContentPane.add(getCheckBoxNonDisp(), null);
-            // v3_1-56 追加終了
-
-            // コンテントペインコンポーネントリスナーを生成
-            ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
-            // 描画する領域の高さを設定
-            // v3_1-56 修正行
-            //cpca.setViewHeight(640);
-            cpca.setViewHeight(664);
-            // ヘッダ区画の高さを設定
-            // v3_1-56 修正行
-            //cpca.setHeaderHeight(95);
-            cpca.setHeaderHeight(140);
-            // リサイズコンポネント区画の最低描画の高さを設定
-            // v3_1-56 修正行
-            //cpca.setMinimumResizeHeight(150);
-            cpca.setMinimumResizeHeight(166);
-            // フッタ区画の高さを設定
-            // v3_1-56 修正行
-            //cpca.setFooterHeight(70);
-            cpca.setFooterHeight(64);
-            // リサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(getTablePanel());
-            // 再配置するコンポーネントを登録(リサイズしない)
-            cpca.addRelocationComponent(getButtonExecute());
-            cpca.addRelocationComponent(getButtonCancel());
-            cpca.addRelocationComponent(getButtonStopResume());
-            cpca.addRelocationComponent(getButtonClose());
-            cpca.addRelocationComponent(labelMessage);
-
-            // コンテントペインコンポーネントリスナーを登録
-            jContentPane.addComponentListener(cpca);
-
-        }
-        return jContentPane;
+        //IV-V1-2-1 削除開始
+//        if (jContentPane == null) {
+//            jContentPane = new BasePanel();
+//            jContentPane.setLayout(null);
+//
+//            labelJissiHyoujiReNum = new BaseLabel();
+//            // v3_2-365 修正行
+//            //labelJissiHyoujiReNum.setBounds(785, 65, 100, 25);
+//            labelJissiHyoujiReNum.setBounds(875, 110, 100, 25);
+//            labelJissiHyoujiReNum.setPreferredSize(new Dimension(100, 25));
+//            labelJissiHyoujiReNum.setText("実施／表示ＲＥ数");
+//
+//            labelMessage = new BaseLabel();
+//            // v3_1-56 修正行
+//            //labelMessage.setBounds(15, 605, 965, 25);
+//            labelMessage.setBounds(15, 633, 1035, 25);
+//            labelMessage.setPreferredSize(new Dimension(965, 25));
+//            labelMessage.setText("");
+//            labelMessage.setBorder(BorderFactory.createBevelBorder(BevelBorder.LOWERED));
+//
+//            jContentPane.add(getButtonAllSelect());
+//            jContentPane.add(getButtonAllCancel());
+//            jContentPane.add(getButtonSort());
+//            jContentPane.add(getButtonFileOutput());
+//            jContentPane.add(getButtonExecute());
+//            jContentPane.add(getButtonCancel());
+//            jContentPane.add(getButtonStopResume());
+//            jContentPane.add(getButtonClose());
+//            jContentPane.add(getPanelBillInfo(), null);
+//            jContentPane.add(labelJissiHyoujiReNum, null);
+//            jContentPane.add(getTextFieldJissiHyoujiReNum(), null);
+//            jContentPane.add(getTablePanel(), null);
+//            jContentPane.add(labelMessage, null);
+//
+//            // v3_1-56 追加開始
+//            jContentPane.add(getPanelReadInfo(), null);
+//            jContentPane.add(getCheckBoxNonDisp(), null);
+//            // v3_1-56 追加終了
+//
+//            // コンテントペインコンポーネントリスナーを生成
+//            ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
+//            // 描画する領域の高さを設定
+//            // v3_1-56 修正行
+//            //cpca.setViewHeight(640);
+//            cpca.setViewHeight(664);
+//            // ヘッダ区画の高さを設定
+//            // v3_1-56 修正行
+//            //cpca.setHeaderHeight(95);
+//            cpca.setHeaderHeight(140);
+//            // リサイズコンポネント区画の最低描画の高さを設定
+//            // v3_1-56 修正行
+//            //cpca.setMinimumResizeHeight(150);
+//            cpca.setMinimumResizeHeight(166);
+//            // フッタ区画の高さを設定
+//            // v3_1-56 修正行
+//            //cpca.setFooterHeight(70);
+//            cpca.setFooterHeight(64);
+//            // リサイズと再配置するコンポーネントを登録
+//            cpca.addResizeComponent(getTablePanel());
+//            // 再配置するコンポーネントを登録(リサイズしない)
+//            cpca.addRelocationComponent(getButtonExecute());
+//            cpca.addRelocationComponent(getButtonCancel());
+//            cpca.addRelocationComponent(getButtonStopResume());
+//            cpca.addRelocationComponent(getButtonClose());
+//            cpca.addRelocationComponent(labelMessage);
+//
+//            // コンテントペインコンポーネントリスナーを登録
+//            jContentPane.addComponentListener(cpca);
+//
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return jContentPane;
+        return null;
     }
 
     /**
@@ -2374,41 +2531,45 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BasePanel getPanelBillInfo() {
 
-        if (panelBillInfo == null) {
-
-            panelBillInfo = new BasePanel();
-            panelBillInfo.setLayout(null);
-
-            panelBillInfo.setBounds(15, 10, 965, 50);
-            panelBillInfo.setBorder(new BaseTitledBorder("ビル"));
-
-            labelSiten = new BaseLabel();
-            labelSiten.setText("エリア：");
-            labelSiten.setBounds(10, 15, 50, 25);
-
-            labelEigyo = new BaseLabel();
-            labelEigyo.setText("県域：");
-            labelEigyo.setBounds(165, 15, 40, 25);
-
-            labelSc = new BaseLabel();
-            labelSc.setBounds(310, 15, 100, 25);
-            labelSc.setText("サービスセンタ：");
-
-            labelBill = new BaseLabel();
-            labelBill.setBounds(580, 15, 40, 25);
-            labelBill.setText("ビル：");
-
-            panelBillInfo.add(labelSiten);
-            panelBillInfo.add(labelEigyo);
-            panelBillInfo.add(labelSc, null);
-            panelBillInfo.add(labelBill, null);
-            panelBillInfo.add(getTextFieldSiten(), null);
-            panelBillInfo.add(getTextFieldEigyo(), null);
-            panelBillInfo.add(getTextFieldSc(), null);
-            panelBillInfo.add(getTextFieldBill(), null);
-            panelBillInfo.add(getButtonBilSrch(), null);
-        }
-        return panelBillInfo;
+        //IV-V1-2-1 削除開始
+//        if (panelBillInfo == null) {
+//
+//            panelBillInfo = new BasePanel();
+//            panelBillInfo.setLayout(null);
+//
+//            panelBillInfo.setBounds(15, 10, 965, 50);
+//            panelBillInfo.setBorder(new BaseTitledBorder("ビル"));
+//
+//            labelSiten = new BaseLabel();
+//            labelSiten.setText("エリア：");
+//            labelSiten.setBounds(10, 15, 50, 25);
+//
+//            labelEigyo = new BaseLabel();
+//            labelEigyo.setText("県域：");
+//            labelEigyo.setBounds(165, 15, 40, 25);
+//
+//            labelSc = new BaseLabel();
+//            labelSc.setBounds(310, 15, 100, 25);
+//            labelSc.setText("サービスセンタ：");
+//
+//            labelBill = new BaseLabel();
+//            labelBill.setBounds(580, 15, 40, 25);
+//            labelBill.setText("ビル：");
+//
+//            panelBillInfo.add(labelSiten);
+//            panelBillInfo.add(labelEigyo);
+//            panelBillInfo.add(labelSc, null);
+//            panelBillInfo.add(labelBill, null);
+//            panelBillInfo.add(getTextFieldSiten(), null);
+//            panelBillInfo.add(getTextFieldEigyo(), null);
+//            panelBillInfo.add(getTextFieldSc(), null);
+//            panelBillInfo.add(getTextFieldBill(), null);
+//            panelBillInfo.add(getButtonBilSrch(), null);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return panelBillInfo;
+        return null;
     }
 
     /**
@@ -2419,13 +2580,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseTextField getTextFieldSiten() {
 
-        if (textFieldSiten == null) {
-            textFieldSiten = new BaseTextField();
-            textFieldSiten.setBounds(60, 15, 75, 25);
-            textFieldSiten.setLimitLen(10, false);
-            textFieldSiten.setEditable(false);
-        }
-        return textFieldSiten;
+        //IV-V1-2-1 削除開始
+//        if (textFieldSiten == null) {
+//            textFieldSiten = new BaseTextField();
+//            textFieldSiten.setBounds(60, 15, 75, 25);
+//            textFieldSiten.setLimitLen(10, false);
+//            textFieldSiten.setEditable(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return textFieldSiten;
+        return null;
     }
 
     /**
@@ -2436,13 +2601,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseTextField getTextFieldEigyo() {
 
-        if (textFieldEigyo == null) {
-            textFieldEigyo = new BaseTextField();
-            textFieldEigyo.setBounds(205, 15, 75, 25);
-            textFieldEigyo.setLimitLen(10, false);
-            textFieldEigyo.setEditable(false);
-        }
-        return textFieldEigyo;
+        //IV-V1-2-1 削除開始
+//        if (textFieldEigyo == null) {
+//            textFieldEigyo = new BaseTextField();
+//            textFieldEigyo.setBounds(205, 15, 75, 25);
+//            textFieldEigyo.setLimitLen(10, false);
+//            textFieldEigyo.setEditable(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return textFieldEigyo;
+        return null;
     }
 
     /**
@@ -2453,13 +2622,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseTextField getTextFieldSc() {
 
-        if (textFieldSc == null) {
-            textFieldSc = new BaseTextField();
-            textFieldSc.setBounds(410, 15, 140, 25);
-            textFieldSc.setLimitLen(40, false);
-            textFieldSc.setEditable(false);
-        }
-        return textFieldSc;
+        //IV-V1-2-1 削除開始
+//        if (textFieldSc == null) {
+//            textFieldSc = new BaseTextField();
+//            textFieldSc.setBounds(410, 15, 140, 25);
+//            textFieldSc.setLimitLen(40, false);
+//            textFieldSc.setEditable(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return textFieldSc;
+        return null;
     }
 
     /**
@@ -2470,13 +2643,17 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseTextField getTextFieldBill() {
 
-        if (textFieldBill == null) {
-            textFieldBill = new BaseTextField();
-            textFieldBill.setBounds(620, 15, 170, 25);
-            textFieldBill.setLimitLen(26, false);
-            textFieldBill.setEditable(false);
-        }
-        return textFieldBill;
+        //IV-V1-2-1 削除開始
+//        if (textFieldBill == null) {
+//            textFieldBill = new BaseTextField();
+//            textFieldBill.setBounds(620, 15, 170, 25);
+//            textFieldBill.setLimitLen(26, false);
+//            textFieldBill.setEditable(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return textFieldBill;
+        return null;
     }
 
     /**
@@ -2487,16 +2664,20 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     BaseTextField getTextFieldJissiHyoujiReNum() {
 
-        if (textFieldJissiHyoujiReNum == null) {
-            textFieldJissiHyoujiReNum = new BaseTextField();
-            // v3_2-365 修正行
-            //textFieldJissiHyoujiReNum.setBounds(890, 65, 85, 25);
-            textFieldJissiHyoujiReNum.setBounds(980, 110, 85, 25);
-            textFieldJissiHyoujiReNum.setLimitLen(12, false);
-            textFieldJissiHyoujiReNum.setEditable(false);
-            textFieldJissiHyoujiReNum.setHorizontalAlignment(JTextField.CENTER);
-        }
-        return textFieldJissiHyoujiReNum;
+        //IV-V1-2-1 削除開始
+//        if (textFieldJissiHyoujiReNum == null) {
+//            textFieldJissiHyoujiReNum = new BaseTextField();
+//            // v3_2-365 修正行
+//            //textFieldJissiHyoujiReNum.setBounds(890, 65, 85, 25);
+//            textFieldJissiHyoujiReNum.setBounds(980, 110, 85, 25);
+//            textFieldJissiHyoujiReNum.setLimitLen(12, false);
+//            textFieldJissiHyoujiReNum.setEditable(false);
+//            textFieldJissiHyoujiReNum.setHorizontalAlignment(JTextField.CENTER);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return textFieldJissiHyoujiReNum;
+        return null;
     }
 
     /**
@@ -2507,60 +2688,64 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BaseTable getSystemAlarmTestHeaderTable() {
 
-        if (columnHeaderTable == null) {
-            columnHeaderTable = new BaseTable();
-
-            BaseTableRowGroup columnHeader = new BaseTableRowGroup(
-                    SystemAlarmTestTableRow.COLUMN_HEADER_SIZE);
-            columnHeaderTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-
-            BaseTableRow row;
-            for (int i = 0; i < SystemAlarmTestTableRow.TABLE_COLUMN_HEDAER.length; i++) {
-                row = new BaseTableRow(SystemAlarmTestTableRow.COLUMN_HEADER_SIZE);
-                for (int j = 0; j < SystemAlarmTestTableRow.COLUMN_HEADER_SIZE; j++) {
-                    row.setValueAt(SystemAlarmTestTableRow.TABLE_COLUMN_HEDAER[i][j], j);
-                    row.setCellStyleAt(SystemAlarmTestTableRow.createHeaderCellStyle(i, j), j);
-                }
-                // テーブルの行の高さを設定
-                if (i == 2) {
-                    // v3_2-365 修正行
-                    //row.setHeight(55);
-                    row.setHeight(72);
-                } else {
-                    row.setHeight(21);
-                }
-                columnHeader.addTableRow(row);
-            }
-
-            columnHeaderTable.setColumnHeader(columnHeader, SystemAlarmTestTableRow.COLUMN_WIDTH);
-
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-            // v3_2-365 修正開始
-            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 12, 2, 12));
-            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 13, 2, 13));
-            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 4, 0, 5));
-            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 6, 0, 11));
-            //columnHeaderTable.addSpannedRange(new JCCellRange(1, 6, 1, 9));
-            //columnHeaderTable.addSpannedRange(new JCCellRange(1, 10, 1, 11));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 15, 2, 15));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 16, 2, 16));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 5, 0, 8));
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 9, 0, 14));
-            columnHeaderTable.addSpannedRange(new JCCellRange(1, 5, 1, 6));
-            columnHeaderTable.addSpannedRange(new JCCellRange(1, 7, 1, 8));
-            columnHeaderTable.addSpannedRange(new JCCellRange(1, 9, 1, 12));
-            columnHeaderTable.addSpannedRange(new JCCellRange(1, 13, 1, 14));
-            // v3_2-365 修正終了
-
-            // v3_2-365 修正行
-            //columnHeaderTable.setBounds(0, 0, 985, 102);
-            columnHeaderTable.setBounds(0, 0, 1036, 116);
-        }
-        return columnHeaderTable;
+        //IV-V1-2-1 削除開始
+//        if (columnHeaderTable == null) {
+//            columnHeaderTable = new BaseTable();
+//
+//            BaseTableRowGroup columnHeader = new BaseTableRowGroup(
+//                    SystemAlarmTestTableRow.COLUMN_HEADER_SIZE);
+//            columnHeaderTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+//
+//            BaseTableRow row;
+//            for (int i = 0; i < SystemAlarmTestTableRow.TABLE_COLUMN_HEDAER.length; i++) {
+//                row = new BaseTableRow(SystemAlarmTestTableRow.COLUMN_HEADER_SIZE);
+//                for (int j = 0; j < SystemAlarmTestTableRow.COLUMN_HEADER_SIZE; j++) {
+//                    row.setValueAt(SystemAlarmTestTableRow.TABLE_COLUMN_HEDAER[i][j], j);
+//                    row.setCellStyleAt(SystemAlarmTestTableRow.createHeaderCellStyle(i, j), j);
+//                }
+//                // テーブルの行の高さを設定
+//                if (i == 2) {
+//                    // v3_2-365 修正行
+//                    //row.setHeight(55);
+//                    row.setHeight(72);
+//                } else {
+//                    row.setHeight(21);
+//                }
+//                columnHeader.addTableRow(row);
+//            }
+//
+//            columnHeaderTable.setColumnHeader(columnHeader, SystemAlarmTestTableRow.COLUMN_WIDTH);
+//
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+//            // v3_2-365 修正開始
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 12, 2, 12));
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 13, 2, 13));
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 4, 0, 5));
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 6, 0, 11));
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(1, 6, 1, 9));
+//            //columnHeaderTable.addSpannedRange(new JCCellRange(1, 10, 1, 11));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 4, 2, 4));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 15, 2, 15));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 16, 2, 16));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 5, 0, 8));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(0, 9, 0, 14));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(1, 5, 1, 6));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(1, 7, 1, 8));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(1, 9, 1, 12));
+//            columnHeaderTable.addSpannedRange(new JCCellRange(1, 13, 1, 14));
+//            // v3_2-365 修正終了
+//
+//            // v3_2-365 修正行
+//            //columnHeaderTable.setBounds(0, 0, 985, 102);
+//            columnHeaderTable.setBounds(0, 0, 1036, 116);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return columnHeaderTable;
+        return null;
     }
 
     /**
@@ -2573,11 +2758,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     //BaseTable getSystemAlarmTestTable1() {
     private BaseTable getSystemAlarmTestTable1() {
 
-        if (systemAlarmTestTable1 == null) {
-            systemAlarmTestTable1 = createTable(this);
-            systemAlarmTestTable1.setVisible(true);
-        }
-        return systemAlarmTestTable1;
+        //IV-V1-2-1 削除開始
+//        if (systemAlarmTestTable1 == null) {
+//            systemAlarmTestTable1 = createTable(this);
+//            systemAlarmTestTable1.setVisible(true);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return systemAlarmTestTable1;
+        return null;
     }
 
     /**
@@ -2590,11 +2779,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     //BaseTable getSystemAlarmTestTable2() {
     private BaseTable getSystemAlarmTestTable2() {
 
-        if (systemAlarmTestTable2 == null) {
-            systemAlarmTestTable2 = createTable(this);
-            systemAlarmTestTable2.setVisible(false);
-        }
-        return systemAlarmTestTable2;
+        //IV-V1-2-1 削除開始
+//        if (systemAlarmTestTable2 == null) {
+//            systemAlarmTestTable2 = createTable(this);
+//            systemAlarmTestTable2.setVisible(false);
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return systemAlarmTestTable2;
+        return null;
     }
 
     /**
@@ -2604,11 +2797,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return システム警報試験テーブル
      */
     BaseTable getVisibleTable() {
-        if (systemAlarmTestTable1.isVisible()) {
-            return systemAlarmTestTable1;
-        } else {
-            return systemAlarmTestTable2;
-        }
+        //IV-V1-2-1 削除開始
+//        if (systemAlarmTestTable1.isVisible()) {
+//            return systemAlarmTestTable1;
+//        } else {
+//            return systemAlarmTestTable2;
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 追加行
+        return null;
     }
 
     /**
@@ -2618,11 +2815,15 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return システム警報試験テーブル
      */
     BaseTable getHiddenTable() {
-        if (systemAlarmTestTable1.isVisible()) {
-            return systemAlarmTestTable2;
-        } else {
-            return systemAlarmTestTable1;
-        }
+        //IV-V1-2-1 削除開始
+//        if (systemAlarmTestTable1.isVisible()) {
+//            return systemAlarmTestTable2;
+//        } else {
+//            return systemAlarmTestTable1;
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 追加行
+        return null;
     }
 
     /**
@@ -2634,31 +2835,34 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private static BaseTable createTable(SystemAlarmTestCL systemAlarmTestCL) {
 
-        BaseTable systemAlarmTestTable = new BaseTable();
-        // v3_2-365 修正行
-        //systemAlarmTestTable.setBounds(0, 98, 992, 383);
-        systemAlarmTestTable.setBounds(0, 114, 1115, 336);
-        // セルタイプを設定
-        systemAlarmTestTable.getCellAreaHandler().setTableCellInfo(
-            new BaseTableCellInfo());
-        // テーブルの行の高さを設定
-        systemAlarmTestTable.setPixelHeight(JCTableEnum.ALL, 21);
-
-        SystemAlarmTestMouseAdapter mouseAdapter = new SystemAlarmTestMouseAdapter(
-            systemAlarmTestCL);
-        systemAlarmTestTable.setColumnHeader(null,
-            SystemAlarmTestTableRow.COLUMN_WIDTH);
-        systemAlarmTestTable.addMouseListener(mouseAdapter);
-        systemAlarmTestTable.getDataSource().addTableDataListener(
-            mouseAdapter.createTableDataListener());
-
-        // v3_2-365 追加開始
-        // マウスモーションアダプタを登録
-        SystemAlarmTestMouseMotionAdapter mouseMotionAdapter = new SystemAlarmTestMouseMotionAdapter();
-        systemAlarmTestTable.addMouseMotionListener(mouseMotionAdapter);
-        // v3_2-365 追加終了
-
-        return systemAlarmTestTable;
+        //IV-V1-2-1 削除開始
+//        BaseTable systemAlarmTestTable = new BaseTable();
+//        // v3_2-365 修正行
+//        //systemAlarmTestTable.setBounds(0, 98, 992, 383);
+//        systemAlarmTestTable.setBounds(0, 114, 1115, 336);
+//        // セルタイプを設定
+//        systemAlarmTestTable.getCellAreaHandler().setTableCellInfo(
+//            new BaseTableCellInfo());
+//        // テーブルの行の高さを設定
+//        systemAlarmTestTable.setPixelHeight(JCTableEnum.ALL, 21);
+//
+//        SystemAlarmTestMouseAdapter mouseAdapter = new SystemAlarmTestMouseAdapter(
+//            systemAlarmTestCL);
+//        systemAlarmTestTable.setColumnHeader(null,
+//            SystemAlarmTestTableRow.COLUMN_WIDTH);
+//        systemAlarmTestTable.addMouseListener(mouseAdapter);
+//        systemAlarmTestTable.getDataSource().addTableDataListener(
+//            mouseAdapter.createTableDataListener());
+//
+//        // v3_2-365 追加開始
+//        // マウスモーションアダプタを登録
+//        SystemAlarmTestMouseMotionAdapter mouseMotionAdapter = new SystemAlarmTestMouseMotionAdapter();
+//        systemAlarmTestTable.addMouseMotionListener(mouseMotionAdapter);
+//        // v3_2-365 追加終了
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return systemAlarmTestTable;
+        return null;
     }
 
     /**
@@ -2669,43 +2873,47 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private BasePanel getTablePanel() {
 
-        if (tablePanel == null) {
-
-            tablePanel = new BasePanel();
-            tablePanel.setLayout(null);
-            // v3_2-365 修正行
-            //tablePanel.setBounds(15, 95, 992, 475);
-            tablePanel.setBounds(15, 140, 1069, 460);
-            tablePanel.add(getSystemAlarmTestHeaderTable());
-            tablePanel.add(getSystemAlarmTestTable1());
-            tablePanel.add(getSystemAlarmTestTable2());
-            tablePanel.addComponentListener(new ComponentAdapter() {
-
-                public void componentResized(ComponentEvent e) {
-
-                    BasePanel panel = (BasePanel) e.getSource();
-                    Dimension dimension = panel.getSize();
-                    Insets insets = panel.getInsets();
-                    int width = (int) dimension.getWidth() - insets.left
-                        - insets.right;
-                    int height = (int) dimension.getHeight() - insets.top
-                        - insets.bottom;
-                    // v3_2-365 削除行
-                    //width = width - 10;
-                    // v3_2-365 修正行
-                    //getSystemAlarmTestHeaderTable().setSize(width, 102);
-                    getSystemAlarmTestHeaderTable().setSize(width, 118);
-                    // v3_2-365 修正行
-                    //height = height - 102;
-                    height = height - (114 + 2 + 10);
-                    getSystemAlarmTestTable1().setSize(width, height);
-                    getSystemAlarmTestTable1().revalidate();
-                    getSystemAlarmTestTable2().setSize(width, height);
-                    getSystemAlarmTestTable2().revalidate();
-                }
-            });
-        }
-        return tablePanel;
+        //IV-V1-2-1 削除開始
+//        if (tablePanel == null) {
+//
+//            tablePanel = new BasePanel();
+//            tablePanel.setLayout(null);
+//            // v3_2-365 修正行
+//            //tablePanel.setBounds(15, 95, 992, 475);
+//            tablePanel.setBounds(15, 140, 1069, 460);
+//            tablePanel.add(getSystemAlarmTestHeaderTable());
+//            tablePanel.add(getSystemAlarmTestTable1());
+//            tablePanel.add(getSystemAlarmTestTable2());
+//            tablePanel.addComponentListener(new ComponentAdapter() {
+//
+//                public void componentResized(ComponentEvent e) {
+//
+//                    BasePanel panel = (BasePanel) e.getSource();
+//                    Dimension dimension = panel.getSize();
+//                    Insets insets = panel.getInsets();
+//                    int width = (int) dimension.getWidth() - insets.left
+//                        - insets.right;
+//                    int height = (int) dimension.getHeight() - insets.top
+//                        - insets.bottom;
+//                    // v3_2-365 削除行
+//                    //width = width - 10;
+//                    // v3_2-365 修正行
+//                    //getSystemAlarmTestHeaderTable().setSize(width, 102);
+//                    getSystemAlarmTestHeaderTable().setSize(width, 118);
+//                    // v3_2-365 修正行
+//                    //height = height - 102;
+//                    height = height - (114 + 2 + 10);
+//                    getSystemAlarmTestTable1().setSize(width, height);
+//                    getSystemAlarmTestTable1().revalidate();
+//                    getSystemAlarmTestTable2().setSize(width, height);
+//                    getSystemAlarmTestTable2().revalidate();
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return tablePanel;
+        return null;
     }
 
     /**
@@ -2715,53 +2923,55 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void sortByDoubleBuffering() {
 
-        final BaseTable visibleTable = this.getVisibleTable();
-        final BaseTable hiddenTable = this.getHiddenTable();
-
-        List tableRowsList = visibleTable.getSnapShotGroupRowList();
-
-        // java.util.List のソート
-        Collections.sort(tableRowsList, tableComparator);
-        // テーブルのデータ追加
-        hiddenTable.addTableRowGroups(tableRowsList);
-        for (int i = 0; i < tableRowsList.size(); i++) {
-            int x = i * 2;
-            // v3_2-365 修正開始
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 7, x + 1, 7));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 2, x + 1, 2));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 12, x + 1, 12));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 13, x + 1, 13));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 14, x + 1, 14));
-            // v3_2-365 修正終了
-        }
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-
-                    // スクロールバーを一番上に設定
-                    hiddenTable.getVertSB().setValue(0);
-                    hiddenTable.setVisible(true);
-                    visibleTable.setVisible(false);
-                    // テーブルのデータ削除
-                    visibleTable.removeAllData();
-                    visibleTable.clearSpannedRanges();
-                }
-            });
-        } catch (InterruptedException e) {
-        } catch (InvocationTargetException e) {
-        }
+        //IV-V1-2-1 削除開始
+//        final BaseTable visibleTable = this.getVisibleTable();
+//        final BaseTable hiddenTable = this.getHiddenTable();
+//
+//        List tableRowsList = visibleTable.getSnapShotGroupRowList();
+//
+//        // java.util.List のソート
+//        Collections.sort(tableRowsList, tableComparator);
+//        // テーブルのデータ追加
+//        hiddenTable.addTableRowGroups(tableRowsList);
+//        for (int i = 0; i < tableRowsList.size(); i++) {
+//            int x = i * 2;
+//            // v3_2-365 修正開始
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 7, x + 1, 7));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 2, x + 1, 2));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 12, x + 1, 12));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 13, x + 1, 13));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 14, x + 1, 14));
+//            // v3_2-365 修正終了
+//        }
+//        try {
+//            SwingUtilities.invokeAndWait(new Runnable() {
+//                public void run() {
+//
+//                    // スクロールバーを一番上に設定
+//                    hiddenTable.getVertSB().setValue(0);
+//                    hiddenTable.setVisible(true);
+//                    visibleTable.setVisible(false);
+//                    // テーブルのデータ削除
+//                    visibleTable.removeAllData();
+//                    visibleTable.clearSpannedRanges();
+//                }
+//            });
+//        } catch (InterruptedException e) {
+//        } catch (InvocationTargetException e) {
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -2773,143 +2983,145 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     void updateByDoubleBuffering(
             final InfoTransEquipInfoGetReplyMsgBO infoTransEquipInfo) {
 
-        final ServcntInfoBO servcntInfoBO = infoTransEquipInfo.getServcntInfoBO();
-        final int tempInfoTransEquipInfoNum = infoTransEquipInfo.getInfoTransEquipInfoNum();
-        final InfoTransEquipInfoBO[] infoTransEquipInfoBO = infoTransEquipInfo.getInfoTransEquipInfoBO();
-
-        // v3_1-56 追加開始
-        boolean target = false;
-        // v3_1-56 追加終了
-
-        // テーブルを更新
-        final ArrayList tableRowList = new ArrayList(tempInfoTransEquipInfoNum);
-        for (int i = 0; i < tempInfoTransEquipInfoNum; i++) {
-            SystemAlarmTestTableRow row = SystemAlarmTestTableRow
-                .createTableRow(this, servcntInfoBO, infoTransEquipInfoBO[i]);
-            tableRowList.add(row);
-            // v3_1-56 追加開始
-            if (infoTransEquipInfoBO[i].isSystemAlarmTestTargetFlg()) {
-                target = true;
-            }
-            // v3_1-56 追加終了
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("テーブルデータ件数 [" + tableRowList.size() + "]");
-        }
-        final BaseTable visibleTable = getVisibleTable();
-        final BaseTable hiddenTable = getHiddenTable();
-        if (tableComparator != null) {
-            Collections.sort(tableRowList, tableComparator);
-        }
-        hiddenTable.addTableRowGroups(tableRowList);
-        for (int i = 0; i < tableRowList.size(); i++) {
-            int x = i * 2;
-            // v3_2-365 修正開始
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 7, x + 1, 7));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
-            //hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 2, x + 1, 2));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 12, x + 1, 12));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 13, x + 1, 13));
-            hiddenTable.addSpannedRange(new JCCellRange(x, 14, x + 1, 14));
-            // v3_2-365 修正終了
-        }
-
-        // v3_1-56 追加行
-        final boolean messageDisp = target;
-
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-
-                public void run() {
-
-                    // v3_1-56 追加開始
-                    // システム警報試験対象データが０件の場合
-                    if (!messageDisp) {
-                        setMessage(MessageHandlerUtil.getMessage(SystemAlarmTestConstants.MESSAGE_ID_NO_DATA));
-                    }
-                    // v3_1-56 追加終了
-
-                    infoTransEquipInfoNum = tempInfoTransEquipInfoNum;
-
-                    bilInfoBO = new BilInfoBO();
-                    bilInfoBO.setSitenCd(servcntInfoBO.getSitenCd());
-                    bilInfoBO.setSitenNm(servcntInfoBO.getSitenNm());
-                    bilInfoBO.setEigyoCd(servcntInfoBO.getEigyoCd());
-                    bilInfoBO.setEigyoNm(servcntInfoBO.getEigyoNm());
-                    bilInfoBO.setScCd(servcntInfoBO.getScCd());
-                    bilInfoBO.setScNm(servcntInfoBO.getScNm());
-                    if (bilDataCP.getBillId() != null && infoTransEquipInfoNum > 0) {
-                        bilInfoBO.setBillId(infoTransEquipInfoBO[0].getBillId());
-                        bilInfoBO.setBlrankCd(infoTransEquipInfoBO[0].getBlrankCd());
-                        bilInfoBO.setBlrankNm(infoTransEquipInfoBO[0].getBlrankNm());
-                        bilInfoBO.setBillNm(infoTransEquipInfoBO[0].getBillNm());
-                        bilInfoBO.setBillKnm(infoTransEquipInfoBO[0].getBillKnm());
-                        bilInfoBO.setSisnkaiBiCd(infoTransEquipInfoBO[0].getSisnkaiBiCd());
-                        bilInfoBO.setSisnkaiNm(infoTransEquipInfoBO[0].getSisnkaiNm());
-                    }
-
-                    // ビルパネルを更新
-                    updateBillPanel(bilInfoBO);
-
-                    // v3_1-56 追加行
-                    setExecReNum(0);
-
-                    // v3_1-56 削除開始
-                    //// 実施／表示ＲＥ数を更新
-                    //getTextFieldJissiHyoujiReNum().setText("0／" + infoTransEquipInfoNum);
-                    // v3_1-56 削除終了
-
-                    // ボタンの活性状態を設定
-                    // v3_1-56 変更開始
-                    //setEnabledButton(0);
-                    if (messageDisp) {
-                        // 試験実施可能なＲＥがある場合
-                        setEnabledButton(0);
-                    } else {
-                        // 試験実施可能なＲＥがない場合
-                        setEnabledButton(5);
-                    }
-
-                    // チェックボックスの選択状態変更
-                    if (bilDataCP.getBillId() == null) {
-                        getCheckBoxSkip().setSelected(true);
-                    } else {
-                        getCheckBoxSkip().setSelected(false);
-                    }
-                    getCheckBoxNonDisp().setSelected(false);
-
-                    // 日付テキストフィールド設定
-                    getCalendar().setDate(getCalendarDate());
-                    // v3_1-56 変更終了
-
-                    selectedNum = 0;
-
-                    hiddenTable.setVisible(true);
-                    visibleTable.setVisible(false);
-                    visibleTable.removeAllData();
-                    visibleTable.clearSpannedRanges();
-
-                    // v3_1-56 追加開始
-                    // 実施／表示ＲＥ数を更新
-                    getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
-                    // v3_1-56 追加終了
-                }
-            });
-        } catch (InterruptedException e) {
-        } catch (InvocationTargetException e) {
-        }
+        //IV-V1-2-1 削除開始
+//        final ServcntInfoBO servcntInfoBO = infoTransEquipInfo.getServcntInfoBO();
+//        final int tempInfoTransEquipInfoNum = infoTransEquipInfo.getInfoTransEquipInfoNum();
+//        final InfoTransEquipInfoBO[] infoTransEquipInfoBO = infoTransEquipInfo.getInfoTransEquipInfoBO();
+//
+//        // v3_1-56 追加開始
+//        boolean target = false;
+//        // v3_1-56 追加終了
+//
+//        // テーブルを更新
+//        final ArrayList tableRowList = new ArrayList(tempInfoTransEquipInfoNum);
+//        for (int i = 0; i < tempInfoTransEquipInfoNum; i++) {
+//            SystemAlarmTestTableRow row = SystemAlarmTestTableRow
+//                .createTableRow(this, servcntInfoBO, infoTransEquipInfoBO[i]);
+//            tableRowList.add(row);
+//            // v3_1-56 追加開始
+//            if (infoTransEquipInfoBO[i].isSystemAlarmTestTargetFlg()) {
+//                target = true;
+//            }
+//            // v3_1-56 追加終了
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("テーブルデータ件数 [" + tableRowList.size() + "]");
+//        }
+//        final BaseTable visibleTable = getVisibleTable();
+//        final BaseTable hiddenTable = getHiddenTable();
+//        if (tableComparator != null) {
+//            Collections.sort(tableRowList, tableComparator);
+//        }
+//        hiddenTable.addTableRowGroups(tableRowList);
+//        for (int i = 0; i < tableRowList.size(); i++) {
+//            int x = i * 2;
+//            // v3_2-365 修正開始
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 7, x + 1, 7));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
+//            //hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 0, x + 1, 0));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 2, x + 1, 2));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 6, x + 1, 6));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 8, x + 1, 8));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 9, x + 1, 9));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 10, x + 1, 10));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 11, x + 1, 11));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 12, x + 1, 12));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 13, x + 1, 13));
+//            hiddenTable.addSpannedRange(new JCCellRange(x, 14, x + 1, 14));
+//            // v3_2-365 修正終了
+//        }
+//
+//        // v3_1-56 追加行
+//        final boolean messageDisp = target;
+//
+//        try {
+//            SwingUtilities.invokeAndWait(new Runnable() {
+//
+//                public void run() {
+//
+//                    // v3_1-56 追加開始
+//                    // システム警報試験対象データが０件の場合
+//                    if (!messageDisp) {
+//                        setMessage(MessageHandlerUtil.getMessage(SystemAlarmTestConstants.MESSAGE_ID_NO_DATA));
+//                    }
+//                    // v3_1-56 追加終了
+//
+//                    infoTransEquipInfoNum = tempInfoTransEquipInfoNum;
+//
+//                    bilInfoBO = new BilInfoBO();
+//                    bilInfoBO.setSitenCd(servcntInfoBO.getSitenCd());
+//                    bilInfoBO.setSitenNm(servcntInfoBO.getSitenNm());
+//                    bilInfoBO.setEigyoCd(servcntInfoBO.getEigyoCd());
+//                    bilInfoBO.setEigyoNm(servcntInfoBO.getEigyoNm());
+//                    bilInfoBO.setScCd(servcntInfoBO.getScCd());
+//                    bilInfoBO.setScNm(servcntInfoBO.getScNm());
+//                    if (bilDataCP.getBillId() != null && infoTransEquipInfoNum > 0) {
+//                        bilInfoBO.setBillId(infoTransEquipInfoBO[0].getBillId());
+//                        bilInfoBO.setBlrankCd(infoTransEquipInfoBO[0].getBlrankCd());
+//                        bilInfoBO.setBlrankNm(infoTransEquipInfoBO[0].getBlrankNm());
+//                        bilInfoBO.setBillNm(infoTransEquipInfoBO[0].getBillNm());
+//                        bilInfoBO.setBillKnm(infoTransEquipInfoBO[0].getBillKnm());
+//                        bilInfoBO.setSisnkaiBiCd(infoTransEquipInfoBO[0].getSisnkaiBiCd());
+//                        bilInfoBO.setSisnkaiNm(infoTransEquipInfoBO[0].getSisnkaiNm());
+//                    }
+//
+//                    // ビルパネルを更新
+//                    updateBillPanel(bilInfoBO);
+//
+//                    // v3_1-56 追加行
+//                    setExecReNum(0);
+//
+//                    // v3_1-56 削除開始
+//                    //// 実施／表示ＲＥ数を更新
+//                    //getTextFieldJissiHyoujiReNum().setText("0／" + infoTransEquipInfoNum);
+//                    // v3_1-56 削除終了
+//
+//                    // ボタンの活性状態を設定
+//                    // v3_1-56 変更開始
+//                    //setEnabledButton(0);
+//                    if (messageDisp) {
+//                        // 試験実施可能なＲＥがある場合
+//                        setEnabledButton(0);
+//                    } else {
+//                        // 試験実施可能なＲＥがない場合
+//                        setEnabledButton(5);
+//                    }
+//
+//                    // チェックボックスの選択状態変更
+//                    if (bilDataCP.getBillId() == null) {
+//                        getCheckBoxSkip().setSelected(true);
+//                    } else {
+//                        getCheckBoxSkip().setSelected(false);
+//                    }
+//                    getCheckBoxNonDisp().setSelected(false);
+//
+//                    // 日付テキストフィールド設定
+//                    getCalendar().setDate(getCalendarDate());
+//                    // v3_1-56 変更終了
+//
+//                    selectedNum = 0;
+//
+//                    hiddenTable.setVisible(true);
+//                    visibleTable.setVisible(false);
+//                    visibleTable.removeAllData();
+//                    visibleTable.clearSpannedRanges();
+//
+//                    // v3_1-56 追加開始
+//                    // 実施／表示ＲＥ数を更新
+//                    getTextFieldJissiHyoujiReNum().setText(createJissiHyoujiReNum());
+//                    // v3_1-56 追加終了
+//                }
+//            });
+//        } catch (InterruptedException e) {
+//        } catch (InvocationTargetException e) {
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -2921,29 +3133,31 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void updateBillInfo(ServcntInfoBO servcntInfoBO, InfoTransEquipInfoBO infoTransEquipInfoBO) {
 
-        if (MHH.isDebug()) {
-            MHH.debug("ビル情報を更新します");
-        }
-
-        bilInfoBO = new BilInfoBO();
-        bilInfoBO.setSitenCd(servcntInfoBO.getSitenCd());
-        bilInfoBO.setSitenNm(servcntInfoBO.getSitenNm());
-        bilInfoBO.setEigyoCd(servcntInfoBO.getEigyoCd());
-        bilInfoBO.setEigyoNm(servcntInfoBO.getEigyoNm());
-        bilInfoBO.setScCd(servcntInfoBO.getScCd());
-        bilInfoBO.setScNm(servcntInfoBO.getScNm());
-        if (bilDataCP.getBillId() != null) {
-            bilInfoBO.setBillId(infoTransEquipInfoBO.getBillId());
-            bilInfoBO.setBlrankCd(infoTransEquipInfoBO.getBlrankCd());
-            bilInfoBO.setBlrankNm(infoTransEquipInfoBO.getBlrankNm());
-            bilInfoBO.setBillNm(infoTransEquipInfoBO.getBillNm());
-            bilInfoBO.setBillKnm(infoTransEquipInfoBO.getBillKnm());
-            bilInfoBO.setSisnkaiBiCd(infoTransEquipInfoBO.getSisnkaiBiCd());
-            bilInfoBO.setSisnkaiNm(infoTransEquipInfoBO.getSisnkaiNm());
-        }
-
-        // ビルパネルを更新
-        updateBillPanel(bilInfoBO);
+        //IV-V1-2-1 削除開始
+//        if (MHH.isDebug()) {
+//            MHH.debug("ビル情報を更新します");
+//        }
+//
+//        bilInfoBO = new BilInfoBO();
+//        bilInfoBO.setSitenCd(servcntInfoBO.getSitenCd());
+//        bilInfoBO.setSitenNm(servcntInfoBO.getSitenNm());
+//        bilInfoBO.setEigyoCd(servcntInfoBO.getEigyoCd());
+//        bilInfoBO.setEigyoNm(servcntInfoBO.getEigyoNm());
+//        bilInfoBO.setScCd(servcntInfoBO.getScCd());
+//        bilInfoBO.setScNm(servcntInfoBO.getScNm());
+//        if (bilDataCP.getBillId() != null) {
+//            bilInfoBO.setBillId(infoTransEquipInfoBO.getBillId());
+//            bilInfoBO.setBlrankCd(infoTransEquipInfoBO.getBlrankCd());
+//            bilInfoBO.setBlrankNm(infoTransEquipInfoBO.getBlrankNm());
+//            bilInfoBO.setBillNm(infoTransEquipInfoBO.getBillNm());
+//            bilInfoBO.setBillKnm(infoTransEquipInfoBO.getBillKnm());
+//            bilInfoBO.setSisnkaiBiCd(infoTransEquipInfoBO.getSisnkaiBiCd());
+//            bilInfoBO.setSisnkaiNm(infoTransEquipInfoBO.getSisnkaiNm());
+//        }
+//
+//        // ビルパネルを更新
+//        updateBillPanel(bilInfoBO);
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -2955,38 +3169,40 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void updateBillPanel(BilInfoBO newBilInfoBO) {
 
-        // エリアを設定
-        if (newBilInfoBO.getSitenNm() == null) {
-            getTextFieldSiten().setText("？？？？？");
-        } else {
-            getTextFieldSiten().setText(newBilInfoBO.getSitenNm());
-        }
-
-        // 県域を設定
-        if (newBilInfoBO.getEigyoNm() == null) {
-            getTextFieldEigyo().setText("？？？？？");
-        } else {
-            getTextFieldEigyo().setText(newBilInfoBO.getEigyoNm());
-        }
-
-        // サービスセンタを設定
-        if (newBilInfoBO.getScNm() == null) {
-            getTextFieldSc().setText("？？？？？？？？？？");
-        } else {
-            getTextFieldSc().setText(newBilInfoBO.getScNm());
-        }
-
-        // ビルを設定
-        getTextFieldBill().setText(createBillText(newBilInfoBO.getBillId(),
-                newBilInfoBO.getBlrankCd(), newBilInfoBO.getBlrankNm(),
-                newBilInfoBO.getBillNm()));
-
-        // ビルツールチップを設定
-        String toolTipText = createToolTipText(
-                    newBilInfoBO.getBillId(), newBilInfoBO.getBillKnm(),
-                    newBilInfoBO.getSisnkaiNm());
-
-        getTextFieldBill().setToolTipText(toolTipText.equals("") ? null : toolTipText);
+        //IV-V1-2-1 削除開始
+//        // エリアを設定
+//        if (newBilInfoBO.getSitenNm() == null) {
+//            getTextFieldSiten().setText("？？？？？");
+//        } else {
+//            getTextFieldSiten().setText(newBilInfoBO.getSitenNm());
+//        }
+//
+//        // 県域を設定
+//        if (newBilInfoBO.getEigyoNm() == null) {
+//            getTextFieldEigyo().setText("？？？？？");
+//        } else {
+//            getTextFieldEigyo().setText(newBilInfoBO.getEigyoNm());
+//        }
+//
+//        // サービスセンタを設定
+//        if (newBilInfoBO.getScNm() == null) {
+//            getTextFieldSc().setText("？？？？？？？？？？");
+//        } else {
+//            getTextFieldSc().setText(newBilInfoBO.getScNm());
+//        }
+//
+//        // ビルを設定
+//        getTextFieldBill().setText(createBillText(newBilInfoBO.getBillId(),
+//                newBilInfoBO.getBlrankCd(), newBilInfoBO.getBlrankNm(),
+//                newBilInfoBO.getBillNm()));
+//
+//        // ビルツールチップを設定
+//        String toolTipText = createToolTipText(
+//                    newBilInfoBO.getBillId(), newBilInfoBO.getBillKnm(),
+//                    newBilInfoBO.getSisnkaiNm());
+//
+//        getTextFieldBill().setToolTipText(toolTipText.equals("") ? null : toolTipText);
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -3003,10 +3219,14 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private String createBillText(String billId, int blrankCd, String blrankNm, String billNm) {
 
-        String blrankText = blrankNm != null && blrankNm.equals("　") ? ""
-            : (blrankNm != null ? blrankNm : "");
-        String billText = billNm != null ? billNm : "";
-        return blrankText + billText;
+        //IV-V1-2-1 削除開始
+//        String blrankText = blrankNm != null && blrankNm.equals("　") ? ""
+//            : (blrankNm != null ? blrankNm : "");
+//        String billText = billNm != null ? billNm : "";
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return blrankText + billText;
+        return null;
     }
 
     /**
@@ -3021,26 +3241,29 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     static String createToolTipText(String billId, String billKnm, String sisnkaiNm) {
 
-        if (billId == null) {
-            return "";
-        }
-
-        StringBuffer tooltipText = new StringBuffer();
-
-        tooltipText.append(ClientUtil.TOOL_TIP_HEAD_TEXT);
-
-        tooltipText.append("ビル読み仮名　　：");
-
-        tooltipText.append(createToolTipTextBillKnm(billId, billKnm));
-
-        tooltipText.append("<br>");
-        tooltipText.append("ビル資産管理会社：");
-
-        tooltipText.append(createToolTipTextSisnkaiNm(billId, sisnkaiNm));
-
-        tooltipText.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
-
-        return tooltipText.toString();
+        //IV-V1-2-1 削除開始
+//        if (billId == null) {
+//            return "";
+//        }
+//
+//        StringBuffer tooltipText = new StringBuffer();
+//
+//        tooltipText.append(ClientUtil.TOOL_TIP_HEAD_TEXT);
+//
+//        tooltipText.append("ビル読み仮名　　：");
+//
+//        tooltipText.append(createToolTipTextBillKnm(billId, billKnm));
+//
+//        tooltipText.append("<br>");
+//        tooltipText.append("ビル資産管理会社：");
+//
+//        tooltipText.append(createToolTipTextSisnkaiNm(billId, sisnkaiNm));
+//
+//        tooltipText.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return tooltipText.toString();
+        return null;
     }
 
     /**
@@ -3056,14 +3279,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     //static String createToolTipTextBillKnm(String billId, String billKnm) {
     private static String createToolTipTextBillKnm(String billId, String billKnm) {
 
-        if (billId == null) {
-            return "";
-        }
-
-        if (billKnm == null) {
-            return "－";
-        }
-        return billKnm;
+        //IV-V1-2-1 削除開始
+//        if (billId == null) {
+//            return "";
+//        }
+//
+//        if (billKnm == null) {
+//            return "－";
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return billKnm;
+        return null;
     }
 
     /**
@@ -3079,14 +3306,18 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
     //static String createToolTipTextSisnkaiNm(String billId, String sisnkaiNm) {
     private static String createToolTipTextSisnkaiNm(String billId, String sisnkaiNm) {
 
-        if (billId == null) {
-            return "";
-        }
-
-        if (sisnkaiNm != null) {
-            return sisnkaiNm;
-        }
-        return "";
+        //IV-V1-2-1 削除開始
+//        if (billId == null) {
+//            return "";
+//        }
+//
+//        if (sisnkaiNm != null) {
+//            return sisnkaiNm;
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return "";
+        return null;
     }
 
    /**
@@ -3097,7 +3328,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     SystemAlarmTestInitInfoGetReplyMsgBO getInitInfo() {
 
-        return initInfo;
+        //IV-V1-2-1 修正行
+        //return initInfo;
+        return null;
     }
 
     /**
@@ -3108,8 +3341,10 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void setInitInfo(SystemAlarmTestInitInfoGetReplyMsgBO newInitInfo) {
 
-        initInfo = newInitInfo;
-        initFlg = false;
+        //IV-V1-2-1 削除開始
+//        initInfo = newInitInfo;
+//        initFlg = false;
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -3120,149 +3355,151 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void setEnabledButton(int pattern) {
 
-        // 0:初期状態（試験可能なＲＥがある場合）
-        // 1:実行ボタン押下
-        // 2:中止ボタン押下（中断中）/実行終了/TimeOut等の異常/要求結果異常/応答結果異常
-        // 3:一時停止ボタン押下（実行中）/中止ボタン押下（実行中）
-        // 4:ビル検索後（ＳＣ／ビル確定）
-        // 5:試験対象の設備なし
-        // 6:一時停止ボタン押下（一時停止中）
-
-        switch(pattern) {
-        case 0:
-            buttonBilSrch.setEnabled(true);
-            buttonAllSelect.setEnabled(true);
-            buttonAllCancel.setEnabled(true);
-            buttonSort.setEnabled(true);
-            buttonFileOutput.setEnabled(true);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(false);
-            buttonStopResume.setEnabled(false);
-            buttonClose.setEnabled(true);
-            // v3_1-56 追加開始
-            calendar.getCalendarBtn().setEnabled(true);
-            calendar.getDateTxtFld().setEnabled(true);
-            buttonReadTBSEB.setEnabled(true);
-            buttonClear.setEnabled(true);
-            checkboxSkip.setEnabled(true);
-            checkboxNonDisp.setEnabled(true);
-            // v3_1-56 追加終了
-            break;
-        case 1:
-            buttonBilSrch.setEnabled(false);
-            buttonAllSelect.setEnabled(false);
-            buttonAllCancel.setEnabled(false);
-            buttonSort.setEnabled(false);
-            buttonFileOutput.setEnabled(false);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(true);
-            buttonStopResume.setEnabled(true);
-            buttonClose.setEnabled(false);
-            // v3_1-56 追加開始
-            calendar.getCalendarBtn().setEnabled(false);
-            calendar.getDateTxtFld().setEnabled(false);
-            buttonReadTBSEB.setEnabled(false);
-            buttonClear.setEnabled(false);
-            checkboxSkip.setEnabled(false);
-            checkboxNonDisp.setEnabled(false);
-            // v3_1-56 追加終了
-            break;
-        case 2:
-            buttonBilSrch.setEnabled(true);
-            buttonAllSelect.setEnabled(true);
-            buttonAllCancel.setEnabled(true);
-            buttonSort.setEnabled(true);
-            buttonFileOutput.setEnabled(true);
-            buttonExecute.setEnabled(selectedNum > 0 ? true : false);
-            buttonCancel.setEnabled(false);
-            buttonStopResume.setEnabled(false);
-            buttonClose.setEnabled(true);
-            // v3_1-56 追加開始
-            calendar.getCalendarBtn().setEnabled(true);
-            calendar.getDateTxtFld().setEnabled(true);
-            buttonReadTBSEB.setEnabled(true);
-            buttonClear.setEnabled(true);
-            checkboxSkip.setEnabled(true);
-            checkboxNonDisp.setEnabled(true);
-            // v3_1-56 追加終了
-            break;
-        case 3:
-            buttonBilSrch.setEnabled(false);
-            buttonAllSelect.setEnabled(false);
-            buttonAllCancel.setEnabled(false);
-            buttonSort.setEnabled(false);
-            buttonFileOutput.setEnabled(false);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(false);
-            buttonStopResume.setEnabled(false);
-            buttonClose.setEnabled(false);
-            // v3_1-56 追加開始
-            calendar.getCalendarBtn().setEnabled(false);
-            calendar.getDateTxtFld().setEnabled(false);
-            buttonReadTBSEB.setEnabled(false);
-            buttonClear.setEnabled(false);
-            checkboxSkip.setEnabled(false);
-            checkboxNonDisp.setEnabled(false);
-            // v3_1-56 追加終了
-            break;
-        case 4:
-            buttonBilSrch.setEnabled(true);
-            buttonAllSelect.setEnabled(false);
-            buttonAllCancel.setEnabled(false);
-            buttonSort.setEnabled(false);
-            buttonFileOutput.setEnabled(false);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(false);
-            buttonStopResume.setEnabled(false);
-            buttonClose.setEnabled(true);
-            // v3_1-56 追加開始
-            calendar.getCalendarBtn().setEnabled(false);
-            calendar.getDateTxtFld().setEnabled(false);
-            buttonReadTBSEB.setEnabled(false);
-            buttonClear.setEnabled(false);
-            checkboxSkip.setEnabled(false);
-            checkboxNonDisp.setEnabled(false);
-            // v3_1-56 追加終了
-            break;
-        // v3_1-56 追加開始
-        case 5:
-            buttonBilSrch.setEnabled(true);
-            buttonAllSelect.setEnabled(false);
-            buttonAllCancel.setEnabled(false);
-            buttonSort.setEnabled(false);
-            buttonFileOutput.setEnabled(true);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(false);
-            buttonStopResume.setEnabled(false);
-            buttonClose.setEnabled(true);
-            calendar.getCalendarBtn().setEnabled(true);
-            calendar.getDateTxtFld().setEnabled(true);
-            buttonReadTBSEB.setEnabled(true);
-            buttonClear.setEnabled(true);
-            checkboxSkip.setEnabled(true);
-            checkboxNonDisp.setEnabled(true);
-            break;
-        case 6:
-            buttonBilSrch.setEnabled(false);
-            buttonAllSelect.setEnabled(false);
-            buttonAllCancel.setEnabled(false);
-            buttonSort.setEnabled(false);
-            buttonFileOutput.setEnabled(false);
-            buttonExecute.setEnabled(false);
-            buttonCancel.setEnabled(true);
-            buttonStopResume.setEnabled(true);
-            buttonClose.setEnabled(false);
-            calendar.getCalendarBtn().setEnabled(false);
-            calendar.getDateTxtFld().setEnabled(false);
-            buttonReadTBSEB.setEnabled(false);
-            buttonClear.setEnabled(false);
-            checkboxSkip.setEnabled(false);
-            checkboxNonDisp.setEnabled(true);
-            break;
-        // v3_1-56 追加終了
-        default:
-            break;
-        }
+        //IV-V1-2-1 削除開始
+//        // 0:初期状態（試験可能なＲＥがある場合）
+//        // 1:実行ボタン押下
+//        // 2:中止ボタン押下（中断中）/実行終了/TimeOut等の異常/要求結果異常/応答結果異常
+//        // 3:一時停止ボタン押下（実行中）/中止ボタン押下（実行中）
+//        // 4:ビル検索後（ＳＣ／ビル確定）
+//        // 5:試験対象の設備なし
+//        // 6:一時停止ボタン押下（一時停止中）
+//
+//        switch(pattern) {
+//        case 0:
+//            buttonBilSrch.setEnabled(true);
+//            buttonAllSelect.setEnabled(true);
+//            buttonAllCancel.setEnabled(true);
+//            buttonSort.setEnabled(true);
+//            buttonFileOutput.setEnabled(true);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(false);
+//            buttonStopResume.setEnabled(false);
+//            buttonClose.setEnabled(true);
+//            // v3_1-56 追加開始
+//            calendar.getCalendarBtn().setEnabled(true);
+//            calendar.getDateTxtFld().setEnabled(true);
+//            buttonReadTBSEB.setEnabled(true);
+//            buttonClear.setEnabled(true);
+//            checkboxSkip.setEnabled(true);
+//            checkboxNonDisp.setEnabled(true);
+//            // v3_1-56 追加終了
+//            break;
+//        case 1:
+//            buttonBilSrch.setEnabled(false);
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllCancel.setEnabled(false);
+//            buttonSort.setEnabled(false);
+//            buttonFileOutput.setEnabled(false);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(true);
+//            buttonStopResume.setEnabled(true);
+//            buttonClose.setEnabled(false);
+//            // v3_1-56 追加開始
+//            calendar.getCalendarBtn().setEnabled(false);
+//            calendar.getDateTxtFld().setEnabled(false);
+//            buttonReadTBSEB.setEnabled(false);
+//            buttonClear.setEnabled(false);
+//            checkboxSkip.setEnabled(false);
+//            checkboxNonDisp.setEnabled(false);
+//            // v3_1-56 追加終了
+//            break;
+//        case 2:
+//            buttonBilSrch.setEnabled(true);
+//            buttonAllSelect.setEnabled(true);
+//            buttonAllCancel.setEnabled(true);
+//            buttonSort.setEnabled(true);
+//            buttonFileOutput.setEnabled(true);
+//            buttonExecute.setEnabled(selectedNum > 0 ? true : false);
+//            buttonCancel.setEnabled(false);
+//            buttonStopResume.setEnabled(false);
+//            buttonClose.setEnabled(true);
+//            // v3_1-56 追加開始
+//            calendar.getCalendarBtn().setEnabled(true);
+//            calendar.getDateTxtFld().setEnabled(true);
+//            buttonReadTBSEB.setEnabled(true);
+//            buttonClear.setEnabled(true);
+//            checkboxSkip.setEnabled(true);
+//            checkboxNonDisp.setEnabled(true);
+//            // v3_1-56 追加終了
+//            break;
+//        case 3:
+//            buttonBilSrch.setEnabled(false);
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllCancel.setEnabled(false);
+//            buttonSort.setEnabled(false);
+//            buttonFileOutput.setEnabled(false);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(false);
+//            buttonStopResume.setEnabled(false);
+//            buttonClose.setEnabled(false);
+//            // v3_1-56 追加開始
+//            calendar.getCalendarBtn().setEnabled(false);
+//            calendar.getDateTxtFld().setEnabled(false);
+//            buttonReadTBSEB.setEnabled(false);
+//            buttonClear.setEnabled(false);
+//            checkboxSkip.setEnabled(false);
+//            checkboxNonDisp.setEnabled(false);
+//            // v3_1-56 追加終了
+//            break;
+//        case 4:
+//            buttonBilSrch.setEnabled(true);
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllCancel.setEnabled(false);
+//            buttonSort.setEnabled(false);
+//            buttonFileOutput.setEnabled(false);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(false);
+//            buttonStopResume.setEnabled(false);
+//            buttonClose.setEnabled(true);
+//            // v3_1-56 追加開始
+//            calendar.getCalendarBtn().setEnabled(false);
+//            calendar.getDateTxtFld().setEnabled(false);
+//            buttonReadTBSEB.setEnabled(false);
+//            buttonClear.setEnabled(false);
+//            checkboxSkip.setEnabled(false);
+//            checkboxNonDisp.setEnabled(false);
+//            // v3_1-56 追加終了
+//            break;
+//        // v3_1-56 追加開始
+//        case 5:
+//            buttonBilSrch.setEnabled(true);
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllCancel.setEnabled(false);
+//            buttonSort.setEnabled(false);
+//            buttonFileOutput.setEnabled(true);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(false);
+//            buttonStopResume.setEnabled(false);
+//            buttonClose.setEnabled(true);
+//            calendar.getCalendarBtn().setEnabled(true);
+//            calendar.getDateTxtFld().setEnabled(true);
+//            buttonReadTBSEB.setEnabled(true);
+//            buttonClear.setEnabled(true);
+//            checkboxSkip.setEnabled(true);
+//            checkboxNonDisp.setEnabled(true);
+//            break;
+//        case 6:
+//            buttonBilSrch.setEnabled(false);
+//            buttonAllSelect.setEnabled(false);
+//            buttonAllCancel.setEnabled(false);
+//            buttonSort.setEnabled(false);
+//            buttonFileOutput.setEnabled(false);
+//            buttonExecute.setEnabled(false);
+//            buttonCancel.setEnabled(true);
+//            buttonStopResume.setEnabled(true);
+//            buttonClose.setEnabled(false);
+//            calendar.getCalendarBtn().setEnabled(false);
+//            calendar.getDateTxtFld().setEnabled(false);
+//            buttonReadTBSEB.setEnabled(false);
+//            buttonClear.setEnabled(false);
+//            checkboxSkip.setEnabled(false);
+//            checkboxNonDisp.setEnabled(true);
+//            break;
+//        // v3_1-56 追加終了
+//        default:
+//            break;
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -3273,12 +3510,14 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     void setEnabledSelChkBox(boolean enabled) {
 
-        List list = getVisibleTable().getSnapShotGroupRowList();
-        for (int i = 0; i < list.size(); i++) {
-            SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) list.get(i);
-            // 選択チェックボックスの活性状態を設定
-            row.setEnabledSelChkBox(enabled);
-        }
+        //IV-V1-2-1 削除開始
+//        List list = getVisibleTable().getSnapShotGroupRowList();
+//        for (int i = 0; i < list.size(); i++) {
+//            SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) list.get(i);
+//            // 選択チェックボックスの活性状態を設定
+//            row.setEnabledSelChkBox(enabled);
+//        }
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -3290,12 +3529,14 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      */
     private void setSelectedSelChkBox(boolean selected) {
 
-        List list = getVisibleTable().getSnapShotGroupRowList();
-        for (int i = 0; i < list.size(); i++) {
-            SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) list.get(i);
-            // 選択チェックボックスの選択状態を設定
-            row.setSelectedSelChkBox(selected);
-        }
+        //IV-V1-2-1 削除開始
+//        List list = getVisibleTable().getSnapShotGroupRowList();
+//        for (int i = 0; i < list.size(); i++) {
+//            SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) list.get(i);
+//            // 選択チェックボックスの選択状態を設定
+//            row.setSelectedSelChkBox(selected);
+//        }
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -3306,8 +3547,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return チェックボックス選択数
      */
     int getSelectedNum() {
-
-        return selectedNum;
+        //IV-V1-2-1 修正行
+        //return selectedNum;
+        return 0;
     }
 
     /**
@@ -3317,7 +3559,8 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     void incSelectedNum() {
-        selectedNum++;
+        //IV-V1-2-1 削除行
+        //selectedNum++;
     }
 
     /**
@@ -3327,24 +3570,25 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     void decSelectedNum() {
-
-        selectedNum--;
-
-        if (selectedNum == 0) {
-            if (getButtonStopResume().getText().equals("一時停止")) {
-                // 一時停止／再開ボタンのラベルが"一時停止"の場合
-                // 実行ボタン非活性
-                getButtonExecute().setEnabled(false);
-                // 閉じるボタンにフォーカス移動
-                getButtonClose().requestFocus();
-            } else {
-                // 一時停止／再開ボタンのラベルが"再開"の場合
-                // 再開ボタン非活性
-                getButtonStopResume().setEnabled(false);
-                // 中止ボタンにフォーカス移動
-                getButtonCancel().requestFocus();
-            }
-        }
+        //IV-V1-2-1 削除開始
+//        selectedNum--;
+//
+//        if (selectedNum == 0) {
+//            if (getButtonStopResume().getText().equals("一時停止")) {
+//                // 一時停止／再開ボタンのラベルが"一時停止"の場合
+//                // 実行ボタン非活性
+//                getButtonExecute().setEnabled(false);
+//                // 閉じるボタンにフォーカス移動
+//                getButtonClose().requestFocus();
+//            } else {
+//                // 一時停止／再開ボタンのラベルが"再開"の場合
+//                // 再開ボタン非活性
+//                getButtonStopResume().setEnabled(false);
+//                // 中止ボタンにフォーカス移動
+//                getButtonCancel().requestFocus();
+//            }
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -3355,7 +3599,8 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @param newExecReNum 実施ＲＥ数
      */
     void setExecReNum(int newExecReNum) {
-        execReNum = newExecReNum;
+        //IV-V1-2-1 削除行
+        //execReNum = newExecReNum;
     }
 
     /**
@@ -3365,7 +3610,8 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     void incExecReNum() {
-        execReNum++;
+        //IV-V1-2-1 削除行
+        //execReNum++;
     }
 
     /**
@@ -3375,7 +3621,8 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     void decExecReNum() {
-        execReNum--;
+        //IV-V1-2-1 削除行
+        //execReNum--;
     }
 
     /**
@@ -3385,8 +3632,8 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @param newInfoTransEquipInfoNum 情報転送装置情報件数
      */
     void setInfoTransEquipInfoNum(int newInfoTransEquipInfoNum) {
-
-        infoTransEquipInfoNum = newInfoTransEquipInfoNum;
+        //IV-V1-2-1 削除行
+        //infoTransEquipInfoNum = newInfoTransEquipInfoNum;
     }
 
     /**
@@ -3396,8 +3643,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 試験の中止状態
      */
     boolean isCancel() {
-
-        return cancelFlg;
+        //IV-V1-2-1 修正行
+        //return cancelFlg;
+        return false;
     }
 
     /**
@@ -3407,8 +3655,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 試験の一時停止／再開状態
      */
     boolean isStopResume() {
-
-        return stopResumeFlg;
+        //IV-V1-2-1 修正行
+        //return stopResumeFlg;
+        return false;
     }
 
     /**
@@ -3418,8 +3667,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return ビル検索結果
      */
     BilDataCP getBilDataCP() {
-
-        return bilDataCP;
+        //IV-V1-2-1 修正行
+        //return bilDataCP;
+        return null;
     }
 
     /**
@@ -3430,7 +3680,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return ビル情報
      */
     BilInfoBO getBilInfoBO() {
-        return bilInfoBO;
+        //IV-V1-2-1 修正行
+        //return bilInfoBO;
+        return null;
     }
 
     /**
@@ -3441,7 +3693,9 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 実行ボタン押下時の入力日付
      */
     String getReadInDate() {
-        return readInDate;
+        //IV-V1-2-1 削除行
+        //return readInDate;
+        return null;
     }
 
     /**
@@ -3452,89 +3706,91 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 日付テキストフィールドに設定する日付の文字列
      */
     private String getCalendarDate() {
-
-        Date lastDate = null;
-        String inputDate = "";
-
-        SimpleDateFormat df = new SimpleDateFormat();
-
-        if (bilDataCP.getBillId() == null) {
-            // サービスセンタ指定の場合
-
-            if (operInFlg) {
-
-                inputDate = setDate;
-
-            } else {
-
-                // 前回試験実施日管理ファイルから前回試験実施日を取得
-                String tmpDate = SystemAlarmTestLastTestExecIOHelper.inputFile(this, bilDataCP.getScCd());
-
-                // ファイルに前回試験実施日が存在しない場合
-                if (tmpDate == null) {
-                    if (MHH.isDebug()) {
-                        MHH.debug("前回試験実施日が存在しない：sc_cd[" + bilDataCP.getScCd() + "]");
-                    }
-                    setDate = null;
-                    return "";
-                }
-
-                // 文字列を日付に変換
-                try {
-
-                    df.applyPattern("yyyyMMdd");
-                    lastDate = df.parse(tmpDate);
-                } catch (ParseException e) {
-
-                    if (MHH.isDebug()) {
-                        MHH.debug("日付の変換に失敗：前回試験実施日[" + tmpDate + "]");
-                    }
-
-                    setDate = null;
-                    // 変換に失敗した場合は、カレンダーに空白を設定する
-                    return "";
-                }
-
-                // 前回試験実施日＋１日を算出
-                Calendar cal = Calendar.getInstance();
-                cal.setTime(lastDate);
-                cal.add(Calendar.DATE, 1);
-
-                // 日付の有効範囲外の場合
-                if (!dateRangeCheck(cal.getTime())) {
-
-                    if (MHH.isDebug()) {
-                        MHH.debug("日付が有効範囲外：前回試験実施日＋１日[" + cal.getTime() + "]");
-                    }
-
-                    // 設定日付に "未設定" を設定する
-                    setDate = null;
-
-                    return "";
-                }
-
-                df.applyPattern("yyyy/MM/dd");
-                inputDate = df.format(cal.getTime());
-
-                // 設定日付に、取得した日付を設定する
-                setDate = inputDate;
-            }
-
-        } else {
-            // ビル指定の場合
-
-            df.applyPattern("yyyy/MM/dd");
-            inputDate = df.format(new Date());
-
-            // 設定日付に、取得した日付を設定する
-            setDate = inputDate;
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("カレンダー設定日付[" + inputDate + "]");
-        }
-
-        return inputDate;
+        //IV-V1-2-1 削除開始
+//        Date lastDate = null;
+//        String inputDate = "";
+//
+//        SimpleDateFormat df = new SimpleDateFormat();
+//
+//        if (bilDataCP.getBillId() == null) {
+//            // サービスセンタ指定の場合
+//
+//            if (operInFlg) {
+//
+//                inputDate = setDate;
+//
+//            } else {
+//
+//                // 前回試験実施日管理ファイルから前回試験実施日を取得
+//                String tmpDate = SystemAlarmTestLastTestExecIOHelper.inputFile(this, bilDataCP.getScCd());
+//
+//                // ファイルに前回試験実施日が存在しない場合
+//                if (tmpDate == null) {
+//                    if (MHH.isDebug()) {
+//                        MHH.debug("前回試験実施日が存在しない：sc_cd[" + bilDataCP.getScCd() + "]");
+//                    }
+//                    setDate = null;
+//                    return "";
+//                }
+//
+//                // 文字列を日付に変換
+//                try {
+//
+//                    df.applyPattern("yyyyMMdd");
+//                    lastDate = df.parse(tmpDate);
+//                } catch (ParseException e) {
+//
+//                    if (MHH.isDebug()) {
+//                        MHH.debug("日付の変換に失敗：前回試験実施日[" + tmpDate + "]");
+//                    }
+//
+//                    setDate = null;
+//                    // 変換に失敗した場合は、カレンダーに空白を設定する
+//                    return "";
+//                }
+//
+//                // 前回試験実施日＋１日を算出
+//                Calendar cal = Calendar.getInstance();
+//                cal.setTime(lastDate);
+//                cal.add(Calendar.DATE, 1);
+//
+//                // 日付の有効範囲外の場合
+//                if (!dateRangeCheck(cal.getTime())) {
+//
+//                    if (MHH.isDebug()) {
+//                        MHH.debug("日付が有効範囲外：前回試験実施日＋１日[" + cal.getTime() + "]");
+//                    }
+//
+//                    // 設定日付に "未設定" を設定する
+//                    setDate = null;
+//
+//                    return "";
+//                }
+//
+//                df.applyPattern("yyyy/MM/dd");
+//                inputDate = df.format(cal.getTime());
+//
+//                // 設定日付に、取得した日付を設定する
+//                setDate = inputDate;
+//            }
+//
+//        } else {
+//            // ビル指定の場合
+//
+//            df.applyPattern("yyyy/MM/dd");
+//            inputDate = df.format(new Date());
+//
+//            // 設定日付に、取得した日付を設定する
+//            setDate = inputDate;
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("カレンダー設定日付[" + inputDate + "]");
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return inputDate;
+        return null;
     }
 
     /**
@@ -3546,31 +3802,33 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 有効範囲内なら true 有効範囲外なら false
      */
     private boolean dateRangeCheck(Date inputDate) {
-
-        // システム日付を取得
-        Calendar cal = Calendar.getInstance();
-        Date sysdate = cal.getTime();
-
-        // システム日付と日付有効範囲よりチェック範囲の日付を算出
-        cal.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DATE), 0, 0, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        cal.add(Calendar.MONTH, initInfo.getDateEffectiveRangeSetupVal() * (-1));
-        Date bottomDate = cal.getTime();
-
-        if (MHH.isDebug()) {
-            MHH.debug("日付有効範囲 = " + initInfo.getDateEffectiveRangeSetupVal());
-            MHH.debug("入力日付：" + inputDate);
-            MHH.debug("範囲：" + bottomDate + "～" + sysdate);
-        }
-
-        // 日付が有効範囲外の場合
-        if (bottomDate.compareTo(inputDate) > 0
-                || sysdate.compareTo(inputDate) < 0) {
-
-            return false;
-        }
-
-        return true;
+        //IV-V1-2-1 削除開始
+//        // システム日付を取得
+//        Calendar cal = Calendar.getInstance();
+//        Date sysdate = cal.getTime();
+//
+//        // システム日付と日付有効範囲よりチェック範囲の日付を算出
+//        cal.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DATE), 0, 0, 0);
+//        cal.set(Calendar.MILLISECOND, 0);
+//        cal.add(Calendar.MONTH, initInfo.getDateEffectiveRangeSetupVal() * (-1));
+//        Date bottomDate = cal.getTime();
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("日付有効範囲 = " + initInfo.getDateEffectiveRangeSetupVal());
+//            MHH.debug("入力日付：" + inputDate);
+//            MHH.debug("範囲：" + bottomDate + "～" + sysdate);
+//        }
+//
+//        // 日付が有効範囲外の場合
+//        if (bottomDate.compareTo(inputDate) > 0
+//                || sysdate.compareTo(inputDate) < 0) {
+//
+//            return false;
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return true;
+        return false;
     }
 
     /**
@@ -3581,23 +3839,25 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 表示ＲＥ数
      */
     private int calcDispRe() {
-
-        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
-        int size = tableRowList.size();
-
-        HashSet dispRe = new HashSet();
-
-        for (int i = 0; i < size; i++) {
-
-            SystemAlarmTestTableRow row =
-                (SystemAlarmTestTableRow) tableRowList.get(i);
-
-            if (!row.isHidden()) {
-                dispRe.add(row.getInfoTransEquipInfoBO().getXferId());
-            }
-        }
-
-        return dispRe.size();
+        //IV-V1-2-1 削除開始
+//        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
+//        int size = tableRowList.size();
+//
+//        HashSet dispRe = new HashSet();
+//
+//        for (int i = 0; i < size; i++) {
+//
+//            SystemAlarmTestTableRow row =
+//                (SystemAlarmTestTableRow) tableRowList.get(i);
+//
+//            if (!row.isHidden()) {
+//                dispRe.add(row.getInfoTransEquipInfoBO().getXferId());
+//            }
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return dispRe.size();
+        return 0;
     }
 
     /**
@@ -3609,27 +3869,29 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return ゼロサプレスした日付
      */
     private String formatDate(String dateString) {
-
-        if (dateString == null) {
-            return "";
-        }
-        if ("".equals(dateString)) {
-            return "";
-        }
-
-        char[] ch = dateString.toCharArray();
-
-        if (ch[0] == '0') {
-            ch[0] = ' ';
-        }
-        if (ch[3] == '0') {
-            ch[3] = ' ';
-        }
-        if (ch[6] == '0') {
-            ch[6] = ' ';
-        }
-
-        return new String(ch);
+        //IV-V1-2-1 削除開始
+//        if (dateString == null) {
+//            return "";
+//        }
+//        if ("".equals(dateString)) {
+//            return "";
+//        }
+//
+//        char[] ch = dateString.toCharArray();
+//
+//        if (ch[0] == '0') {
+//            ch[0] = ' ';
+//        }
+//        if (ch[3] == '0') {
+//            ch[3] = ' ';
+//        }
+//        if (ch[6] == '0') {
+//            ch[6] = ' ';
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return new String(ch);
+        return null;
     }
 
     /**
@@ -3641,22 +3903,24 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return ',' 付き文字列
      */
     private String listToString(List lst) {
-
-        if (lst == null) {
-            return "";
-        }
-
-        StringBuffer sb = new StringBuffer();
-        int size = lst.size();
-        for (int i = 0; i < size; i++) {
-            String s = (String) lst.get(i);
-            if (i != 0) {
-                sb.append(",");
-            }
-            sb.append(editMdt(s));
-        }
-
-        return sb.toString();
+        //IV-V1-2-1 削除開始
+//        if (lst == null) {
+//            return "";
+//        }
+//
+//        StringBuffer sb = new StringBuffer();
+//        int size = lst.size();
+//        for (int i = 0; i < size; i++) {
+//            String s = (String) lst.get(i);
+//            if (i != 0) {
+//                sb.append(",");
+//            }
+//            sb.append(editMdt(s));
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return sb.toString();
+        return null;
     }
 
     /**
@@ -3668,50 +3932,51 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @param colIndex クリックしたカラムのインデックス
      */
     void clickTokuiMark(SystemAlarmTestTableRow tableRow, int colIndex) {
-
-        InfoTransEquipInfoBO bo = tableRow.getInfoTransEquipInfoBO();
-
-        // パラメータ生成
-        // 要求種別
-        String reqKind = null;
-        // 東西ＯＰＣ識別
-        String opcCd = String.valueOf(bilDataCP.getOpssbtCd());
-        // 表示対象キー１
-        String dispTargetKey = null;
-
-        // パラメータ編集
-        if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_BILL) {
-
-            reqKind = "1";
-            dispTargetKey = bo.getBillId();
-
-        } else if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_M_KEI) {
-
-            reqKind = "2";
-            dispTargetKey = bo.getXferId();
-
-        } else if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_B_KEI) {
-
-            reqKind = "2";
-            dispTargetKey = bo.getKanniReId();
-
-        } else {
-            // この場合はありえないはず
-            if (MHH.isDebug()) {
-                MHH.debug("想定しない列がクリックされた - colIndex = " + colIndex);
-            }
-            return;
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("colIndex = " + colIndex);
-            MHH.debug("要求種別 = " + reqKind);
-            MHH.debug("東西OPC識別 = " + opcCd);
-            MHH.debug("表示対象キー１ = " + dispTargetKey);
-        }
-
-        // 特異情報管理画面呼び出し
-        SpecialtyInfoDispUtil.specialtyInfoDisp(reqKind, opcCd, dispTargetKey);
+        //IV-V1-2-1 削除開始
+//        InfoTransEquipInfoBO bo = tableRow.getInfoTransEquipInfoBO();
+//
+//        // パラメータ生成
+//        // 要求種別
+//        String reqKind = null;
+//        // 東西ＯＰＣ識別
+//        String opcCd = String.valueOf(bilDataCP.getOpssbtCd());
+//        // 表示対象キー１
+//        String dispTargetKey = null;
+//
+//        // パラメータ編集
+//        if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_BILL) {
+//
+//            reqKind = "1";
+//            dispTargetKey = bo.getBillId();
+//
+//        } else if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_M_KEI) {
+//
+//            reqKind = "2";
+//            dispTargetKey = bo.getXferId();
+//
+//        } else if (colIndex == SystemAlarmTestConstants.INDEX_TOKUI_B_KEI) {
+//
+//            reqKind = "2";
+//            dispTargetKey = bo.getKanniReId();
+//
+//        } else {
+//            // この場合はありえないはず
+//            if (MHH.isDebug()) {
+//                MHH.debug("想定しない列がクリックされた - colIndex = " + colIndex);
+//            }
+//            return;
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("colIndex = " + colIndex);
+//            MHH.debug("要求種別 = " + reqKind);
+//            MHH.debug("東西OPC識別 = " + opcCd);
+//            MHH.debug("表示対象キー１ = " + dispTargetKey);
+//        }
+//
+//        // 特異情報管理画面呼び出し
+//        SpecialtyInfoDispUtil.specialtyInfoDisp(reqKind, opcCd, dispTargetKey);
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -3722,29 +3987,31 @@ public final class SystemAlarmTestCL extends AbstractOperationFrame implements
      * @return 再読込する場合 true 再読込しない場合 false
      */
     private boolean judgeReload() {
-
-        boolean reloadFlg = true;
-
-        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
-        int size = tableRowList.size();
-
-        // システム警報試験対象のレコードが存在するかを判定
-        for (int i = 0; i < size; i++) {
-
-            SystemAlarmTestTableRow row =
-                (SystemAlarmTestTableRow) tableRowList.get(i);
-
-            InfoTransEquipInfoBO info =
-                row.getInfoTransEquipInfoBO();
-
-            if (info.isSystemAlarmTestTargetFlg()) {
-                // 試験対象の行があれば以降の検索は不要
-                reloadFlg = false;
-                break;
-            }
-        }
-
-        return reloadFlg;
+        //IV-V1-2-1 削除開始
+//        boolean reloadFlg = true;
+//
+//        List tableRowList = getVisibleTable().getSnapShotGroupRowList();
+//        int size = tableRowList.size();
+//
+//        // システム警報試験対象のレコードが存在するかを判定
+//        for (int i = 0; i < size; i++) {
+//
+//            SystemAlarmTestTableRow row =
+//                (SystemAlarmTestTableRow) tableRowList.get(i);
+//
+//            InfoTransEquipInfoBO info =
+//                row.getInfoTransEquipInfoBO();
+//
+//            if (info.isSystemAlarmTestTargetFlg()) {
+//                // 試験対象の行があれば以降の検索は不要
+//                reloadFlg = false;
+//                break;
+//            }
+//        }
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return reloadFlg;
+        return false;
     }
 }
 

@@ -9,10 +9,16 @@ import jp.co.ntt_f.ops.base.util.misc.UserInfoUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 修正開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 修正終了
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
@@ -40,10 +46,12 @@ import jp.co.ntt_f.ops.message.cs.test.systemalarmtest.systemalarmtest.InfoTrans
 import jp.co.ntt_f.ops.message.cs.test.systemalarmtest.systemalarmtest.ServcntInfoBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.common.SSOConst;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableDataEvent;
-import com.klg.jclass.table.JCTableDataListener;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableDataEvent;
+//import com.klg.jclass.table.JCTableDataListener;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 
 /**
@@ -51,13 +59,14 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[詳 細] システム警報試験画面の「テーブル」にマウスで右クリックされたときに
  * ポップアップメニューを表示させます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, JClass 6.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.3</p>
  * <p>[履 歴] 2006/07/11 CWK2-0309PT2 対応。</p>
  * <p>[履 歴] 2007/11/08 v3_2-365 変更</p>
  * <p>[履 歴] 2012/03/29 II-V1-4 変更。</p>
  * <p>[履 歴] 2017/05/26 III-V1-5-10 変更。</p>
  * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/26 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.3 $</p>
  * @author 鎌田 佳代子
  * @author 2006/07/11 伊藤 正顕 CWK2-0309 PT2 故障修正
@@ -65,6 +74,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+ * @author 2026/02/26 竹村 昇丸 IV-V1-2-1 削除
  */
 final class SystemAlarmTestMouseAdapter extends MouseAdapter {
 
@@ -135,95 +145,97 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
      */
     public void mouseClicked(MouseEvent event) {
 
-        // II-V1-4 変更行
-        // if (event.getButton() == MouseEvent.BUTTON3) {
-        if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
-            // マウスで右クリックされたとき
-
-            if (event.getComponent() instanceof BaseTable) {
-                BaseTable table = (BaseTable) event.getComponent();
-                // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
-                if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
-                    return;
-                }
-
-                // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
-                // マウスで右クリックされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
-                // 行が所属する行グループを取得
-                IBaseTableRowGroup group = tableRow.getTableRowGroup();
-                if (group != null && group instanceof SystemAlarmTestTableRow) {
-
-                    SystemAlarmTestTableRow systemAlarmTestTableRow = (SystemAlarmTestTableRow) group;
-                    // 対象オブジェクトを作成
-                    SystemAlarmTestFilterMenuTarget target = new SystemAlarmTestFilterMenuTarget(
-                            systemAlarmTestTableRow);
-                    // コンテキストメニューを表示
-                    menu.show(target, table, event.getX(), event.getY());
-                }
-            }
-        // v3_2-365 追加開始
-        } else if (event.getButton() == MouseEvent.BUTTON1) {
-            // マウスで左クリックされたとき
-
-            // ポップアップメニューが表示されていたら消去する
-            if ((menu != null) && menu.isShowing()) {
-                menu.setVisible(false);
-            }
-
-            if (event.getComponent() instanceof BaseTable) {
-
-                BaseTable table = (BaseTable) event.getComponent();
-
-                // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
-                if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
-                    return;
-                }
-
-                // カーソルが変更されていなければ処理しない
-                if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
-                    return;
-                }
-
-                // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
-                // マウスで右クリックされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
-                // 行が所属する行グループを取得
-                IBaseTableRowGroup group = tableRow.getTableRowGroup();
-                if ((group != null) && (group instanceof SystemAlarmTestTableRow)) {
-
-                    SystemAlarmTestTableRow systemAlarmTestTableRow = (SystemAlarmTestTableRow) group;
-
-                    if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_BILL) {
-                        // 特異情報（ビル）
-
-                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
-                                SystemAlarmTestConstants.INDEX_TOKUI_BILL);
-
-                    } else if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_M_KEI) {
-                        // 特異情報（Ｍ系）
-
-                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
-                                SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
-
-                    } else if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_B_KEI) {
-                        // 特異情報（Ｂ系）
-
-                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
-                                SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
-                    }
-                }
-            }
-        // v3_2-365 追加終了
-        }
+      //IV-V1-2-1 削除開始
+//        // II-V1-4 変更行
+//        // if (event.getButton() == MouseEvent.BUTTON3) {
+//        if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+//            // マウスで右クリックされたとき
+//
+//            if (event.getComponent() instanceof BaseTable) {
+//                BaseTable table = (BaseTable) event.getComponent();
+//                // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+//                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+//                int cpRow = cp.row;
+//                int cpColumn = cp.column;
+//                if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
+//                    return;
+//                }
+//
+//                // テーブルからデータソースを取得
+//                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+//                // マウスで右クリックされたテーブル行のインスタンスを取得
+//                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+//                // 行が所属する行グループを取得
+//                IBaseTableRowGroup group = tableRow.getTableRowGroup();
+//                if (group != null && group instanceof SystemAlarmTestTableRow) {
+//
+//                    SystemAlarmTestTableRow systemAlarmTestTableRow = (SystemAlarmTestTableRow) group;
+//                    // 対象オブジェクトを作成
+//                    SystemAlarmTestFilterMenuTarget target = new SystemAlarmTestFilterMenuTarget(
+//                            systemAlarmTestTableRow);
+//                    // コンテキストメニューを表示
+//                    menu.show(target, table, event.getX(), event.getY());
+//                }
+//            }
+//        // v3_2-365 追加開始
+//        } else if (event.getButton() == MouseEvent.BUTTON1) {
+//            // マウスで左クリックされたとき
+//
+//            // ポップアップメニューが表示されていたら消去する
+//            if ((menu != null) && menu.isShowing()) {
+//                menu.setVisible(false);
+//            }
+//
+//            if (event.getComponent() instanceof BaseTable) {
+//
+//                BaseTable table = (BaseTable) event.getComponent();
+//
+//                // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+//                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+//                int cpRow = cp.row;
+//                int cpColumn = cp.column;
+//                if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
+//                    return;
+//                }
+//
+//                // カーソルが変更されていなければ処理しない
+//                if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+//                    return;
+//                }
+//
+//                // テーブルからデータソースを取得
+//                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+//                // マウスで右クリックされたテーブル行のインスタンスを取得
+//                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+//                // 行が所属する行グループを取得
+//                IBaseTableRowGroup group = tableRow.getTableRowGroup();
+//                if ((group != null) && (group instanceof SystemAlarmTestTableRow)) {
+//
+//                    SystemAlarmTestTableRow systemAlarmTestTableRow = (SystemAlarmTestTableRow) group;
+//
+//                    if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_BILL) {
+//                        // 特異情報（ビル）
+//
+//                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
+//                                SystemAlarmTestConstants.INDEX_TOKUI_BILL);
+//
+//                    } else if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_M_KEI) {
+//                        // 特異情報（Ｍ系）
+//
+//                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
+//                                SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
+//
+//                    } else if (cpColumn == SystemAlarmTestConstants.INDEX_TOKUI_B_KEI) {
+//                        // 特異情報（Ｂ系）
+//
+//                        systemAlarmTestCL.clickTokuiMark(systemAlarmTestTableRow,
+//                                SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
+//                    }
+//                }
+//            }
+//        // v3_2-365 追加終了
+//        }
+      //IV-V1-2-1 削除終了
     }
 
     /**
@@ -249,31 +261,34 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
      */
     private static BaseFilterPopupMenu createFilterPopupMenu(SystemAlarmTestCL systemAlarmTestCL) {
 
-        BaseFilterPopupMenu filterPopupMenu = new BaseFilterPopupMenu();
-
-        // 「連絡・配信」
-        //CWK2-0309PT2 修正開始
+      //IV-V1-2-1 変更開始
+//        BaseFilterPopupMenu filterPopupMenu = new BaseFilterPopupMenu();
+//
+//        // 「連絡・配信」
+//        //CWK2-0309PT2 修正開始
+////        filterPopupMenu
+////            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
 //        filterPopupMenu
-//            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(systemAlarmTestCL));
-        //CWK2-0309PT2 修正終了
-
-        // 「イベント履歴」
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new EventHistorySrchFilterPopupMenuItemCreator(systemAlarmTestCL));
-
-        // 「ビル情報」
-        filterPopupMenu.addFilterPopupMenuItemCreator(new BilInfoFilterPopupMenuItemCreator());
-
-        // 「作業計画」
-        // III-V1-5-10 削除行
-        //filterPopupMenu.addFilterPopupMenuItemCreator(new WorkPlanListDispFilterPopupMenuItemCreator());
-
-        // 「周知連絡」
-        filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
-
-        return filterPopupMenu;
+//            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(systemAlarmTestCL));
+//        //CWK2-0309PT2 修正終了
+//
+//        // 「イベント履歴」
+//        filterPopupMenu
+//            .addFilterPopupMenuItemCreator(new EventHistorySrchFilterPopupMenuItemCreator(systemAlarmTestCL));
+//
+//        // 「ビル情報」
+//        filterPopupMenu.addFilterPopupMenuItemCreator(new BilInfoFilterPopupMenuItemCreator());
+//
+//        // 「作業計画」
+//        // III-V1-5-10 削除行
+//        //filterPopupMenu.addFilterPopupMenuItemCreator(new WorkPlanListDispFilterPopupMenuItemCreator());
+//
+//        // 「周知連絡」
+//        filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+//
+//        return filterPopupMenu;
+      return null;
+      //IV-V1-2-1 変更終了
     }
 
     /**
@@ -328,48 +343,50 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public void callBackExternalSystemUrlCode(int code) {
 
-            if (code != SSOConst.SSO_MSG_GENERAL_SUCCESS) {
-                // III-V1-5-11 追加開始
-                if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.SERVER_ERROR_CD) {
-                    BaseDialog dialog = BaseDialog.createDialog(
-                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
-                            null, DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_ERROR,
-                            MESSAGE_ID_CONNECT_EXCEPTION, MESSAGE_PARAM);
-
-                    dialog.showDialog();
-                } else if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.OPC_ERROR_CD) {
-                    BaseDialog dialog = BaseDialog.createDialog(
-                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
-                            null, DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_ERROR, GET_OPC_ERROR);
-
-                    dialog.showDialog();
-                } else if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.SYS_ERROR_CD) {
-                    BaseDialog dialog = BaseDialog.createDialog(
-                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
-                            null, DialogConstants.BUTTON_KIND_OK,
-                            DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_EXCEPTION);
-
-                    dialog.showDialog();
-                } else {
-                // III-V1-5-11 追加終了
-                    BaseDialog dialog = BaseDialog.createDialog(systemAlarmTestCL,
-                        SystemAlarmTestCL.FUNCTION_NAME, null,
-                        DialogConstants.BUTTON_KIND_OK,
-                        DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_URL_ERROR,
-                        new String[] {String.valueOf(code)});
-    
-                    dialog.showDialog();
-                // III-V1-5-11 追加行
-                }
-                // ログ出力は行われていないがのちに実装が必要になったときは
-                // SsoBrowserLauncher#startupBrowser(String, String) で実装するので
-                // ここでのログ出力はＮＧ。
-
-                // 現在は jp.co.nttf.sso.wrapper.SSOFacade#startupBrowser()
-                // の処理がダミーの処理なので SSO_MSG_GENERAL_SUCCESS しかかえって来ません。
-            }
+          //IV-V1-2-1 削除開始
+//            if (code != SSOConst.SSO_MSG_GENERAL_SUCCESS) {
+//                // III-V1-5-11 追加開始
+//                if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.SERVER_ERROR_CD) {
+//                    BaseDialog dialog = BaseDialog.createDialog(
+//                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
+//                            null, DialogConstants.BUTTON_KIND_OK,
+//                            DialogConstants.MESSAGE_KIND_ERROR,
+//                            MESSAGE_ID_CONNECT_EXCEPTION, MESSAGE_PARAM);
+//
+//                    dialog.showDialog();
+//                } else if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.OPC_ERROR_CD) {
+//                    BaseDialog dialog = BaseDialog.createDialog(
+//                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
+//                            null, DialogConstants.BUTTON_KIND_OK,
+//                            DialogConstants.MESSAGE_KIND_ERROR, GET_OPC_ERROR);
+//
+//                    dialog.showDialog();
+//                } else if (code == SsoBrowserGetOpcSbtCdReplyMsgBO.SYS_ERROR_CD) {
+//                    BaseDialog dialog = BaseDialog.createDialog(
+//                            systemAlarmTestCL, SystemAlarmTestCL.FUNCTION_NAME,
+//                            null, DialogConstants.BUTTON_KIND_OK,
+//                            DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_EXCEPTION);
+//
+//                    dialog.showDialog();
+//                } else {
+//                // III-V1-5-11 追加終了
+//                    BaseDialog dialog = BaseDialog.createDialog(systemAlarmTestCL,
+//                        SystemAlarmTestCL.FUNCTION_NAME, null,
+//                        DialogConstants.BUTTON_KIND_OK,
+//                        DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_URL_ERROR,
+//                        new String[] {String.valueOf(code)});
+//    
+//                    dialog.showDialog();
+//                // III-V1-5-11 追加行
+//                }
+//                // ログ出力は行われていないがのちに実装が必要になったときは
+//                // SsoBrowserLauncher#startupBrowser(String, String) で実装するので
+//                // ここでのログ出力はＮＧ。
+//
+//                // 現在は jp.co.nttf.sso.wrapper.SSOFacade#startupBrowser()
+//                // の処理がダミーの処理なので SSO_MSG_GENERAL_SUCCESS しかかえって来ません。
+//            }
+          //IV-V1-2-1 削除終了
         }
 
         /**
@@ -382,19 +399,21 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
 
             // 入らないはず
 
-            BaseDialog dialog = BaseDialog.createDialog(systemAlarmTestCL,
-                SystemAlarmTestCL.FUNCTION_NAME, null,
-                DialogConstants.BUTTON_KIND_OK,
-                DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_EXCEPTION);
-            dialog.showDialog();
-            // ログ出力
-            ErrorLogHelper logHelper = new ErrorLogHelper();
-            logHelper.setExecutorName(SystemAlarmTestCL.FUNCTION_NAME);
-            logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-            logHelper.setMessageId(MESSAGE_ID_EXCEPTION);
-            // Exception を付与
-            logHelper.setException(e);
-            logHelper.writeLog();
+          //IV-V1-2-1 削除開始
+//            BaseDialog dialog = BaseDialog.createDialog(systemAlarmTestCL,
+//                SystemAlarmTestCL.FUNCTION_NAME, null,
+//                DialogConstants.BUTTON_KIND_OK,
+//                DialogConstants.MESSAGE_KIND_ERROR, MESSAGE_ID_EXCEPTION);
+//            dialog.showDialog();
+//            // ログ出力
+//            ErrorLogHelper logHelper = new ErrorLogHelper();
+//            logHelper.setExecutorName(SystemAlarmTestCL.FUNCTION_NAME);
+//            logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+//            logHelper.setMessageId(MESSAGE_ID_EXCEPTION);
+//            // Exception を付与
+//            logHelper.setException(e);
+//            logHelper.writeLog();
+          //IV-V1-2-1 削除終了
         }
 
         /**
@@ -405,19 +424,22 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public boolean canVisibleBilInfo() {
 
+          //IV-V1-2-1 変更開始
             // 端末共通情報を取得
-            ClientCommonInfo cci = ClientCommonInfo.getInstance();
-
-            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
-                // お客様端末の場合（ユーザ区分コードが 21 ）
-
-                // メニューアイテム「ビル情報」は表示不可
-                return false;
-            }
-
-            // 監視系端末の場合（上記以外）
-            // メニューアイテム「ビル情報」は表示可
-            return true;
+//            ClientCommonInfo cci = ClientCommonInfo.getInstance();
+//
+//            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
+//                // お客様端末の場合（ユーザ区分コードが 21 ）
+//
+//                // メニューアイテム「ビル情報」は表示不可
+//                return false;
+//            }
+//
+//            // 監視系端末の場合（上記以外）
+//            // メニューアイテム「ビル情報」は表示可
+//            return true;
+          return false;
+          //IV-V1-2-1 変更終了
 
         }
 
@@ -429,19 +451,22 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public boolean canVisibleWorkPlanListDisp() {
 
+          //IV-V1-2-1 変更開始
             // 端末共通情報を取得
-            ClientCommonInfo cci = ClientCommonInfo.getInstance();
-
-            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
-                // お客様端末の場合（ユーザ区分コードが 21 ）
-
-                // メニューアイテム「作業計画」は表示不可
-                return false;
-            }
-
-            // 監視系端末の場合（上記以外）
-            // メニューアイテム「作業計画」は表示可
-            return true;
+//            ClientCommonInfo cci = ClientCommonInfo.getInstance();
+//
+//            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
+//                // お客様端末の場合（ユーザ区分コードが 21 ）
+//
+//                // メニューアイテム「作業計画」は表示不可
+//                return false;
+//            }
+//
+//            // 監視系端末の場合（上記以外）
+//            // メニューアイテム「作業計画」は表示可
+//            return true;
+          return false;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -452,18 +477,20 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public boolean canVisibleComknowRgltInfoBil() {
 
+          //IV-V1-2-1 削除開始
             // 端末共通情報を取得
-            ClientCommonInfo cci = ClientCommonInfo.getInstance();
-
-            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
-                // お客様端末の場合（ユーザ区分コードが 21 ）
-
-                // メニューアイテム「周知連絡」のサブメニュー「ビル」は表示不可
-                return false;
-            }
-
-            // 監視系端末の場合（上記以外）
-            // メニューアイテム「周知連絡」のサブメニュー「ビル」は表示可
+//            ClientCommonInfo cci = ClientCommonInfo.getInstance();
+//
+//            if (UserInfoUtil.isCustomerUser(cci.getUserKbnCd())) {
+//                // お客様端末の場合（ユーザ区分コードが 21 ）
+//
+//                // メニューアイテム「周知連絡」のサブメニュー「ビル」は表示不可
+//                return false;
+//            }
+//
+//            // 監視系端末の場合（上記以外）
+//            // メニューアイテム「周知連絡」のサブメニュー「ビル」は表示可
+          //IV-V1-2-1 削除終了
             return true;
         }
 
@@ -487,19 +514,22 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public IBilInfoCP getBilInfoCP() {
 
-            BilInfoCP cp = new BilInfoCP();
-            // 結果の呼び戻しを設定
-            cp.setExternalSystemUrlCallBack(this);
-            // 選択行より情報転送装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
-            // 選択行よりサービスセンタ情報を取得
-            ServcntInfoBO servcntInfoBO = tableRow.getServcntInfoBO();
-
-            // ビルＩＤを設定
-            cp.setBillId(infoTransEquipInfoBO.getBillId());
-            // 県域支店ＣＤを設定
-            cp.setEigyoCd(servcntInfoBO.getEigyoCd());
-            return cp;
+          //IV-V1-2-1 変更開始
+//            BilInfoCP cp = new BilInfoCP();
+//            // 結果の呼び戻しを設定
+//            cp.setExternalSystemUrlCallBack(this);
+//            // 選択行より情報転送装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
+//            // 選択行よりサービスセンタ情報を取得
+//            ServcntInfoBO servcntInfoBO = tableRow.getServcntInfoBO();
+//
+//            // ビルＩＤを設定
+//            cp.setBillId(infoTransEquipInfoBO.getBillId());
+//            // 県域支店ＣＤを設定
+//            cp.setEigyoCd(servcntInfoBO.getEigyoCd());
+//            return cp;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -510,17 +540,20 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public IWorkPlanListDispCP getWorkPlanListDispCP() {
 
-            WorkPlanListDispCP cp = new WorkPlanListDispCP();
-            // 結果の呼び戻しを設定
-            cp.setExternalSystemUrlCallBack(this);
-            // 選択行より情報転送装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
-            // ビルＩＤを設定
-            cp.setBillId(infoTransEquipInfoBO.getBillId());
-            // 日付を設定
-            String ymd = WorkPlanListDispCP.toYMD(System.currentTimeMillis());
-            cp.setYmd(ymd);
-            return cp;
+          //IV-V1-2-1 変更開始
+//            WorkPlanListDispCP cp = new WorkPlanListDispCP();
+//            // 結果の呼び戻しを設定
+//            cp.setExternalSystemUrlCallBack(this);
+//            // 選択行より情報転送装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
+//            // ビルＩＤを設定
+//            cp.setBillId(infoTransEquipInfoBO.getBillId());
+//            // 日付を設定
+//            String ymd = WorkPlanListDispCP.toYMD(System.currentTimeMillis());
+//            cp.setYmd(ymd);
+//            return cp;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -531,21 +564,24 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public IComknowRgltInfoCP getComknowRgltInfoCPBil() {
 
-            ComknowRgltInfoCP cp = new ComknowRgltInfoCP();
-            // 表示区分にビルを設定
-            cp.setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_BILL);
-            // 結果の呼び戻しを設定
-            cp.setExternalSystemUrlCallBack(this);
-            // 選択行より情報転送装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
-            // 選択行よりサービスセンタ情報を取得
-            ServcntInfoBO servcntInfoBO = tableRow.getServcntInfoBO();
-
-            // ビルＩＤを設定
-            cp.setBillId(infoTransEquipInfoBO.getBillId());
-            // 県域支店ＣＤを設定
-            cp.setEigyoCd(servcntInfoBO.getEigyoCd());
-            return cp;
+          //IV-V1-2-1 変更開始
+//            ComknowRgltInfoCP cp = new ComknowRgltInfoCP();
+//            // 表示区分にビルを設定
+//            cp.setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_BILL);
+//            // 結果の呼び戻しを設定
+//            cp.setExternalSystemUrlCallBack(this);
+//            // 選択行より情報転送装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfoBO = tableRow.getInfoTransEquipInfoBO();
+//            // 選択行よりサービスセンタ情報を取得
+//            ServcntInfoBO servcntInfoBO = tableRow.getServcntInfoBO();
+//
+//            // ビルＩＤを設定
+//            cp.setBillId(infoTransEquipInfoBO.getBillId());
+//            // 県域支店ＣＤを設定
+//            cp.setEigyoCd(servcntInfoBO.getEigyoCd());
+//            return cp;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -580,10 +616,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public Object getCustomerBillCP() {
 
+          //IV-V1-2-1 変更開始
             // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.CUSTOMER);
-
-            return contactListCP;
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.CUSTOMER);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -606,20 +645,23 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public Object getCustomerEquipCP() {
 
+          //IV-V1-2-1 変更開始
             // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.CUSTOMER);
-
-            // 選択行の表示装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
-
-            // 設置フロアＣＤ
-            contactListCP.setFloorCd(infoTransEquipInfo.getFloorCd());
-            // 監視装置ＩＤ
-            contactListCP.setSotiId(infoTransEquipInfo.getXferId());
-            // 号器
-            contactListCP.setGoki(infoTransEquipInfo.getGoki());
-
-            return contactListCP;
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.CUSTOMER);
+//
+//            // 選択行の表示装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
+//
+//            // 設置フロアＣＤ
+//            contactListCP.setFloorCd(infoTransEquipInfo.getFloorCd());
+//            // 監視装置ＩＤ
+//            contactListCP.setSotiId(infoTransEquipInfo.getXferId());
+//            // 号器
+//            contactListCP.setGoki(infoTransEquipInfo.getGoki());
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -642,10 +684,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public Object getNttFFeCP() {
 
+          //IV-V1-2-1 変更開始
             // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.NTTFFE_ORGANIZATION);
-
-            return contactListCP;
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.NTTFFE_ORGANIZATION);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -668,10 +713,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public Object getEpcCP() {
 
+          //IV-V1-2-1 変更開始
             // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.EPC);
-
-            return contactListCP;
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.EPC);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -694,21 +742,24 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public Object getMakerCP() {
 
-            // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.MAKER);
-
-            // 選択行の表示装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
-
-            // 設置フロアＣＤ
-            contactListCP.setFloorCd(infoTransEquipInfo.getFloorCd());
-            // 監視装置ＩＤ
-            contactListCP.setSotiId(infoTransEquipInfo.getXferId());
-            // 号器
-            contactListCP.setGoki(infoTransEquipInfo.getGoki());
-
-
-            return contactListCP;
+          //IV-V1-2-1 変更開始
+//            // 連絡先一覧画面引渡しパラメータを作成
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.MAKER);
+//
+//            // 選択行の表示装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
+//
+//            // 設置フロアＣＤ
+//            contactListCP.setFloorCd(infoTransEquipInfo.getFloorCd());
+//            // 監視装置ＩＤ
+//            contactListCP.setSotiId(infoTransEquipInfo.getXferId());
+//            // 号器
+//            contactListCP.setGoki(infoTransEquipInfo.getGoki());
+//
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -731,10 +782,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public ContactListCP getSupplierCP() {
 
-            // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.SUPPLIER);
-
-            return contactListCP;
+          //IV-V1-2-1 変更開始
+//            // 連絡先一覧画面引渡しパラメータを作成
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.SUPPLIER);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -757,10 +811,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public ContactListCP getBillCP() {
 
-            // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.BILL);
-
-            return contactListCP;
+          //IV-V1-2-1 変更開始
+//            // 連絡先一覧画面引渡しパラメータを作成
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.BILL);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -783,10 +840,13 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public ContactListCP getOtherCP() {
 
-            // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.OTHER);
-
-            return contactListCP;
+          //IV-V1-2-1 変更開始
+//            // 連絡先一覧画面引渡しパラメータを作成
+//            ContactListCP contactListCP = getContactListCP(RenrakuKbnCdConstants.OTHER);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -798,37 +858,40 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public ContactListCP getContactListCP(int renrakuKbn) {
 
-            // 連絡先一覧画面引渡しパラメータを作成
-            ContactListCP contactListCP = new ContactListCP();
-
-            // 東西ＯＰＣ識別ＣＤ
-            contactListCP.setOpcSbtCd(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
-            // 対応基本ＩＤ   （未設定）
-            // ブロック支店ＣＤ
-            contactListCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
-            // 県域支店ＣＤ
-            contactListCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
-            // サービスセンタＣＤ
-            contactListCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
-
-            // 選択行の表示装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
-
-            // ビルＩＤ
-            contactListCP.setBillId(infoTransEquipInfo.getBillId());
-            // 警報ＩＤ （未設定）
-            // 起動元画面ＩＤ  「設備状態比較」画面の画面ＩＤ
-            contactListCP.setGamenId(SystemAlarmTestCL.FUNCTION_ID);
-            // 添付ファイル数（未設定）
-            // PC画面出力用帳票出力イメージXML（未設定）
-            // i-mode出力用帳票出力イメージXML（未設定）
-            // PC画面出力用XSLTファイル名（未設定）
-            // i-mode出力用XSLTファイル名（未設定）
-            // 添付ファイル（未設定）
-            // 連絡先区分ＣＤ
-            contactListCP.setRenrakuKbn(renrakuKbn);
-
-            return contactListCP;
+          //IV-V1-2-1 変更開始
+//            // 連絡先一覧画面引渡しパラメータを作成
+//            ContactListCP contactListCP = new ContactListCP();
+//
+//            // 東西ＯＰＣ識別ＣＤ
+//            contactListCP.setOpcSbtCd(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
+//            // 対応基本ＩＤ   （未設定）
+//            // ブロック支店ＣＤ
+//            contactListCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
+//            // 県域支店ＣＤ
+//            contactListCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
+//            // サービスセンタＣＤ
+//            contactListCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
+//
+//            // 選択行の表示装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
+//
+//            // ビルＩＤ
+//            contactListCP.setBillId(infoTransEquipInfo.getBillId());
+//            // 警報ＩＤ （未設定）
+//            // 起動元画面ＩＤ  「設備状態比較」画面の画面ＩＤ
+//            contactListCP.setGamenId(SystemAlarmTestCL.FUNCTION_ID);
+//            // 添付ファイル数（未設定）
+//            // PC画面出力用帳票出力イメージXML（未設定）
+//            // i-mode出力用帳票出力イメージXML（未設定）
+//            // PC画面出力用XSLTファイル名（未設定）
+//            // i-mode出力用XSLTファイル名（未設定）
+//            // 添付ファイル（未設定）
+//            // 連絡先区分ＣＤ
+//            contactListCP.setRenrakuKbn(renrakuKbn);
+//
+//            return contactListCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -851,32 +914,35 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public EventHistorySrchCP getEventHistorySrchCpOfBill() {
 
-            // イベント履歴検索条件設定機能の画面間遷移パラメータ
-            EventHistorySrchCP eventHistorySrchCP = new EventHistorySrchCP();
-
-            // 東西ＯＰＣ識別ＣＤ
-            eventHistorySrchCP.setWeOpcFlg(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
-            // 画面フラグ    （未設定）
-            // 対応基本ＩＤ   （未設定）
-            // ブロック支店ＣＤ
-            eventHistorySrchCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
-            // 県域支店ＣＤ
-            eventHistorySrchCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
-            // サービスセンタＣＤ
-            eventHistorySrchCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
-
-            // 選択行の表示装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
-
-            // ビルＩＤ
-            eventHistorySrchCP.setBillId(infoTransEquipInfo.getBillId());
-
-            // ログ出力
-            if (MHH.isDebug()) {
-                MHH.debug("画面引渡しパラメータ(「イベント履歴」→「ビル」) [" + eventHistorySrchCP.toString() + "]");
-            }
-
-            return eventHistorySrchCP;
+          //IV-V1-2-1 変更開始
+//            // イベント履歴検索条件設定機能の画面間遷移パラメータ
+//            EventHistorySrchCP eventHistorySrchCP = new EventHistorySrchCP();
+//
+//            // 東西ＯＰＣ識別ＣＤ
+//            eventHistorySrchCP.setWeOpcFlg(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
+//            // 画面フラグ    （未設定）
+//            // 対応基本ＩＤ   （未設定）
+//            // ブロック支店ＣＤ
+//            eventHistorySrchCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
+//            // 県域支店ＣＤ
+//            eventHistorySrchCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
+//            // サービスセンタＣＤ
+//            eventHistorySrchCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
+//
+//            // 選択行の表示装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
+//
+//            // ビルＩＤ
+//            eventHistorySrchCP.setBillId(infoTransEquipInfo.getBillId());
+//
+//            // ログ出力
+//            if (MHH.isDebug()) {
+//                MHH.debug("画面引渡しパラメータ(「イベント履歴」→「ビル」) [" + eventHistorySrchCP.toString() + "]");
+//            }
+//
+//            return eventHistorySrchCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
 
         /**
@@ -899,41 +965,44 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
          */
         public EventHistorySrchCP getEventHistorySrchCpOfEquip() {
 
-            // イベント履歴検索条件設定機能の画面間遷移パラメータ
-            EventHistorySrchCP eventHistorySrchCP = new EventHistorySrchCP();
-
-            // 東西ＯＰＣ識別ＣＤ
-            eventHistorySrchCP.setWeOpcFlg(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
-            // 画面フラグ    （未設定）
-            // 対応基本ＩＤ   （未設定）
-            // ブロック支店ＣＤ
-            eventHistorySrchCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
-            // 県域支店ＣＤ
-            eventHistorySrchCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
-            // サービスセンタＣＤ
-            eventHistorySrchCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
-
-            // 選択行の表示装置情報を取得
-            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
-
-            // ビルＩＤ
-            eventHistorySrchCP.setBillId(infoTransEquipInfo.getBillId());
-            // 設置フロアＣＤ
-            eventHistorySrchCP.setFloorCd(infoTransEquipInfo.getFloorCd());
-            // 監視装置ＩＤ
-            eventHistorySrchCP.setSotiId(infoTransEquipInfo.getXferId());
-            // 装置群ＣＤ（未設定）
-            // 資産管理会社ＣＤ
-            eventHistorySrchCP.setSisnkaiCd(infoTransEquipInfo.getSisnkaiSoCd());
-            // 資産管理事業所ＣＤ
-            eventHistorySrchCP.setSisnjgshCd(infoTransEquipInfo.getSisnjgshCd());
-
-            // ログ出力
-            if (MHH.isDebug()) {
-                MHH.debug("画面引渡しパラメータ(「イベント履歴」→「設備」) [" + eventHistorySrchCP.toString() + "]");
-            }
-
-            return eventHistorySrchCP;
+          //IV-V1-2-1 変更開始
+//            // イベント履歴検索条件設定機能の画面間遷移パラメータ
+//            EventHistorySrchCP eventHistorySrchCP = new EventHistorySrchCP();
+//
+//            // 東西ＯＰＣ識別ＣＤ
+//            eventHistorySrchCP.setWeOpcFlg(systemAlarmTestCL.getBilDataCP().getOpssbtCd());
+//            // 画面フラグ    （未設定）
+//            // 対応基本ＩＤ   （未設定）
+//            // ブロック支店ＣＤ
+//            eventHistorySrchCP.setSitenCd(systemAlarmTestCL.getBilDataCP().getSitenCd());
+//            // 県域支店ＣＤ
+//            eventHistorySrchCP.setEigyoCd(systemAlarmTestCL.getBilDataCP().getEigyoCd());
+//            // サービスセンタＣＤ
+//            eventHistorySrchCP.setScCd(systemAlarmTestCL.getBilDataCP().getScCd());
+//
+//            // 選択行の表示装置情報を取得
+//            InfoTransEquipInfoBO infoTransEquipInfo = tableRow.getInfoTransEquipInfoBO();
+//
+//            // ビルＩＤ
+//            eventHistorySrchCP.setBillId(infoTransEquipInfo.getBillId());
+//            // 設置フロアＣＤ
+//            eventHistorySrchCP.setFloorCd(infoTransEquipInfo.getFloorCd());
+//            // 監視装置ＩＤ
+//            eventHistorySrchCP.setSotiId(infoTransEquipInfo.getXferId());
+//            // 装置群ＣＤ（未設定）
+//            // 資産管理会社ＣＤ
+//            eventHistorySrchCP.setSisnkaiCd(infoTransEquipInfo.getSisnkaiSoCd());
+//            // 資産管理事業所ＣＤ
+//            eventHistorySrchCP.setSisnjgshCd(infoTransEquipInfo.getSisnjgshCd());
+//
+//            // ログ出力
+//            if (MHH.isDebug()) {
+//                MHH.debug("画面引渡しパラメータ(「イベント履歴」→「設備」) [" + eventHistorySrchCP.toString() + "]");
+//            }
+//
+//            return eventHistorySrchCP;
+          return null;
+          //IV-V1-2-1 変更終了
         }
     }
 
@@ -943,10 +1012,14 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
      * <p>[備 考] 特にありません。</p>
      * @return データモデルアダプタ
      */
-    TableDataAdapter createTableDataListener() {
-
-        return new TableDataAdapter(menu);
-    }
+    //IV-V1-2-1 削除開始
+//    TableDataAdapter createTableDataListener() {
+//
+//      //IV-V1-2-1 修正行
+//        //return new TableDataAdapter(menu);
+//        return null;
+//    }
+    //IV-V1-2-1 削除終了
 
 }
 
@@ -960,46 +1033,47 @@ final class SystemAlarmTestMouseAdapter extends MouseAdapter {
  * <p>$Revision: 1.3 $</p>
  * @author 鎌田 佳代子
  */
-
-class TableDataAdapter implements JCTableDataListener {
-
-    /**
-     * 履歴情報格納変数です。
-     */
-    private static final String rcsid = "$Id: SystemAlarmTestMouseAdapter.java,v 1.3 2017/06/02 05:37:44 soya.suzuki Exp $";
-
-    /**
-     * コンテキストメニューです。
-     */
-    private BaseFilterPopupMenu menu = null;
-
-    /**
-     * <p>[概 要] コンストラクタです。</p>
-     * <p>[詳 細] 特にありません。</p>
-     * <p>[備 考] 特にありません。</p>
-     * @param newMenu コンテキストメニュー
-     */
-    TableDataAdapter(BaseFilterPopupMenu newMenu) {
-
-        menu = newMenu;
-    }
-
-    /**
-     * <p>[概 要] テーブルデータモデルが変更されたことをリスナーに通知します。</p>
-     * <p>[詳 細] 特にありません。</p>
-     * <p>[備 考] 特にありません。</p>
-     * @param tableDataEvent テーブルデータイベント
-     */
-    public void dataChanged(JCTableDataEvent tableDataEvent) {
-
-        // テーブルのデータが変更されたときにポップアップを表示している行と現在表示している行が
-        // 同じとは限らないのでテーブルのデータが変更されたときはポップアップメニューを消去する。
-
-        if (menu != null && menu.isVisible()) {
-            menu.setVisible(false);
-        }
-    }
-}
+//IV-V1-2-1 削除開始
+//class TableDataAdapter implements JCTableDataListener {
+//
+//    /**
+//     * 履歴情報格納変数です。
+//     */
+//    private static final String rcsid = "$Id: SystemAlarmTestMouseAdapter.java,v 1.3 2017/06/02 05:37:44 soya.suzuki Exp $";
+//
+//    /**
+//     * コンテキストメニューです。
+//     */
+//    private BaseFilterPopupMenu menu = null;
+//
+//    /**
+//     * <p>[概 要] コンストラクタです。</p>
+//     * <p>[詳 細] 特にありません。</p>
+//     * <p>[備 考] 特にありません。</p>
+//     * @param newMenu コンテキストメニュー
+//     */
+//    TableDataAdapter(BaseFilterPopupMenu newMenu) {
+//
+//        menu = newMenu;
+//    }
+//
+//    /**
+//     * <p>[概 要] テーブルデータモデルが変更されたことをリスナーに通知します。</p>
+//     * <p>[詳 細] 特にありません。</p>
+//     * <p>[備 考] 特にありません。</p>
+//     * @param tableDataEvent テーブルデータイベント
+//     */
+//    public void dataChanged(JCTableDataEvent tableDataEvent) {
+//
+//        // テーブルのデータが変更されたときにポップアップを表示している行と現在表示している行が
+//        // 同じとは限らないのでテーブルのデータが変更されたときはポップアップメニューを消去する。
+//
+//        if (menu != null && menu.isVisible()) {
+//            menu.setVisible(false);
+//        }
+//    }
+//}
+//IV-V1-2-1 削除終了
 
 /*
  * $Log: SystemAlarmTestMouseAdapter.java,v $

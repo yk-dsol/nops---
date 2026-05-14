@@ -6,8 +6,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.swing.ButtonGroup;
-
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
@@ -18,6 +18,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IParameterReceiver;
@@ -25,7 +27,8 @@ import jp.co.ntt_f.ops.client.support.support.supportbasic.common.SupportEntryCP
 import jp.co.ntt_f.ops.client.support.support.supportbasic.seblexbizmonitortarget.SeBlExbizMonitorTarget1CL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.seblmonitorouttarget.SeBlMonitorOutTarget1CL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.seexbizmonitorouttarget.SeExbizMonitorOutTarget1CL;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
 /**
  * <p>[概 要] 対応情報登録(区分選択)画面です。</p>
@@ -35,14 +38,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>        2006/5/16 CWK2-0013 FC バグ修正。</p>
  * <p>        2006/5/18 CWK2-0059 FC バグ修正。</p>
  * <p>        2006/6/05 CWK2-0076 PT2 バグ修正。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ *            2026/04/14 IV-V1-2-1 対応。</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝
  * @author 2006/5/16 相原 淳二 CWK2-0011 FC バグ修正
  * @author 2006/5/16 相原 淳二 CWK2-0013 FC バグ修正
  * @author 2006/5/18 相原 淳二 CWK2-0059 FC バグ修正
  * @author 2006/6/05 相原 淳二 CWK2-0076 PT2 バグ修正
+ * @author 2026/4/14 西川 徹　 IV-V1-2-1 変更
  */
 public class SupportInfoEntryDivSelCL
         extends AbstractSupportFrame
@@ -102,18 +107,19 @@ public class SupportInfoEntryDivSelCL
      * 親画面です。
      */
     private AbstractFrame parentFrame = null;
-
-    /**
-     * SupportInfoEntryDivSelCLの機能名称です。
-     */
-    private static final String FUNCTION_NAME = "対応情報登録(区分選択)画面";
-
-    /**
-     * デバッグログの出力を行うための MessageHandlingHelper です。
-     */
-    private static final MessageHandlingHelper MHH
-        = MessageHandlerUtil.getMessageHandlingHelper(SupportInfoEntryDivSelCL.class);
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * SupportInfoEntryDivSelCLの機能名称です。
+    // */
+    //private static final String FUNCTION_NAME = "対応情報登録(区分選択)画面";
+    // IV-V1-2-1 削除終了
+    // IV-V1-2-1 削除開始
+    ///**
+    // * デバッグログの出力を行うための MessageHandlingHelper です。
+    // */
+    //private static final MessageHandlingHelper MHH
+    //    = MessageHandlerUtil.getMessageHandlingHelper(SupportInfoEntryDivSelCL.class);
+    // IV-V1-2-1 削除開始
     /**
      * 画面遷移CPです。
      */
@@ -172,7 +178,8 @@ public class SupportInfoEntryDivSelCL
     /**
      * Ｂ系(ＴＢＳＥ-Ｂ)で発生した警報の対応ラジオボタンです。
      */
-    private BaseRadioButton kbn13RadioButton = null;
+    // IV-V1-2-1 削除行
+    //private BaseRadioButton kbn13RadioButton = null;
 
     /**
      * 無線中継所等、監視対象外・ビル設備の対応 ラジオボタンです。
@@ -192,12 +199,14 @@ public class SupportInfoEntryDivSelCL
     /**
      * ＭＡＲＹシステム監視対象設備の対応ラジオボタンです。
      */
-    private BaseRadioButton kbn17RadioButton = null;
+    // IV-V1-2-1 削除行
+    // private BaseRadioButton kbn17RadioButton = null;
 
     /**
      * 監視対象外・ビル設備の対応ラジオボタンです。
      */
-    private BaseRadioButton kbn18RadioButton = null;
+    // IV-V1-2-1 削除行
+    // private BaseRadioButton kbn18RadioButton = null;
 
     /**
      * 業拡内にあるパネルです。
@@ -208,12 +217,12 @@ public class SupportInfoEntryDivSelCL
      * ＢＬ内にあるパネルです。
      */
     private BasePanel jPanel3 = null;
-
-    /**
-     * ダイアログです。
-     */
-    private BaseDialog dialog;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * ダイアログです。
+    // */
+    //private BaseDialog dialog;
+    // IV-V1-2-1 削除終了
     // CWK2-0059 FC 追加開始
     /**
      * 複数画面が起動された時の警告メッセージＩＤです。
@@ -245,7 +254,10 @@ public class SupportInfoEntryDivSelCL
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 600, 300));
         //this.setBounds(50, 40, 600, 300);
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 600, 300));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 600, 300));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 600 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 300 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         this.setContentPane(getMainPanel());
 
@@ -253,12 +265,15 @@ public class SupportInfoEntryDivSelCL
         ButtonGroup btnTypeGrp = new ButtonGroup();
         btnTypeGrp.add(kbn11RadioButton);
         btnTypeGrp.add(kbn12RadioButton);
-        btnTypeGrp.add(kbn13RadioButton);
+        // IV-V1-2-1 削除行
+        //btnTypeGrp.add(kbn13RadioButton);
         btnTypeGrp.add(kbn14RadioButton);
         btnTypeGrp.add(kbn15RadioButton);
         btnTypeGrp.add(kbn16RadioButton);
-        btnTypeGrp.add(kbn17RadioButton);
-        btnTypeGrp.add(kbn18RadioButton);
+        // IV-V1-2-1 削除開始
+        // btnTypeGrp.add(kbn17RadioButton);
+        // btnTypeGrp.add(kbn18RadioButton);
+        // IV-V1-2-1 削除終了
         //デフォルトの選択位置
         kbn11RadioButton.setSelected(true);
 
@@ -270,17 +285,20 @@ public class SupportInfoEntryDivSelCL
         //「監視システム監視対象ビル(停電)の対応ラジオボタン」をフォーカスオーダー次に設定
         order.addOrderComponent(kbn12RadioButton);
         //「Ｂ系(ＴＢＳＥ-Ｂ)で発生した警報の対応ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(kbn13RadioButton);
+        // IV-V1-2-1 削除行
+        //order.addOrderComponent(kbn13RadioButton);
         //「無線中継所等、監視対象外・ビル設備の対応ラジオボタン」をフォーカスオーダー次に設定
         order.addOrderComponent(kbn14RadioButton);
         //「監視システム監視対象設備の対応ラジオボタン」をフォーカスオーダー次に設定
         order.addOrderComponent(kbn15RadioButton);
         //「監視システム監視対象ビル(停電)の対応」をフォーカスオーダー次に設定
         order.addOrderComponent(kbn16RadioButton);
-        //「ＭＡＲＹシステム監視対象設備の対応ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(kbn17RadioButton);
-        //「監視対象外・ビル設備の対応ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(kbn18RadioButton);
+        // IV-V1-2-1 削除開始
+        // //「ＭＡＲＹシステム監視対象設備の対応ラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(kbn17RadioButton);
+        // //「監視対象外・ビル設備の対応ラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(kbn18RadioButton);
+        // IV-V1-2-1 削除終了
         //「次へボタン」をフォーカスオーダー次に設定
         order.addOrderComponent(baseButton);
         //「閉じるボタン」をフォーカスオーダー次に設定
@@ -360,7 +378,9 @@ public class SupportInfoEntryDivSelCL
             baseLabel1.setBounds(5, 0, 77, 27);
             baseLabel1.setText("＜ＢＬ＞");
             jPanel.add(baseLabel1, null);
-            jPanel.setBounds(20, 40, 283, 164);
+            //IV-V1-2-1 変更行
+            //jPanel.setBounds(20, 40, 283, 164);
+            jPanel.setBounds(20, 40, 283, 133);
             BaseTitledBorder tb = new BaseTitledBorder("");
             jPanel.setBorder(tb);
             jPanel.add(getBasePanel3(), null);
@@ -382,7 +402,9 @@ public class SupportInfoEntryDivSelCL
             baseLabel2.setBounds(5, 0, 61, 25);
             baseLabel2.setText("＜業拡＞");
             jPanel1.add(baseLabel2, null);
-            jPanel1.setBounds(320, 41, 257, 164);
+            //IV-V1-2-1 変更行
+            //jPanel1.setBounds(320, 41, 257, 164);
+            jPanel1.setBounds(320, 41, 257, 133);
             BaseTitledBorder tb = new BaseTitledBorder("");
             jPanel1.setBorder(tb);
             jPanel1.add(getBasePanel2(), null);
@@ -474,13 +496,15 @@ public class SupportInfoEntryDivSelCL
      * <p>[備 考] 特にありません。</p>
      * @return ラジオボタン
      */
-    private BaseRadioButton getKbn13RadioButton() {
-        if (kbn13RadioButton == null) {
-            kbn13RadioButton = new BaseRadioButton("Ｂ系(ＴＢＳＥ-Ｂ)で発生した警報の対応");
-            kbn13RadioButton.setBounds(5, 72, 272, 21);
-        }
-        return kbn13RadioButton;
-    }
+    // IV-V1-2-1 削除開始
+    //private BaseRadioButton getKbn13RadioButton() {
+        // if (kbn13RadioButton == null) {
+        //     kbn13RadioButton = new BaseRadioButton("Ｂ系(ＴＢＳＥ-Ｂ)で発生した警報の対応");
+        //     kbn13RadioButton.setBounds(5, 72, 272, 21);
+        // }
+        //return kbn13RadioButton;
+    //}
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] 無線中継所等、監視対象外ビル・設備の対応ラジオボタンを返します。</p>
@@ -491,7 +515,9 @@ public class SupportInfoEntryDivSelCL
     private BaseRadioButton getKbn14RadioButton() {
         if (kbn14RadioButton == null) {
             kbn14RadioButton = new BaseRadioButton("無線中継所等、監視対象外ビル・設備の対応");
-            kbn14RadioButton.setBounds(5, 103, 272, 21);
+            //IV-V1-2-1 変更行
+            //kbn14RadioButton.setBounds(5, 103, 272, 21);
+            kbn14RadioButton.setBounds(5, 72, 272, 21);
         }
         return kbn14RadioButton;
     }
@@ -530,28 +556,31 @@ public class SupportInfoEntryDivSelCL
      * <p>[備 考] 特にありません。</p>
      * @return ラジオボタン
      */
-    private BaseRadioButton getKbn17RadioButton() {
-        if (kbn17RadioButton == null) {
-            kbn17RadioButton = new BaseRadioButton("ＭＡＲＹシステム監視対象設備の対応");
-            kbn17RadioButton.setBounds(5, 72, 245, 21);
-        }
-        return kbn17RadioButton;
-    }
-
+    // IV-V1-2-1 削除開始
+    //private BaseRadioButton getKbn17RadioButton() {
+        // if (kbn17RadioButton == null) {
+        //     kbn17RadioButton = new BaseRadioButton("ＭＡＲＹシステム監視対象設備の対応");
+        //     kbn17RadioButton.setBounds(5, 72, 245, 21);
+        // }
+        //return kbn17RadioButton;
+    //}
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 監視対象外ビル・設備の対応ラジオボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      * @return ラジオボタン
      */
-    private BaseRadioButton getKbn18RadioButton() {
-        if (kbn18RadioButton == null) {
-            kbn18RadioButton = new BaseRadioButton("監視対象外ビル・設備の対応");
-            kbn18RadioButton.setBounds(5, 103, 245, 21);
-        }
-        return kbn18RadioButton;
-    }
-
+    // IV-V1-2-1 削除開始
+    //private BaseRadioButton getKbn18RadioButton() {
+    // IV-V1-2-1 変更開始
+        // if (kbn18RadioButton == null) {
+        //     kbn18RadioButton = new BaseRadioButton("監視対象外ビル・設備の対応");
+        //     kbn18RadioButton.setBounds(5, 103, 245, 21);
+        // }
+        // return kbn18RadioButton;
+    //}
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 次へボタンを押下すると呼び出されます。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -564,18 +593,22 @@ public class SupportInfoEntryDivSelCL
             selType = JYOUHOU_BL_SETUBI_TAISYO;
         } else if (kbn12RadioButton.isSelected()) {
             selType = JYOUHOU_BL_TEIDEN_TAISYO;
-        } else if (kbn13RadioButton.isSelected()) {
-            selType = JYOUHOU_BL_BKEI_OUT;
+        // IV-V1-2-1 削除開始
+        // } else if (kbn13RadioButton.isSelected()) {
+        //     selType = JYOUHOU_BL_BKEI_OUT;
+        // IV-V1-2-1 削除終了
         } else if (kbn14RadioButton.isSelected()) {
             selType = JYOUHOU_BL_MUSEN_OUT;
         } else if (kbn15RadioButton.isSelected()) {
             selType = JYOUHOU_EX_SETUBI_TAISYO;
         } else if (kbn16RadioButton.isSelected()) {
             selType = JYOUHOU_EX_TEIDEN_TAISYO;
-        } else if (kbn17RadioButton.isSelected()) {
-            selType = JYOUHOU_EX_MARY_OUT;
-        } else if (kbn18RadioButton.isSelected()) {
-            selType = JYOUHOU_EX_SETUBI_OUT;
+        // IV-V1-2-1 削除開始
+        // } else if (kbn17RadioButton.isSelected()) {
+        //     selType = JYOUHOU_EX_MARY_OUT;
+        // } else if (kbn18RadioButton.isSelected()) {
+        //     selType = JYOUHOU_EX_SETUBI_OUT;
+        // IV-V1-2-1 削除終了
         }
 
         // 対応情報登録画面への遷移パラメータ情報
@@ -700,11 +733,15 @@ public class SupportInfoEntryDivSelCL
         if (jPanel2 == null) {
             jPanel2 = new BasePanel();
             jPanel2.setLayout(null);
-            jPanel2.setBounds(2, 25, 253, 137);
+            //IV-V1-2-1 変更行
+            //jPanel2.setBounds(2, 25, 253, 137);
+            jPanel2.setBounds(2, 25, 253, 106);
             jPanel2.add(getKbn15RadioButton(), null);
             jPanel2.add(getKbn16RadioButton(), null);
-            jPanel2.add(getKbn17RadioButton(), null);
-            jPanel2.add(getKbn18RadioButton(), null);
+            //IV-V1-2-1 削除開始
+            //jPanel2.add(getKbn17RadioButton(), null);
+            //jPanel2.add(getKbn18RadioButton(), null);
+            //IV-V1-2-1 削除終了
         }
         return jPanel2;
     }
@@ -719,10 +756,13 @@ public class SupportInfoEntryDivSelCL
         if (jPanel3 == null) {
             jPanel3 = new BasePanel();
             jPanel3.setLayout(null);
-            jPanel3.setBounds(2, 25, 279, 137);
+            //IV-V1-2-1 変更行
+            //jPanel3.setBounds(2, 25, 279, 137);
+            jPanel3.setBounds(2, 25, 279, 106);
             jPanel3.add(getKbn11RadioButton(), null);
             jPanel3.add(getKbn12RadioButton(), null);
-            jPanel3.add(getKbn13RadioButton(), null);
+            //IV-V1-2-1 削除行
+            //jPanel3.add(getKbn13RadioButton(), null);
             jPanel3.add(getKbn14RadioButton(), null);
         }
         return jPanel3;
@@ -777,10 +817,12 @@ public class SupportInfoEntryDivSelCL
                 kbn12RadioButton.addNotify();
                 kbn12RadioButton.requestFocusInWindow();
                 kbn12RadioButton.setSelected(true);
-            } else if (intKbn == JYOUHOU_BL_BKEI_OUT) {
-                kbn13RadioButton.addNotify();
-                kbn13RadioButton.requestFocusInWindow();
-                kbn13RadioButton.setSelected(true);
+            // IV-V1-2-1 削除開始
+            // } else if (intKbn == JYOUHOU_BL_BKEI_OUT) {
+            //     kbn13RadioButton.addNotify();
+            //     kbn13RadioButton.requestFocusInWindow();
+            //     kbn13RadioButton.setSelected(true);
+            // IV-V1-2-1 削除終了
             } else if (intKbn == JYOUHOU_BL_MUSEN_OUT) {
                 kbn14RadioButton.addNotify();
                 kbn14RadioButton.requestFocusInWindow();
@@ -793,14 +835,16 @@ public class SupportInfoEntryDivSelCL
                 kbn16RadioButton.addNotify();
                 kbn16RadioButton.requestFocusInWindow();
                 kbn16RadioButton.setSelected(true);
-            } else if (intKbn == JYOUHOU_EX_MARY_OUT) {
-                kbn17RadioButton.addNotify();
-                kbn17RadioButton.requestFocusInWindow();
-                kbn17RadioButton.setSelected(true);
-            } else if (intKbn == JYOUHOU_EX_SETUBI_OUT) {
-                kbn18RadioButton.addNotify();
-                kbn18RadioButton.requestFocusInWindow();
-                kbn18RadioButton.setSelected(true);
+            // IV-V1-2-1 変更開始
+            // } else if (intKbn == JYOUHOU_EX_MARY_OUT) {
+            //     kbn17RadioButton.addNotify();
+            //     kbn17RadioButton.requestFocusInWindow();
+            //     kbn17RadioButton.setSelected(true);
+            // } else if (intKbn == JYOUHOU_EX_SETUBI_OUT) {
+            //     kbn18RadioButton.addNotify();
+            //     kbn18RadioButton.requestFocusInWindow();
+            //     kbn18RadioButton.setSelected(true);
+            // IV-V1-2-1 変更終了
             } else {
                 kbn11RadioButton.addNotify();
                 kbn11RadioButton.requestFocusInWindow();

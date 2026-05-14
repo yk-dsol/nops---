@@ -19,9 +19,22 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
+// IV-V1-2-1 削除行
+//import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 削除開始
+//import javax.swing.table.DefaultTableCellRenderer;
+//import javax.swing.table.JTableHeader;
+// IV-V1-2-1 削除開始
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 // CWK2-0068SP 追加開始
 import jp.co.ntt_f.ops.base.services.control.AdhocConfigMap;
@@ -37,18 +50,42 @@ import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 // CWK2-0086FC2 追加行
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseAnswerlessDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始 
+import javax.swing.JCheckBox;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始 
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1 追加終了
+// IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// IV-V1-2-1 削除終了
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除終了
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+// IV-V1-2-1 追加開始 
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRelatedCheckBoxRenderer;
+import javax.swing.DefaultCellEditor;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // CWK2-0051 PT2 追加行
 import jp.co.ntt_f.ops.client.common.transitioncontrol.FrameFactory;
@@ -67,7 +104,9 @@ import jp.co.ntt_f.ops.message.cs.support.common.SComRelatedFileInfoBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.relatedfile.RelatedFileReqBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.relatedfile.RelatedFileResBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 関連ファイル画面です。</p>
@@ -82,8 +121,9 @@ import com.klg.jclass.table.JCTableEnum;
  *            2006/06/02 CWK2-0163 SI4 対応。
  *            2006/06/16 CWK2-0123 PT2 対応。
  *            2006/07/10 CWK2-0051 PT2 対応。
- *            2006/08/17 CWK2-0086FC2 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/08/17 CWK2-0086FC2 対応。
+ *            2026/02/20 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 宋 万発 初版
  * @author 2006/02/16 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -95,6 +135,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/06/16 和泉 龍   CWK2-0123 PT2 対応
  * @author 2006/07/10 山口 優   CWK2-0051 PT2 二重起動防止対応
  * @author 2006/08/17 西村 正英 CWK2-0086FC2 対応
+ * @author 2026/02/20 久保田 萌実 IV-V1-2-1 対応
  */
 public class RelatedFileCL
         extends AbstractSupportFrame
@@ -153,12 +194,12 @@ public class RelatedFileCL
      * ファイル読み込みエラーのメッセージＩＤです。
      */
     private static final String FILE_READ_ERROR_MESSAGE = "CZ00021";
-
-    /**
-     * ファイル保存確認メッセージＩＤです。
-     */
-    private static final String FILE_SAVE_CONFIRM_MESSAGE = "CZ00126";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * ファイル保存確認メッセージＩＤです。
+    // */
+    //private static final String FILE_SAVE_CONFIRM_MESSAGE = "CZ00126";
+    // IV-V1-2-1 削除終了
     /**
      * システム異常エラーのメッセージＩＤです。
      */
@@ -535,6 +576,22 @@ public class RelatedFileCL
     private static final long TO_BYTE_UNIT = 1000L;
     // CWK2-0163 SI4 追加終了
 
+    // IV-V1-2-1 追加開始
+    /**
+     * 中央揃えの定数です。
+     */
+    private static final int CENTER = 0;
+    /**
+    * スクロールペインです。
+    */
+    private JScrollPane sPane;
+    
+    /**
+     * ヘッダ部分テーブルです。
+     */
+    private BaseTable tableheader;
+    // IV-V1-2-1 追加終了
+    
     /**
      * <p>[概 要] ダイアログのボタン押下結果を受けます。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1898,8 +1955,22 @@ public class RelatedFileCL
     private BaseTable getTable() {
 
         if (table == null) {
-            table = new BaseTable();
+            // IV-V1-2-1 削除開始
+            //table = new BaseTable();
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {70, 620};
+            table = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
             createTableHeader();
+            // IV-V1-2-1 追加開始
+            // チェックボックス列のレンダラー・エディタ設定
+            BaseTableRelatedCheckBoxRenderer renderer = new BaseTableRelatedCheckBoxRenderer();
+            renderer.setHorizontalAlignment(javax.swing.JLabel.CENTER);
+            table.getColumnModel().getColumn(0).setCellRenderer(renderer);
+            table.getColumnModel().getColumn(0).setCellEditor(new DefaultCellEditor(new JCheckBox()));
+            // IV-V1-2-1 追加終了
             table.setEnabled(true);
             table.setBounds(20, 160, 710, 240);
         }
@@ -1914,18 +1985,21 @@ public class RelatedFileCL
      * <p>[備 考] 特にありません。</p>
      */
     private void createTableHeader() {
-
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
+        // IV-V1-2-1 削除開始
+//        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         // ヘッダ行(複数行のヘッダをグループ化するためにBaseTableRowGroupを用いる)
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
         // ボーダーサイド。
-        int cellBorderSide;
+        // IV-V1-2-1 削除行
+        //int cellBorderSide;
 
         // セルスタイル
         BaseCellStyle cellStyle;
-
+        // IV-V1-2-1 追加開始
+        MyBevelBorder cellBorder = null;
+        // IV-V1-2-1 追加終了
         // データ行
         BaseTableRow tablerow;
 
@@ -1942,24 +2016,35 @@ public class RelatedFileCL
             cellStyle = new BaseCellStyle();
 
             // カラムのボーダー設定変数
-            cellBorderSide = 0;
-
+            // IV-V1-2-1 削除行
+            //cellBorderSide = 0;
+            
+            // IV-V1-2-1 削除開始
             // 左右のボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
-
-            // 上下のボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_BOTTOM;
-
-            // カラムヘッダセルのボーダーサイド設定
-            cellStyle.setCellBorderSides(cellBorderSide);
+//            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
+//
+//            // 上下のボーダー有り。
+//            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+//                    | JCTableEnum.BORDERSIDE_BOTTOM;
+//            // カラムヘッダセルのボーダーサイド設定
+//            cellStyle.setCellBorderSides(cellBorderSide);
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+            cellStyle.setBorder(cellBorder); 
+            cellStyle.setBackground(new Color(205, 205, 205));
+            // IV-V1-2-1 追加終了
 
             // セルの編集不可に設定。
             cellStyle.setEditable(false);
 
             // タイトルの位置を中央に設定。
-            cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            // IV-V1-2-1 変更開始
+//            cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+            cellStyle.setHorizontalAlignment(CENTER);
+//            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            cellStyle.setVerticalAlignment(CENTER);
+            // IV-V1-2-1 変更終了
 
             // スタイルをセット
             tablerow.setCellStyleAt(cellStyle, j);
@@ -1968,12 +2053,29 @@ public class RelatedFileCL
         // 作成した行をヘッダーに設定
         columnHeader.addTableRow(tablerow);
 
+        // IV-V1-2-1 追加開始
+        BaseTableDataModel model = new BaseTableDataModel() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 0;
+            }
+        };
+        model.setColumnIdentifiers(TABLE_COLUMN_HEDAER);
+        // IV-V1-2-1 追加終了
         // カラムの幅を作成。
         int[] columnWidth = {70, 620};
-
+        // IV-V1-2-1 追加開始
+        //table = new BaseTable(model, columnWidth);
+        // IV-V1-2-1 追加削除
+        // IV-V1-2-1 変更開始
         // テーブルにヘッダを追加。
-        table.setColumnHeader(columnHeader, columnWidth);
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+//        table.setColumnHeader(columnHeader, columnWidth);
+        tableheader.setColumnHeader(columnHeader);
+        for (int i = 0; i < columnWidth.length; i++) {
+          tableheader.getColumnModel().getColumn(i).setPreferredWidth(columnWidth[i]);
+        }
+//        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -2000,18 +2102,22 @@ public class RelatedFileCL
         } else {
             button1.setEnabled(true);
         }
-
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
+        // IV-V1-2-1 削除開始
+//        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
+        
         // ボーダーサイド。
-        int cellBorderSide;
-
+        // IV-V1-2-1 削除行
+        //int cellBorderSide;
+        // IV-V1-2-1 追加開始
+        MyBevelBorder cellBorder = null;
+        // IV-V1-2-1 追加終了
         // セルスタイル
         BaseCellStyle cellStyle;
 
         // データ行
         BaseTableRow tablerow;
-
+        
         // テーブルデータ行をクリアする
         table.removeAllData();
         // チェックボックスリストを初期化します。
@@ -2019,7 +2125,6 @@ public class RelatedFileCL
         if (dataList == null || dataList.size() == 0) {
             return;
         }
-
         for (int i = 0; i < dataList.size(); i++) {
             final SComRelatedFileInfoBO rowdata = (SComRelatedFileInfoBO) dataList.get(i);
             String fileNm = rowdata.getTempFileNm();
@@ -2076,8 +2181,9 @@ public class RelatedFileCL
             // CWK2-0124SI4 修正終了
 
             // チェックボックスをアイテムに設置
+            // IV-V1-2-1 変更開始
             tablerow.setValueAt(checkBox, 0);
-
+            // IV-V1-2-1 変更終了
             // ファイル名称をセットします。
             if (fileNm != null && fileNm.length() > 0) {
                 tablerow.setValueAt(fileNm, 1);
@@ -2088,17 +2194,29 @@ public class RelatedFileCL
                 cellStyle = new BaseCellStyle();
 
                 // カラムのボーダー設定変数
-                cellBorderSide = 0;
-
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
+                // IV-V1-2-1 削除行
+                //cellBorderSide = 0;
+                
+                // IV-V1-2-1 変更開始
                 if (i == 0) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
                 } else {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP;
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                }
+                cellStyle.setBorder(cellBorder);
+
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
+                if (i == 0) {
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                } else {
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_TOP;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
                 }
 
                 // カラムヘッダセルのボーダーサイド設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 変更終了
 
                 // セルの編集不可に設定。
                 if (j == 0) {
@@ -2123,7 +2241,10 @@ public class RelatedFileCL
                 }
 
                 // タイトルの位置を中央に設定。
-                cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                // IV-V1-2-1 変更開始
+//                cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                cellStyle.setVerticalAlignment(CENTER);
+                // IV-V1-2-1 変更終了
 
                 // スタイルをセット
                 tablerow.setCellStyleAt(cellStyle, j);
@@ -2232,10 +2353,40 @@ public class RelatedFileCL
             mainPanel = new BasePanel();
             mainPanel.setLayout(null);
             mainPanel.setSize(720, 465);
-
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {70, 620};
+            tableheader = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
             mainPanel.add(getPanel1(), null);
             mainPanel.add(getPanel2(), null);
-            mainPanel.add(getTable(), null);
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            sPane.setLocation(20, 181);
+            sPane.setSize(710, 240);
+            sPane.setVisible(true);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setViewportView(getTable());
+            
+            // ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(20, 160);
+            sPaneHeader.setSize(710, 21);
+            sPaneHeader.setViewportView(tableheader);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            mainPanel.add(sPaneHeader,null);
+            
+            mainPanel.add(sPane, null);           
+            // IV-V1-2-1 追加終了
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getTable(), null);
+            // IV-V1-2-1 削除終了
         }
         return mainPanel;
     }
@@ -2334,7 +2485,10 @@ public class RelatedFileCL
         this.setTitle("関連ファイル");
 
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 740, 485));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 740, 485));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 740 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 485 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+
         // フォーカストラヴァーサルポリシーを生成
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
 
@@ -2717,9 +2871,11 @@ public class RelatedFileCL
         checkCount = 0;
         saveFileSet = new HashSet();
         selFileList = null;
-
         // テーブルデータを追加します。
         createTableData();
+        //IV-V1-2-1 追加開始
+        table.addMouseListener(new RelatedFileTableMouseListener());
+        //IV-V1-2-1 追加開始
     }
 
     /**
@@ -2823,8 +2979,69 @@ public class RelatedFileCL
         }
         return false;
     }
-}
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] データ画面のマウスリスナークラスです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
+     *           使用するためには外部での同期が必要になります。</p>
+     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>$Revision$</p>
+     * @author 2026/02/20 久保田 萌実 IV-V1-2-1 対応
+     */
+    protected final class RelatedFileTableMouseListener extends java.awt.event.MouseAdapter {
+      @Override
+      public void mouseClicked(java.awt.event.MouseEvent event) {
 
+          int row = table.rowAtPoint(event.getPoint());
+          int col = table.columnAtPoint(event.getPoint());
+
+          if (row < 0 || col != 0) {
+              return;
+          }
+
+          if (row >= table.getRowCount()) {
+              return;
+          }
+          
+          Object value = table.getValueAt(row, col);
+         
+          if (value instanceof javax.swing.JCheckBox) {
+              javax.swing.JCheckBox cb = (javax.swing.JCheckBox) value;
+              if (cb.isEnabled()) {
+                cb.setSelected(!cb.isSelected());
+                  if (cb.isSelected()) {
+                    //選択の場合
+                    checkCount++;
+                    if (MHH.isDebug()) {
+                        //MHH.debug("おらおらおらお" + rowdata.getTempFileNm());
+                    }
+                } else {
+                    //非選択の場合
+                    checkCount--;
+                }
+                //ボタン制御を行う
+                  List dataList = new ArrayList();
+
+                  if (serverFileList != null && serverFileList.size() > 0) {
+                      dataList.addAll(serverFileList);
+                  }
+
+                  if (addFileList != null && addFileList.size() > 0) {
+                      dataList.addAll(addFileList);
+                  }
+
+                final SComRelatedFileInfoBO rowdata = (SComRelatedFileInfoBO) dataList.get(row);
+                buttonController(rowdata, cb.isSelected());
+                  }
+            }
+            table.repaint();
+          }
+      }
+     //IV-V1-2-1 追加開始
+  }
 /*
  * $Log: RelatedFileCL.java,v $
  * Revision 1.1.1.1  2017/04/26 10:02:12  cvs

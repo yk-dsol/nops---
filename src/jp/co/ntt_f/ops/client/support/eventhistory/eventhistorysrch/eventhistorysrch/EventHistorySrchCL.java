@@ -25,7 +25,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
@@ -38,6 +40,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuItemCreation;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
@@ -77,7 +81,7 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
  * <P>[概 要] イベント履歴検索設定画面です。</P>
  * <P>[詳 細] 特にありません。 </P>
  * <P>[備 考] 特にありません。 </P>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/09 CWK2-0069PT 対応。
  *            2006/04/17 CWK2-0067SI4 対応。
  *            2006/04/27CWK2-0107FC 対応。
@@ -88,8 +92,9 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
  *            2006/07/31 CWK2-0059MA対応。
  *            2006/12/26 v2_2-33,49 変更。
  *            2007/03/14 CW22-0182SI 変更。
- * 　  　　　 2012/02/16 故障管理ID:0001405 対応。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/02/16 故障管理ID:0001405 対応。
+ *            2026/03/23 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p> $Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/02/09 千葉 哲也 CWK2-0069PT バグ修正
@@ -103,6 +108,7 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
  * @author 2006/12/26 松島 寿 v2_2-33,49 変更
  * @author 2007/03/14 松島 寿 CW22-0182SI 変更
  * @author 2012/02/16 方 頴慧 故障管理ID:0001405 対応
+ * @author 2026/03/23 竹村 昇丸 IV-V1-2-1 変更
  */
 public class EventHistorySrchCL extends AbstractSupportFrame implements
         IParameterReceiver, IMessageReceiver, IBilSrchCallBack,
@@ -613,7 +619,8 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
     /**
      * システム警報試験チェックボックスです。
      */
-    private BaseCheckBox checkBox14 = null;
+    //IV-V1-2-1 削除行
+    //private BaseCheckBox checkBox14 = null;
 
     /**
      * 開始日時です。
@@ -1493,7 +1500,10 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
         // 実行時及び本番環境ではコメントアウト(VisualEditor編集用)
         //this.setBounds(0, 0, 1000, 700);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000, 700));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000, 700));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1000 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 700 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
 
         // フォーカストラヴァーサルポリシーを生成
@@ -1580,7 +1590,8 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
         // 「操作中区分コンボボックス」をフォーカスオーダー次に設定
         order.addOrderComponent(baseComboBox18);
         // 「システム警報試験チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(checkBox14);
+        //IV-V1-2-1 削除行
+        //order.addOrderComponent(checkBox14);
         // 「開始日時テキスト」をフォーカスオーダー次に設定
         order.addOrderComponent(calendarPanel1.getDateTxtFld());
         // 「開始日時ボタン」をフォーカスオーダー次に設定
@@ -2418,7 +2429,8 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                 baseComboBox18.setSelectedIndex(-1);
             }
             // システム警報試験
-            checkBox14.setEnabled(false);
+            //IV-V1-2-1 削除行
+            //checkBox14.setEnabled(false);
         } else if (fromType == EventHistorySrchCP.FROM_SUPPORT_INFO) {
             // 対応情報登録画面から遷移した場合
             // 対応（中区分）
@@ -2439,7 +2451,8 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
             baseComboBox18.setEnabled(false);
 
             // システム警報試験
-            checkBox14.setEnabled(false);
+            //IV-V1-2-1 削除行
+            //checkBox14.setEnabled(false);
         } else {
             // 対応履歴登録、対応情報登録以外の画面から遷移した場合
             // 対応（中区分）
@@ -2710,8 +2723,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
 
             // 警告以外の大区分が選択されていない場合、出力条件コンボボックスが活性
             if (!checkBox10.isSelected() && !checkBox11.isSelected()
-                    && !checkBox12.isSelected() && !checkBox13.isSelected()
-                    && !checkBox14.isSelected()) {
+            //IV-V1-2-1 修正開始
+            //        && !checkBox12.isSelected() && !checkBox13.isSelected()
+            //        && !checkBox14.isSelected()) {
+                      && !checkBox12.isSelected() && !checkBox13.isSelected()) {
+            //IV-V1-2-1 修正終了
                 // 出力条件活性
                 baseComboBox16.setEnabled(true);
                 // 印刷ボタン活性
@@ -2759,7 +2775,9 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
     public void unSelectChkBoxActionPerformed() {
         if (!(checkBox1.isSelected() || checkBox10.isSelected()
                 || checkBox11.isSelected() || checkBox12.isSelected()
-                || checkBox13.isSelected() || checkBox14.isSelected())) {
+        //IV-V1-2-1 修正行
+        //        || checkBox13.isSelected() || checkBox14.isSelected())) {
+                || checkBox13.isSelected())) {
 
             // 実行ボタン不活性化
             button4.setEnabled(false);
@@ -3029,8 +3047,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                                 && !checkBox10.isSelected()
                                 && !checkBox11.isSelected()
                                 && !checkBox12.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox14.isSelected()) {
+                        //IV-V1-2-1 修正開始
+                        //        && !checkBox13.isSelected()
+                        //        && !checkBox14.isSelected()) {
+                                && !checkBox13.isSelected()) {
+                        //IV-V1-2-1 修正終了
                             // 出力条件コンボボックス活性
                             baseComboBox16.setEnabled(true);
                         }
@@ -3074,8 +3095,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                                 && !checkBox10.isSelected()
                                 && !checkBox11.isSelected()
                                 && !checkBox12.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox14.isSelected()) {
+                        //IV-V1-2-1 修正開始
+                        //        && !checkBox13.isSelected()
+                        //        && !checkBox14.isSelected()) {
+                                && !checkBox13.isSelected()) {
+                        //IV-V1-2-1 修正終了
                             // 出力条件コンボボックス活性
                             baseComboBox16.setEnabled(true);
                         }
@@ -3150,8 +3174,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                         // v2_2-33 変更終了
                         if (checkBox1.isSelected() && !checkBox11.isSelected()
                                 && !checkBox12.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox14.isSelected()) {
+                        //IV-V1-2-1 修正開始
+                        //        && !checkBox13.isSelected()
+                        //        && !checkBox14.isSelected()) {
+                                && !checkBox13.isSelected()) {
+                        //IV-V1-2-1 修正終了
                             // 出力条件活性
                             //baseComboBox16.setEnabled(true);
                             if (!checkBox8.isSelected() && !checkBox9.isSelected()){
@@ -3223,8 +3250,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                         // v2_2-33 変更終了
                         if (checkBox1.isSelected() && !checkBox10.isSelected()
                                 && !checkBox12.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox14.isSelected()) {
+                        //IV-V1-2-1 修正開始
+                        //        && !checkBox13.isSelected()
+                        //        && !checkBox14.isSelected()) {
+                                && !checkBox13.isSelected()) {
+                        //IV-V1-2-1 修正終了
                             // 出力条件活性
                             //baseComboBox16.setEnabled(true);
                             if (!checkBox8.isSelected() && !checkBox9.isSelected()){
@@ -3296,8 +3326,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                         // v2_2-33 変更終了
                         if (checkBox1.isSelected() && !checkBox11.isSelected()
                                 && !checkBox10.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox14.isSelected()) {
+                        //IV-V1-2-1 修正開始
+                        //        && !checkBox13.isSelected()
+                        //        && !checkBox14.isSelected()) {
+                                && !checkBox13.isSelected()) {
+                        //IV-V1-2-1 修正終了
                             // 出力条件活性
                             //baseComboBox16.setEnabled(true);
                             if (!checkBox8.isSelected() && !checkBox9.isSelected()){
@@ -3374,8 +3407,11 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                         // v2_2-33 変更終了
                         if (checkBox1.isSelected() && !checkBox11.isSelected()
                                 && !checkBox12.isSelected()
-                                && !checkBox10.isSelected()
-                                && !checkBox14.isSelected()) {
+                       //IV-V1-2-1 修正開始
+                       //         && !checkBox10.isSelected()
+                       //         && !checkBox14.isSelected()) {
+                                && !checkBox10.isSelected()) {
+                       //IV-V1-2-1 修正終了
                             // 出力条件活性
                             //baseComboBox16.setEnabled(true);
                             if (!checkBox8.isSelected() && !checkBox9.isSelected()){
@@ -3407,31 +3443,32 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
      * 
      * @return システム警報試験チェックボックス
      */
-    private BaseCheckBox getCheckBox14() {
-        if (checkBox14 == null) {
-            checkBox14 = new BaseCheckBox();
+    //IV-V1-2-1 削除開始
+    //private BaseCheckBox getCheckBox14() {
+        //if (checkBox14 == null) {
+        //    checkBox14 = new BaseCheckBox();
             // CWK2-0088PT2修正開始
             //            checkBox14.setBounds(10, 155, 80, 17);
             //            checkBox14.setText("警報試験");
-            checkBox14.setBounds(10, 155, 130, 17);
-            checkBox14.setText("システム警報試験");
+        //    checkBox14.setBounds(10, 155, 130, 17);
+        //    checkBox14.setText("システム警報試験");
             // CWK2-0088PT2修正終了
-            checkBox14.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (checkBox14.isSelected()) {
+        //    checkBox14.addActionListener(new ActionListener() {
+        //        public void actionPerformed(ActionEvent e) {
+        //            if (checkBox14.isSelected()) {
                         // 出力条件不活性
-                        baseComboBox16.setEnabled(false);
+        //                baseComboBox16.setEnabled(false);
                         // 印刷ボタン不活性
-                        button5.setEnabled(false);
+        //                button5.setEnabled(false);
 
                         // CWK2-0107FC 修正開始
                         // 実行ボタン
-                        button4.setEnabled(true);
+        //                button4.setEnabled(true);
                         // ファイル出力ボタン
-                        button6.setEnabled(true);
+        //                button6.setEnabled(true);
                         // CWK2-0107FC 修正終了
 
-                    } else {
+        //            } else {
                         // CW22-0182SI 変更開始
                         // v2_2-33 変更開始
                         //if (checkBox1.isSelected() && !checkBox11.isSelected()
@@ -3445,27 +3482,28 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
                         //        && !checkBox8.isSelected()
                         //        && !checkBox9.isSelected()) {
                         // v2_2-33 変更終了
-                        if (checkBox1.isSelected() && !checkBox11.isSelected()
-                                && !checkBox12.isSelected()
-                                && !checkBox13.isSelected()
-                                && !checkBox10.isSelected()) {
+        //                if (checkBox1.isSelected() && !checkBox11.isSelected()
+        //                        && !checkBox12.isSelected()
+        //                        && !checkBox13.isSelected()
+        //                        && !checkBox10.isSelected()) {
                             // 出力条件活性
                             //baseComboBox16.setEnabled(true);
-                            if (!checkBox8.isSelected() && !checkBox9.isSelected()){
-                                baseComboBox16.setEnabled(true);
-                            }
+        //                    if (!checkBox8.isSelected() && !checkBox9.isSelected()){
+        //                        baseComboBox16.setEnabled(true);
+        //                    }
                             // CW22-0182SI 変更終了
                             // 印刷ボタン活性
-                            button5.setEnabled(true);
-                        }
-                    }
+        //                    button5.setEnabled(true);
+        //                }
+        //            }
                     // CWK2-0107FC 追加行
-                    unSelectChkBoxActionPerformed();
-                }
-            });
-        }
-        return checkBox14;
-    }
+        //            unSelectChkBoxActionPerformed();
+        //        }
+        //    });
+        //}
+        //return checkBox14;
+    //}
+    //IV-V1-2-1 削除終了
 
     /**
      * <P>
@@ -4729,7 +4767,9 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
         // 警報チェックボックスの必須チェック
         if (!checkBox1.isSelected() && !checkBox10.isSelected()
                 && !checkBox11.isSelected() && !checkBox12.isSelected()
-                && !checkBox13.isSelected() && !checkBox14.isSelected()) {
+        //IV-V1-2-1 修正行
+        //        && !checkBox13.isSelected() && !checkBox14.isSelected()) {
+                && !checkBox13.isSelected()) {
 
             // 確認メッセージを表示します。
             SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
@@ -5736,7 +5776,8 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
             panel6.add(getCheckBox11(), null);
             panel6.add(getCheckBox12(), null);
             panel6.add(getCheckBox13(), null);
-            panel6.add(getCheckBox14(), null);
+            //IV-V1-2-1 削除行
+            //panel6.add(getCheckBox14(), null);
             panel6.add(getLabel10(), null);
             panel6.add(getLabel13(), null);
             panel6.add(getLabel14(), null);
@@ -6546,11 +6587,13 @@ public class EventHistorySrchCL extends AbstractSupportFrame implements
         }
 
         // システム警報試験検索フラグ
-        if (checkBox14.isEnabled()) {
-            req.setSysAlarmSrchFlg(checkBox14.isSelected());
-        } else {
-            req.setSysAlarmSrchFlg(false);
-        }
+        //IV-V1-2-1 削除開始
+        //if (checkBox14.isEnabled()) {
+        //    req.setSysAlarmSrchFlg(checkBox14.isSelected());
+        //} else {
+        //    req.setSysAlarmSrchFlg(false);
+        //}
+        //IV-V1-2-1 削除終了
 
         // 遠隔制御検索タイプ
         if (baseComboBox17.isEnabled() && baseComboBox17.getSelectedIndex() > 0) {

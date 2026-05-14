@@ -26,14 +26,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 警報確認詳細機能で使用する警報キャッシュの参照処理です。</p>
  * <p>[詳 細] 非同期電文受信、状態変化受信の際に使用されます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/08/24 CWK2-0144 PT2 対応。
  *            2007/01/16 v2_2-28 変更。
  *            2007/01/31 v2_2-18,25 変更。
  *            2007/03/01 CW22-0093SI バグ修正。
  *            2007/04/16 CW22-0271SI バグ修正
- *            2008/02/06 v3_2-365 変更</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2008/02/06 v3_2-365 変更
+ *            2026/03/06 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2006/08/24 原口 雅則 CWK2-0144 PT2 バグ修正
@@ -42,6 +43,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/03/01 鄭林琳 CW22-0093SI バグ修正
  * @author 2007/04/16 方頴慧 CW22-0271SI バグ修正
  * @author 2008/02/06 宮澤 宇寛 v3_2-365 変更
+ * @author 2026/03/06 金 スヒョン IV-V1-2-3 変更
  */
 public class ConfirmAlarmDetailEventCacheReader extends AbstractAlarmCacheReader {
 
@@ -260,6 +262,20 @@ public class ConfirmAlarmDetailEventCacheReader extends AbstractAlarmCacheReader
             // ビル特異情報有無フラグ
             confirmAlarmDetailBillInfo.setBillTokuiFlg(billInfo.getBilTokuInfoFlg());
             // v3_2-365 追加終了
+            // IV-V1-2-3 追加開始
+            // Ｂ系ＭＪ警報（共有）件数
+            confirmAlarmDetailBillInfo.setMjBComCnt(billInfo.getUdgenAlarmInfo().getMjBComCnt());
+            // Ｂ系ＭＮ警報（共有）件数
+            confirmAlarmDetailBillInfo.setMnBComCnt(billInfo.getUdgenAlarmInfo().getMnBComCnt());
+            // Ｂ系通信異常警報（共有）件数
+            confirmAlarmDetailBillInfo.setCommTrblBComCnt(billInfo.getUdgenAlarmInfo().getCommTrblBComCnt());
+            // Ｂ系ＭＪ警報件数
+            confirmAlarmDetailBillInfo.setMjBCnt(billInfo.getUdgenAlarmInfo().getMjBCnt());
+            // Ｂ系ＭＮ警報件数
+            confirmAlarmDetailBillInfo.setMnBCnt(billInfo.getUdgenAlarmInfo().getMnBCnt());
+            // Ｂ系通信異常警報件数
+            confirmAlarmDetailBillInfo.setCommTrblBCnt(billInfo.getUdgenAlarmInfo().getCommTrblBCnt());
+            // IV-V1-2-3 追加終了
 
             // ビル情報に紐づく警報情報の取得
             List alarmInfoList = billInfo.findAlarmInfoList(new ConfirmAlarmDetailTargetFinder());

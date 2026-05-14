@@ -2,7 +2,9 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlist;
 
 import java.util.List;
 //v2_2-14 追加開始
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComAlarmKindInfo;
 //v2_2-14 追加終了
@@ -27,15 +29,16 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * <p>[概 要] 故障発生状況一覧機能で使用するセルの表示、非表示処理を提供します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/27 CWK2-0022 SP  対応。
  *            2006/04/20 CWK2-0185 SI4 対応。
  *            2006/10/12 CWK2-0091 MA  対応。
  *            2006/12/22 v2_2-14 変更
  *            2007/02/06 CW22-7006SI バグ修正</p>
  *            2007/09/19 v3_1-20  変更
- *            2008/03/12 CW31-0356SI 修正</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/03/12 CW31-0356SI 修正
+ *            2026/04/13 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
  * @author 2006/03/27 原口 雅則 CWK2-0022 SP  バグ修正
@@ -45,6 +48,7 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * @author 2007/02/06 李 可 CW22-7006SI バグ修正
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
  * @author 2008/03/12 方 頴慧 CW31-0356SI 修正
+ * @author 2026/04/13 金 スヒョン IV-V1-2-3 変更
  */
 final class TrblGenSttnListCellOnOff {
 
@@ -776,6 +780,9 @@ final class TrblGenSttnListCellOnOff {
         secondTableRow.setFloorErase();
         // RE状態消去
         thirdTableRow.setReStateErase();
+        // IV-V1-2-3 追加開始
+        // 特異情報セルを消去
+        firstTableRow.setBillTokuiErase();
     }
 
     /**

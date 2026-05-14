@@ -23,6 +23,8 @@ import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IParameterReceiver;
 import jp.co.nttf.sso.wrapper.SSOFacade;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 
 /**
  * <p>[概 要] 対応情報詳細・対応完了者情報入力画面です。</p>
@@ -32,10 +34,12 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  *            使用するためには外部での同期が必要になります。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
  * <p>[履 歴] 2006/08/07 CWK2-0082 MA 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/04/14 IV-V1-2-1 対応</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 宋 万発
  * @author 2006/08/08 山口 優 CWK2-0082 MA コード変換異常処理対応
+ * @author 2026/04/14 久保田 萌実 IV-V1-2-1 対応
  */
 public class InputSupportEndInfoCL extends AbstractSupportFrame
     implements IParameterReceiver {

@@ -19,7 +19,9 @@ import javax.xml.transform.stream.StreamResult;
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.common.constants.KeihoSibtCdConstants;
 import jp.co.ntt_f.ops.common.constants.KeisokuErrCdConstants;
 import jp.co.ntt_f.ops.common.constants.KyoyuFlgConstants;
@@ -41,7 +43,7 @@ import org.xml.sax.SAXException;
  * <p>[概 要] 印刷機能時に定間隔計測表示の XML を作成するクラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/04/06 CWK2-0001SI4 対応。</p>
  * <p>[履 歴] 2006/05/09 伊藤 正顕 CWK2-0192 SI4 対応。</p>
  * <p>[履 歴] 2006/06/01 伊藤 正顕 CWK2-0299 SI4 対応。</p>
@@ -50,7 +52,8 @@ import org.xml.sax.SAXException;
  * <p>[履 歴] 2007/04/05 故障管理ID:0000267 対応</p>
  * <p>[履 歴] 2007/11/01 v3_1-99 変更</p>
  * <p>[履 歴] 2010/12/17 v4-02 対応</p>
- * <p>Copyright(c) 2005,2010 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/30 IV-V1-2-1 対応</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
  * @author 2006/04/06 伊藤 正顕 CWK2-0148 SI4 故障改修
@@ -61,6 +64,7 @@ import org.xml.sax.SAXException;
  * @author 2007/04/05 金井 直子 故障管理ID:0000267 故障対応
  * @author 2007/11/01 原口 雅則 v3_1-99 変更
  * @author 2010/12/17 宋   正訓 v4-02 対応
+ * @author 2026/03/30 竹村 昇丸 IV-V1-2-1 対応
  */
 public final class RegIntMeasDispXMLCreator {
 

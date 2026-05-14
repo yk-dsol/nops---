@@ -16,7 +16,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 梶村 健太
  */

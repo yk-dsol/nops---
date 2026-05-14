@@ -1,5 +1,7 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp;
 
+//IV-V1-2-1 追加行
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
@@ -28,15 +30,19 @@ import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+//IV-V1-2-1 追加行
+import javax.swing.JViewport;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.BevelBorder;
 //v2_2-14 追加行
 import javax.swing.border.LineBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCSelectAdapter;
-import com.klg.jclass.table.JCSelectEvent;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCSelectAdapter;
+//import com.klg.jclass.table.JCSelectEvent;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
@@ -52,21 +58,37 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTabbedPane;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroupFinder;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroupFinder;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
@@ -121,7 +143,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 定間隔計測表示画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.3</p>
  * <p>[履 歴] 2006/02/24 CWK2-0089 SI3 対応。</p>
  * <p>[履 歴] 2006/03/15 CWK2-0028 SI4 対応。</p>
  * <p>[履 歴] 2006/03/23 CWK2-0126 PT 対応。</p>
@@ -140,7 +162,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[履 歴] 2011/02/22 CW42-1309 PT 対応</p>
  * <p>[履 歴] 2012/06/25 II-V1-5-7 変更</p>
  * <p>[履 歴] 2012/09/18 故障管理ID:0000588 対応</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/24 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
  * @author 2006/02/24 伊藤 正顕 CWK2-0089 SI3 JTEST改善
@@ -161,6 +184,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2011/02/22 宋 正訓 CW42-1309 PT 対応
  * @author 2012/06/25 林 範そく II-V1-5-7 変更
  * @author 2012/09/18 望月 祐希 故障管理ID:0000588 故障対応
+ * @author 2012/06/25 竹村 昇丸 IV-V1-2-1 変更
  */
 public class RegIntMeasDispCL extends AbstractOperationFrame implements
     // II-V1-5-7 変更行
@@ -900,6 +924,13 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
      */
     private BaseLabel labelMainTroubleNotes3 = null;
     //v2_2-14 追加終了
+    
+    //IV-V1-2-1 追加開始
+    /**
+    * スクロールペインです。
+    */
+    private JScrollPane sPane;
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -908,7 +939,9 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
      */
     public RegIntMeasDispCL() {
 
-        super(true, true, 950);
+        //IV-V1-2-1 修正行
+        //super(true, true, 950);
+        super(true, true, 950 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
 
     }
@@ -1637,7 +1670,8 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
             tabbedPane = new BaseTabbedPane();
             tabbedPane.setTabPlacement(BaseTabbedPane.TOP);
             tabbedPane.setLocation(10, 155);
-            tabbedPane.setSize(920, 420);
+            //tabbedPane.setSize(920, 420);
+            tabbedPane.setSize(920, 413);
             tabbedPane.setOpaque(false);
             tabbedPane.addTab("フィルタ項目", getScrollPaneFilterItem());
             tabbedPane.addTab("定間隔計測", getTablePanel());
@@ -1868,13 +1902,28 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
         List tableRows = this.getVisibleTable().getSnapShotGroupRowList();
         int size = tableRows.size();
+        // int selection = this.getVisibleTable().getSelectedRow();
+        // boolean select = false;
+        // IBaseTableRowGroup  selectionGroup = null;
         for (int i = 0; i < size; i++) {
             RegIntMeasDispTableRow row = (RegIntMeasDispTableRow) tableRows
                 .get(i);
+                //boolean selected = (i == selection);
             if (!row.getTableRow(0).isHidden()) {
-                row.setDetailHidden(hidden);
+                row.setDetailHidden(!hidden);
             }
+            // if (selected && !select) {
+            //     BaseTableDataModel model = this.getVisibleTable().getBaseTableDataModel();
+            //     selectionGroup = model.getTableRowGroup(i);
+            //     select = true;
+            // }
         }
+        // if (select) {
+        //     selectionGroup.getTableRow(0);
+        //     int selectRow = this.getVisibleTable().getBaseTableDataModel().getRowIndexView(selectionGroup);
+        //     this.getVisibleTable().setSelection(this.getVisibleTable().getTableRowGroup(selectRow));
+        //     sPane.setViewportView(this.getVisibleTable());
+        // }
     }
 
     /**
@@ -2024,17 +2073,20 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
         Collections.sort(tableRowsList, tableComparator);
         // テーブルのデータ追加
         hiddenTable.addTableRowGroups(tableRowsList);
-
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
                 public void run() {
                     // スクロールバーを一番上に設定
-                    hiddenTable.getVertSB().setValue(0);
+                    //IV-V1-2-1 削除行
+                    //hiddenTable.getVertSB().setValue(0);
                     hiddenTable.setVisible(true);
                     visibleTable.setVisible(false);
                     // テーブルのデータ削除
                     visibleTable.removeAllData();
                     filterTableRows(tableRowsList);
+                    //IV-V1-2-1 追加行
+                    //スクロールペインの更新
+                    sPane.setViewportView(hiddenTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -2261,7 +2313,8 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
         // 故障管理ID:0000587 追加開始
         // イベントディスパッチスレッド内での処理を減らすため、invokeAndWait内の処理の一部を外に出す
         // 選択行を取得
-        List selectionOld = visibleTable.getSelectedTableRowGroup();
+        //IV-V1-2-1 削除行
+        //List selectionOld = visibleTable.getSelectedTableRowGroup();
 
         //CW42-1309PT 削除開始
         // スクロールバーの値を取得
@@ -2270,47 +2323,49 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
         //hiddenTable.getVertSB().setValue(sbValue);
         //CW42-1309PT 削除終了
 
-        if (0 < selectionOld.size()) {
-            RegIntMeasDispTableRow selectedRow = (RegIntMeasDispTableRow) selectionOld
-                .get(0);
-            ReceptEquipInfoBO receptEquipInfo = selectedRow
-                .getReceptEquipInfoBO();
+        //IV-V1-2-1 削除開始
+        //if (0 < selectionOld.size()) {
+        //    RegIntMeasDispTableRow selectedRow = (RegIntMeasDispTableRow) selectionOld
+        //        .get(0);
+        //    ReceptEquipInfoBO receptEquipInfo = selectedRow
+        //        .getReceptEquipInfoBO();
 
-            DispEquipInfoBO dispEquipInfo = receptEquipInfo
-                .getDispEquipInfoBO();
+        //    DispEquipInfoBO dispEquipInfo = receptEquipInfo
+        //        .getDispEquipInfoBO();
 
-            final String divId = dispEquipInfo.getDivId();
-            if (divId != null) {
-                List selectionNew = hiddenTable
-                    .findTableRowGroup(new IBaseTableRowGroupFinder() {
+        //    final String divId = dispEquipInfo.getDivId();
+        //    if (divId != null) {
+        //        List selectionNew = hiddenTable
+        //            .findTableRowGroup(new IBaseTableRowGroupFinder() {
 
-                        public boolean isTargetRowGroup(
-                            IBaseTableRowGroup rowGroup) {
+        //                public boolean isTargetRowGroup(
+        //                    IBaseTableRowGroup rowGroup) {
 
-                            if (rowGroup != null
-                                && rowGroup instanceof RegIntMeasDispTableRow) {
-                                RegIntMeasDispTableRow row1 = (RegIntMeasDispTableRow) rowGroup;
-                                ReceptEquipInfoBO receptEquipInfo1 = row1
-                                    .getReceptEquipInfoBO();
-                                if (receptEquipInfo1 == null) {
-                                    return false;
-                                }
-                                DispEquipInfoBO dispEquipInfo1 = receptEquipInfo1
-                                    .getDispEquipInfoBO();
-                                if (dispEquipInfo1 == null) {
-                                    return false;
-                                }
-                                return divId.equals(dispEquipInfo1.getDivId());
-                            }
-                            return false;
-                        }
-                    });
-                if (0 < selectionNew.size()) {
-                    hiddenTable
-                        .setSelection((IBaseTableRowGroup) selectionNew.get(0));
-                }
-            }
-        }
+        //                    if (rowGroup != null
+        //                        && rowGroup instanceof RegIntMeasDispTableRow) {
+        //                        RegIntMeasDispTableRow row1 = (RegIntMeasDispTableRow) rowGroup;
+        //                        ReceptEquipInfoBO receptEquipInfo1 = row1
+        //                            .getReceptEquipInfoBO();
+        //                        if (receptEquipInfo1 == null) {
+        //                            return false;
+        //                        }
+        //                        DispEquipInfoBO dispEquipInfo1 = receptEquipInfo1
+        //                            .getDispEquipInfoBO();
+        //                        if (dispEquipInfo1 == null) {
+        //                            return false;
+        //                        }
+        //                        return divId.equals(dispEquipInfo1.getDivId());
+        //                    }
+        //                    return false;
+        //                }
+        //            });
+        //        if (0 < selectionNew.size()) {
+        //            hiddenTable
+        //                .setSelection((IBaseTableRowGroup) selectionNew.get(0));
+        //        }
+        //    }
+        //}
+        //IV-V1-2-1 削除終了
 
         List tableRowListOld = visibleTable.getSnapShotGroupRowList();
         int tableRowListOldSize = tableRowListOld.size();
@@ -2332,9 +2387,11 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
                 String s2 = tableRowOld.getReceptEquipInfoBO()
                     .getDispEquipInfoBO().getDivId();
                 if (s.equals(s2)) {
-                    boolean isHidden = tableRowOld.isDetailHidden();
-                    if (!isHidden) {
-                        tableRowNew.setDetailHidden(isHidden, getHiddenTable());
+                    //boolean isHidden = tableRowOld.isDetailHidden();
+                    boolean isHidden = !(tableRowOld.isDetailHidden());
+                    if (isHidden) {
+                        tableRowNew.setDetailHidden(isHidden, hiddenTable);
+                        sPane.setViewportView(hiddenTable);
                     }
                     tableRowListOld.remove(tableRowOld);
                     break;
@@ -2561,13 +2618,19 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
                     // 故障管理ID:0000587 追加終了
 
                     // 故障管理ID:0000588 追加開始
-                    hiddenTable.setRepaintEnabled(false);
+                    //IV-V1-2-1 削除行
+                    //hiddenTable.setRepaintEnabled(false);
                     // 故障管理ID:0000588 追加終了
 
                     filterTableRows(tableRowList);
+                    //IV-V1-2-1 追加行
+                    setHideAll(true);
+                    //スクロールペインの更新
+                    sPane.setViewportView(hiddenTable);
 
                     // 故障管理ID:0000588 追加開始
-                    hiddenTable.setRepaintEnabled(true);
+                    //IV-V1-2-1 削除行
+                    //hiddenTable.setRepaintEnabled(true);
                     // 故障管理ID:0000588 追加終了
 
                     // 故障管理ID:0000587 削除行
@@ -2575,8 +2638,10 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
                     //CW42-1309PT 追加開始
                     // スクロールバーの値を表テーブルから裏テーブルに設定
-                    int sbValue = visibleTable.getVertSB().getValue();
-                    hiddenTable.getVertSB().setValue(sbValue);
+                    //IV-V1-2-1 削除開始
+                    //int sbValue = visibleTable.getVertSB().getValue();
+                    //hiddenTable.getVertSB().setValue(sbValue);
+                    //IV-V1-2-1 削除終了
                     //CW42-1309PT 追加終了
 
                     visibleTable.removeAllData();
@@ -3067,6 +3132,7 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
          */
         private int souchiCond = NullValueConstants.INT_NULL;
 
+        
         /**
          * 前回の最新の運転可能時間です。
          */
@@ -4009,7 +4075,8 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
         if (buttonClose == null) {
             buttonClose = new BaseButton();
-            buttonClose.setLocation(810, 585);
+            //buttonClose.setLocation(810, 585);
+            buttonClose.setLocation(810, 577);
             buttonClose.setText("閉じる");
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
         }
@@ -4980,29 +5047,47 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
      * <p>[備 考] 特にありません。</p>
      * @return 定間隔計測ヘッダテーブル
      */
-    private BaseTable getColumnHeaderTable() {
+    private BaseTable getColumnHeaderTable(RegIntMeasDispCL newRegIntMeasDispCL) {
 
         if (columnHeaderTable == null) {
-            columnHeaderTable = new BaseTable();
+            //IV-V1-2-1 変更開始
+            //columnHeaderTable = new BaseTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            columnHeaderTable = new BaseTable(model,COLUMN_WIDTH);
+            //IV-V1-2-1 変更終了
             // テーブルの行の高さを設定
-            columnHeaderTable.setPixelHeight(JCTableEnum.ALL, 21);
+            //IV-V1-2-1 修正行
+            //columnHeaderTable.setPixelHeight(JCTableEnum.ALL, 21);
+            columnHeaderTable.setRowHeight(21);
 
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(
                 RegIntMeasDispTableRow.COLUMN_HEADER_SIZE);
-            columnHeaderTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //IV-V1-2-1 削除行
+            //columnHeaderTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
 
             BaseTableRow row1 = RegIntMeasDispTableRow.createTableRow();
             RegIntMeasDispTableRow.setBorderTop(row1);
             RegIntMeasDispTableRow.setAlignmentCenter(row1);
-            row1.getCellStyleAt(3).setCellBorderSides(
-                JCTableEnum.BORDERSIDE_ALL);
+            //IV-V1-2-1 削除行開始
+            //row1.getCellStyleAt(3).setCellBorderSides(
+            //    JCTableEnum.BORDERSIDE_ALL);
+            //IV-V1-2-1 削除行開始
             row1.setValueAt("フロア", 0);
 
             ActionListener allHideAction = new ActionListener() {
 
                 public void actionPerformed(ActionEvent e) {
+                    int selectedRow = newRegIntMeasDispCL.getVisibleTable().getSelectedRow();
+                    RegIntMeasDispTableRow row = null;
+                    if(selectedRow != -1) {
+                        row =(RegIntMeasDispTableRow) 
+                            newRegIntMeasDispCL.getVisibleTable().getSelectedTableRowGroup(selectedRow).getTableRowGroup();
+                        setHideAll(true);
+                        newRegIntMeasDispCL.getVisibleTable().setSelection(row);
+                    } else {
+                        setHideAll(true);
+                    }
 
-                    setHideAll(true);
                 }
             };
             row1.setValueAt(RegIntMeasDispTableRow.createButton(allHideAction,
@@ -5012,6 +5097,26 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
             row1.setValueAt("警報情報・計測情報", 3);
 
+            
+            MyBevelBorder cellBorder = null;
+
+            for (int column = 0; column < RegIntMeasDispTableRow.COLUMN_HEADER_SIZE; column++){
+                BaseCellStyle cellStyle = row1.getCellStyleAt(column);
+                if(column == 0) {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                        true, false, false);
+                    cellStyle.setBorder(cellBorder);
+                } else if (column == 1) {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                        false, false, true);
+                    cellStyle.setBorder(cellBorder);
+                } else {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                        true, false, true);
+                    cellStyle.setBorder(cellBorder);
+                }
+                row1.setCellStyleAt(cellStyle, column);
+            }
             columnHeader.addTableRow(row1);
 
             BaseTableRow row2 = RegIntMeasDispTableRow.createTableRow();
@@ -5023,8 +5128,16 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
             ActionListener allShowAction = new ActionListener() {
 
                 public void actionPerformed(ActionEvent e) {
-
-                    setHideAll(false);
+                    int selectedRow = newRegIntMeasDispCL.getVisibleTable().getSelectedRow();
+                    RegIntMeasDispTableRow row = null;
+                    if(selectedRow != -1) {
+                        row =(RegIntMeasDispTableRow) 
+                            newRegIntMeasDispCL.getVisibleTable().getSelectedTableRowGroup(selectedRow).getTableRowGroup();
+                        setHideAll(false);
+                        newRegIntMeasDispCL.getVisibleTable().setSelection(row);
+                    } else {
+                        setHideAll(false);
+                    }
                 }
             };
             row2.setValueAt(RegIntMeasDispTableRow.createButton(allShowAction,
@@ -5032,11 +5145,35 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
             row2.setValueAt("設備状態　　　　　　　　", 2);
 
-            columnHeader.addTableRow(row2);
+            for (int column = 0; column < RegIntMeasDispTableRow.COLUMN_HEADER_SIZE; column++){
+                BaseCellStyle cellStyle = row2.getCellStyleAt(column);
+                if(column == 0) {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                        true, true, false);
+                    cellStyle.setBorder(cellBorder);
+                } else if (column == 1) {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                        false, true, true);
+                    cellStyle.setBorder(cellBorder);
+                } else {
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                        true, true, true);
+                    cellStyle.setBorder(cellBorder);
+                }
+                row2.setCellStyleAt(cellStyle, column);
+            }
 
-            columnHeaderTable.setColumnHeader(columnHeader, COLUMN_WIDTH);
-            columnHeaderTable.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-            columnHeaderTable.setBounds(5, 5, 860, 42);
+            columnHeader.addTableRow(row2);
+            //IV-V1-2-1 修正開始
+            //columnHeaderTable.setColumnHeader(columnHeader, COLUMN_WIDTH);
+            columnHeaderTable.setColumnHeader(columnHeader);
+            //columnHeaderTable.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            //IV-V1-2-1 修正終了
+            //columnHeaderTable.setBounds(5, 5, 860, 42);
+            columnHeaderTable.setBounds(5, 5, 886, 42);
+            RegIntMeasDispMouseAdapter mouseAdapter = new RegIntMeasDispMouseAdapter(
+            newRegIntMeasDispCL);
+            columnHeaderTable.addMouseListener(mouseAdapter);
 
             //v2_2-14 追加開始
             int borderSide = SideLoweredEtchedBorder.LEFT
@@ -5044,6 +5181,10 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
                 | SideLoweredEtchedBorder.RIGHT;
             columnHeaderTable.setBorder(new SideLoweredEtchedBorder(borderSide));
             //v2_2-14 追加終了
+            //IV-V1-2-1 追加開始
+            //背景色を指定
+            columnHeaderTable.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+            //IV-V1-2-1 追加終了
         }
         return columnHeaderTable;
     }
@@ -5734,7 +5875,8 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
         if (labelStat == null) {
             labelStat = new BaseLabel();
-            labelStat.setLocation(10, 585);
+            //labelStat.setLocation(10, 585);
+            labelStat.setLocation(10, 577);
             labelStat.setSize(725, 25);
             labelStat.setText("");
             labelStat.setBorder(BorderFactory
@@ -6045,7 +6187,10 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
             radioButtonBarcdNumSrch.addActionListener(new ActionListener() {
 
                 public void actionPerformed(ActionEvent e) {
+                    //boolean selected = radioButtonBarcdNumSrch.isSelected();
 
+                    radioButtonBarcdNumSrch.setSelected(true);
+                    radioButtonBuildingSearch.setSelected(false);
                     boolean selected = radioButtonBarcdNumSrch.isSelected();
 
                     buttonBilSrch.setEnabled(!selected);
@@ -6161,6 +6306,10 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
                 public void actionPerformed(ActionEvent e) {
 
+                    //boolean selected = radioButtonBuildingSearch.isSelected();
+
+                    radioButtonBuildingSearch.setSelected(true);
+                    radioButtonBarcdNumSrch.setSelected(false);
                     boolean selected = radioButtonBuildingSearch.isSelected();
 
                     buttonBilSrch.setEnabled(selected);
@@ -6387,30 +6536,44 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
      */
     private static BaseTable createTable(RegIntMeasDispCL newRegIntMeasDispCL) {
 
-        final BaseTable table = new BaseTable();
+        //IV-V1-2-1 修正開始
+        //テーブルの作成
+        //final BaseTable table = new BaseTable();
+        BaseTableDataModel model = new BaseTableDataModel();
+        final BaseTable table = new BaseTable(model,COLUMN_WIDTH);
+        //IV-V1-2-1 修正終了
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //IV-V1-2-1 削除行
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
         // テーブルの行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
+        //IV-V1-2-1 修正行
+        //table.setPixelHeight(JCTableEnum.ALL, 21);
+        table.setRowHeight(21);
 
-        table.setBounds(5, 47, 900, 200);
+        table.setBounds(0, 0, 886, 332);
         RegIntMeasDispMouseAdapter mouseAdapter = new RegIntMeasDispMouseAdapter(
             newRegIntMeasDispCL);
-        table.setColumnHeader(null, COLUMN_WIDTH);
+        //IV-V1-2-1 削除行
+        //table.setColumnHeader(null, COLUMN_WIDTH);
         table.addMouseListener(mouseAdapter);
-        table.getDataSource().addTableDataListener(
-            mouseAdapter.createTableDataListener());
+        //IV-V1-2-1 追加行
+        model = (BaseTableDataModel) table.getBaseTableDataModel();
+        //IV-V1-2-1 削除行
+        //table.getDataSource().addTableDataListener(
+        //    mouseAdapter.createTableDataListener());
         if (MHH.isDebug()) {
-            table.addSelectListener(new JCSelectAdapter() {
+            //IV-V1-2-1 削除開始
+            //table.addSelectListener(new JCSelectAdapter() {
 
-                public void select(JCSelectEvent event) {
+            //    public void select(JCSelectEvent event) {
 
-                    IBaseTableRowGroup row = ((BaseTableDataModel) table
-                        .getDataSource()).getTableRowGroup(event.getStartRow());
-                    RegIntMeasDispTableRow tableRow = (RegIntMeasDispTableRow) row;
-                    MHH.debug(String.valueOf(tableRow.getReceptEquipInfoBO()));
-                }
-            });
+            //        IBaseTableRowGroup row = ((BaseTableDataModel) table
+            //            .getDataSource()).getTableRowGroup(event.getStartRow());
+            //        RegIntMeasDispTableRow tableRow = (RegIntMeasDispTableRow) row;
+            //        MHH.debug(String.valueOf(tableRow.getReceptEquipInfoBO()));
+            //    }
+            //});
+            //IV-V1-2-1 削除終了
         }
 
         //v2_2-14 追加開始
@@ -6435,9 +6598,36 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
             tablePanel = new BasePanel();
             tablePanel.setLayout(null);
-            tablePanel.add(getColumnHeaderTable());
-            tablePanel.add(getTable1());
-            tablePanel.add(getTable2());
+            //IV-V1-2-1 削除開始
+            //tablePanel.add(getColumnHeaderTable());
+            //tablePanel.add(getTable1());
+            //tablePanel.add(getTable2());
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 追加開始
+            //テーブル用のスクロールペインを生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(5,48);
+            //sPane.setSize(903, 350);
+            sPane.setSize(903, 332);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK,0));
+            sPane.setVisible(true);
+            
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(5,6);
+            //sPaneHeader.setSize(903,42);
+            sPaneHeader.setSize(886,42);
+            sPaneHeader.setViewportView(getColumnHeaderTable(this));
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            tablePanel.add(sPaneHeader,null);
+            getTable1();
+            getTable2();
+            tablePanel.add(sPane,null);
+            //IV-V1-2-1 追加終了
 
             tablePanel.setBackground(BaseColorConstants.BACK_WIDGETS);
             tablePanel.addComponentListener(new ComponentAdapter() {
@@ -6825,7 +7015,10 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
         //CWK2-00303PT2 修正開始
         //super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 950, 657));
-        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 962, 657));
+        //IV-V1-2-1 修正行
+        //super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 962, 657));
+        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 962 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 657 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         //CWK2-00303PT2 修正終了
         super.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         super.setFunctionId(FUNCTION_ID);
@@ -6837,8 +7030,8 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
 
         // ボタングループの設定
         ButtonGroup bg = new ButtonGroup();
-        bg.add(radioButtonBuildingSearch);
-        bg.add(radioButtonBarcdNumSrch);
+        //bg.add(radioButtonBuildingSearch);
+        //bg.add(radioButtonBarcdNumSrch);
 
         bg = new ButtonGroup();
         bg.add(radioButtonGroupSotignEquipGoki);
@@ -7759,6 +7952,45 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
         this.comboBoxActionFlag = true;
     }
 
+        /**
+     * <p>[概 要] 選択行の選択解除です。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param table ビューテーブル 
+     */
+    protected void clearSelectionRow(BaseTable table) {
+        BaseTableDataModel baseTableDataModel = (BaseTableDataModel) table.getBaseTableDataModel();
+        int rowGroupCnt = baseTableDataModel.getNumRows();
+        // 現在選択状態になっている行グループが存在していないかを検索する
+        for(int i = 0; i < rowGroupCnt; i++) {
+                
+            IBaseTableRowGroup rowGroup = baseTableDataModel.getTableRowGroup(i);
+                
+            // 選択状態になっている行グループが存在した場合、その行グループの選択状態を解除する
+            if(rowGroup.isSelected()) {
+                    
+                // 現在選択されている行グループの選択状態を解除
+                rowGroup.setSelected(false);
+                    
+                for(int j = 0; j < rowGroup.getGroupRowCount(); j++) {
+                        
+                    for(int k = 0; k < COLUMN_WIDTH.length ;k++) {
+                           
+                        // 選択されていた行を元の色に戻す
+                        IBaseTableRow row = rowGroup.getTableRow(j);
+                        BaseCellStyle cellStyle = row.getCellStyleAt(k);
+                        if(cellStyle.getBackground() != null) {
+
+                            cellStyle.setBackground(cellStyle.getOrgBackground());
+                            row.getTableCellItemAt(k).setCellStyle(cellStyle);
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /**
      * <p>[概 要] クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -7803,11 +8035,12 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
          * <p>[備 考] 特にありません。</p>
          * @return 装置ID
          */
-        public String[] getDivId() {
-
-            return (String[]) divId.toArray(new String[divId.size()]);
-        }
-
+        // IV-V1-2-1 削除開始
+//        public String[] getDivId() {
+//
+//            return (String[]) divId.toArray(new String[divId.size()]);
+//        }
+        // IV-V1-2-1 削除終了
         /**
          * <p>[概 要] ソート機能で判定して結果を返します。</p>
          * <p>[詳 細] BaseComboBox の setSort(boolean sort) を true に設定する場合に、<br/>
@@ -7854,6 +8087,28 @@ public class RegIntMeasDispCL extends AbstractOperationFrame implements
             return false;
         }
     }
+
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] スクロールペインを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return スクロールペイン
+     */
+    protected JScrollPane getSPane() {
+        return this.sPane;
+    }
+
+    /**
+     * <p>[概 要] 定間隔計測ヘッダテーブルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 定間隔計測ヘッダテーブル
+     */
+    private BaseTable getColumnHeaderTable() {
+        return columnHeaderTable;
+    }
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] スレッド排他制御です。</p>

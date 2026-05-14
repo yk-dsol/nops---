@@ -55,7 +55,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2006/08/23 CWK2-0087 FC2 対応。
  *            2007/01/18 CWK2-0031 S後 対応。</p>
  * <p>[履 歴] 2007/11/21 v3_1-43 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 梶村 健太
  * @author 2006/03/06 橋本 浩一 CWK2-0225 PT  バグ修正

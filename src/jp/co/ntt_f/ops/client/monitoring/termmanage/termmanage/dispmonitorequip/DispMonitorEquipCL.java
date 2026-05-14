@@ -1,5 +1,7 @@
 package jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorequip;
 
+// IV-V1-2-1 追加行
+import java.awt.Color;
 //CWK2-0289SI4 追加開始
 import java.lang.reflect.InvocationTargetException;
 //CWK2-0289SI4 追加終了
@@ -7,18 +9,38 @@ import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
+
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更開始
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.base.AbstractMonitoringFrame;
@@ -29,25 +51,61 @@ import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorareasp
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.dispmonitorequip.DispMonitorEquipBO;
 
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
 /**
  * <p>[概 要] 監視設備表示機能の端末管理画面クラスです。</p>
  * <p>[詳 細] 常駐パスの同期処理を行っています。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/23 CWK2-0031SP 対応。
- *            2006/05/17 CWK2-0127FC 対応。
- *            2006/05/22 CWK2-0289SI4 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *           2006/05/17 CWK2-0127FC 対応。
+ *           2006/05/22 CWK2-0289SI4 対応。</p>
+ *           2026/03/30 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/03/23 瀧宮 善正 CWK2-0031SP バグ修正
  * @author 2006/05/17 上間 祐芳 CWK2-0127FC 初期情報取得失敗時画面を強制クローズ
  * @author 2006/05/22 上間 祐芳 CWK2-0289SI4 ダブルバッファ修正
+ * @author 2026/03/30 閔 太盈 IV-V1-2-1 変更
  */
 public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
 
+    // IV-V1-2-1 追加開始
+    /**
+     * 監視設備表示テーブルクロールペインです。
+     */
+    private JScrollPane dispMonitorTableDataSPane;
+  
+    /**
+     * 監視設備表示機能の端末管理画面テーブルの列幅です。
+     */
+    private int[] columnWidth = {68, 380, 30, 250};
+    
+    /**
+     * 監視設備表示機能の端末管理画面テーブルの横列幅です。
+     */
+    private int columnWidthSize = 728;
+    
+    /**
+     * ヘッダテーブルの背景色です。
+     */
+    private Color headerColor = new Color(205, 205, 205);
+    
+    /**
+     * 監視設備情報表示データテーブルです。
+     */
+    private BaseTable dispMonitorTableData = null;
+    
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
     /**
      * 履歴情報格納変数です。
      */
@@ -173,7 +231,9 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
         this.setFunctionId(FUNCTION_ID);
         // 画面タイトルを設定
         this.setTitle(FUNCTION_NAME);
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 771, 408));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 771, 408));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 771 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 408 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // フォーカストラヴァーサルポリシーを生成
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -244,14 +304,23 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
      * @return 設備監視一覧テーブル
      */
     private BaseTable createTable() {
+        // IV-V1-2-1 追加開始
+        BaseTable table;
+        BaseTableDataModel model = new BaseTableDataModel();
+        table = new BaseTable(model, columnWidth);
+        // IV-V1-2-1 追加終了
+        
         // テーブルの生成
-        BaseTable table = new BaseTable();
+        // IV-V1-2-1 削除開始
+        // BaseTable table = new BaseTable();
         // セルの選択状態を暗くする。
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
         //選択できない状態にする
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
         // サイズ変更不可カラム数
-        table.setFrozenColumns(4);
+        // table.setFrozenColumns(4);
+        // IV-V1-2-1 削除終了
+        
         // カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
         for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -263,38 +332,68 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
                 // カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                // IV-V1-2-1 削除行
+                // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                
+                // IV-V1-2-1 追加開始
+                cellStyle.setBackground(headerColor);
+                // 行の高さを設定
+                colRow.setHeight(TABLE_ROW_HEIGHT);
+                if (rowLoop == 1) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                          true, false));
+                } else if(rowLoop == 2) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false,
+                          true, true));
+                } else {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                          true, true));
+                }
+                // IV-V1-2-1 追加終了
+                
                 cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
-                if (rowLoop == 1) {
+                // IV-V1-2-1 削除開始
+                // if (rowLoop == 1) {
                     // 右ボーダー除去
-                    int cellBorderSide =  JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                    cellStyle.setCellBorderSides(cellBorderSide);
-                } else if (rowLoop == 2) {
+                    // int cellBorderSide =  JCTableEnum.BORDERSIDE_LEFT
+                    // | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellStyle.setCellBorderSides(cellBorderSide);
+                    
+                // } else if (rowLoop == 2) {
                     // 左ボーダー除去
-                    int cellBorderSide =  JCTableEnum.BORDERSIDE_RIGHT
-                            | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                    cellStyle.setCellBorderSides(cellBorderSide);
-                }
+                    // int cellBorderSide =  JCTableEnum.BORDERSIDE_RIGHT
+                    //         | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellStyle.setCellBorderSides(cellBorderSide);
+                // }
+                // IV-V1-2-1 削除終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             // カラムヘッダ行グループに追加する
             columnHeader.addTableRow(colRow);
         }
         // 列幅
-        int[] columnWidth = {68, 380, 30, 250};
+        // IV-V1-2-1 削除行
+        // int[] columnWidth = {68, 380, 30, 250};
         // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
+        // IV-V1-2-1 変更行
+        // table.setColumnHeader(columnHeader, columnWidth);
+        table.setColumnHeader(columnHeader);
+        
         // テーブルヘッダ行の高さ設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
+        // IV-V1-2-1 削除行
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
+        
         // テーブルの設定
         table.setEnabled(true);
         // テーブルの設定
         table.setLocation(10, 5);
-        table.setSize(745, 336);
+        // IV-V1-2-1 変更行
+        // table.setSize(745, 336);
+        table.setSize(columnWidthSize, TABLE_ROW_HEIGHT * 1);
         //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // IV-V1-2-1 削除行
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
 
         table.repaint();
         return table;
@@ -312,6 +411,8 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
 
         BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+        // IV-V1-2-1 追加行 
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
 
         // 列ループ(この画面では行)
         for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE; rowloop++) {
@@ -343,24 +444,38 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
             // セル編集可否設定
             cellStyle.setEditable(false);
             // セルボーダー設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            // IV-V1-2-1 削除行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
             if (rowloop == 1) {
+                // IV-V1-2-1 追加行   
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, false));
+            
                 // 水平位置設定(左詰)
                 cellStyle.setHorizontalAlignment(JLabel.LEFT);
                 // 右ボーダー除去
-                int cellBorderSide =  JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除開始
+                // int cellBorderSide =  JCTableEnum.BORDERSIDE_LEFT
+                // | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了             
             } else if (rowloop == 2) {
+                // IV-V1-2-1 追加行   
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, true, true));
+            
                 // 水平位置設定(右詰)
                 cellStyle.setHorizontalAlignment(JLabel.RIGHT);
                 // 左ボーダー除去
-                int cellBorderSide =  JCTableEnum.BORDERSIDE_RIGHT
-                        | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除開始
+                // int cellBorderSide =  JCTableEnum.BORDERSIDE_RIGHT
+                //         | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
             } else {
                 // 水平位置設定(左詰)
                 cellStyle.setHorizontalAlignment(JLabel.LEFT);
+                
+                // IV-V1-2-1 追加行   
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             }
             // 垂直位置設定(中央)
             cellStyle.setVerticalAlignment(JLabel.CENTER);
@@ -461,6 +576,12 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
         //CWK2-0127FC 修正終了
         //初期情報反映
         if (resMessage.getProcessId().equals("init")) {
+            
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            dispMonitorTableData = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
+          
             // テーブル展開用配列に詳細データを格納
             col = resMessage.getDetail();
 
@@ -482,7 +603,23 @@ public final class DispMonitorEquipCL extends AbstractMonitoringFrame {
                 }
             }
             // テーブルに追加。
-            getDispMonitorTable().addTableRowGroups(tableRow);
+            // IV-V1-2-1 変更行
+            // getDispMonitorTable().addTableRowGroups(tableRow);
+            dispMonitorTableData.addTableRowGroups(tableRow);
+            
+            // IV-V1-2-1 追加開始
+            dispMonitorTableData.setSize(columnWidthSize, tableRow.length * TABLE_ROW_HEIGHT);
+            
+            dispMonitorTableDataSPane = new JScrollPane(tableRow.length * TABLE_ROW_HEIGHT > TABLE_ROW_HEIGHT * 15 ? JScrollPane.VERTICAL_SCROLLBAR_ALWAYS : JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); 
+            dispMonitorTableDataSPane.setLocation(10, 5 + TABLE_ROW_HEIGHT);
+            dispMonitorTableDataSPane.setSize(columnWidthSize + 18, tableRow.length * TABLE_ROW_HEIGHT > TABLE_ROW_HEIGHT * 15 ? TABLE_ROW_HEIGHT * 15 : tableRow.length * TABLE_ROW_HEIGHT);
+            dispMonitorTableDataSPane.setViewportView(dispMonitorTableData);
+            dispMonitorTableDataSPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            dispMonitorTableDataSPane.setBorder(new LineBorder(Color.BLACK, 0));
+            dispMonitorTableDataSPane.setVisible(true);
+            mainPanel.add(dispMonitorTableDataSPane);
+            // IV-V1-2-1 追加終了
+            
             //CWK2-0289SI4 修正開始
 //            SwingUtilities.invokeLater(new Runnable() {
 //                public void run() {

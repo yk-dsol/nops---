@@ -20,14 +20,17 @@ import java.util.Map;
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -40,6 +43,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.CacheObject;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
@@ -49,8 +54,10 @@ import jp.co.ntt_f.ops.client.support.common.ReadComboValueManager;
 import jp.co.ntt_f.ops.client.support.common.SComEventThread;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.common.SupportEndCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.common.SupportEntryCP;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.coresssharesrch.CoressShareSrchCL;
-import jp.co.ntt_f.ops.client.support.support.supportbasic.coresssharesrch.CoressShareSrchCP;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.coresssharesrch.CoressShareSrchCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.support.supportbasic.coresssharesrch.CoressShareSrchCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.coresssharesrch.ICoressShareSrchCallBack;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.relatedfile.IRelatedFileCallBack;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.relatedfile.RelatedFileCL;
@@ -71,22 +78,24 @@ import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryComboB
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryReqBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryResBO;
 import jp.co.nttcom.parts.io.ComwareConfigAccessException;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.wrapper.SSOFacade;
 
 /**
  * <p>[概 要] 対応履歴登録画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/22 CWK2-0089 SI3 リソース改善 対応。
  *            2006/03/29 CWK2-0122 SI4 対応。
  *            2006/05/18 CWK2-0015 FC  対応。
  *            2006/05/25 CWK2-0075 PT2 対応。
  *            2006/06/09 CWK2-0123 PT2 対応。
  *            2006/08/08 CWK2-0082 MA  対応。
- *            2017/1/13 連絡票235 修正。</p>
- * <p>Copyright(c) 2005,2016 NTT FACILITIES. All rights reserved.</p>
+ *            2017/1/13 連絡票235 修正。
+ *            2026/03/09 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 宋 万発 初版
  * @author 2006/02/22 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -96,6 +105,7 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  * @author 2006/06/09 相原 淳二 CWK2-0123 PT2 対応
  * @author 2006/08/08 山口 優   CWK2-0082 MA  コード変換異常処理対応
  * @author 2017/1/13 小柳 光平 連絡票235 修正
+ * @author 2026/03/09 西川 徹   IV-V1-2-1 削除
  */
 public class SupportHistoryEntryCL
         extends AbstractSupportFrame
@@ -335,11 +345,13 @@ public class SupportHistoryEntryCL
      */
     private BaseButton button2 = null;
 
+    // IV-V1-2-1 削除開始
     /**
      * 対応先検索ボタンです。
      */
-    private BaseButton button3 = null;
-
+    // private BaseButton button3 = null;
+    // IV-V1-2-1 削除開始
+    
     /**
      * 連絡方向ラベルです。
      */
@@ -515,22 +527,22 @@ public class SupportHistoryEntryCL
      * 対応先検索の子画面から遷移パラメータを受けるためのインターフェースです。
      */
     final ICoressShareSrchCallBack callBackFrame = this;
-
-    /**
-     * 対応先検索の子画面から受け取った遷移パラメータです。
-     */
-    private List delivListCoress = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 対応先検索の子画面から受け取った遷移パラメータです。
+    // */
+    //private List delivListCoress = null;
+    // IV-V1-2-1 削除終了
     /**
      * Calendarインスタンスです。
      */
     private Calendar gCalendar = Calendar.getInstance();
-
-    /**
-     * 対応先検索画面です。
-     */
-    private CoressShareSrchCL coressShareSrchCL = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 対応先検索画面です。
+    // */
+    //private CoressShareSrchCL coressShareSrchCL = null;
+    // IV-V1-2-1 削除終了
     /**
      * 関連ファイル画面です。
      */
@@ -550,13 +562,13 @@ public class SupportHistoryEntryCL
      * ダイアログの処理種別コード（変更情報取得失敗）です。
      */
     private static final int DIALOG_KIND_NODATA = 2;
-
-    /**
-     * デバッグログの出力を行うための MessageHandlingHelper です。
-     */
-    private static final MessageHandlingHelper MHH = MessageHandlerUtil
-            .getMessageHandlingHelper(SupportHistoryEntryCL.class);
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * デバッグログの出力を行うための MessageHandlingHelper です。
+    // */
+    //private static final MessageHandlingHelper MHH = MessageHandlerUtil
+            //.getMessageHandlingHelper(SupportHistoryEntryCL.class);
+    // IV-V1-2-1 削除終了
     // 連絡票235 追加開始
     /**
      * 表示対象外対応区分設定のファイル名を指定します。
@@ -793,7 +805,8 @@ public class SupportHistoryEntryCL
     private BaseCalendarPanel getCalendarDialog() {
         if (calendarDialog == null) {
             calendarDialog = new BaseCalendarPanel();
-            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+            // IV-V1-2-1 削除行
+            //SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
             calendarDialog.setLocation(75, 5);
         }
         return calendarDialog;
@@ -934,50 +947,52 @@ public class SupportHistoryEntryCL
      * <p>[備 考] 特にありません。</p>
      * @return BaseButton 対応先検索ボタン
      */
-    private BaseButton getButton3() {
-        if (button3 == null) {
-            button3 = new BaseButton();
-            button3.setBounds(510, 85, 95, 25);
-            button3.setText("対応先検索");
-
-            final AbstractFrame thisFrame = this;
-            button3.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (coressShareSrchCL != null) {
-                        if (coressShareSrchCL.isDisplayable()) {
-                            return;
-                        }
-                    }
-                    coressShareSrchCL = new CoressShareSrchCL(callBackFrame);
-                    CoressShareSrchCP newCp = new CoressShareSrchCP();
-
-                    // 本画面のCPからnewCpへセットします。（エリアから～）
-                    // 東西ＯＰＣ識別ＣＤをセットします。
-                    newCp.setOpcSbtCd(opcKbn);
-                    // ブッロク支店をセットします。
-                    newCp.setSitenCd(initDataBO.getSitenCd());
-                    // 県域支店をセットします。
-                    newCp.setEigyoCd(initDataBO.getEigyoCd());
-                    // サービスセンタをセットします。
-                    newCp.setScCd(initDataBO.getScCd());
-                    // ビルIDをセットします。
-                    newCp.setBillId(initDataBO.getBillId());
-                    // フロアＣＤをセットします。
-                    newCp.setFloorCd(initDataBO.getFloorCd());
-                    // 設備ＩＤをセットします。
-                    newCp.setSetubigouki(initDataBO.getSotiId());
-                    // 対応先検索画面に表示します。
-                    if (MHH.isDebug()) {
-                        MHH.debug("[対応履歴登録画面]⇒[対応先検索]: " + newCp);
-                    }
-                    coressShareSrchCL.receiveParameter(thisFrame, newCp);
-                    coressShareSrchCL.setVisible(true);
-                }
-            });
-        }
-        return button3;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseButton getButton3() {
+//        if (button3 == null) {
+//            button3 = new BaseButton();
+//            button3.setBounds(510, 85, 95, 25);
+//            button3.setText("対応先検索");
+//
+//            final AbstractFrame thisFrame = this;
+//            button3.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    if (coressShareSrchCL != null) {
+//                        if (coressShareSrchCL.isDisplayable()) {
+//                            return;
+//                        }
+//                    }
+//                    coressShareSrchCL = new CoressShareSrchCL(callBackFrame);
+//                    CoressShareSrchCP newCp = new CoressShareSrchCP();
+//
+//                    // 本画面のCPからnewCpへセットします。（エリアから～）
+//                    // 東西ＯＰＣ識別ＣＤをセットします。
+//                    newCp.setOpcSbtCd(opcKbn);
+//                    // ブッロク支店をセットします。
+//                    newCp.setSitenCd(initDataBO.getSitenCd());
+//                    // 県域支店をセットします。
+//                    newCp.setEigyoCd(initDataBO.getEigyoCd());
+//                    // サービスセンタをセットします。
+//                    newCp.setScCd(initDataBO.getScCd());
+//                    // ビルIDをセットします。
+//                    newCp.setBillId(initDataBO.getBillId());
+//                    // フロアＣＤをセットします。
+//                    newCp.setFloorCd(initDataBO.getFloorCd());
+//                    // 設備ＩＤをセットします。
+//                    newCp.setSetubigouki(initDataBO.getSotiId());
+//                    // 対応先検索画面に表示します。
+//                    if (MHH.isDebug()) {
+//                        MHH.debug("[対応履歴登録画面]⇒[対応先検索]: " + newCp);
+//                    }
+//                    coressShareSrchCL.receiveParameter(thisFrame, newCp);
+//                    coressShareSrchCL.setVisible(true);
+//                }
+//            });
+//        }
+//
+//      return button3;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 対応先担当者名ラベルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1878,7 +1893,10 @@ public class SupportHistoryEntryCL
         // 実行時及び本番環境ではコメントアウト(VisualEditor編集用)
         // this.setSize(715, 690);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 715, 695));
+        //IV-V1-2-1 修正行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 715, 695));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 715 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 695 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         // ボタン非活性
         button6.setEnabled(false);
@@ -1999,8 +2017,11 @@ public class SupportHistoryEntryCL
 
             panel3.add(getLabel9(), null);
             panel3.add(getText5(), null);
-            panel3.add(getButton3(), null);
-
+            
+            // IV-V1-2-1 削除開始
+            // panel3.add(getButton3(), null);
+            // IV-V1-2-1 削除終了
+            
             panel3.add(getLabel10(), null);
             panel3.add(getText6(), null);
 
@@ -2584,24 +2605,26 @@ public class SupportHistoryEntryCL
      * @param newDelivList 結果
      */
     public void coressShareSrchCallBack(List newDelivList) {
-        delivListCoress = newDelivList;
-        // 戻り値が取得できた場合、戻り値を設定します。
-        if (delivListCoress.size() > 0) {
-            CoressShareSrchCP coressDataCp = (CoressShareSrchCP) delivListCoress.get(0);
-
-            if (MHH.isDebug()) {
-                MHH.debug("対応先検索戻りパラメータ:" + coressDataCp.toString());
-            }
-            // 対応先検索リストを該当画面に設定
-            // 対応先会社名を設定します。
-            text4.setText(coressDataCp.getKaishaCd());
-            // 対応先部署名を設定します。
-            text5.setText(coressDataCp.getBushoNm());
-            // 対応先担当者名を設定します。
-            text6.setText(coressDataCp.getTantouNm());
-            // 対応先連絡番号を設定します。
-            text7.setText(coressDataCp.getTelno());
-        }
+      // IV-V1-2-1 削除開始
+//        delivListCoress = newDelivList;
+//        // 戻り値が取得できた場合、戻り値を設定します。
+//        if (delivListCoress.size() > 0) {
+//            CoressShareSrchCP coressDataCp = (CoressShareSrchCP) delivListCoress.get(0);
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("対応先検索戻りパラメータ:" + coressDataCp.toString());
+//            }
+//            // 対応先検索リストを該当画面に設定
+//            // 対応先会社名を設定します。
+//            text4.setText(coressDataCp.getKaishaCd());
+//            // 対応先部署名を設定します。
+//            text5.setText(coressDataCp.getBushoNm());
+//            // 対応先担当者名を設定します。
+//            text6.setText(coressDataCp.getTantouNm());
+//            // 対応先連絡番号を設定します。
+//            text7.setText(coressDataCp.getTelno());
+//        }
+     // IV-V1-2-1 削除終了
     }
 
     /**

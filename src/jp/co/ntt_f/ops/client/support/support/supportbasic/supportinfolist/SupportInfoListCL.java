@@ -1,5 +1,9 @@
 package jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfolist;
 
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Point;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -8,12 +12,25 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.Iterator;
-import java.util.List;
+// IV-V1-2-1 追加行
+import java.awt.event.MouseListener;
+//IV-V1-2-1 削除開始
+//import java.util.Iterator;
+//import java.util.List;
+//IV-V1-2-1 削除終了
 import javax.swing.BorderFactory;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.ListSelectionModel;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 import javax.swing.border.TitledBorder;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+//IV-V1-2-1 追加行
+import javax.swing.table.TableColumn;
 // CWK2-0105SP 削除行
 //import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 // v4-3-2追加開始
@@ -22,6 +39,8 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 // v4-3-2追加終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
@@ -32,7 +51,14 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 // v4-3-2追加開始
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.gui.menu.IExternalSystemUrlCallBack;
@@ -43,7 +69,8 @@ import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCL;
 //import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCP;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.common.AbstractSupportInfoListCL;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.common.BaseSupportInfoListTable;
-import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportBasicOutputBO;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportBasicOutputBO;
 // v4-3-2追加行
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.common.SSOConst;
@@ -51,7 +78,8 @@ import jp.co.nttf.sso.common.SSOConst;
 //import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportInfoReqBO;
 // CWK2-0105SP 削除行
 //import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCTableEnum;
 
 /**
  * <p>[概 要] 対応情報一覧画面です。</p>
@@ -59,7 +87,7 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/04/28 CWK2-0016 SP対応。
  *            2006/05/19 CWK2-0105SP 対応。
  *            2006/06/07 CWK2-0160SI4 対応。
@@ -68,8 +96,9 @@ import com.klg.jclass.table.JCTableEnum;
  *            2008/01/23 v3_2-35 削除。
  *            2009/08/19 v4-3-2 追加。
  *            2009/09/01 v4-3-3 削除。
- *            2009/09/30 CW4-0677SI バグ改修</p>
- * <p>Copyright(c) 2005,2009 NTT FACILITIES. All rights reserved.</p>
+ *            2009/09/30 CW4-0677SI バグ改修
+ *            2026/03/05 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 平野 学 初版
  * @author 2006/04/28 山中 泉   CWK2-0016 SP対応
@@ -81,6 +110,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2009/08/19 阿部 雄太 v4-3-2 追加
  * @author 2009/09/01 阿部 雄太 v4-3-3 削除
  * @author 2009/09/30 阿部 雄太 CW4-0677SI バグ改修
+ * @author 2025/03/05 久保田 萌実 IV-V1-2-1 削除
  */
 public class SupportInfoListCL extends AbstractSupportInfoListCL
                                      // v4-3-2 追加行
@@ -172,6 +202,25 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
      * フレーム縦幅の最大です。
      */
     private static final int MAX_HEIGHT = 675;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * MULTIRANGEの値です
+     */
+    public static final int SELECT_MULTIRANGE = 3;
+
+    /**
+     * 静止テーブルのカラム幅です
+     */ 
+    private static final int[] STAY_COLUMN_WIDTH =
+      {78, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
+    /**
+     * 可動テーブルのカラム幅です
+     */ 
+    private static final int[] MOVE_COLUMN_WIDTH =
+      {0, 0, 264, 258, 186, 90, 42, 42, 42, 42, 42, 42, 42, 198, 248, 26, 126, 126, 66, 66, 90, 372, 90, 372};
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -197,7 +246,8 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
         // 「情報メニューボタン」をフォーカスオーダーの次に設定します。
         order.addOrderComponent(infoButton);
         // 「電力会社連絡ボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(denryokuButton);
+        // IV-V1-2-3 削除行
+        //order.addOrderComponent(denryokuButton);
         // 「印刷ボタン」をフォーカスオーダーの次に設定します。
         order.addOrderComponent(printButton);
         // 「ファイル出力ボタン」をフォーカスオーダーの次に設定します。
@@ -228,8 +278,70 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
             mainPanel = new BasePanel();
             mainPanel.setLayout(null);
             mainPanel.add(getHeaderPanel(), null);
-            mainPanel.add(getInfoTable(), null);
-            mainPanel.add(getBufferInfoTable(), null);
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getInfoTable(), null);
+            //mainPanel.add(getBufferInfoTable(), null);
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            mainPanel.add(getStayInfoTableHeader(), null);
+            //一覧表示用テーブル用のスクロールペインを生成
+            // IV-V1-2-1 変更行
+            //sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPane.setLocation(156, 158);
+            sPane.setSize(848, 433);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK,0));
+            sPane.setVisible(true);
+  
+            //一覧表示用テーブル用のスクロールペインを生成
+            staySPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            staySPane.setLocation(12, 158);
+            staySPane.setSize(144, 416);
+            staySPane.setViewport(new JViewport());
+            staySPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            staySPane.setBorder(new LineBorder(Color.BLACK,0));
+            staySPane.setVisible(true);
+            staySPane.setWheelScrollingEnabled(true);
+  
+            //ヘッダーテーブル作成
+            getInfoTableHeader();
+            getInfoTableHeader().setLocation(12, 74);
+             
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(156, 74);
+            sPaneHeader.setSize(831, 84);
+            sPaneHeader.setViewportView(infoTableHeader);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            mainPanel.add(sPaneHeader,null);
+  
+            //テーブルを作成
+            getBufferInfoTable();
+            getInfoTable();
+            getStayInfoTable();
+             
+            sPane.getHorizontalScrollBar().addAdjustmentListener(e->{
+              getInfoTableHeader().setLocation(-e.getValue(), getInfoTableHeader().getLocation().y);
+            });
+            sPane.getVerticalScrollBar().addAdjustmentListener(e->{
+              getStayInfoTable().setLocation(getStayInfoTable().getLocation().x, -e.getValue());
+            });
+            staySPane.addMouseWheelListener(e -> {
+                JScrollBar bar = sPane.getVerticalScrollBar();
+                int rotation = e.getWheelRotation();
+                int incriment = bar.getUnitIncrement(e.getWheelRotation());
+                int newValue = bar.getValue() + rotation * incriment * 3;
+                int max = bar.getMaximum() - bar.getVisibleAmount();
+                newValue = Math.max(0, Math.min(newValue, max));
+                bar.setValue(newValue);
+            });
+            mainPanel.add(sPane,null);
+            mainPanel.add(staySPane,null);
+            // IV-V1-2-1 追加終了
             mainPanel.add(getFooterPanel(), null);
         }
         return mainPanel;
@@ -248,7 +360,8 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
             headerPanel.setBounds(0, 0, MAX_WIDTH, 73);
             headerPanel.add(getTaiouButton(), null);
             headerPanel.add(getInfoButton(), null);
-            headerPanel.add(getDenryokuButton(), null);
+            // IV-V1-2-1 削除行
+            // headerPanel.add(getDenryokuButton(), null);
             headerPanel.add(getPrintButton(), null);
             headerPanel.add(getFileButton(), null);
             headerPanel.add(getSortButton(), null);
@@ -266,14 +379,21 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
      */
     protected BaseSupportInfoListTable getInfoTable() {
         if (infoTable == null) {
-            infoTable = new BaseSupportInfoListTable(this);
-            infoTable.setBounds(12, 74, TABLE_WIDTH, TABLE_HEIGHT);
-            infoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-            infoTable.addMouseListener(new MouseAdapter() {
-                public void mouseReleased(MouseEvent mouseevent) {
-                    getInfoTable().buttonController();
-                }
-            });
+            // IV-V1-2-1 修正開始
+            //infoTable = new BaseSupportInfoListTable(this);
+            BaseTableDataModel model = new BaseTableDataModel(); 
+            infoTable = new BaseSupportInfoListTable(this, model, MOVE_COLUMN_WIDTH);
+            //infoTable.setBounds(12, 74, TABLE_WIDTH, TABLE_HEIGHT);
+            infoTable.setBounds(156, 158, TABLE_WIDTH, TABLE_HEIGHT);
+            //infoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+            infoTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            //infoTable.addMouseListener(new MouseAdapter() {
+            //    public void mouseReleased(MouseEvent mouseevent) {
+            //        getInfoTable().buttonController();
+            //    }
+            //});
+            infoTable.addMouseListener(tableMouseListener);
+            // IV-V1-2-1 修正終了
             infoTable.addKeyListener(new KeyAdapter() {
                 public void keyReleased(KeyEvent e)  {
                     // CW4-0677SI 変更開始
@@ -285,9 +405,112 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
                 }
             });
             infoTable.setVisible(true);
+            // IV-V1-2-1 追加開始
+            //カラムの非表示
+            for (int columnNum = 0; columnNum < MOVE_COLUMN_WIDTH.length; columnNum++) {
+                if (columnNum <= 1) {
+                    TableColumn column = infoTable.getColumnModel().getColumn(columnNum);
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                    column.setPreferredWidth(0);
+                }
+            }
+            // IV-V1-2-1 追加終了
         }
         return infoTable;
     }
+
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 情報一覧リスト静止テーブルを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 情報一覧リスト静止テーブル
+     */ 
+    protected BaseSupportInfoListTable getStayInfoTable() {
+        if (stayInfoTable == null) {
+            BaseTableDataModel model = new BaseTableDataModel();
+            stayInfoTable = new BaseSupportInfoListTable(this,model,STAY_COLUMN_WIDTH);
+            stayInfoTable.setBounds(12, 158, STAY_TABLE_WIDTH, TABLE_HEIGHT);
+            stayInfoTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            //stayInfoTable.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+             
+            stayInfoTable.addMouseListener(tableMouseListener);
+            stayInfoTable.addKeyListener(new KeyAdapter() {
+                public void keyReleased(KeyEvent e)  {
+                  getStayInfoTable().buttonController();
+                }
+            });
+            stayInfoTable.setVisible(true);
+            //カラムの非表示
+            for(int columnNum = 0; columnNum < STAY_COLUMN_WIDTH.length; columnNum++) {
+                if(columnNum >= 2) {
+                  TableColumn column = stayInfoTable.getColumnModel().getColumn(columnNum);
+                  column.setMinWidth(0);
+                  column.setMaxWidth(0);
+                  column.setPreferredWidth(0);
+                }
+            }
+        }
+        return stayInfoTable;
+    }
+  
+    /**
+     * <p>[概 要] 情報一覧リストテーブルヘッダを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 情報一覧リストテーブル
+     */ 
+    protected BaseSupportInfoListTable getInfoTableHeader() {
+        if (infoTableHeader == null) {
+            BaseTableDataModel model = new BaseTableDataModel();
+            infoTableHeader = new BaseSupportInfoListTable(this,model,MOVE_COLUMN_WIDTH);
+            infoTableHeader.createTableHeader(infoTableHeader.getCl().getFunctionId());
+            infoTableHeader.setBounds(156, 74, TABLE_WIDTH, TABLE_HEADER_HEIGHT);
+            infoTableHeader.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            infoTableHeader.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+            infoTableHeader.setVisible(true);
+        }
+      //カラムの非表示
+        for(int columnNum = 0; columnNum < MOVE_COLUMN_WIDTH.length; columnNum++) {
+            if(columnNum <= 1) {
+              TableColumn column = infoTableHeader.getColumnModel().getColumn(columnNum);
+              column.setMinWidth(0);
+              column.setMaxWidth(0);
+              column.setPreferredWidth(0);
+            }
+        }
+        return infoTableHeader;
+    }
+  
+    /**
+     * <p>[概 要] 情報一覧リスト静止テーブルヘッダを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 情報一覧リストテーブル
+     */ 
+    protected BaseSupportInfoListTable getStayInfoTableHeader() {
+        if (stayInfoTableHeader == null) {
+            BaseTableDataModel model = new BaseTableDataModel();
+            stayInfoTableHeader = new BaseSupportInfoListTable(this,model,STAY_COLUMN_WIDTH);
+            stayInfoTableHeader.createTableHeader(stayInfoTableHeader.getCl().getFunctionId());
+            stayInfoTableHeader.setBounds(12, 74, STAY_TABLE_WIDTH, TABLE_HEADER_HEIGHT);
+            stayInfoTableHeader.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            stayInfoTableHeader.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+            stayInfoTableHeader.setVisible(true);
+            //カラムの非表示
+            for(int columnNum = 0; columnNum < STAY_COLUMN_WIDTH.length; columnNum++) {
+                if(columnNum >= 2) {
+                  TableColumn columnHeader = stayInfoTableHeader.getColumnModel().getColumn(columnNum);
+                  columnHeader.setMinWidth(0);
+                  columnHeader.setMaxWidth(0);
+                  columnHeader.setPreferredWidth(0);
+                }
+            }
+        }
+        return stayInfoTableHeader;
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 情報一覧リストテーブル(バッファ)を取得します。</p>
@@ -297,14 +520,22 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
      */
     protected BaseSupportInfoListTable getBufferInfoTable() {
         if (bufferInfoTable == null) {
-            bufferInfoTable = new BaseSupportInfoListTable(this);
-            bufferInfoTable.setBounds(12, 74, TABLE_WIDTH, TABLE_HEIGHT);
-            bufferInfoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-            bufferInfoTable.addMouseListener(new MouseAdapter() {
-                public void mouseReleased(MouseEvent mouseevent) {
-                    getBufferInfoTable().buttonController();
-                }
-            });
+            // IV-V1-2-1 修正開始 
+            //bufferInfoTable = new BaseSupportInfoListTable(this);
+            BaseTableDataModel model = new BaseTableDataModel(); 
+            bufferInfoTable = new BaseSupportInfoListTable(this, model, MOVE_COLUMN_WIDTH);
+            //bufferInfoTable.setBounds(12, 74, TABLE_WIDTH, TABLE_HEIGHT);
+            bufferInfoTable.setBounds(156, 158, TABLE_WIDTH, TABLE_HEIGHT);
+            // infoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+            //infoTable.setSelectionPolicy(SELECT_MULTIRANGE);
+            bufferInfoTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            //bufferInfoTable.addMouseListener(new MouseAdapter() {
+            //    public void mouseReleased(MouseEvent mouseevent) {
+            //        getBufferInfoTable().buttonController();
+            //    }
+            //});
+            bufferInfoTable.addMouseListener(tableMouseListener);
+            // IV-V1-2-1 修正終了
             bufferInfoTable.addKeyListener(new KeyAdapter() {
                 public void keyReleased(KeyEvent e)  {
                     // CW4-0677SI 変更開始
@@ -316,6 +547,17 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
                 }
             });
             bufferInfoTable.setVisible(false);
+            // IV-V1-2-1 追加開始
+            //カラムの非表示
+            for (int columnNum = 0; columnNum < MOVE_COLUMN_WIDTH.length; columnNum++) {
+                if (columnNum <= 1) {
+                    TableColumn column = bufferInfoTable.getColumnModel().getColumn(columnNum);
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                    column.setPreferredWidth(0);
+                }
+            }
+            // IV-V1-2-1 追加終了
         }
         return bufferInfoTable;
     }
@@ -508,8 +750,10 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
             //taiouPopupMenu.add(getAlarmMenuItem());
             // v4-3-3 削除行
             //taiouPopupMenu.add(getFdcMenuItem());
-            taiouPopupMenu.add(getMakerOpenMenuItem());
-            taiouPopupMenu.add(getKansiGaiMenuItem());
+            // IV-V1-2-1 削除開始
+            // taiouPopupMenu.add(getMakerOpenMenuItem());
+            // taiouPopupMenu.add(getKansiGaiMenuItem());
+            // IV-V1-2-1 削除終了
             taiouPopupMenu.add(getKijiMenuItem());
             // v2_2-50,32 変更終了
             taiouPopupMenu.addPopupMenuListener(new PopupMenuListener() {
@@ -535,7 +779,7 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
     private BaseButton getTaiouButton() {
         if (taiouButton == null) {
             taiouButton = new BaseButton();
-            taiouButton.setText("     対応     ▼");
+            taiouButton.setText("     対応    ▼");
             taiouButton.setBounds(12, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
             taiouButton.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent e) {
@@ -559,7 +803,7 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
     private BaseButton getInfoButton() {
         if (infoButton == null) {
             infoButton = new BaseButton();
-            infoButton.setText("     情報     ▼");
+            infoButton.setText("     情報    ▼");
             infoButton.setBounds(153, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
             infoButton.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent e) {
@@ -577,13 +821,13 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
      * <p>[概 要] 情報ポップアップメニューを返します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] AbstractSupportInfoListCLのgetInfoPopupMenu()メソッドを
-     * オーバーライドし、故障対応サポートメニューアイテムを追加する。</p>
+     * オーバーライドし、代替ユニット検索メニューアイテムを追加する。</p>
      * <p>[履 歴] v4-3-2 追加。</p>
      * @return 情報ポップアップメニュー
      */
     protected BasePopupMenu getInfoPopupMenu() {
         if (infoPopupMenu == null) {
-            // 故障対応サポートメニューアイテムです。
+            // 代替ユニットメニューアイテムです。(IV-V1-2-1 故障対応サポート→代替ユニット)
             super.getInfoPopupMenu();
             infoPopupMenu.add(getTrblsupportMenuItem());
         }
@@ -596,31 +840,32 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
      * <p>[備 考] 特にありません。</p>
      * @return 電力会社連絡ボタン
      */
-    private BaseButton getDenryokuButton() {
-        if (denryokuButton == null) {
-            denryokuButton = new BaseButton();
-            denryokuButton.setText("電力会社連絡");
-            denryokuButton.setBounds(294, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            denryokuButton.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    // 表示されているテーブルです。
-                    BaseSupportInfoListTable viewTable = getViewTable();
-                    List checked = viewTable.getCheckBoList();
-                    if (checked.size() == 0) {
-                        showEPCContactListCL(null);
-                    } else {
-                        Iterator it = checked.iterator();
-                        if (it.hasNext()) {
-                            SupportBasicOutputBO supportInfoSearchResultBO = (SupportBasicOutputBO) it.next();
-                            showEPCContactListCL(supportInfoSearchResultBO); // 電力会社連絡先一覧画面を起動
-                        }
-                    }
-                }
-            });
-        }
-        return denryokuButton;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private BaseButton getDenryokuButton() {
+//        if (denryokuButton == null) {
+//            denryokuButton = new BaseButton();
+//            denryokuButton.setText("電力会社連絡");
+//            denryokuButton.setBounds(294, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            denryokuButton.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    // 表示されているテーブルです。
+//                    BaseSupportInfoListTable viewTable = getViewTable();
+//                    List checked = viewTable.getCheckBoList();
+//                    if (checked.size() == 0) {
+//                        showEPCContactListCL(null);
+//                    } else {
+//                        Iterator it = checked.iterator();
+//                        if (it.hasNext()) {
+//                            SupportBasicOutputBO supportInfoSearchResultBO = (SupportBasicOutputBO) it.next();
+//                            showEPCContactListCL(supportInfoSearchResultBO); // 電力会社連絡先一覧画面を起動
+//                        }
+//                    }
+//                }
+//            });
+//        }
+//        return denryokuButton;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 印刷メニューボタンを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -630,7 +875,7 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
     private BaseButton getPrintButton() {
         if (printButton == null) {
             printButton = new BaseButton();
-            printButton.setText("     印刷     ▼");
+            printButton.setText("     印刷    ▼");
             printButton.setBounds(12, 43, BUTTON_WIDTH, BUTTON_HEIGHT);
             printButton.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent e) {
@@ -726,8 +971,9 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
         this.setContentPane(getMainPanel());
 
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, MAX_WIDTH, MAX_HEIGHT));
-
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, MAX_WIDTH, MAX_HEIGHT));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, MAX_WIDTH + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, MAX_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンポーネントの初期化
         initializeComponent();
 
@@ -800,6 +1046,75 @@ public class SupportInfoListCL extends AbstractSupportInfoListCL
         logHelper.setException(e);
         logHelper.writeLog();
     }
+
+    // IV-V1-2-1 追加開始
+    MouseListener tableMouseListener = new MouseAdapter() {
+
+        /**
+         * <p>[概 要] クリックのマウスイベント取得です。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * @param event マウスイベント
+         */ 
+        @Override
+        public void mouseClicked(MouseEvent event) {
+            if (event.getButton() == MouseEvent.BUTTON1) {
+                mouseLeftClickActnPerformed(event);
+            }
+        }
+    };
+
+    /**
+     * <p>[概 要] 左クリックのマウスイベントです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param e マウスイベント
+     */ 
+    private void mouseLeftClickActnPerformed(MouseEvent e) {
+        if (e.getComponent() instanceof BaseSupportInfoListTable) {
+            BaseSupportInfoListTable selectTable = (BaseSupportInfoListTable) e.getSource();
+            // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+            Point pt = e.getPoint();
+            int cpRow = selectTable.rowAtPoint(pt);
+            int cpColumn = selectTable.columnAtPoint(pt);
+            // テーブル外を選択していた場合は処理を終了
+            if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                return;
+            }
+            if(cpRow < selectTable.getRowCount() && cpRow >= 0 &&
+                  cpColumn < selectTable.getColumnCount() && cpColumn >= 0) {
+                Object value = selectTable.getValueAt(cpRow, cpColumn);
+                if (value instanceof BaseButton) {
+                    ((BaseButton) value).doClick();
+                }
+            }
+  
+            BaseSupportInfoListTable table;
+            for(int i = 0; i <= 2; i++) {
+               //選択処理のためのテーブルを取得
+                if(i == 0) {
+                    table = getInfoTable();
+                }else if (i == 1) {
+                    table = getBufferInfoTable();
+                }else  {
+                  table = getStayInfoTable();
+                }
+                if((!table.equals(null)) && table.getRowCount() >= 1) {
+                //テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getBaseTableDataModel();
+                //マウスでクリックされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                //行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRow.getTableRowGroup();
+                table.setSelection(group);
+                table.setRowSelectionInterval(cpRow, cpRow);
+                table.repaint();
+                }
+            }
+            selectTable.buttonController();
+        }
+    }
+    // IV-V1-2-1 追加終了
 }
 
 /*

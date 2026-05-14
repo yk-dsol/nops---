@@ -23,16 +23,18 @@ import jp.co.ntt_f.ops.common.constants.MbFlgConstants;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/08/04 CWK2-0075 MA  対応。
  *            2006/08/30 CWK2-0035 MA  対応。</p>
- * <p>[履 歴] 2007/12/06 v3_1-43 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2007/12/06 v3_1-43 変更
+ *            2026/03/09 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 梶村 健太
  * @author 2006/08/04 梶村 健太 CWK2-0075 MA  バグ修正
  * @author 2006/08/30 原口 雅則 CWK2-0035 MA  バグ修正
  * @author 2007/12/06 宮澤 宇寛 v3_1-43 変更
+ * @author 2026/03/09 申 晙燮 IV-V1-2-3 変更
  */
 public class BkupAlarmGenSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 
@@ -218,6 +220,14 @@ public class BkupAlarmGenSttnListFilterCacheReader extends AbstractAlarmCacheRea
                 // CWK2-0075MA 修正終了
                 // 警報情報の最新設置フロア名称
                 bkupAlarmGenSttnListFilterAlarmInfo.setNewestFloorNm(alarmInfo.getNewestFloorNm());
+                // IV-V1-2-3 追加開始
+                // ビル特異情報有無フラグ
+                bkupAlarmGenSttnListFilterAlarmInfo.setBillTokuiFlag(billInfo.getBilTokuInfoFlg());
+                // 警報特異情報有無フラグ
+                bkupAlarmGenSttnListFilterAlarmInfo.setGenTokuiFlag(alarmInfo.getKeihoTokuInfoFlg());
+                // 装置特異情報有無フラグ
+                bkupAlarmGenSttnListFilterAlarmInfo.setSotiTokuiFlag(alarmInfo.getSotiTokuInfoFlg());
+                // IV-V1-2-3 追加終了
                 // 警報情報の最新Ｍ系異常中フラグ
                 //v3_1-43 変更開始
                 //bkupAlarmGenSttnListFilterAlarmInfo.setNewestMTroublecFlg(alarmInfo.getNewestMTroublecFlg());

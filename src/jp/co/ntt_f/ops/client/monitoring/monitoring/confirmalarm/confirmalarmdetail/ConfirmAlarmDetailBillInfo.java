@@ -8,14 +8,16 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[概 要] ビル情報とそのビル情報に紐づく警報情報を表現します。</p>
  * <p>[詳 細] 警報キャッシュから取得したビル情報、警報情報を格納します。</p>
  * <p>[備 考] 警報確認詳細機能では１件のビル情報に対して複数件の警報情報を使用します。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/02/06 v2_2-18 変更。
- *            2008/01/29 v3_2-365 変更。</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/01/29 v3_2-365 変更。
+ *            2026/02/13 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2007/02/06 李 可 v2_2-18 変更
  * @author 2008/01/29 方 頴慧 v3_2-365 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-3 変更
  */
 public final class ConfirmAlarmDetailBillInfo {
 
@@ -93,6 +95,38 @@ public final class ConfirmAlarmDetailBillInfo {
      * このビル情報に紐付く警報情報です。
      */
     private List alarmInfoList = new ArrayList();
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * 警報キャッシュビル情報のＢ系ＭＪ警報（共有）件数です。
+     */
+    private int mjBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * 警報キャッシュビル情報のＢ系ＭＮ警報（共有）件数です。
+     */
+    private int mnBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * 警報キャッシュビル情報のＢ系通信異常警報（共有）件数です。
+     */
+    private int commTrblBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * 警報キャッシュビル情報のＢ系ＭＪ警報件数です。
+     */
+    private int mjBCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * 警報キャッシュビル情報のＢ系ＭＮ警報件数です。
+     */
+    private int mnBCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * 警報キャッシュビル情報のＢ系通信異常警報件数です。
+     */
+    private int commTrblBCnt = NullValueConstants.INT_NULL;
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -374,6 +408,129 @@ public final class ConfirmAlarmDetailBillInfo {
     public List getAlarmInfoList() {
         return this.alarmInfoList;
     }
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＪ警報（共有）件数
+     */
+    int getMjBComCnt() {
+        return this.mjBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMjBComCnt Ｂ系ＭＪ警報（共有）件数
+     */
+    void setMjBComCnt(int newMjBComCnt) {
+        this.mjBComCnt = newMjBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＮ警報（共有）件数
+     */
+    int getMnBComCnt() {
+        return this.mnBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMnBComCnt Ｂ系ＭＮ警報（共有）件数
+     */
+    void setMnBComCnt(int newMnBComCnt) {
+        this.mnBComCnt = newMnBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系通信異常警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系通信異常警報（共有）件数
+     */
+    int getCommTrblBComCnt() {
+        return this.commTrblBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系通信異常警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newCommTrblComCnt Ｂ系通信異常警報（共有）件数
+     */
+    void setCommTrblBComCnt(int newCommTrblBComCnt) {
+        this.commTrblBComCnt = newCommTrblBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＪ警報件数
+     */
+    int getMjBCnt() {
+        return this.mjBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMjBCnt Ｂ系ＭＪ警報件数
+     */
+    void setMjBCnt(int newMjBCnt) {
+        this.mjBCnt = newMjBCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＮ警報件数
+     */
+    int getMnBCnt() {
+        return this.mnBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMnBCnt Ｂ系ＭＮ警報件数
+     */
+    void setMnBCnt(int newMnBCnt) {
+        this.mnBCnt = newMnBCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系通信異常警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系通信異常警報件数
+     */
+    int getCommTrblBCnt() {
+        return this.commTrblBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系通信異常警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newCommTrblBCnt Ｂ系通信異常警報件数
+     */
+    void setCommTrblBCnt(int newCommTrblBCnt) {
+        this.commTrblBCnt = newCommTrblBCnt;
+    }
+    
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] オブジェクトの文字列表現を返します。</p>
@@ -441,6 +598,26 @@ public final class ConfirmAlarmDetailBillInfo {
         } else {
             sb.append(alarmInfoList);
         }
+        // IV-V1-2-3 追加開始
+        // Ｂ系ＭＪ警報（共有）件数
+        sb.append(", mjBComCnt = ");
+        sb.append(mjBComCnt);
+        // Ｂ系ＭＮ警報（共有）件数
+        sb.append(", mnBComCnt = ");
+        sb.append(mnBComCnt);
+        // Ｂ系通信異常警報（共有）件数
+        sb.append(", commTrblBComCnt = ");
+        sb.append(commTrblBComCnt);
+        // Ｂ系ＭＪ警報件数
+        sb.append(", mjBCnt = ");
+        sb.append(mjBCnt);
+        // Ｂ系ＭＮ警報件数
+        sb.append(", mnBCnt = ");
+        sb.append(mnBCnt);
+        // Ｂ系通信異常警報件数
+        sb.append(", commTrblBCnt = ");
+        sb.append(commTrblBCnt);
+        // IV-V1-2-3 追加終了
 
         return sb.toString();
     }

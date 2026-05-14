@@ -17,6 +17,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
 //v3_1-43 追加開始
 import jp.co.ntt_f.ops.common.constants.MainDuringTrblFlagConstants;
 //v3_1-43 追加終了
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 
 /**
  * <p>[概 要] 発生状況一覧機能で使用する並べ替え処理を提供します。</p>
@@ -24,18 +26,20 @@ import jp.co.ntt_f.ops.common.constants.MainDuringTrblFlagConstants;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/2/17 CWK2-0089 SI3 対応。
  *            2006/3/22 CWK2-0007 SP(CWK2-0129 SI3) 対応。
  *            2006/3/22 CWK2-0008 SP(CWK2-0130 SI3) 対応。</p>
- * <p>[履 歴] 2007/10/31 v3_1-43 変更</p>
- * <p>Copyright(c) 2005,2006,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2007/10/31 v3_1-43 変更
+ *            2026/02/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
  * @author 2006/2/17 梶村 健太 CWK2-0089 SI3 対応
  * @author 2006/3/22 梶村 健太 CWK2-0007 SP(CWK2-0129 SI3) 対応
  * @author 2006/3/22 梶村 健太 CWK2-0008 SP(CWK2-0130 SI3) 対応
  * @author 2007/10/31 宮澤 宇寛 v3_1-43 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
  */
 public final class GenSttnListSystemDefaultSorter {
 
@@ -112,7 +116,7 @@ public final class GenSttnListSystemDefaultSorter {
 
         // 発生日付の昇順に並べ替え
         Collections.sort(newRowGroupList, new GenSttnListComparator(new String[]{"09", "00", "00"},
-                                                             new boolean[]{true, true, true}));
+                                                             new boolean[]{false, false, false}));
                 Map bilMap = new LinkedHashMap();
         
                 // 行グループリスト件数分処理繰返し

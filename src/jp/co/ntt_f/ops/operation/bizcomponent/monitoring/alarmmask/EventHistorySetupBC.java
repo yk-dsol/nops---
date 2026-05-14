@@ -25,9 +25,10 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] イベント履歴設定処理クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
  * <p>[履 歴] 2006/09/06 CWK2-0141 MA 対応。</p>
- * <p>Copyright(c) 2005, 2006 NTT FACILITIES. All rights reserved.</p>
+ * <p>        2026/03/17 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鈴木 貞祥
  * @author 2006/09/06 鈴木 加奈 CWK2-0141 MA 故障対応
@@ -166,7 +167,13 @@ final class EventHistorySetupBC extends AbstractOperationBusinessComponent {
         // 変更、削除、登録された監視装置IDの取得
         AlarmMaskSetupEndYmdDeleteBO alarmMaskSetupEndYmdDeleteBO =
             (AlarmMaskSetupEndYmdDeleteBO)context.get(AlarmMaskSetupEndYmdDeleteBO.MESSAGE_KEY);
-        String[] sotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+        // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+        // String[] sotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+        String[] sotiId = new String[alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().size()];
+        for (int i = 0; i < alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().size(); i++) {
+            sotiId[i] = alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().get(i);
+        }
+        // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
 
         try {
             EventHistorySotiInfoBO sotiInfoBo = null;

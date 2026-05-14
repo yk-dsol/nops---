@@ -8,20 +8,39 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import javax.swing.BorderFactory;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+import javax.swing.SwingConstants;
+//IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuTarget;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.common.constants.KeihoDtSbtFlgConstants;
 import jp.co.ntt_f.ops.common.constants.KeihoSibtCdConstants;
@@ -56,7 +75,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 定間隔計測表示テーブル行です。</p>
  * <p>[詳 細] 収容設備情報 <code>ReceptEquipInfoBO</code> を１グループの行で表現されます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/8 CWK2-0219PT 対応。</p>
  * <p>[履 歴] 2006/03/30 CWK2-0176PT 対応。</p>
  * <p>[履 歴] 2006/04/18 伊藤正顕 CWK2-0023SP 対応。</p>
@@ -69,7 +88,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[履 歴] 2007/01/22 v2_2-14 変更</p>
  * <p>[履 歴] 2007/11/01 v3_1-99 変更</p>
  * <p>[履 歴] 2009/04/10 故障管理ID:0000587 対応</p>
- * <p>Copyright(c) 2005,2009 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/24 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
  * @author 2006/03/30 伊藤正顕 CWK2-0176PT 故障改修
@@ -83,6 +103,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/01/22 重井 真 v2_2-14 変更
  * @author 2007/11/01 原口 雅則 v3_1-99 変更
  * @author 2009/04/10 原口 雅則 故障管理ID:0000587 故障対応
+ * @author 2026/02/24 竹村 昇丸 IV-V1-2-1 変更
  */
 final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
     IFilterMenuTarget {
@@ -357,49 +378,178 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
      */
     void setDetailHidden(boolean hide) {
 
-        BaseTable table = this.regIntMeasDispCL.getVisibleTable();
-        BaseTableDataModel dataSource = (BaseTableDataModel) table
-            .getDataSource();
+        // BaseTable table = this.regIntMeasDispCL.getVisibleTable();
+        // //IV-V1-2-1 修正開始
+        // //BaseTableDataModel dataSource = (BaseTableDataModel) table
+        // //    .getDataSource();
+        // BaseTableDataModel dataSource = (BaseTableDataModel) 
+        //     table.getBaseTableDataModel();
+        // //IV-V1-2-1 修正終了
 
-        //CWK2-0192SI4 追加開始
-        buttonHiddenRowList = new ArrayList();
-        //CWK2-0192SI4 追加終了
+        // //CWK2-0192SI4 追加開始
+        // buttonHiddenRowList = new ArrayList();
+        // //CWK2-0192SI4 追加終了
 
-        int dataIndex = dataSource.getDataRowIndex(this);
-        int groupRowCount = super.getGroupRowCount();
-        for (int i = 0; i < groupRowCount; i++) {
-            IBaseTableRow rowTmp = this.getTableRow(i);
-            if (i < ROW_HEADER_SIZE) {
-                // 情報のヘッダ部は常に表示させる
-                rowTmp.setHidden(false);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, false);
-                    dataIndex++;
+        // //IV-V1-2-1 修正開始
+        // //int dataIndex = dataSource.getDataRowIndex(this);
+        // int dataIndex = dataSource.getRowIndex(this);
+        // //IV-V1-2-1 修正終了
+        // int groupRowCount = super.getGroupRowCount();
+        // for (int i = 0; i < groupRowCount; i++) {
+        //     IBaseTableRow rowTmp = this.getTableRow(i);
+        //     //IV-V1-2-1 追加行
+        //     IBaseTableRowGroup rowGroup = rowTmp.getTableRowGroup();
+        //     if (i < ROW_HEADER_SIZE) {
+        //         // 情報のヘッダ部は常に表示させる
+        //         rowTmp.setHidden(false);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, false);
+        //             table.setRowHidden(dataIndex, false, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     } else if (i < row) {
+        //         //CWK2-0192SI4 追加開始
+        //         buttonHiddenRowList.add(new Integer(i));
+        //         //CWK2-0192SI4 追加終了
+
+        //         rowTmp.setHidden(hide);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, hide);
+        //             table.setRowHidden(dataIndex, hide, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     } else {
+        //         rowTmp.setHidden(true);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, true);
+        //             table.setRowHidden(dataIndex, true, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     }
+        // }
+
+        // if (button != null) {
+        //     if (hide) {
+        //         button.setText(TEXT_SHOW);
+        //     } else {
+        //         button.setText(TEXT_HIDE);
+        //     }
+        // }
+        BaseTable viewTable = this.regIntMeasDispCL.getVisibleTable();
+
+        regIntMeasDispCL.clearSelectionRow(viewTable);
+        if(this.getGroupRowCount()>=4) {
+        boolean hidden = this.getTableRow(3).isHidden();
+
+            int rowCount = this.getGroupRowCount();
+
+            // 詳細行があるとき。
+            if (4 <= rowCount) {
+
+                //if (!hidden) {
+                if (hide) {
+                    button.setText("▲");
+                } else {
+                    button.setText("▼");
                 }
-            } else if (i < row) {
-                //CWK2-0192SI4 追加開始
-                buttonHiddenRowList.add(new Integer(i));
-                //CWK2-0192SI4 追加終了
 
-                rowTmp.setHidden(hide);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, hide);
-                    dataIndex++;
-                }
-            } else {
-                rowTmp.setHidden(true);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, true);
-                    dataIndex++;
+                //BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+                BaseTableDataModel model = (BaseTableDataModel) viewTable.getBaseTableDataModel();
+                //int viewRowIndex = view.getViewRowIndex(group);
+                int viewRowIndex = viewTable.getRowIndexView(this);
+
+                if (0 <= viewRowIndex) {
+                    if (hidden && hide) {
+                        for (int i = 3; i < rowCount; i++) {
+                            int index = viewRowIndex + i;
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == (3 - 1)) {
+                                setVisibleBorder(viewTable, this, i);
+                            }
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            viewTable.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    } else if (!hidden && !hide) {
+                        for (int i = (rowCount - 1); i >= 3; i--) {
+                            int index = viewRowIndex + i;
+                            //IBaseTableRow tablerow = group.getTableRow(i);
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == (3 - 1)) {
+                                setVisibleBorder(viewTable, this, i);
+                            }
+                            //IBaseTableRow tablerow = model.getTableRow(index);
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            viewTable.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    }
+
+                    
+                    //setVisibleBorder(viewTable, this, 3);
                 }
             }
         }
+    }
 
-        if (button != null) {
-            if (hide) {
-                button.setText(TEXT_SHOW);
-            } else {
-                button.setText(TEXT_HIDE);
+        /**
+     * <p>[概 要] 行グループのヘッダ行以下の詳細行を表示変更フラグ沿った表示状態に設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param hide 表示変更フラグ
+     */
+    void setDetailGroupHidden() {
+        BaseTable viewTable = this.regIntMeasDispCL.getVisibleTable();
+
+        regIntMeasDispCL.clearSelectionRow(viewTable);
+        if(this.getGroupRowCount()>=4) {
+        boolean hidden = this.getTableRow(3).isHidden();
+
+            int rowCount = this.getGroupRowCount();
+
+            // 詳細行があるとき。
+            if (4 <= rowCount) {
+
+                //if (!hidden) {
+                if (hidden) {
+                    button.setText("▲");
+                } else {
+                    button.setText("▼");
+                }
+
+                int viewRowIndex = viewTable.getRowIndexView(this);
+
+                if (0 <= viewRowIndex) {
+                    if (hidden) {
+                        for (int i = 3; i < rowCount; i++) {
+                            int index = viewRowIndex + i;
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == (3 - 1)) {
+                                setVisibleBorder(viewTable, this, i);
+                            }
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            viewTable.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    } else {
+                        for (int i = (rowCount - 1); i >= 3; i--) {
+                            int index = viewRowIndex + i;
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == (3 - 1)) {
+                                setVisibleBorder(viewTable, this, i);
+                            }
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            viewTable.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    }
+
+                    
+                    //setVisibleBorder(viewTable, this, 3);
+                }
             }
         }
     }
@@ -414,45 +564,109 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
      */
     void setDetailHidden(boolean hide, BaseTable table) {
 
-        BaseTableDataModel dataSource = (BaseTableDataModel) table
-            .getDataSource();
+        //IV-V1-2-1 修正開始
+        //BaseTableDataModel dataSource = (BaseTableDataModel) table
+        //    .getDataSource();
+        // BaseTableDataModel dataSource = (BaseTableDataModel) 
+        //     table.getBaseTableDataModel();
+        // //IV-V1-2-1 修正終了
 
-        buttonHiddenRowList = new ArrayList();
+        // buttonHiddenRowList = new ArrayList();
 
-        int dataIndex = dataSource.getDataRowIndex(this);
-        int groupRowCount = super.getGroupRowCount();
-        for (int i = 0; i < groupRowCount; i++) {
-            IBaseTableRow rowTmp = this.getTableRow(i);
-            if (i < ROW_HEADER_SIZE) {
-                // 情報のヘッダ部は常に表示させる
-                rowTmp.setHidden(false);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, false);
-                    dataIndex++;
+        // //IV-V1-2-1 修正行
+        // //int dataIndex = dataSource.getDataRowIndex(this);
+        // int dataIndex = dataSource.getRowIndex(this);
+        // int groupRowCount = super.getGroupRowCount();
+        // for (int i = 0; i < groupRowCount; i++) {
+        //     IBaseTableRow rowTmp = this.getTableRow(i);
+        //     //IV-V1-2-1 追加行
+        //     IBaseTableRowGroup rowGroup = rowTmp.getTableRowGroup();
+        //     if (i < ROW_HEADER_SIZE) {
+        //         // 情報のヘッダ部は常に表示させる
+        //         rowTmp.setHidden(false);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, false);
+        //             table.setRowHidden(dataIndex, false, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     } else if (i < row) {
+        //         buttonHiddenRowList.add(new Integer(i));
+        //         rowTmp.setHidden(hide);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, hide);
+        //             table.setRowHidden(dataIndex, hide, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     } else {
+        //         rowTmp.setHidden(true);
+        //         if (-1 < dataIndex) {
+        //         	//IV-V1-2-1 修正行
+        //             //table.setRowHidden(dataIndex, true);
+        //             table.setRowHidden(dataIndex, true, rowGroup, rowTmp);
+        //             dataIndex++;
+        //         }
+        //     }
+        // }
+
+        // if (button != null) {
+        //     if (hide) {
+        //         button.setText(TEXT_SHOW);
+        //     } else {
+        //         button.setText(TEXT_HIDE);
+        //     }
+        // }
+
+        regIntMeasDispCL.clearSelectionRow(table);
+        boolean hidden = this.getTableRow(3).isHidden();
+
+            int rowCount = this.getGroupRowCount();
+
+            // 詳細行があるとき。
+            if (4 <= rowCount) {
+
+                //if (!hidden) {
+                if (hidden) {
+                    button.setText("▲");
+                } else {
+                    button.setText("▼");
                 }
-            } else if (i < row) {
-                buttonHiddenRowList.add(new Integer(i));
-                rowTmp.setHidden(hide);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, hide);
-                    dataIndex++;
-                }
-            } else {
-                rowTmp.setHidden(true);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, true);
-                    dataIndex++;
+
+                //BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+                BaseTableDataModel model = (BaseTableDataModel) table.getBaseTableDataModel();
+                //int viewRowIndex = view.getViewRowIndex(group);
+                int viewRowIndex = table.getRowIndexView(this);
+
+                if (0 <= viewRowIndex) {
+                    if (hidden) {
+                        for (int i = 3; i < rowCount; i++) {
+                            int index = viewRowIndex + i;
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == 2) {
+                                setVisibleBorder(table, this, i);
+                            }
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            table.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    } else {
+                        for (int i = (rowCount - 1); i >= 3; i--) {
+                            int index = viewRowIndex + i;
+                            //IBaseTableRow tablerow = group.getTableRow(i);
+                            IBaseTableRow tablerow = this.getTableRow(i);
+                            if (i == 2) {
+                                setVisibleBorder(table, this, i);
+                            }
+                            //IBaseTableRow tablerow = model.getTableRow(index);
+                            IBaseTableRowGroup rowGroup = tablerow.getTableRowGroup();
+                            tablerow.setHidden(!hidden);
+                            table.setRowHidden(index, !hidden, rowGroup, tablerow);
+                        }
+                    }
+                    //setVisibleBorder(viewTable, this, 3);
                 }
             }
-        }
-
-        if (button != null) {
-            if (hide) {
-                button.setText(TEXT_SHOW);
-            } else {
-                button.setText(TEXT_HIDE);
-            }
-        }
     }
 
     /**
@@ -463,25 +677,53 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
      */
     void setRowGroupHide(boolean hide) {
 
-        if (!hide) {
-            // この行を表示状態で表示します
-            this.setDetailHidden(this.isDetailHidden());
+        // if (!hide) {
+        //     // この行を表示状態で表示します
+        //     this.setDetailHidden(this.isDetailHidden());
+        // } else {
+        //     // この行を全て隠します
+        //     BaseTable table = this.regIntMeasDispCL.getVisibleTable();
+        //     BaseTableDataModel dataSource = (BaseTableDataModel) table
+        //         .getDataSource();
+        //     int dataIndex = dataSource.getDataRowIndex(this);
+        //     final int rowCount = this.getGroupRowCount();
+        //     for (int i = 0; i < rowCount; i++) {
+        //         IBaseTableRow rowTmp = this.getTableRow(i);
+        //         rowTmp.setHidden(hide);
+        //         if (-1 < dataIndex) {
+        //             table.setRowHidden(dataIndex, hide);
+        //             dataIndex++;
+        //         }
+        //     }
+        // }
+
+        BaseTable table = this.regIntMeasDispCL.getVisibleTable();
+
+        int row = this.getGroupRowCount();
+        if (hide) {
+            for (int i = 0; i < row; i++) {
+
+                int index = table.getRowIndexView(this);
+                IBaseTableRow tableRow = this.getTableRow(i);
+
+                if (!tableRow.isHidden()) {
+                    tableRow.setHidden(true);
+                    table.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                }
+            }
         } else {
-            // この行を全て隠します
-            BaseTable table = this.regIntMeasDispCL.getVisibleTable();
-            BaseTableDataModel dataSource = (BaseTableDataModel) table
-                .getDataSource();
-            int dataIndex = dataSource.getDataRowIndex(this);
-            final int rowCount = this.getGroupRowCount();
-            for (int i = 0; i < rowCount; i++) {
-                IBaseTableRow rowTmp = this.getTableRow(i);
-                rowTmp.setHidden(hide);
-                if (-1 < dataIndex) {
-                    table.setRowHidden(dataIndex, hide);
-                    dataIndex++;
+            for(int i = 0; i < row; i ++) {
+                int index = table.getRowIndex(this) + i;
+                IBaseTableRow tableRow = this.getTableRow(i);
+          
+                if(tableRow.isHidden()) {
+                    tableRow.setHidden(false);
+                    table.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                    this.setDetailHidden(this.isDetailHidden());
                 }
             }
         }
+
     }
 
     /**
@@ -607,12 +849,24 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                 tableRow = super.getTableRow(i);
                 tableRow.setValueAt(null, ALARM_MEAS_COLUMN_INDEX);
                 BaseCellStyle cellStyle = createCellStyle(ALARM_MEAS_COLUMN_INDEX);
+                //IV-V1-2-1 追加行
+                MyBevelBorder cellBorder = null;
                 if (i == 0) {
-                    cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_TOP);
+                	//IV-V1-2-1 修正開始
+                    //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+                    //    | JCTableEnum.BORDERSIDE_TOP);
+                    cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true, cellStyle.getBorder().isLeftDrawFlag(),
+                        cellStyle.getBorder().isBottomDrawFlag(), cellStyle.getBorder().isRightDrawFlag());
+                    cellStyle.setBorder(cellBorder);
+                    //IV-V1-2-1 修正終了
                 } else if (i == (ROW_HEADER_SIZE - 1)) {
-                    cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
+                	//IV-V1-2-1 修正開始
+                    //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+                    //    | JCTableEnum.BORDERSIDE_BOTTOM);
+                    cellBorder = new MyBevelBorder(BevelBorder.LOWERED, cellStyle.getBorder().isTopDrawFlag(),
+                        cellStyle.getBorder().isLeftDrawFlag(), true, cellStyle.getBorder().isRightDrawFlag());
+                    cellStyle.setBorder(cellBorder);
+                    //IV-V1-2-1 修正終了
                 }
                 //v2_2-14 追加行
                 cellStyle.setBackground(cellBgColor);
@@ -860,8 +1114,14 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                 }
 
                 BaseCellStyle cellStyle = createCellStyle(ALARM_MEAS_COLUMN_INDEX);
-                cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
+                //IV-V1-2-1 修正開始
+                MyBevelBorder cellBorder = null;
+                //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+                //    | JCTableEnum.BORDERSIDE_TOP);
+                cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true, cellStyle.getBorder().isLeftDrawFlag(),
+                    cellStyle.getBorder().isBottomDrawFlag(), cellStyle.getBorder().isRightDrawFlag());
+                cellStyle.setBorder(cellBorder);
+                //IV-V1-2-1 修正終了
                 cellStyle.setForeground(foregroundColor);
                 cellStyle.setBackground(backgroundColor);
 
@@ -953,8 +1213,13 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                 }
 
                 if (cellStyle != null) {
-                    cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
+                	//IV-V1-2-1 修正開始
+                    //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+                    //    | JCTableEnum.BORDERSIDE_BOTTOM);
+                    cellBorder = new MyBevelBorder(BevelBorder.LOWERED,cellStyle.getBorder().isTopDrawFlag(), 
+                        cellStyle.getBorder().isLeftDrawFlag(),true, cellStyle.getBorder().isRightDrawFlag());
+                    cellStyle.setBorder(cellBorder);
+                    //IV-V1-2-1 修正終了
                 }
             }
         }
@@ -991,7 +1256,8 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
                 public void actionPerformed(ActionEvent e) {
 
-                    setDetailHidden(!isDetailHidden());
+                    //setDetailHidden(!isDetailHidden());
+                    setDetailGroupHidden();
                 }
             };
 
@@ -1359,8 +1625,12 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
         }
         equipToolTip.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
         if (foundFlag) {
-            super.addToolTipText(new JCCellRange(0, 0, Integer.MAX_VALUE, 1),
-                equipToolTip.toString());
+        	//IV-V1-2-1 修正開始
+            //super.addToolTipText(new JCCellRange(0, 0, Integer.MAX_VALUE, 1),
+            //    equipToolTip.toString());
+            super.addToolTipText(new BaseTableCellRange(0, 0, Integer.MAX_VALUE, 1),
+                  equipToolTip.toString());
+            //IV-V1-2-1 修正終了
         }
     }
 
@@ -1593,12 +1863,18 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                 AlarmMeasCellItem cellitemMeasInfo = new AlarmMeasCellItem(FILTER_MEAS);
                 cellitemMeasInfo.setValue("　　　　 " + MessageHandlerUtil.getMessage(REQUEST_LIMIT_ERROR));
                 BaseCellStyle cellstyle = new BaseCellStyle();
-                int cellBorderSides = 0;
-                cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT
-                                | JCTableEnum.BORDERSIDE_RIGHT
-                                | JCTableEnum.BORDERSIDE_TOP
-                                | JCTableEnum.BORDERSIDE_BOTTOM;
-                cellstyle.setCellBorderSides(cellBorderSides);
+                // IV-V1-2-1 削除行
+                //int cellBorderSides = 0;
+                //IV-V1-2-1 修正開始
+                //cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT
+                //                | JCTableEnum.BORDERSIDE_RIGHT
+                //                | JCTableEnum.BORDERSIDE_TOP
+                //                | JCTableEnum.BORDERSIDE_BOTTOM;
+                //cellstyle.setCellBorderSides(cellBorderSides);
+                MyBevelBorder cellBorder = null;
+                cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true, true, true, true);
+                cellstyle.setBorder(cellBorder);
+                //IV-V1-2-1 修正終了
                 //v2_2-14 追加行
                 cellstyle.setBackground(cellBgColor);
                 cellitemMeasInfo.setCellStyle(cellstyle);
@@ -1623,6 +1899,8 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         int foundCounter = 0;
         BaseCellStyle cellstyle = null;
+        //IV-V1-2-1 追加行
+        MyBevelBorder cellBorder = null;
         // 計測情報を作成し設定
         int length = measInfoBO.length;
         for (int i = 0; i < length; i++) {
@@ -1742,8 +2020,13 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                 cellitemMeasInfo.setValue(measInfo1.toString());
                 cellstyle = createCellStyle(3);
                 if (foundCounter == 0) {
-                    cellstyle.setCellBorderSides(cellstyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_TOP);
+                	//IV-V1-2-1 修正開始
+                    //cellstyle.setCellBorderSides(cellstyle.getCellBorderSides()
+                    //    | JCTableEnum.BORDERSIDE_TOP);
+                    cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true, cellstyle.getBorder().isLeftDrawFlag(),
+                        cellstyle.getBorder().isBottomDrawFlag(), cellstyle.getBorder().isRightDrawFlag());
+                    cellstyle.setBorder(cellBorder);
+                    //IV-V1-2-1 修正終了
                 }
                 //v2_2-14 追加行
                 cellstyle.setBackground(cellBgColor);
@@ -1759,8 +2042,13 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
         //CWK2-0243PT2 追加終了
 
         if (0 < foundCounter) {
-            cellstyle.setCellBorderSides(cellstyle.getCellBorderSides()
-                | JCTableEnum.BORDERSIDE_BOTTOM);
+        	//IV-V1-2-1 修正開始
+            //cellstyle.setCellBorderSides(cellstyle.getCellBorderSides()
+            //    | JCTableEnum.BORDERSIDE_BOTTOM);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, cellstyle.getBorder().isTopDrawFlag(), 
+                cellstyle.getBorder().isLeftDrawFlag(), true, cellstyle.getBorder().isRightDrawFlag());
+            cellstyle.setBorder(cellBorder);
+            //IV-V1-2-1 修正終了
         }
     }
 
@@ -1925,7 +2213,11 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
         }
         equipToolTip.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
 
-        super.addToolTipText(new JCCellRange(0, 2, Integer.MAX_VALUE, 2),
+        //IV-V1-2-1 修正開始
+        //super.addToolTipText(new JCCellRange(0, 2, Integer.MAX_VALUE, 2),
+        //    equipToolTip.toString());
+        super.addToolTipText(new BaseTableCellRange(0, 2, Integer.MAX_VALUE, 2),
+        //IV-V1-2-1 修正終了
             equipToolTip.toString());
     }
 
@@ -2031,7 +2323,11 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
         strgbatNmInfoToolTip.append(ClientUtil.TOOL_TIP_FOOT_TEXT);
 
         if (foundFlag) {
-            super.addToolTipText(new JCCellRange(0, 3, Integer.MAX_VALUE, 3),
+        	//IV-V1-2-1 修正開始
+            //super.addToolTipText(new JCCellRange(0, 3, Integer.MAX_VALUE, 3),
+            //    strgbatNmInfoToolTip.toString());
+            super.addToolTipText(new BaseTableCellRange(0, 3, Integer.MAX_VALUE, 3),
+            //IV-V1-2-1 修正終了
                 strgbatNmInfoToolTip.toString());
         }
     }
@@ -2492,17 +2788,25 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
     static BaseCellStyle createCellStyle(int columnIndex) {
 
         BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-        int cellBorderSides = 0;
+        //IV-V1-2-1 修正開始
+        MyBevelBorder cellBorder = null;
+        //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+        // IV-V1-2-1 削除行
+        //int cellBorderSides = 0;
         if (columnIndex == 0) {
-            cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT;
+            //cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT;
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false);
         } else if (columnIndex == 1) {
-            cellBorderSides |= JCTableEnum.BORDERSIDE_RIGHT;
+            //cellBorderSides |= JCTableEnum.BORDERSIDE_RIGHT;
+          cellBorder = new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true);
         } else {
-            cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT;
+            //cellBorderSides |= JCTableEnum.BORDERSIDE_LEFT
+            //    | JCTableEnum.BORDERSIDE_RIGHT;
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true);
         }
-        cellStyle.setCellBorderSides(cellBorderSides);
+        //cellStyle.setCellBorderSides(cellBorderSides);
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
         return cellStyle;
     }
 
@@ -2555,9 +2859,11 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
         if ((tableRow.filterAttribute & FILTER_TRANS_STAT_M) != 0) {
             wasBgColorChanged = true;
             bgColor = ScreenColorConstants.BACK_MAIN_TRBL_LINE;
+            tableRow.cellBgColor = bgColor;
+        } else {
+            tableRow.cellBgColor = BaseColorConstants.BACK_TABLE_CELL;
         }
 
-        tableRow.cellBgColor = bgColor;
         //v2_2-14 追加終了
 
         //CWK2-0075SP 修正開始
@@ -2593,9 +2899,25 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
                     BaseCellStyle cellStyle = row.getCellStyleAt(j);
                     if (cellStyle.getBackground() == null) {
                         cellStyle.setBackground(bgColor);
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
                 }
             }
+        //}
+        } else {
+            int groupRowCount = tableRow.getGroupRowCount();
+            for (int i = 0; i < groupRowCount; i++) {
+                IBaseTableRow row = tableRow.getTableRow(i);
+
+                for (int j = 0; j < COLUMN_HEADER_SIZE - 1; j++) {
+                    BaseCellStyle cellStyle = row.getCellStyleAt(j);
+                    if (cellStyle.getBackground() == null) {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                    }
+                }
+            }
+
         }
         //v2_2-14 追加終了
 
@@ -2612,8 +2934,12 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         for (int i = 0; i < COLUMN_HEADER_SIZE; i++) {
             BaseCellStyle cellStyle = tableRow.getCellStyleAt(i);
-            cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            //IV-V1-2-1 修正開始
+            //cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+            //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+            //IV-V1-2-1 修正終了
         }
     }
 
@@ -2627,8 +2953,14 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         for (int i = 0; i < COLUMN_HEADER_SIZE; i++) {
             BaseCellStyle cellStyle = tableRow.getCellStyleAt(i);
-            cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                | JCTableEnum.BORDERSIDE_BOTTOM);
+            //IV-V1-2-1 修正開始
+            MyBevelBorder cellBorder = null;
+            //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //    | JCTableEnum.BORDERSIDE_BOTTOM);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, cellStyle.getBorder().isTopDrawFlag(), 
+                cellStyle.getBorder().isLeftDrawFlag(), true, cellStyle.getBorder().isRightDrawFlag());
+            cellStyle.setBorder(cellBorder);
+            //IV-V1-2-1 修正終了
         }
     }
 
@@ -2642,8 +2974,14 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         for (int i = 0; i < COLUMN_HEADER_SIZE; i++) {
             BaseCellStyle cellStyle = tableRow.getCellStyleAt(i);
-            cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                | JCTableEnum.BORDERSIDE_TOP);
+            //IV-V1-2-1 修正開始
+            MyBevelBorder cellBorder = null;
+            //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //    | JCTableEnum.BORDERSIDE_TOP);
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, cellStyle.getBorder().isLeftDrawFlag(), 
+                cellStyle.getBorder().isBottomDrawFlag(), cellStyle.getBorder().isRightDrawFlag());
+            cellStyle.setBorder(cellBorder);
+            //IV-V1-2-1 修正終了
         }
     }
 
@@ -2657,8 +2995,14 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         BaseCellStyle cellStyle = tableRow
             .getCellStyleAt(ALARM_MEAS_COLUMN_INDEX);
-        cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-            | JCTableEnum.BORDERSIDE_BOTTOM);
+        //IV-V1-2-1 修正開始
+        MyBevelBorder cellBorder = null;
+        //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+        //    | JCTableEnum.BORDERSIDE_BOTTOM);
+        cellBorder = new MyBevelBorder(BevelBorder.LOWERED, cellStyle.getBorder().isTopDrawFlag(), 
+            cellStyle.getBorder().isLeftDrawFlag(), true, cellStyle.getBorder().isRightDrawFlag());
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
     }
 
     /**
@@ -2671,10 +3015,16 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         BaseCellStyle cellStyle = tableRow
             .getCellStyleAt(ALARM_MEAS_COLUMN_INDEX);
-        if ((cellStyle.getCellBorderSides() & JCTableEnum.BORDERSIDE_BOTTOM) != 0) {
-            cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                - JCTableEnum.BORDERSIDE_BOTTOM);
-        }
+        //IV-V1-2-1 修正開始
+        MyBevelBorder cellBorder = null;
+        //if ((cellStyle.getCellBorderSides() & JCTableEnum.BORDERSIDE_BOTTOM) != 0) {
+            //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //    - JCTableEnum.BORDERSIDE_BOTTOM);
+        //}
+        cellBorder = new MyBevelBorder(BevelBorder.LOWERED, cellStyle.getBorder().isTopDrawFlag(), 
+            cellStyle.getBorder().isLeftDrawFlag(), false, cellStyle.getBorder().isRightDrawFlag());
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
     }
 
     /**
@@ -2687,8 +3037,14 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         BaseCellStyle cellStyle = tableRow
             .getCellStyleAt(ALARM_MEAS_COLUMN_INDEX);
-        cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-            | JCTableEnum.BORDERSIDE_TOP);
+        //IV-V1-2-1 修正開始
+        MyBevelBorder cellBorder = null;
+        //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+        //    | JCTableEnum.BORDERSIDE_TOP);
+        cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, cellStyle.getBorder().isLeftDrawFlag(), 
+            cellStyle.getBorder().isBottomDrawFlag(), cellStyle.getBorder().isRightDrawFlag());
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
     }
 
     /**
@@ -2701,9 +3057,40 @@ final class RegIntMeasDispTableRow extends BaseTableRowGroup implements
 
         BaseCellStyle cellStyle = tableRow
             .getCellStyleAt(ALARM_MEAS_COLUMN_INDEX);
-        if ((cellStyle.getCellBorderSides() & JCTableEnum.BORDERSIDE_TOP) != 0) {
-            cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                - JCTableEnum.BORDERSIDE_TOP);
+        //IV-V1-2-1 修正開始
+        MyBevelBorder cellBorder = null;
+        //if ((cellStyle.getCellBorderSides() & JCTableEnum.BORDERSIDE_TOP) != 0) {
+            //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //    - JCTableEnum.BORDERSIDE_TOP);
+        //}
+        cellBorder = new MyBevelBorder(BevelBorder.LOWERED, false, cellStyle.getBorder().isLeftDrawFlag(), 
+            cellStyle.getBorder().isBottomDrawFlag(), cellStyle.getBorder().isRightDrawFlag());
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
+    }
+
+    /**
+     * <p>[概 要] 折り返し行のボーダーを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param table 表示テーブル
+     * @return 
+     * @return テーブルデータ行
+     */
+    public void setVisibleBorder(BaseTable table, IBaseTableRowGroup group, int rowNum) {
+        int viewRowIndex = (table.getRowIndexView(group) + rowNum);
+        //IBaseTableRowGroup tableGroup = table.getTableRowGroup(viewRowIndex);
+        //IBaseTableRow tablerow = tableGroup.getTableRow(rowNum);
+        IBaseTableRow tablerow = table.getTableRow(viewRowIndex);
+        for (int j = 0; j < COLUMN_HEADER_SIZE; j++) {
+            MyBevelBorder cellBorder;
+            BaseCellStyle cellStyle;
+            cellStyle = tablerow.getCellStyleAt(j);
+            cellBorder = cellStyle.getBorder();
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                cellBorder.isLeftDrawFlag(), false, cellBorder.isRightDrawFlag());
+            cellStyle.setBorder(cellBorder);
+            tablerow.setCellStyleAt(cellStyle, j);
         }
     }
 

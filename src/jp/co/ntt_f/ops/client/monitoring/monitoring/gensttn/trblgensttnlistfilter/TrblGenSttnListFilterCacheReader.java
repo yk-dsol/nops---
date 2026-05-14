@@ -21,18 +21,20 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 故障発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理です。</p>
  * <p>[詳 細] 初期表示または非同期電文受信または状態変化受信の際に使用されます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/08/04 CWK2-0069 MA  対応。
  *            2006/08/30 CWK2-0035 MA  対応。
  *            2006/12/22 v2_2-22 変更
- *            2007/09/25 v3_1-20 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/09/25 v3_1-20 変更
+ *            2026/04/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 西村 正英
  * @author 2006/08/04 梶村 健太 CWK2-0069 MA  バグ修正
  * @author 2006/08/30 原口 雅則 CWK2-0035 MA  バグ修正
  * @author 2006/12/22 李 可 v2_2-22 変更
  * @author 2007/09/25 方 頴慧 v3_1-20 変更
+ * @author 2026/04/20 曹 卓卿 IV-V1-2-1 対応
  */
 final class TrblGenSttnListFilterCacheReader extends AbstractAlarmCacheReader {
 
@@ -261,6 +263,14 @@ final class TrblGenSttnListFilterCacheReader extends AbstractAlarmCacheReader {
                 trblGenSttnListFilterAlarmInfo.setSisnjgshCd(alarmInfo.getSisnjgshCd());
                 // 警報情報の最新資産管理事業所名称
                 trblGenSttnListFilterAlarmInfo.setNewestSisnjgshNm(alarmInfo.getNewestSisnjgshNm());
+                // IV-V1-2-3 追加開始
+                // ビル特異情報有無フラグ
+                trblGenSttnListFilterAlarmInfo.setBillTokuiFlag(billInfo.getBilTokuInfoFlg());
+                // 警報特異情報有無フラグ
+                trblGenSttnListFilterAlarmInfo.setGenTokuiFlag(alarmInfo.getKeihoTokuInfoFlg());
+                // 装置特異情報有無フラグ
+                trblGenSttnListFilterAlarmInfo.setSotiTokuiFlag(alarmInfo.getSotiTokuInfoFlg());
+                // IV-V1-2-3 追加終了
 
                 // 警報情報に紐付く発生計測値情報を格納するリストを取得
                 List genMeasValInfoList = alarmInfo.getGenMeasValInfoList();

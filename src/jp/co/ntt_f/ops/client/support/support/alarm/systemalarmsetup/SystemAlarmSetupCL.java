@@ -31,7 +31,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+//IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -73,7 +75,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して 使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/17 CWK2-0089 SI3 リソース改善 対応。
  *            2006/06/08 CWK2-0156 FC  対応。
  *            2006/08/04 CWK2-0055 MA  対応。
@@ -81,7 +83,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2006/08/21 CWK2-0030FC2 対応。
  *            2006/12/20 v2_2-49 変更
  *            2026/02/13 IV-V1-2-1 変更</p>
- * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/02/17 千葉 哲也 CWK2-0089 SI3 リソース改善対応

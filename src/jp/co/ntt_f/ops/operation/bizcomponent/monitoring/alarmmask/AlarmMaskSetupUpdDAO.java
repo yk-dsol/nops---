@@ -16,10 +16,12 @@ import jp.co.nttcom.raspberry.common.connection.IBusinessObject;
  * <p>[概 要] 警報マスク設定テーブル更新クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
+ * <p>Copyright(c) 2005-2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>[履 歴] IV-V1-2-1 対応。</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鈴木 貞祥
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 final class AlarmMaskSetupUpdDAO extends AbstractUpdateDAO {
 
@@ -97,7 +99,13 @@ final class AlarmMaskSetupUpdDAO extends AbstractUpdateDAO {
         AlarmMaskSetupReqBO alarmMaskSetupReqBO = (AlarmMaskSetupReqBO)bo;
         PreparedStatementWrap psW = new PreparedStatementWrap(ps);
 
-        String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+        // IV-V1-2-1 変更開始　String[]→KeihoMskIdArrayBO
+        // String[] keihoMskId = alarmMaskSetupReqBO.getKeihoMskId();
+        String[] keihoMskId = new String[alarmMaskSetupReqBO.getKeihoMskId().getkeihoMskId().size()];
+        for (int i = 0; i < alarmMaskSetupReqBO.getKeihoMskId().getkeihoMskId().size(); i++) {
+            keihoMskId[i] = alarmMaskSetupReqBO.getKeihoMskId().getkeihoMskId().get(i);
+        }
+        // IV-V1-2-1 変更終了　String[]→KeihoMskIdArrayBO
         psW.setString(1, alarmMaskSetupReqBO.getSguJisiSYMD());
         psW.setString(2, alarmMaskSetupReqBO.getSguJisiEYMD());
         psW.setString(3, alarmMaskSetupReqBO.getUserId());

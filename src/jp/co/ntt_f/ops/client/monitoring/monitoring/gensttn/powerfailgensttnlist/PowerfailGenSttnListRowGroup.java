@@ -9,38 +9,53 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataView;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.ChngShowBtnConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListAlarmInfo;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListRowGroup;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.AbstractGenSttnListRowGroup;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComAlarmKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListMeasValInfo;
 import jp.co.ntt_f.ops.common.constants.KeihouSbtCdConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 停電発生状況一覧機能で使用する行グループです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
- *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * 使用するためには外部での同期が必要になります。</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2026/03/25 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
+ * 
  * @author 山下 選也
+ * @author 2026/03/25 彭 淮靖 IV-V1-2-1 削除
  */
 final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
 
@@ -167,198 +182,199 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * <p>[備 考] 特にありません。</p>
      */
     private void createRow() {
-
-        // 発生計測値情報リストを取得
-        List genMeasValInfoList = this.alarmInfo.getGenMeasValInfoList();
-        // 発生計測値情報保持クラス変数定義
-        GenSttnListMeasValInfo gMeasValInfo = null;
-
-        // 発生計測値数変数定義
-        int genMeasCount = 0;
-
-        // 発生計測値件数取得処理
-        if (genMeasValInfoList != null) {
-
-            // 発生計測値リストがnullでない場合
-            // 発生計測値件数取得
-            genMeasCount = genMeasValInfoList.size();
-        }
-
-        //----------------------------
-        // 1行目の項目設定処理
-        //----------------------------
-        // 1行目クラスのインスタンスを生成
-        FirstTableRow firstRow = new FirstTableRow(this.getColumnSize(),
-                this.alarmInfo.getKeihousbtCd());
-        // エリア設定
-        firstRow.setArea(this.alarmInfo.getTableSitenNm());
-        // ビル設定
-        firstRow.setBill(this.alarmInfo.getTableBillRk()
-                + this.alarmInfo.getTableBillNm());
+        // IV-V1-2-1 削除開始
+        // // 発生計測値情報リストを取得
+        // List genMeasValInfoList = this.alarmInfo.getGenMeasValInfoList();
+        // // 発生計測値情報保持クラス変数定義
+        // GenSttnListMeasValInfo gMeasValInfo = null;
+        //
+        // // 発生計測値数変数定義
+        // int genMeasCount = 0;
+        //
+        // // 発生計測値件数取得処理
+        // if (genMeasValInfoList != null) {
+        //
+        //     // 発生計測値リストがnullでない場合
+        //     // 発生計測値件数取得
+        //     genMeasCount = genMeasValInfoList.size();
+        // }
+        //
+        // //----------------------------
+        // // 1行目の項目設定処理
+        // //----------------------------
+        // // 1行目クラスのインスタンスを生成
+        // FirstTableRow firstRow = new FirstTableRow(this.getColumnSize(),
+        //         this.alarmInfo.getKeihousbtCd());
+        // // エリア設定
+        // firstRow.setArea(this.alarmInfo.getTableSitenNm());
+        // // ビル設定
+        // firstRow.setBill(this.alarmInfo.getTableBillRk()
+        //         + this.alarmInfo.getTableBillNm());
         // 設備名(共有)､号器設定
-        firstRow.setEquipAndGoki(this.alarmInfo.getTableNewestSotNm1()
-                + this.alarmInfo.getTableNewestGoki());
-        // 警報種別、共有フラグ、発生日時設定
-        firstRow.setKeihousbt(this.alarmInfo.getTableNewestKeihousbtNm()
-                + this.alarmInfo.getTableAlarmGenDt());
-
-        // ▲/▼ボタン設定
-        firstRow.setChangeShowBtn();
-        // 診断設定
-        firstRow.setCheck(this.alarmInfo.getTableGenShindanG());
-        // マスク情報(警報)設定
-        firstRow.setMaskAlarm(this.alarmInfo.getTableNewestKeihoMskcFlg());
-        // マスク情報(停電)未設定
-        // マスク情報(多発)設定
-        firstRow.setMaskMany(this.alarmInfo.getTableNewestManyMaskFlg());
-        // マスク情報(遠試)設定
-        firstRow.setMaskRemote(this.alarmInfo.getTableNewestEnsikenFlg());
-
-        // 行グループに1行目追加
-        this.addTableRow(firstRow);
-
-        //----------------------------
-        // 2行目の項目設定処理
-        //----------------------------
-        // 2行目クラスのインスタンスを生成
-        SecondTableRow secondRow = new SecondTableRow(this.getColumnSize(),
-                this.alarmInfo.getKeihousbtCd());
-        // 県域設定
-        secondRow.setKeniki(this.alarmInfo.getTableEigyoNm());
-        // フロア設定
-        secondRow.setFloor(this.alarmInfo.getTableNewestFloorNm());
-        // 設備(個別)設定
-        secondRow.setEquipNm(this.alarmInfo.getTableNewestSotNm2());
-        // 警報内容設定
-        secondRow.setKeihouContents(this.alarmInfo.getTableNewestKeihouNm());
-
-        // 行グループに2行目追加
-        this.addTableRow(secondRow);
-
-        //----------------------------
-        // 3行目の項目設定処理
-        //----------------------------
-        // 3行目クラスのインスタンスを生成
-        ThirdTableRow thirdRow = new ThirdTableRow(this.getColumnSize(),
-                this.alarmInfo.getKeihousbtCd());
-        // サービスセンタ設定
-        thirdRow.setSc(this.alarmInfo.getTableScNm());
-        // RE試験中フラグ、M系異常設定
-        thirdRow.setReState(this.alarmInfo.getTableNewestResikenFlg()
-                + this.alarmInfo.getTableNewestMTroublecFlg());
-        // 資産管理会社設定
-        thirdRow.setSisanCom(this.alarmInfo.getTableNewestSSisnkaiNm());
-        // 対応分類設定
-        thirdRow.setTaioubunruiNm(this.alarmInfo.getTableNewestTaioubunruiNm());
-
-        // 行グループに3行目追加
-        this.addTableRow(thirdRow);
-
-        //----------------------------
-        // 4行目の項目設定処理
-        //----------------------------
-        // 4行目クラスのインスタンスを生成
-        FourthTableRow fourthRow = new FourthTableRow(this.getColumnSize(),
-                this.alarmInfo.getKeihousbtCd());
-
-        // 設備状態設定
-        fourthRow.setEquipState(this.alarmInfo.getTableNewestSikenFlg()
-                + this.alarmInfo.getTableNewestSinsetuFlg());
-
-        // 行グループに4行目追加
-        this.addTableRow(fourthRow);
-
-        //----------------------------
-        // 残り計測値設定処理
-        //-----------------------------
-        // 計測値の設定を行う
-        // 5行目以降を表す行クラス変数定義
-        FifthTableRow afterRow = null;
-        if (genMeasCount > 0) {
-
-            for (int i = 0; i < genMeasCount; i++) {
-
-                afterRow = new FifthTableRow(this.getColumnSize());
-
-                // 発生計測値取得
-                gMeasValInfo = (GenSttnListMeasValInfo) genMeasValInfoList.get(i);
-
-                // 計測値取得
-                String[] measValueDisp = gMeasValInfo.getTableMeasValue(alarmInfo.getKeihoSibtCd(),
-                                                                        alarmInfo.getSotiIfCd(),
-                                                                        alarmInfo.getNewestTm1Value(),
-                                                                        alarmInfo.getNewestTm2Value());
-
-                // 1行目計測値設定
-                afterRow.setMeasValueInfo(measValueDisp[0]);
-
-                // 2行目が計測値nullでない場合
-                if (measValueDisp[1] != null) {
-
-                    // 行グループに行追加
-                    this.addTableRow(afterRow);
-
-                    afterRow = new FifthTableRow(this.getColumnSize());
-
-                    // 2行目計測値設定
-                    afterRow.setMeasValueInfo(measValueDisp[1]);
-                }
-
-                // 行グループに行追加
-                this.addTableRow(afterRow);
-            }
-
-        } else {
-
-            String[] measValueDisp = TextHelper.createTimeThrhld(
-                    alarmInfo.getKeihoSibtCd(),
-                    alarmInfo.getSotiIfCd(),
-                    alarmInfo.getNewestSetteisbtCd1(),
-                    alarmInfo.getNewestTm1Value(),
-                    alarmInfo.getNewestSetteisbtCd2(),
-                    alarmInfo.getNewestTm2Value());
-
-            for (int i = 0; i < measValueDisp.length; i++) {
-                // 計測値がnullの場合は以降もnullのはずなので処理を抜ける
-                if (measValueDisp[i] == null) {
-                    break;
-                }
-                afterRow = new FifthTableRow(this.getColumnSize());
-                // 計測値設定
-                afterRow.setMeasValueInfo(measValueDisp[i]);
-                // 行グループに行追加
-                this.addTableRow(afterRow);
-            }
-        }
-
-        // 最終行処理
-        int rowCount = this.getGroupRowCount();
-
-        if (rowCount == DISP_ROW_BOUND) {
-            // 最終追加行取得
-            FourthTableRow fourthTableRow = (FourthTableRow) this.getTableRow(rowCount - 1);
-            // 最終行に下線追加
-            fourthTableRow.setLastLineUnder();
-        } else {
-            // 最終追加行取得
-            afterRow = (FifthTableRow) this.getTableRow(rowCount - 1);
-            // 最終行に下線追加
-            afterRow.setLastLineUnder();
-        }
-
-        // ツールチップ文字列を設定
-        this.addToolTipText(new JCCellRange(0, CELL_BILL, rowCount - 1, CELL_BILL),
-                TextHelper.createBilToolTip(alarmInfo.getBillKnm(), alarmInfo.getKSisnkaiNm()));
-
-        this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
-                TextHelper.createEquipToolTipText(alarmInfo.getNewestUnitSu(), alarmInfo.getNewestSisnjgshNm()));
-
-        // 行数が表示対象行数より大きい場合
-        if (rowCount > DISP_ROW_BOUND) {
-
-            // 表示変更ボタン表示
-            this.buttonChangeShow.setVisible(true);
-        }
+        // firstRow.setEquipAndGoki(this.alarmInfo.getTableNewestSotNm1()
+        //         + this.alarmInfo.getTableNewestGoki());
+        // // 警報種別、共有フラグ、発生日時設定
+        // firstRow.setKeihousbt(this.alarmInfo.getTableNewestKeihousbtNm()
+        //         + this.alarmInfo.getTableAlarmGenDt());
+        //
+        // // ▲/▼ボタン設定
+        // firstRow.setChangeShowBtn();
+        // // 診断設定
+        // firstRow.setCheck(this.alarmInfo.getTableGenShindanG());
+        // // マスク情報(警報)設定
+        // firstRow.setMaskAlarm(this.alarmInfo.getTableNewestKeihoMskcFlg());
+        // // マスク情報(停電)未設定
+        // // マスク情報(多発)設定
+        // firstRow.setMaskMany(this.alarmInfo.getTableNewestManyMaskFlg());
+        // // マスク情報(遠試)設定
+        // firstRow.setMaskRemote(this.alarmInfo.getTableNewestEnsikenFlg());
+        //
+        // // 行グループに1行目追加
+        // this.addTableRow(firstRow);
+        //
+        // //----------------------------
+        // // 2行目の項目設定処理
+        // //----------------------------
+        // // 2行目クラスのインスタンスを生成
+        // SecondTableRow secondRow = new SecondTableRow(this.getColumnSize(),
+        //         this.alarmInfo.getKeihousbtCd());
+        // // 県域設定
+        // secondRow.setKeniki(this.alarmInfo.getTableEigyoNm());
+        // // フロア設定
+        // secondRow.setFloor(this.alarmInfo.getTableNewestFloorNm());
+        // // 設備(個別)設定
+        // secondRow.setEquipNm(this.alarmInfo.getTableNewestSotNm2());
+        // // 警報内容設定
+        // secondRow.setKeihouContents(this.alarmInfo.getTableNewestKeihouNm());
+        //
+        // // 行グループに2行目追加
+        // this.addTableRow(secondRow);
+        //
+        // //----------------------------
+        // // 3行目の項目設定処理
+        // //----------------------------
+        // // 3行目クラスのインスタンスを生成
+        // ThirdTableRow thirdRow = new ThirdTableRow(this.getColumnSize(),
+        //         this.alarmInfo.getKeihousbtCd());
+        // // サービスセンタ設定
+        // thirdRow.setSc(this.alarmInfo.getTableScNm());
+        // // RE試験中フラグ、M系異常設定
+        // thirdRow.setReState(this.alarmInfo.getTableNewestResikenFlg()
+        //         + this.alarmInfo.getTableNewestMTroublecFlg());
+        // // 資産管理会社設定
+        // thirdRow.setSisanCom(this.alarmInfo.getTableNewestSSisnkaiNm());
+        // // 対応分類設定
+        // thirdRow.setTaioubunruiNm(this.alarmInfo.getTableNewestTaioubunruiNm());
+        //
+        // // 行グループに3行目追加
+        // this.addTableRow(thirdRow);
+        //
+        // //----------------------------
+        // // 4行目の項目設定処理
+        // //----------------------------
+        // // 4行目クラスのインスタンスを生成
+        // FourthTableRow fourthRow = new FourthTableRow(this.getColumnSize(),
+        //         this.alarmInfo.getKeihousbtCd());
+        //
+        // // 設備状態設定
+        // fourthRow.setEquipState(this.alarmInfo.getTableNewestSikenFlg()
+        //         + this.alarmInfo.getTableNewestSinsetuFlg());
+        //
+        // // 行グループに4行目追加
+        // this.addTableRow(fourthRow);
+        //
+        // //----------------------------
+        // // 残り計測値設定処理
+        // //-----------------------------
+        // // 計測値の設定を行う
+        // // 5行目以降を表す行クラス変数定義
+        // FifthTableRow afterRow = null;
+        // if (genMeasCount > 0) {
+        //
+        //     for (int i = 0; i < genMeasCount; i++) {
+        //
+        //         afterRow = new FifthTableRow(this.getColumnSize());
+        //
+        //         // 発生計測値取得
+        //         gMeasValInfo = (GenSttnListMeasValInfo) genMeasValInfoList.get(i);
+        //
+        //         // 計測値取得
+        //         String[] measValueDisp = gMeasValInfo.getTableMeasValue(alarmInfo.getKeihoSibtCd(),
+        //                                                                 alarmInfo.getSotiIfCd(),
+        //                                                                 alarmInfo.getNewestTm1Value(),
+        //                                                                 alarmInfo.getNewestTm2Value());
+        //
+        //         // 1行目計測値設定
+        //         afterRow.setMeasValueInfo(measValueDisp[0]);
+        //
+        //         // 2行目が計測値nullでない場合
+        //         if (measValueDisp[1] != null) {
+        //
+        //             // 行グループに行追加
+        //             this.addTableRow(afterRow);
+        //
+        //             afterRow = new FifthTableRow(this.getColumnSize());
+        //
+        //             // 2行目計測値設定
+        //             afterRow.setMeasValueInfo(measValueDisp[1]);
+        //         }
+        //
+        //         // 行グループに行追加
+        //         this.addTableRow(afterRow);
+        //     }
+        //
+        // } else {
+        //
+        //     String[] measValueDisp = TextHelper.createTimeThrhld(
+        //             alarmInfo.getKeihoSibtCd(),
+        //             alarmInfo.getSotiIfCd(),
+        //             alarmInfo.getNewestSetteisbtCd1(),
+        //             alarmInfo.getNewestTm1Value(),
+        //             alarmInfo.getNewestSetteisbtCd2(),
+        //             alarmInfo.getNewestTm2Value());
+        //
+        //     for (int i = 0; i < measValueDisp.length; i++) {
+        //         // 計測値がnullの場合は以降もnullのはずなので処理を抜ける
+        //         if (measValueDisp[i] == null) {
+        //             break;
+        //         }
+        //         afterRow = new FifthTableRow(this.getColumnSize());
+        //         // 計測値設定
+        //         afterRow.setMeasValueInfo(measValueDisp[i]);
+        //         // 行グループに行追加
+        //         this.addTableRow(afterRow);
+        //     }
+        // }
+        //
+        // // 最終行処理
+        // int rowCount = this.getGroupRowCount();
+        //
+        // if (rowCount == DISP_ROW_BOUND) {
+        //     // 最終追加行取得
+        //     FourthTableRow fourthTableRow = (FourthTableRow) this.getTableRow(rowCount - 1);
+        //     // 最終行に下線追加
+        //     fourthTableRow.setLastLineUnder();
+        // } else {
+        //     // 最終追加行取得
+        //     afterRow = (FifthTableRow) this.getTableRow(rowCount - 1);
+        //     // 最終行に下線追加
+        //     afterRow.setLastLineUnder();
+        // }
+        //
+        // // ツールチップ文字列を設定
+        // this.addToolTipText(new JCCellRange(0, CELL_BILL, rowCount - 1, CELL_BILL),
+        //         TextHelper.createBilToolTip(alarmInfo.getBillKnm(), alarmInfo.getKSisnkaiNm()));
+        //
+        // this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
+        //         TextHelper.createEquipToolTipText(alarmInfo.getNewestUnitSu(), alarmInfo.getNewestSisnjgshNm()));
+        //
+        // // 行数が表示対象行数より大きい場合
+        // if (rowCount > DISP_ROW_BOUND) {
+        //
+        //     // 表示変更ボタン表示
+        //     this.buttonChangeShow.setVisible(true);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -374,39 +390,40 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
         boolean hidden = !this.getTableRow(DISP_ROW_BOUND).isHidden();
 
         int rowCount = this.getGroupRowCount();
-
-        // 保持行数が表示変更対象以上の場合
-        if (DISP_ROW_BOUND < rowCount) {
-
-            // 表示状態フラグが最大表示の場合
-            if (!hidden) {
-
-                // 表示変更ボタンの最小表示設定
-                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_HIDDEN);
-
-            // 表示状態フラグが最小表示の場合
-            } else {
-
-                // 表示変更ボタンの最大表示設定
-                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_SHOW);
-            }
-
-            // 表示されているテーブル
-            BaseTable viewTable = frame.getVisibleTable();
-
-            BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
-            int viewRowIndex = view.getViewRowIndex(this);
-            if (0 <= viewRowIndex) {
-
-                for (int i = DISP_ROW_BOUND; i < rowCount; i++) {
-
-                    int index = viewRowIndex + i;
-                    IBaseTableRow tablerow = this.getTableRow(i);
-                    tablerow.setHidden(hidden);
-                    viewTable.setRowHidden(index, tablerow.isHidden());
-                }
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // // 保持行数が表示変更対象以上の場合
+        // if (DISP_ROW_BOUND < rowCount) {
+        //
+        //     // 表示状態フラグが最大表示の場合
+        //     if (!hidden) {
+        //
+        //         // 表示変更ボタンの最小表示設定
+        //         buttonChangeShow.setText(ChngShowBtnConstants.TEXT_HIDDEN);
+        //
+        //     // 表示状態フラグが最小表示の場合
+        //     } else {
+        //
+        //         // 表示変更ボタンの最大表示設定
+        //         buttonChangeShow.setText(ChngShowBtnConstants.TEXT_SHOW);
+        //     }
+        //
+        //     // 表示されているテーブル
+        //     BaseTable viewTable = frame.getVisibleTable();
+        //
+        //     BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+        //     int viewRowIndex = view.getViewRowIndex(this);
+        //     if (0 <= viewRowIndex) {
+        //
+        //         for (int i = DISP_ROW_BOUND; i < rowCount; i++) {
+        //
+        //             int index = viewRowIndex + i;
+        //             IBaseTableRow tablerow = this.getTableRow(i);
+        //             tablerow.setHidden(hidden);
+        //             viewTable.setRowHidden(index, tablerow.isHidden());
+        //         }
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -417,25 +434,26 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * @param newKeihousbtCd 警報種別CD
      */
     private static void setCellColor(BaseCellStyle newCellStyle, int newKeihousbtCd) {
-
-        // 警報種別CD判定
-        switch (newKeihousbtCd) {
-
-            case KeihouSbtCdConstants.POWER_FAILURE:
-
-                // 停電の場合
-                // 文字色(黒色)設定
-                newCellStyle.setForeground(ScreenColorConstants.CHAR_POWERFAIL);
-                // 背景色(緑色)設定
-                newCellStyle.setBackground(ScreenColorConstants.BACK_POWERFAIL);
-
-                break;
-
-            default:
-
-                // 上記以外は何も設定しない(デフォルト設定)
-                break;
-        }
+        // IV-V1-2-1 削除開始
+        // // 警報種別CD判定
+        // switch (newKeihousbtCd) {
+        //
+        //     case KeihouSbtCdConstants.POWER_FAILURE:
+        //
+        //         // 停電の場合
+        //         // 文字色(黒色)設定
+        //         newCellStyle.setForeground(ScreenColorConstants.CHAR_POWERFAIL);
+        //         // 背景色(緑色)設定
+        //         newCellStyle.setBackground(ScreenColorConstants.BACK_POWERFAIL);
+        //
+        //         break;
+        //
+        //     default:
+        //
+        //         // 上記以外は何も設定しない(デフォルト設定)
+        //         break;
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -446,13 +464,14 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * @param scrDispFlg 画面表示フラグ
      */
     private static void setCellColorGrayOut(BaseCellStyle newCellStyle, boolean scrDispFlg) {
-
-        // 画面表示フラグが無しの場合
-        if (scrDispFlg) {
-
-            // セル背景色をグレーアウトに設定
-            newCellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
-        }
+        // IV-V1-2-1 削除開始
+        // // 画面表示フラグが無しの場合
+        // if (scrDispFlg) {
+        //
+        //     // セル背景色をグレーアウトに設定
+        //     newCellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -463,126 +482,130 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * @return 生成されたカラムヘッダー
      */
     static IBaseTableRowGroup createColumnHeader(final PowerfailGenSttnListCL newFrame) {
-
-        // カラムヘッダーを生成
-        BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-
-        // 行の数だけループ
-        int rowMaxSize = TABLE_COLUMN_HEDAER.length;
-        for (int rowloop = 0; rowloop < rowMaxSize; rowloop++) {
-
-            // 行オブジェクトを生成
-            BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
-
-            // 列の数だけループ
-            for (int colloop = 0; colloop < TABLE_COLUMN_SIZE; colloop++) {
-
-                // 行オブジェクトに値を設定
-                colRow.setValueAt(TABLE_COLUMN_HEDAER[rowloop][colloop], colloop);
-                // セルスタイルを生成
-                BaseCellStyle cellStyle = new BaseCellStyle();
-                // 編集不可を設定
-                cellStyle.setEditable(false);
-
-                // 2行5列目の場合("▲")
-                if (rowloop == 1 && colloop == CELL_CHANGESHOW_BTN) {
-
-                    // 全詳細行非表示ボタンを生成
-                    BaseButton buttonAllHidden = new BaseButton(ChngShowBtnConstants.TEXT_HIDDEN);
-                    buttonAllHidden.setSize(ChngShowBtnConstants.HEAD_BTN_HEIGHT,
-                            ChngShowBtnConstants.HEAD_BTN_WIDTH);
-                    // 透過プロパティを設定
-                    buttonAllHidden.setContentAreaFilled(false);
-                    // 空のボーダを設定
-                    buttonAllHidden.setBorder(BorderFactory.createEmptyBorder());
-                    // 全詳細行非表示ボタンのアクションを登録
-                    buttonAllHidden.addActionListener(new ActionListener() {
-                        public void actionPerformed(ActionEvent e) {
-                            // 全詳細行非表示実行処理
-                            newFrame.buttonAllHiddenChangedActionPerformed(e, true);
-                        }
-                    });
-                    // 行オブジェクトに全詳細行非表示ボタンを設定
-                    colRow.setValueAt(buttonAllHidden, colloop);
-                // 3行5列目の場合("▼")
-                } else if (rowloop == 2 && colloop == CELL_CHANGESHOW_BTN) {
-
-                    // 全詳細行表示ボタンを生成
-                    BaseButton buttonAllShow = new BaseButton(ChngShowBtnConstants.TEXT_SHOW);
-                    buttonAllShow.setSize(ChngShowBtnConstants.HEAD_BTN_HEIGHT,
-                            ChngShowBtnConstants.HEAD_BTN_WIDTH);
-                    // 透過プロパティを設定
-                    buttonAllShow.setContentAreaFilled(false);
-                    // 空のボーダを設定
-                    buttonAllShow.setBorder(BorderFactory.createEmptyBorder());
-                    // 全詳細行表示ボタンのアクションを登録
-                    buttonAllShow.addActionListener(new ActionListener() {
-                        public void actionPerformed(ActionEvent e) {
-                            // 全詳細行表示実行処理
-                            newFrame.buttonAllHiddenChangedActionPerformed(e, false);
-                        }
-                    });
-                    // 行オブジェクトに全詳細行表示ボタンを設定
-                    colRow.setValueAt(buttonAllShow, colloop);
-                }
-
-                // ボーダーサイドを生成
-                int cellBorderSide = 0;
-                // 4列目の場合("警報種別・発生日時", "警報内容", "対応分類")
-                if (colloop == CELL_ALARM) {
-
-                    // 4列目のセルの左側にボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
-                // 5列目の場合("", "▲", "▼")
-                } else if (colloop == CELL_CHANGESHOW_BTN) {
-
-                    // 5列目のセルの右側にボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
-                // 上記以外の場合
-                } else {
-
-                    // 左及び右側にボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                }
-
-                // 1行目の場合
-                if (rowloop == 0) {
-
-                    // 5列目の場合("", "▲", "▼")
-                    if (colloop == CELL_CHANGESHOW_BTN) {
-
-                        // 上側にボーダーを設定
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
-                    // 上記以外の場合
-                    } else {
-
-                        // 上及び下側にボーダーを設定
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                        | JCTableEnum.BORDERSIDE_BOTTOM;
-                    }
-                // 2行6列目以降の場合
-                } else if (colloop >= CELL_CHECK && rowloop == 1) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
-                // 3行目又は2行6列目以降の場合
-                } else if (rowloop == 2 || colloop >= CELL_CHECK && rowloop == 1) {
-
-                    // 下側にボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
-                }
-
-                // セルスタイルにセルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
-                // セルスタイルにセルボーダーを設定
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
-                // 行オブジェクトにセルボーダーを設定
-                colRow.setCellStyleAt(cellStyle, colloop);
-            }
-            // カラムヘッダーに行オブジェクトを追加する
-            columnHeader.addTableRow(colRow);
-        }
-        return columnHeader;
+        // IV-V1-2-1 削除開始
+        // // カラムヘッダーを生成
+        // BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
+        //
+        // // 行の数だけループ
+        // int rowMaxSize = TABLE_COLUMN_HEDAER.length;
+        // for (int rowloop = 0; rowloop < rowMaxSize; rowloop++) {
+        //
+        //     // 行オブジェクトを生成
+        //     BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+        //
+        //     // 列の数だけループ
+        //     for (int colloop = 0; colloop < TABLE_COLUMN_SIZE; colloop++) {
+        //
+        //         // 行オブジェクトに値を設定
+        //         colRow.setValueAt(TABLE_COLUMN_HEDAER[rowloop][colloop], colloop);
+        //         // セルスタイルを生成
+        //         BaseCellStyle cellStyle = new BaseCellStyle();
+        //         // 編集不可を設定
+        //         cellStyle.setEditable(false);
+        //
+        //         // 2行5列目の場合("▲")
+        //         if (rowloop == 1 && colloop == CELL_CHANGESHOW_BTN) {
+        //
+        //             // 全詳細行非表示ボタンを生成
+        //             BaseButton buttonAllHidden = new BaseButton(ChngShowBtnConstants.TEXT_HIDDEN);
+        //             buttonAllHidden.setSize(ChngShowBtnConstants.HEAD_BTN_HEIGHT,
+        //                     ChngShowBtnConstants.HEAD_BTN_WIDTH);
+        //             // 透過プロパティを設定
+        //             buttonAllHidden.setContentAreaFilled(false);
+        //             // 空のボーダを設定
+        //             buttonAllHidden.setBorder(BorderFactory.createEmptyBorder());
+        //             // 全詳細行非表示ボタンのアクションを登録
+        //             buttonAllHidden.addActionListener(new ActionListener() {
+        //                 public void actionPerformed(ActionEvent e) {
+        //                     // 全詳細行非表示実行処理
+        //                     newFrame.buttonAllHiddenChangedActionPerformed(e, true);
+        //                 }
+        //             });
+        //             // 行オブジェクトに全詳細行非表示ボタンを設定
+        //             colRow.setValueAt(buttonAllHidden, colloop);
+        //         // 3行5列目の場合("▼")
+        //         } else if (rowloop == 2 && colloop == CELL_CHANGESHOW_BTN) {
+        //
+        //             // 全詳細行表示ボタンを生成
+        //             BaseButton buttonAllShow = new BaseButton(ChngShowBtnConstants.TEXT_SHOW);
+        //             buttonAllShow.setSize(ChngShowBtnConstants.HEAD_BTN_HEIGHT,
+        //                     ChngShowBtnConstants.HEAD_BTN_WIDTH);
+        //             // 透過プロパティを設定
+        //             buttonAllShow.setContentAreaFilled(false);
+        //             // 空のボーダを設定
+        //             buttonAllShow.setBorder(BorderFactory.createEmptyBorder());
+        //             // 全詳細行表示ボタンのアクションを登録
+        //             buttonAllShow.addActionListener(new ActionListener() {
+        //                 public void actionPerformed(ActionEvent e) {
+        //                     // 全詳細行表示実行処理
+        //                     newFrame.buttonAllHiddenChangedActionPerformed(e, false);
+        //                 }
+        //             });
+        //             // 行オブジェクトに全詳細行表示ボタンを設定
+        //             colRow.setValueAt(buttonAllShow, colloop);
+        //         }
+        //
+        //         // ボーダーサイドを生成
+        //         int cellBorderSide = 0;
+        //         // 4列目の場合("警報種別・発生日時", "警報内容", "対応分類")
+        //         if (colloop == CELL_ALARM) {
+        //
+        //             // 4列目のセルの左側にボーダーを設定
+        //             cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+        //         // 5列目の場合("", "▲", "▼")
+        //         } else if (colloop == CELL_CHANGESHOW_BTN) {
+        //
+        //             // 5列目のセルの右側にボーダーを設定
+        //             cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+        //         // 上記以外の場合
+        //         } else {
+        //
+        //             // 左及び右側にボーダーを設定
+        //             cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+        //         }
+        //
+        //         // 1行目の場合
+        //         if (rowloop == 0) {
+        //
+        //             // 5列目の場合("", "▲", "▼")
+        //             if (colloop == CELL_CHANGESHOW_BTN) {
+        //
+        //                 // 上側にボーダーを設定
+        //                 cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+        //             // 上記以外の場合
+        //             } else {
+        //
+        //                 // 上及び下側にボーダーを設定
+        //                 cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+        //                 | JCTableEnum.BORDERSIDE_BOTTOM;
+        //             }
+        //         // 2行6列目以降の場合
+        //         } else if (colloop >= CELL_CHECK && rowloop == 1) {
+        //             cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+        //         // 3行目又は2行6列目以降の場合
+        //         } else if (rowloop == 2 || colloop >= CELL_CHECK && rowloop == 1) {
+        //
+        //             // 下側にボーダーを設定
+        //             cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+        //         }
+        //
+        //         // セルスタイルにセルボーダーサイドを設定
+        //         cellStyle.setCellBorderSides(cellBorderSide);
+        //         cellStyle.setHorizontalAlignment(JLabel.CENTER);
+        //         cellStyle.setVerticalAlignment(JLabel.CENTER);
+        //         // セルスタイルにセルボーダーを設定
+        //         cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+        //         // 行オブジェクトにセルボーダーを設定
+        //         colRow.setCellStyleAt(cellStyle, colloop);
+        //     }
+        //     // カラムヘッダーに行オブジェクトを追加する
+        //     columnHeader.addTableRow(colRow);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return columnHeader;
+        return null;
+        
     }
 
     /**
@@ -592,8 +615,9 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
      * @return 警報情報
      */
     public AbstractGenSttnListAlarmInfo getAlarmInfo() {
-
-        return this.alarmInfo;
+        // IV-V1-2-1 変更行
+        // return this.alarmInfo;
+        return null;
     }
 
     /**
@@ -635,157 +659,157 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihousbtCd 警報種別CD
          */
         private void createCell(int newKeihousbtCd) {
-
-            // セルスタイル変数定義
-            BaseCellStyle cellStyle;
-
-            // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_AREA);
-
-            // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 特定作業中の場合
-            if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
-
-                // 垂直位置設定(中央)
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
-                // セル文字色設定
-                cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
-                // セル文字サイズ
-                cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            }
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_BILL);
-
-            // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_EQUIP);
-
-            // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // 太字に設定
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_ALARM);
-
-            // 5列目(▲/▼ボタン)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
-
-            // 6列目(診断)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isShindanFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHECK);
-
-            // 7列目(マスク設定(警報))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
-
-            // 8列目(マスク設定(停電))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
-
-            // 9列目(マスク設定(多発))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isManyMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
-
-            // 10列目(マスク設定(遠試))セルスタイルの設定
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isEnsikenMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
-
+            // IV-V1-2-1 削除開始
+            // // セルスタイル変数定義
+            // BaseCellStyle cellStyle;
+            //
+            // // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_AREA);
+            //
+            // // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 特定作業中の場合
+            // if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
+            //
+            //     // 垂直位置設定(中央)
+            //     cellStyle.setVerticalAlignment(JLabel.CENTER);
+            //     // セル文字色設定
+            //     cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
+            //     // セル文字サイズ
+            //     cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // }
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_BILL);
+            //
+            // // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_EQUIP);
+            //
+            // // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // 太字に設定
+            // cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_ALARM);
+            //
+            // // 5列目(▲/▼ボタン)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
+            //
+            // // 6列目(診断)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isShindanFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHECK);
+            //
+            // // 7列目(マスク設定(警報))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
+            //
+            // // 8列目(マスク設定(停電))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
+            //
+            // // 9列目(マスク設定(多発))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isManyMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
+            //
+            // // 10列目(マスク設定(遠試))セルスタイルの設定
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 上、左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            //         | JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isEnsikenMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除終了
         }
 
         /**
@@ -795,8 +819,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newArea エリア
          */
         void setArea(String newArea) {
-
-            this.setValueAt(newArea, CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newArea, CELL_AREA);
         }
 
         /**
@@ -806,8 +830,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newBill ビル
          */
         void setBill(String newBill) {
-
-            this.setValueAt(newBill, CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newBill, CELL_BILL);
         }
 
         /**
@@ -817,8 +841,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newEquipAndGoki 設備(共有) + 号器
          */
         void setEquipAndGoki(String newEquipAndGoki) {
-
-            this.setValueAt(newEquipAndGoki, CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newEquipAndGoki, CELL_EQUIP);
         }
 
         /**
@@ -828,8 +852,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihousbtAndGendt 警報種別 + 発生日時
          */
         void setKeihousbt(String newKeihousbtAndGendt) {
-
-            this.setValueAt(newKeihousbtAndGendt, CELL_ALARM);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newKeihousbtAndGendt, CELL_ALARM);
         }
 
         /**
@@ -838,28 +862,29 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setChangeShowBtn() {
-
-            buttonChangeShow = new BaseButton(ChngShowBtnConstants.TEXT_HIDDEN);
-            buttonChangeShow.setSize(ChngShowBtnConstants.ROW_BTN_HEIGHT,
-                    ChngShowBtnConstants.ROW_BTN_WIDTH);
-            // 透過プロパティを設定
-            buttonChangeShow.setContentAreaFilled(false);
-            // 空のボーダを設定
-            buttonChangeShow.setBorder(BorderFactory.createEmptyBorder());
-            // 初期状態は非表示に設定
-            buttonChangeShow.setVisible(false);
-            buttonChangeShow.addActionListener(
-                new ActionListener() {
-
-                    public void actionPerformed(ActionEvent e) {
-
-                        // 表示変更ボタン押下処理呼び出し
-                        changeShowActionPerformed(e);
-                    }
-                }
-            );
-
-            this.setValueAt(buttonChangeShow, CELL_CHANGESHOW_BTN);
+            // IV-V1-2-1 削除開始
+            // buttonChangeShow = new BaseButton(ChngShowBtnConstants.TEXT_HIDDEN);
+            // buttonChangeShow.setSize(ChngShowBtnConstants.ROW_BTN_HEIGHT,
+            //         ChngShowBtnConstants.ROW_BTN_WIDTH);
+            // // 透過プロパティを設定
+            // buttonChangeShow.setContentAreaFilled(false);
+            // // 空のボーダを設定
+            // buttonChangeShow.setBorder(BorderFactory.createEmptyBorder());
+            // // 初期状態は非表示に設定
+            // buttonChangeShow.setVisible(false);
+            // buttonChangeShow.addActionListener(
+            //     new ActionListener() {
+            //
+            //         public void actionPerformed(ActionEvent e) {
+            //
+            //             // 表示変更ボタン押下処理呼び出し
+            //             changeShowActionPerformed(e);
+            //         }
+            //     }
+            // );
+            //
+            // this.setValueAt(buttonChangeShow, CELL_CHANGESHOW_BTN);
+            // IV-V1-2-1 削除終了
         }
 
         /**
@@ -869,8 +894,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newCheck 診断
          */
         void setCheck(String newCheck) {
-
-            this.setValueAt(newCheck, CELL_CHECK);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newCheck, CELL_CHECK);
         }
 
         /**
@@ -880,8 +905,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newMaskAlarm マスク設定(警報)
          */
         void setMaskAlarm(String newMaskAlarm) {
-
-            this.setValueAt(newMaskAlarm, CELL_MASK_ALARM);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newMaskAlarm, CELL_MASK_ALARM);
         }
 
         /**
@@ -891,8 +916,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newMaskPowerFail マスク設定(停電)
          */
         void setMaskPowerFail(String newMaskPowerFail) {
-
-            this.setValueAt(newMaskPowerFail, CELL_MASK_POWERFAIL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newMaskPowerFail, CELL_MASK_POWERFAIL);
         }
 
         /**
@@ -902,8 +927,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newMaskMany マスク設定(多発)
          */
         void setMaskMany(String newMaskMany) {
-
-            this.setValueAt(newMaskMany, CELL_MASK_MANY);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newMaskMany, CELL_MASK_MANY);
         }
 
         /**
@@ -913,8 +938,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newMaskRemote マスク設定(遠試)
          */
         void setMaskRemote(String newMaskRemote) {
-
-            this.setValueAt(newMaskRemote, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newMaskRemote, CELL_MASK_REMOTE);
         }
 
         /**
@@ -923,8 +948,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setAreaErase() {
-
-            this.setValueAt("", CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_AREA);
         }
 
         /**
@@ -933,8 +958,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setBillErase() {
-
-            this.setValueAt("", CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_BILL);
         }
 
         /**
@@ -943,8 +968,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setEquipAndGokiErase() {
-
-            this.setValueAt("", CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_EQUIP);
         }
     }
 
@@ -987,136 +1012,137 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihousbtCd 警報種別CD
          */
         private void createCell(int newKeihousbtCd) {
-
-            // セルスタイル変数定義
-            BaseCellStyle cellStyle;
-
-            // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_AREA);
-
-            // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_BILL);
-
-            // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_EQUIP);
-
-            // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // 太字に設定
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_ALARM);
-
-            // 5列目(▲/▼ボタン)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
-
-            // 6列目(診断)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isShindanFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHECK);
-
-            // 7列目(マスク設定(警報))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
-
-            // 8列目(マスク設定(停電))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
-
-            // 9列目(マスク設定(多発))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isManyMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
-
-            // 10列目(マスク設定(遠試))セルスタイルの設定
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isEnsikenMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除開始
+            // // セルスタイル変数定義
+            // BaseCellStyle cellStyle;
+            //
+            // // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_AREA);
+            //
+            // // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_BILL);
+            //
+            // // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_EQUIP);
+            //
+            // // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // 太字に設定
+            // cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_ALARM);
+            //
+            // // 5列目(▲/▼ボタン)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
+            //
+            // // 6列目(診断)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isShindanFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHECK);
+            //
+            // // 7列目(マスク設定(警報))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
+            //
+            // // 8列目(マスク設定(停電))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
+            //
+            // // 9列目(マスク設定(多発))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isManyMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
+            //
+            // // 10列目(マスク設定(遠試))セルスタイルの設定
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isEnsikenMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除終了
         }
 
 
@@ -1127,8 +1153,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeniki 県域
          */
         void setKeniki(String newKeniki) {
-
-            this.setValueAt(newKeniki, CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newKeniki, CELL_AREA);
         }
 
         /**
@@ -1138,8 +1164,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newFloor フロア
          */
         void setFloor(String newFloor) {
-
-            this.setValueAt(newFloor, CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newFloor, CELL_BILL);
         }
 
         /**
@@ -1149,7 +1175,7 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newEquipNm 設備(個別)
          */
         void setEquipNm(String newEquipNm) {
-
+            // IV-V1-2-1 削除行
             this.setValueAt(newEquipNm, CELL_EQUIP);
         }
 
@@ -1160,8 +1186,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihouContents 警報内容
          */
         void setKeihouContents(String newKeihouContents) {
-
-            this.setValueAt(newKeihouContents, CELL_ALARM);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newKeihouContents, CELL_ALARM);
         }
 
         /**
@@ -1170,8 +1196,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setKenikiErase() {
-
-            this.setValueAt("", CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_AREA);
         }
 
         /**
@@ -1180,8 +1206,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setFloorErase() {
-
-            this.setValueAt("", CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_BILL);
         }
 
         /**
@@ -1190,8 +1216,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setEquipNmErase() {
-
-            this.setValueAt("", CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_EQUIP);
         }
 
     }
@@ -1235,140 +1261,141 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihousbtCd 警報種別CD
          */
         private void createCell(int newKeihousbtCd) {
-
-            // セルスタイル変数定義
-            BaseCellStyle cellStyle;
-
-            // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_AREA);
-
-            // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_BILL);
-
-            // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_EQUIP);
-
-            // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // 太字に設定
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_ALARM);
-
-            // 5列目(▲/▼ボタン)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
-
-            // 6列目(診断)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isShindanFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHECK);
-
-            // 7列目(マスク設定(警報))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
-
-            // 8列目(マスク設定(停電))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
-
-            // 9列目(マスク設定(多発))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isManyMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
-
-            // 10列目(マスク設定(遠試))セルスタイルの設定
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isEnsikenMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除開始
+            // // セルスタイル変数定義
+            // BaseCellStyle cellStyle;
+            //
+            // // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_AREA);
+            //
+            // // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_BILL);
+            //
+            // // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_EQUIP);
+            //
+            // // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // 太字に設定
+            // cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_ALARM);
+            //
+            // // 5列目(▲/▼ボタン)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
+            //
+            // // 6列目(診断)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isShindanFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHECK);
+            //
+            // // 7列目(マスク設定(警報))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
+            //
+            // // 8列目(マスク設定(停電))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
+            //
+            // // 9列目(マスク設定(多発))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isManyMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
+            //
+            // // 10列目(マスク設定(遠試))セルスタイルの設定
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isEnsikenMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除終了
         }
 
 
@@ -1379,8 +1406,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newSc サービスセンタ
          */
         void setSc(String newSc) {
-
-            this.setValueAt(newSc, CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newSc, CELL_AREA);
         }
 
         /**
@@ -1390,8 +1417,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newReState RE状態
          */
         void setReState(String newReState) {
-
-            this.setValueAt(newReState, CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newReState, CELL_BILL);
         }
 
         /**
@@ -1401,8 +1428,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newSisanCom 資産管理会社
          */
         void setSisanCom(String newSisanCom) {
-
-            this.setValueAt(newSisanCom, CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newSisanCom, CELL_EQUIP);
         }
 
         /**
@@ -1412,8 +1439,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newTaioubunruiNm 対応分類
          */
         void setTaioubunruiNm(String newTaioubunruiNm) {
-
-            this.setValueAt(newTaioubunruiNm, CELL_ALARM);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newTaioubunruiNm, CELL_ALARM);
         }
 
         /**
@@ -1422,8 +1449,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setScErase() {
-
-            this.setValueAt("", CELL_AREA);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_AREA);
         }
 
         /**
@@ -1432,8 +1459,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setReStateErase() {
-
-            this.setValueAt("", CELL_BILL);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_BILL);
         }
 
         /**
@@ -1442,8 +1469,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setSisanComErase() {
-
-            this.setValueAt("", CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_EQUIP);
         }
 
     }
@@ -1487,142 +1514,143 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newKeihousbtCd 警報種別CD
          */
         private void createCell(int newKeihousbtCd) {
-
-            // セルスタイル変数定義
-            BaseCellStyle cellStyle;
-
-            // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_AREA);
-
-            // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_BILL);
-
-            // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // 太字に設定
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_SUPPORT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_EQUIP);
-
-            // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
-            // 垂直位置設定(中央)
-            cellStyle.setVerticalAlignment(JLabel.CENTER);
-            // 太字に設定
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_ALARM);
-
-            // 5列目(▲/▼ボタン)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
-            // セル色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
-
-            // 6列目(診断)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isShindanFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHECK);
-
-            // 7列目(マスク設定(警報))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
-
-            // 8列目(マスク設定(停電))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
-
-            // 9列目(マスク設定(多発))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isManyMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
-
-            // 10列目(マスク設定(遠試))セルスタイルの設定
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isEnsikenMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除開始
+            // // セルスタイル変数定義
+            // BaseCellStyle cellStyle;
+            //
+            // // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_AREA);
+            //
+            // // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_BILL);
+            //
+            // // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // 太字に設定
+            // cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_SUPPORT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_EQUIP);
+            //
+            // // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // // 垂直位置設定(中央)
+            // cellStyle.setVerticalAlignment(JLabel.CENTER);
+            // // 太字に設定
+            // cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_ALARM);
+            //
+            // // 5列目(▲/▼ボタン)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // // セル色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColor(cellStyle, newKeihousbtCd);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
+            //
+            // // 6列目(診断)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isShindanFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHECK);
+            //
+            // // 7列目(マスク設定(警報))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
+            //
+            // // 8列目(マスク設定(停電))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
+            //
+            // // 9列目(マスク設定(多発))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isManyMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
+            //
+            // // 10列目(マスク設定(遠試))セルスタイルの設定
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isEnsikenMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除終了
         }
 
         /**
@@ -1632,8 +1660,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newEquipState 設備状態
          */
         void setEquipState(String newEquipState) {
-
-            this.setValueAt(newEquipState, CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newEquipState, CELL_EQUIP);
         }
 
         /**
@@ -1642,8 +1670,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setEquipStateErase() {
-
-            this.setValueAt("", CELL_EQUIP);
+            // IV-V1-2-1 削除行
+            // this.setValueAt("", CELL_EQUIP);
         }
 
         /**
@@ -1652,17 +1680,19 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setLastLineUnder() {
-            // 行が保持する列数取得
-            int maxColum = this.getColumnSize();
-            // 全てのセルに対し下線設定処理を行う
-            BaseCellStyle cellStyle = null;
-            for (int i = 0; i < maxColum; i++) {
-                // セルスタイル取得
-                cellStyle = this.getCellStyleAt(i);
-                // 既存のボーダサイドにさらに下線ボーダサイドを設定する
-                cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
-            }
+            // IV-V1-2-1 削除開始
+            // // 行が保持する列数取得
+            // int maxColum = this.getColumnSize();
+            // // 全てのセルに対し下線設定処理を行う
+            // BaseCellStyle cellStyle = null;
+            // for (int i = 0; i < maxColum; i++) {
+            //     // セルスタイル取得
+            //     cellStyle = this.getCellStyleAt(i);
+            //     // 既存のボーダサイドにさらに下線ボーダサイドを設定する
+            //     cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //             | JCTableEnum.BORDERSIDE_BOTTOM);
+            // }
+            // IV-V1-2-1 削除終了
         }
 
     }
@@ -1704,128 +1734,129 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         private void createCell() {
-
-            // セルスタイル変数定義
-            BaseCellStyle cellStyle;
-
-            // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_AREA);
-
-            // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_BILL);
-
-            // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_EQUIP);
-
-            // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_ALARM);
-
-            // 5列目(▲/▼ボタン)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
-
-            // 6列目(診断)セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isShindanFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_CHECK);
-
-            // 7列目(マスク設定(警報))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
-
-            // 8列目(マスク設定(停電))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
-
-            // 9列目(マスク設定(多発))セルスタイル設定処理
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isManyMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
-
-            // 10列目(マスク設定(遠試))セルスタイルの設定
-            // セルスタイル初期化
-            cellStyle = new BaseCellStyle();
-            // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
-            // 水平位置設定(中央)
-            cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
-            // セル灰色設定処理呼び出し
-            PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
-                    genComAlarmKindInfo.isEnsikenMskFlg());
-            // セルスタイル設定
-            this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除開始
+            // // セルスタイル変数定義
+            // BaseCellStyle cellStyle;
+            //
+            // // 1列目(エリア/県域/サービスセンタ)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_AREA);
+            //
+            // // 2列目(ビル/フロア/RE状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_BILL);
+            //
+            // // 3列目(設備・号器/資産管理会社/設備状態)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_EQUIP);
+            //
+            // // 4列目(警報種別・発生日時/警報内容/対応分類)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_ALARM);
+            //
+            // // 5列目(▲/▼ボタン)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
+            //
+            // // 6列目(診断)セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // //左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isShindanFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_CHECK);
+            //
+            // // 7列目(マスク設定(警報))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_ALARM);
+            //
+            // // 8列目(マスク設定(停電))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle, true);
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_POWERFAIL);
+            //
+            // // 9列目(マスク設定(多発))セルスタイル設定処理
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CHECK_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isManyMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_MANY);
+            //
+            // // 10列目(マスク設定(遠試))セルスタイルの設定
+            // // セルスタイル初期化
+            // cellStyle = new BaseCellStyle();
+            // // 左、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            //         | JCTableEnum.BORDERSIDE_RIGHT);
+            // // 水平位置設定(中央)
+            // cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+            // // セル文字色設定
+            // cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
+            // // セル灰色設定処理呼び出し
+            // PowerfailGenSttnListRowGroup.setCellColorGrayOut(cellStyle,
+            //         genComAlarmKindInfo.isEnsikenMskFlg());
+            // // セルスタイル設定
+            // this.setCellStyleAt(cellStyle, CELL_MASK_REMOTE);
+            // IV-V1-2-1 削除終了
         }
 
         /**
@@ -1835,8 +1866,8 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * @param newMeasValueInfo 計測値情報
          */
         void setMeasValueInfo(String newMeasValueInfo) {
-
-            this.setValueAt(newMeasValueInfo, CELL_ALARM);
+            // IV-V1-2-1 削除行
+            // this.setValueAt(newMeasValueInfo, CELL_ALARM);
         }
 
         /**
@@ -1845,17 +1876,19 @@ final class PowerfailGenSttnListRowGroup extends AbstractGenSttnListRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         void setLastLineUnder() {
-            // 行が保持する列数取得
-            int maxColum = this.getColumnSize();
-            // 全てのセルに対し下線設定処理を行う
-            BaseCellStyle cellStyle = null;
-            for (int i = 0; i < maxColum; i++) {
-                // セルスタイル取得
-                cellStyle = this.getCellStyleAt(i);
-                // 既存のボーダサイドにさらに下線ボーダサイドを設定する
-                cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
-            }
+            // IV-V1-2-1 削除開始
+            // // 行が保持する列数取得
+            // int maxColum = this.getColumnSize();
+            // // 全てのセルに対し下線設定処理を行う
+            // BaseCellStyle cellStyle = null;
+            // for (int i = 0; i < maxColum; i++) {
+            //     // セルスタイル取得
+            //     cellStyle = this.getCellStyleAt(i);
+            //     // 既存のボーダサイドにさらに下線ボーダサイドを設定する
+            //     cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+            //             | JCTableEnum.BORDERSIDE_BOTTOM);
+            // }
+            // IV-V1-2-1 削除終了
         }
     }
 }

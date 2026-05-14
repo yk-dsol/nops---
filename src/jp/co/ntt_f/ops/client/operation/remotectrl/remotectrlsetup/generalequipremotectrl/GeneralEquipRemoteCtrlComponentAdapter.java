@@ -15,10 +15,12 @@ import javax.swing.JComponent;
  * <p>[概 要] 一般設備遠隔制御画面のコンポーネントアダプターです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2 WebLogic8.1J</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8 WebLogic 14.1.2</p>
+ * <p>[履 歴] 2026/03/06 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 伊藤 正顕
+ * @author 竹村 昇丸 IV-V1-2-1 変更
  */
 final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
 
@@ -30,17 +32,23 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
     /**
      * 遠隔制御装置実施テーブルと遠隔制御装置実施スクロールバーの差分です。
      */
-    private static final int SEIGYOTABLE_SEIGYOSCROLLBAR_DIFF = 20;
+    //IV-V1-2-1 修正行
+    //private static final int SEIGYOTABLE_SEIGYOSCROLLBAR_DIFF = 20;
+    private static final int SEIGYOTABLE_SEIGYOSCROLLBAR_DIFF = 41;
 
     /**
      * 遠隔制御装置実施テーブルとビル警報ラベルの差分です。
      */
-    private static final int SEIGYOTABLE_BILLKEIHOLBL_DIFF = 0;
+    //IV-V1-2-1 修正行
+    //private static final int SEIGYOTABLE_BILLKEIHOLBL_DIFF = 0;
+    private static final int SEIGYOTABLE_BILLKEIHOLBL_DIFF = 21;
 
     /**
      * 遠隔制御装置実施テーブルとビル警報テーブルの差分です。
      */
-    private static final int SEIGYOTABLE_BILLKEIHOTABLE_DIFF = 25;
+    //IV-V1-2-1 修正行
+    //private static final int SEIGYOTABLE_BILLKEIHOTABLE_DIFF = 25;
+    private static final int SEIGYOTABLE_BILLKEIHOTABLE_DIFF = 46;
 
     /**
      * コンテントペインと閉じるボタンの差分です。
@@ -55,12 +63,23 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
     /**
      * 遠隔制御装置実施テーブルの最低描画の高さです。
      */
-    private static final int MIN_SEIGYOTABLE = 42;
+    //IV-V1-2-1 修正行
+    //private static final int MIN_SEIGYOTABLE = 42;
+    private static final int MIN_SEIGYOTABLE = 21;
 
     /**
      * ビル警報テーブルの最低描画の高さです。
      */
-    private static final int MIN_BILLKEIHOTABLE = 63;
+    //IV-V1-2-1 修正行
+    //private static final int MIN_BILLKEIHOTABLE = 63;
+    private static final int MIN_BILLKEIHOTABLE = 42;
+
+    //IV-V1-2-1 追加開始
+    /**
+     * コンポーネント(遠隔制御装置実施前テーブルヘッダ)です。
+     */
+    static final String BEFORESEIGYOTABLEHEADER = "BEFORESEIGYOTABLEHEADER";
+    //IV-V1-2-1 追加終了
 
     /**
      * コンポーネント(遠隔制御装置実施前テーブル)です。
@@ -71,6 +90,13 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
      * コンポーネント(遠隔制御装置実施前テーブル・ダブルバッファリング用)です。
      */
     static final String BEFORESEIGYOTABLE2 = "BEFORESEIGYOTABLE2";
+
+    //IV-V1-2-1 追加開始
+    /**
+     * コンポーネント(遠隔制御装置実施後テーブルヘッダ)です。
+     */
+    static final String AFTERSEIGYOTABLEHEADER = "AFTERSEIGYOTABLEHEADER";
+    //IV-V1-2-1 追加終了
 
     /**
      * コンポーネント(遠隔制御装置実施後テーブル)です。
@@ -91,6 +117,13 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
      * コンポーネント(ビル警報ラベル)です。
      */
     static final String BILLKEIHOLBL = "BILLKEIHOLBL";
+
+    //IV-V1-2-1 追加開始
+    /**
+     * コンポーネント(ビル警報テーブルヘッダ)です。
+     */
+    static final String BILLKEIHOTABLEHEADER = "BILLKEIHOTABLEHEADER";
+    //IV-V1-2-1 追加終了
 
     /**
      * コンポーネント(ビル警報テーブル)です。
@@ -188,12 +221,18 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
             abstractFrame.setSize(abstractFrame.getWidth(), frameHeight);
         }
         // 各コンポーネントのリサイズ処理
+        //IV-V1-2-1 追加行
+        resizeComponent(newContentPaneViewHeight, BEFORESEIGYOTABLEHEADER);
         resizeComponent(newContentPaneViewHeight, BEFORESEIGYOTABLE1);
         resizeComponent(newContentPaneViewHeight, BEFORESEIGYOTABLE2);
+        //IV-V1-2-1 追加行
+        resizeComponent(newContentPaneViewHeight, AFTERSEIGYOTABLEHEADER);
         resizeComponent(newContentPaneViewHeight, AFTERSEIGYOTABLE1);
         resizeComponent(newContentPaneViewHeight, AFTERSEIGYOTABLE2);
         resizeComponent(newContentPaneViewHeight, SEIGYOSCROLLBAR);
         resizeComponent(newContentPaneViewHeight, BILLKEIHOLBL);
+        //IV-V1-2-1 追加行
+        resizeComponent(newContentPaneViewHeight, BILLKEIHOTABLEHEADER);
         resizeComponent(newContentPaneViewHeight, BILLKEIHOTABLE1);
         resizeComponent(newContentPaneViewHeight, BILLKEIHOTABLE2);
         resizeComponent(newContentPaneViewHeight, CLOSEBTN);
@@ -261,15 +300,24 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
             // Y座標の設定
             newY = (int) rectangle.getY();
             // 高さの設定
-            if (newContentPaneViewHeight <= 402) {
+            //IV-V1-2-1 修正開始
+            //if (newContentPaneViewHeight <= 402) {
+            if (newContentPaneViewHeight <= 423) {
                 newHeight = MIN_SEIGYOTABLE;
-            } else if (newContentPaneViewHeight > 402 && newContentPaneViewHeight <= 542) {
+            //} else if (newContentPaneViewHeight > 402 && newContentPaneViewHeight <= 542) {
+            } else if (newContentPaneViewHeight > 423 && newContentPaneViewHeight <= 584) {
+                //newHeight = ((int) (rectangle.getHeight()
+                               // + (newContentPaneViewHeight - 542) + (542 - (double) viewHeight) / 2) - 21);
                 newHeight = (int) (rectangle.getHeight()
-                                + (newContentPaneViewHeight - 542) + (542 - (double) viewHeight) / 2);
+                    + (newContentPaneViewHeight - 584) + (584 - (double) viewHeight) / 2);
             } else {
+                //newHeight = (int) (rectangle.getHeight()
+                               // + ((double) newContentPaneViewHeight - (double) viewHeight) / 2);
                 newHeight = (int) (rectangle.getHeight()
-                                + ((double) newContentPaneViewHeight - (double) viewHeight) / 2);
+                    + ((double) newContentPaneViewHeight - (double) viewHeight) / 2);
             }
+            //IV-V1-2-1 修正終了
+
             seigyoTalbeHeight = newHeight;
             component.setBounds(component.getX(), newY, component.getWidth(), newHeight);
             component.revalidate();
@@ -288,9 +336,13 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
             component.setLocation((int) rectangle.getX(), newY);
         } else if (componentCd.equals(BILLKEIHOTABLE1) || componentCd.equals(BILLKEIHOTABLE2)) {
             // Y座標の設定
-            newY = headerHeight + seigyoTalbeHeight + SEIGYOTABLE_BILLKEIHOTABLE_DIFF;
+            //IV-V1-2-1 修正行
+            //newY = headerHeight + seigyoTalbeHeight + SEIGYOTABLE_BILLKEIHOTABLE_DIFF;
+            newY = headerHeight + seigyoTalbeHeight + SEIGYOTABLE_BILLKEIHOTABLE_DIFF + 21;
             // 高さの設定
-            if (newContentPaneViewHeight <= 542) {
+            //IV-V1-2-1 修正行
+            //if (newContentPaneViewHeight <= 542) {
+            if (newContentPaneViewHeight <= 561) {
                 newHeight = MIN_BILLKEIHOTABLE;
             } else {
                 newHeight = (int) (rectangle.getHeight()
@@ -307,6 +359,20 @@ final class GeneralEquipRemoteCtrlComponentAdapter extends ComponentAdapter {
             // Y座標の設定
             newY = newContentPaneViewHeight - CONTENTPANE_MSGTXTFLD_DIFF;
             component.setLocation((int) rectangle.getX(), newY);
+        //IV-V1-2-1 追加開始
+        } else if (componentCd.equals(BEFORESEIGYOTABLEHEADER)
+              || componentCd.equals(AFTERSEIGYOTABLEHEADER)) {
+            newY = (int) rectangle.getY();
+            component.setBounds(component.getX(), newY, component.getWidth(), 21);
+            component.revalidate();
+            component.repaint();
+        } else if (componentCd.equals(BILLKEIHOTABLEHEADER)) {
+            // Y座標の設定
+            newY = headerHeight + seigyoTalbeHeight + SEIGYOTABLE_BILLKEIHOTABLE_DIFF;
+            component.setBounds(component.getX(), newY, component.getWidth(), 21);
+            component.revalidate();
+            component.repaint();
+            //IV-V1-2-1 追加終了
         }
     }
 

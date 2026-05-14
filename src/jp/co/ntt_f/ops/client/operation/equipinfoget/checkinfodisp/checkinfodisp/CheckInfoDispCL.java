@@ -19,7 +19,8 @@ import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
@@ -27,6 +28,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
@@ -41,14 +44,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 診断情報表示画面です。</p>
  * <p>[詳 細] このクラスにコールバック機能はありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/24 CWK2-0089 SI3対応</p>
  * <p>[履 歴] 2006/05/15 CWK2-0005 FC 対応</p>
  * <p>[履 歴] 2006/09/08 CWK2-0133 MA 対応</p>
  * <p>[履 歴] 2007/01/23 v2_2-22 変更</p>
  * <p>[履 歴] 2007/02/09 CW22-5003 SI 修正</p>
  * <p>[履 歴] 2007/02/22 CW22-0041 SI 修正</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/04/13 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆 初版
  * @author 2006/02/24 伊藤 正顕 CWK2-0089 SI3 JTEST改善
@@ -57,6 +61,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/01/23 野崎 啓史 v2_2-22 変更
  * @author 2007/02/09 野崎 啓史 CW22-5003 SI 設計変更
  * @author 2007/02/22 野崎 啓史 CW22-0041 SI 修正
+ * @author 2026/04/13 竹村 昇丸 IV-V1-2-1 削除
  */
 public final class CheckInfoDispCL extends AbstractOperationFrame {
 
@@ -190,10 +195,12 @@ public final class CheckInfoDispCL extends AbstractOperationFrame {
      */
     private BasePanel panelEquipInfo = null;
 
-    /**
-     * コンテキストメニューです。
-     */
-    private BaseFilterPopupMenu popup = null;
+    // IV-V1-2-1 削除開始
+    ///**
+    // * コンテキストメニューです。
+    // */
+    //private BaseFilterPopupMenu popup = null;
+    // IV-V1-2-1 削除終了
 
     /**
      * スクロールペインです。
@@ -283,7 +290,9 @@ public final class CheckInfoDispCL extends AbstractOperationFrame {
      */
     public CheckInfoDispCL() {
 
-        super(true, true, 750);
+        //IV-V1-2-1 修正行
+        //super(true, true, 750);
+        super(true, true, 750 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
 
         initialize();
     }
@@ -1387,7 +1396,10 @@ public final class CheckInfoDispCL extends AbstractOperationFrame {
      */
     private void initialize() {
 
-        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 750, 500));
+        //IV-V1-2-1 修正行
+        //super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 750, 500));
+        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 750 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 500 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         super.setFunctionId(FUNCTION_ID);
 

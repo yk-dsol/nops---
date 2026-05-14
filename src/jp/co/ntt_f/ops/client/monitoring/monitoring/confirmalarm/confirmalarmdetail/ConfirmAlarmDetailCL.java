@@ -22,6 +22,11 @@ import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+// IV-V1-2-1 追加開始
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
+
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
@@ -31,25 +36,48 @@ import jp.co.ntt_f.ops.base.util.misc.XMLUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
-import jp.co.ntt_f.ops.client.base.util.ComUtilException;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.util.ComUtilException;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
@@ -61,7 +89,9 @@ import jp.co.ntt_f.ops.client.monitoring.common.constants.DateFormatConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
 // III-V2-2 追加行
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AlarmErasedEventParameters;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskUnLockEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
@@ -81,19 +111,31 @@ import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCL;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.SortCondInputCP;
 import jp.co.ntt_f.ops.common.constants.EngineFlgConstants;
 import jp.co.ntt_f.ops.common.constants.HeHuFlgConstants;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.common.constants.KeihouSbtCdConstants;
 import jp.co.ntt_f.ops.common.constants.ManyMaskFlgConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
 import jp.co.ntt_f.ops.common.constants.ProcessResultConstants;
+// IV-V1-2-1 追加行
+import java.awt.Color;
 // v3_2-365 追加開始
 import java.awt.Cursor;
-import java.awt.Image;
+// IV-V1-2-1 削除行
+//import java.awt.Image;
+
 import javax.swing.ImageIcon;
+// IV-V1-2-1 追加行
+import javax.swing.JScrollPane;
+
 import jp.co.ntt_f.ops.common.constants.TokuiFlgConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.SpecialtyInfoDispUtil;
 import jp.co.ntt_f.ops.client.common.constants.SpecialtyInfoReqKindCdConstants;
-import com.klg.jclass.table.JCCellPosition;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+// IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCCellPosition;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
@@ -105,15 +147,17 @@ import jp.co.ntt_f.ops.message.cs.monitoring.confirmalarm.confirmalarmdetail.Con
 import jp.co.ntt_f.ops.message.cs.monitoring.confirmalarm.confirmalarmdetail.ConfirmAlarmDetailBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.confirmalarm.confirmalarmdetail.ManyAlarmMaskBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 警報確認詳細です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry1.4.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/12/28 CWK2-0283 PT  対応。
  *            2006/01/10 CWK2-0405 PT  対応。
  *            2006/02/17 CWK2-0089 SI3 対応。
@@ -134,8 +178,10 @@ import com.klg.jclass.table.JCTableEnum;
  *            2008/05/19 故障管理ID:0000047 対応。
  *            2012/08/09 CWII-1529SI バグ修正。
  *            2013/02/21 CWII-1831 修正。
- *            2020/12/25 III-V2-2 変更。</p>
- * <p>Copyright(c) 2005,2021 NTT FACILITIES. All rights reserved.</p>
+ *            2020/12/25 III-V2-2 変更。
+ *            2026/02/13 IV-V1-2-1 変更。
+ *            2026/02/13 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision$</p>
  * @author 久保 崇
  * @author 2006/02/17 梶村 健太 CWK2-0089 SI3 バグ修正
@@ -157,6 +203,9 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2012/08/09 水野 陽一 CWII-1529SI バグ改修
  * @author 2013/02/21 水野 陽一 CWII-1831 修正
  * @author 2020/12/25 鈴木 蒼也 III-V2-2 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-3 変更
+ * @author 2026/04/30 彭 淮靖 IV-V1-2-1 削除
  */
 public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
     implements ISortCondInputCallBack, IDoubleBufferedTableOwner {
@@ -171,6 +220,13 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      */
     private static final MessageHandlingHelper MHH = MessageHandlerUtil
         .getMessageHandlingHelper(ConfirmAlarmDetailCL.class);
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * スクロールペインです。
+     */
+    private JScrollPane sPane;
+    // IV-V1-2-1 追加終了
 
     /**
      * 画面IDです。
@@ -186,6 +242,13 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      * 多発警報マスク設定を行う場合に出力する確認ダイアログのメッセージIDです。
      */
     private static final String MANY_ALARM_SET_DIALOG = "CA01001";
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * SMJ警報に対して多発警報マスク設定を行う場合に出力する確認ダイアログのメッセージIDです。
+     */
+    private static final String MANY_ALARM_SMJ_SET_DIALOG = "CA01023";
+    // IV-V1-2-3 追加終了
 
     /**
      * ファイル出力エラーの場合に出力する際に使用するメッセージIDです。
@@ -230,23 +293,42 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
     //    {"", "", "", "", "▲", "", "", "", "", ""},
     //    {"", "", "", "", "▼", "発生情報", "復旧情報", "", "", ""}
     //};
-    private static final String[][] TABLE_COLUMN_HEADER = {
-            {"フロア\nＲＥ状態\n",
-             "設備・号器\n資産管理会社\n設備状態",
-             "",
-             "警報種別\n警報内容\n対応分類",
-             "",
-             "詳細情報\n\n",
-             "",
-             "",
-             "",
-             "診\n\n断",
-             "解除\n情報\n",
-             "確\n\n認"},
-            {"", "", "", "", "", "", "▲", "", "", "", "", ""},
-            {"", "", "", "", "", "", "▼", "発生情報", "復旧情報", "", "", ""}
-        };
     // v3_2-365 変更終了
+    
+    // IV-V1-2-1 変更開始
+    // private static final String[][] TABLE_COLUMN_HEADER = {
+    // {"フロア\nＲＥ状態\n",
+    // "設備・号器\n資産管理会社\n設備状態",
+    // "",
+    // "警報種別\n警報内容\n対応分類",
+    // "",
+    // "詳細情報\n\n",
+    // "",
+    // "",
+    // "",
+    // "診\n\n断",
+    // "解除\n情報\n",
+    // "確\n\n認"},
+    // {"", "", "", "", "", "", "▲", "", "", "", "", ""},
+    // {"", "", "", "", "", "", "▼", "発生情報", "復旧情報", "", "", ""}
+    // };
+    private static final String[][] TABLE_COLUMN_HEADER = {
+            {"フロア",
+             "設備・号器",
+             "",
+             "警報種別",
+             "",
+             "詳細情報",
+             "",
+             "",
+             "",
+             "診",
+             "解除",
+             "確"},
+            {"ＲＥ状態", "資産管理会社", "", "警報内容", "", "", "▲", "", "", "", "情報", ""},
+            {"", "設備状態", "", "対応分類", "", "", "▼", "発生情報", "復旧情報", "断", "", "認"}
+        };
+    // IV-V1-2-1 変更終了
     /**
      * テーブルカラムヘッダグループの列数です。
      */
@@ -385,7 +467,8 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
     /**
      * 診断項目の列番です。
      */
-    private static final int SELL_CHECKITEM = 8;
+    // IV-V1-2-1 削除行    
+    //private static final int SELL_CHECKITEM = 8;
     // v3_2-365 変更開始
     /**
      * CSV出力時に使用する入局の「有」状態です。
@@ -417,6 +500,13 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
     private static final int[] TABLE_COLUMN_WIDTH = {66, 246, 25, 244, 25, 102, 20, 118, 118, 20, 30, 20};
     // v3_2-365 変更終了
     // CWK2-0061 MA 修正終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 23;
+    // IV-V1-2-1 追加終了
 
     /**
      * このクラスの唯一のインスタンスです。
@@ -493,6 +583,14 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      * ビル状態を表示するラベルです。
      */
     private BaseLabel labelBilStat = null;
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * Ｂ系警報発生状態を表示するラベルです。
+     */
+    private BaseLabel bkupAlarmGenStat = null;
+    
+    // IV-V1-2-3 追加終了
 
     /**
      * エリアを表示するテキストボックスです。
@@ -538,6 +636,23 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      * 特定作業中を表示するテキストボックスです。
      */
     private BaseTextField textFieldBilStatSpecifyWork = null;
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * Ｂ系警報発生状態（ＭＪ）を表示するテキストボックスです。
+     */
+    private BaseTextField textFieldbkupAlarmGenStatMJ = null;
+    
+    /**
+     * Ｂ系警報発生状態（ＭＮ）を表示するテキストボックスです。
+     */
+    private BaseTextField textFieldbkupAlarmGenStatMN = null;
+    
+    /**
+     * Ｂ系警報発生状態（通信異常）を表示するテキストボックスです。
+     */
+    private BaseTextField textFieldbkupAlarmGenStatCommTrouble = null;
+    // IV-V1-2-3 追加終了
 
     /**
      * 並ベ替えボタンです。
@@ -583,6 +698,13 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      * バッファーテーブルです。
      */
     private BaseTable tableBufferAlarmDetail = null;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 並べ替え条件の受け取り情報です。"00"で初期化します。
@@ -696,6 +818,38 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      * 特定作業中フラグです。
      */
     private int tokuteiOnFlg = NullValueConstants.INT_NULL;
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * Ｂ系ＭＪ警報（共有）件数です。
+     */
+    private int mjBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * Ｂ系ＭＮ警報（共有）件数です。
+     */
+    private int mnBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * Ｂ系通信異常警報（共有）件数です。
+     */
+    private int commTrblBComCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * Ｂ系ＭＪ警報件数です。
+     */
+    private int mjBCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * Ｂ系ＭＮ警報件数です。
+     */
+    private int mnBCnt = NullValueConstants.INT_NULL;
+    
+    /**
+     * Ｂ系通信異常警報件数です。
+     */
+    private int commTrblBCnt = NullValueConstants.INT_NULL;
+    // IV-V1-2-3 追加終了
 
     /**
      * 端末共通情報を取得します。
@@ -1153,6 +1307,128 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             this.tokuteiOnFlg = newTokuteiOnFlg;
         }
     }
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＪ警報（共有）件数
+     */
+    int getMjBComCnt() {
+        return this.mjBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMjBComCnt Ｂ系ＭＪ警報（共有）件数
+     */
+    void setMjBComCnt(int newMjBComCnt) {
+        this.mjBComCnt = newMjBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＮ警報（共有）件数
+     */
+    int getMnBComCnt() {
+        return this.mnBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMnBComCnt Ｂ系ＭＮ警報（共有）件数
+     */
+    void setMnBComCnt(int newMnBComCnt) {
+        this.mnBComCnt = newMnBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系通信異常警報（共有）件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系通信異常警報（共有）件数
+     */
+    int getCommTrblBComCnt() {
+        return this.commTrblBComCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系通信異常警報（共有）件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newCommTrblComCnt Ｂ系通信異常警報（共有）件数
+     */
+    void setCommTrblBComCnt(int newCommTrblBComCnt) {
+        this.commTrblBComCnt = newCommTrblBComCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＪ警報件数
+     */
+    int getMjBCnt() {
+        return this.mjBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＪ警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMjBCnt Ｂ系ＭＪ警報件数
+     */
+    void setMjBCnt(int newMjBCnt) {
+        this.mjBCnt = newMjBCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系ＭＮ警報件数
+     */
+    int getMnBCnt() {
+        return this.mnBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系ＭＮ警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newMnBCnt Ｂ系ＭＮ警報件数
+     */
+    void setMnBCnt(int newMnBCnt) {
+        this.mnBCnt = newMnBCnt;
+    }
+    
+    /**
+     * <p>[概 要] Ｂ系通信異常警報件数を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系通信異常警報件数
+     */
+    int getCommTrblBCnt() {
+        return this.commTrblBCnt;
+    }
+
+    /**
+     * <p>[概 要] Ｂ系通信異常警報件数を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newCommTrblBCnt Ｂ系通信異常警報件数
+     */
+    void setCommTrblBCnt(int newCommTrblBCnt) {
+        this.commTrblBCnt = newCommTrblBCnt;
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] CSV出力用に編集した特定作業を取得します。</p>
@@ -1262,7 +1538,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
     private ConfirmAlarmDetailCL() {
         // v3_2-365 変更行
         //super(false, false, 1024);
-        super(false, false, 1074);
+        // IV-V1-2-1 変更行
+        //super(false, false, 1074);
+        super(false, false, 1074 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -1322,7 +1600,10 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         //故障管理ID:0000047 変更開始
         //setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1074, 700, 0, 40));
         if (!thisInstance.isVisible()) {
-            setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1074, 700, 0, 40));
+            // IV-V1-2-1 変更行
+            //setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1074, 700, 0, 40));
+            setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1074 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT,
+            700 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM, 0, 40));
         }
         //故障管理ID:0000047 変更終了
         //CW22-0184SI 追加終了
@@ -1345,8 +1626,51 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             panelMain = new BasePanel();
             panelMain.setLayout(null);
             panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTableAlarmDetail(), null);
-            panelMain.add(getTableBufferAlarmDetail(), null);
+            // IV-V1-2-1 削除開始
+            // panelMain.add(getTableAlarmDetail(), null);
+            // panelMain.add(getTableBufferAlarmDetail(), null);
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            sPane.setLocation(8, 189);
+            sPane.setSize(1052, 435);
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+
+            // ヘッダーテーブル作成
+            headerTable = createTable();
+            
+            // カラムヘッダーを生成
+            IBaseTableRowGroup columnHeader = createColumnHeader();
+            
+            // ヘッダーテーブルにカラムヘッダーを設定
+            headerTable.setColumnHeader(columnHeader);
+            headerTable.setLocation(8,120);
+            headerTable.setSize(1052, 69);
+            
+            // ヘッダーテーブル用のスクロールペインを生成
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 120);
+            sPaneHeader.setSize(1052, 69);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            panelMain.add(sPaneHeader,null);
+            
+            // テーブル作成
+            getTableAlarmDetail();
+            
+            // バッファーテーブル作成
+            getTableBufferAlarmDetail();
+            
+            panelMain.add(sPane,null);
+            // IV-V1-2-1 追加終了
             panelMain.add(getPanelFooter(), null);
         }
         return panelMain;
@@ -1380,6 +1704,12 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             panelHeader.add(getLabelAsstManageCmpy(), null);
             panelHeader.add(getLabelENGEquip(), null);
             panelHeader.add(getLabelBilStat(), null);
+            // IV-V1-2-3 追加開始
+            panelHeader.add(getBkupAlarmGenStat(), null);
+            panelHeader.add(getTextFieldbkupAlarmGenStatMJ(), null);
+            panelHeader.add(getTextFieldbkupAlarmGenStatMN(), null);
+            panelHeader.add(getTextFieldbkupAlarmGenStatCommTrouble(), null);
+            // IV-V1-2-3 追加終了
             panelHeader.add(getTextFieldArea(), null);
             panelHeader.add(getTextFieldPrefecture(), null);
             panelHeader.add(getTextFieldServiceCenter(), null);
@@ -1798,6 +2128,92 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         }
         return textFieldBilStatSpecifyWork;
     }
+    
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] Ｂ系警報発生状態ラベルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return Ｂ系警報発生状態ラベル
+     */
+    private BaseLabel getBkupAlarmGenStat() {
+
+        if (bkupAlarmGenStat == null) {
+
+          bkupAlarmGenStat = new BaseLabel();
+          bkupAlarmGenStat.setText("Ｂ系警報発生状態：");
+          bkupAlarmGenStat.setLocation(740, 85);
+          bkupAlarmGenStat.setSize(150, 20);
+        }
+        return bkupAlarmGenStat;
+    }
+    
+    /**
+     * <p>[概 要] ＭＪテキストボックスを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ＭＪテキストボックス
+     */
+    private BaseTextField getTextFieldbkupAlarmGenStatMJ() {
+
+      if (textFieldbkupAlarmGenStatMJ == null) {
+        textFieldbkupAlarmGenStatMJ = new BaseTextField();
+        textFieldbkupAlarmGenStatMJ.setHorizontalAlignment(BaseTextField.CENTER);
+        textFieldbkupAlarmGenStatMJ.setEnabled(false);
+        textFieldbkupAlarmGenStatMJ.setText("ＭＪ");
+        textFieldbkupAlarmGenStatMJ.setFont(FontFactory.getDefaultBoldFont());
+        textFieldbkupAlarmGenStatMJ.setLocation(859, 85);
+        textFieldbkupAlarmGenStatMJ.setSize(50, 20);
+        textFieldbkupAlarmGenStatMJ.setBackground(ScreenColorConstants.BACK_INTO_WORK_OFF);
+        textFieldbkupAlarmGenStatMJ.setDisabledTextColor(ScreenColorConstants.CHAR_INTO_WORK_OFF);
+      }
+      return textFieldbkupAlarmGenStatMJ;
+    }
+    
+    /**
+     * <p>[概 要] ＭＮテキストボックスを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ＭＮテキストボックス
+     */
+    private BaseTextField getTextFieldbkupAlarmGenStatMN() {
+
+      if (textFieldbkupAlarmGenStatMN == null) {
+        textFieldbkupAlarmGenStatMN = new BaseTextField();
+        textFieldbkupAlarmGenStatMN.setHorizontalAlignment(BaseTextField.CENTER);
+        textFieldbkupAlarmGenStatMN.setEnabled(false);
+        textFieldbkupAlarmGenStatMN.setText("ＭＮ");
+        textFieldbkupAlarmGenStatMN.setFont(FontFactory.getDefaultBoldFont());
+        textFieldbkupAlarmGenStatMN.setLocation(915, 85);
+        textFieldbkupAlarmGenStatMN.setSize(50, 20);
+        textFieldbkupAlarmGenStatMN.setBackground(ScreenColorConstants.BACK_INTO_WORK_OFF);
+        textFieldbkupAlarmGenStatMN.setDisabledTextColor(ScreenColorConstants.CHAR_INTO_WORK_OFF);
+      }
+      return textFieldbkupAlarmGenStatMN;
+    }
+    
+    /**
+     * <p>[概 要] 通信異常テキストボックスを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 通信異常テキストボックス
+     */
+    private BaseTextField getTextFieldbkupAlarmGenStatCommTrouble() {
+
+      if (textFieldbkupAlarmGenStatCommTrouble == null) {
+        textFieldbkupAlarmGenStatCommTrouble = new BaseTextField();
+        textFieldbkupAlarmGenStatCommTrouble.setHorizontalAlignment(BaseTextField.CENTER);
+        textFieldbkupAlarmGenStatCommTrouble.setEnabled(false);
+        textFieldbkupAlarmGenStatCommTrouble.setText("通信異常");
+        textFieldbkupAlarmGenStatCommTrouble.setFont(FontFactory.getDefaultBoldFont());
+        textFieldbkupAlarmGenStatCommTrouble.setLocation(971, 85);
+        textFieldbkupAlarmGenStatCommTrouble.setSize(73, 20);
+        textFieldbkupAlarmGenStatCommTrouble.setBackground(ScreenColorConstants.BACK_INTO_WORK_OFF);
+        textFieldbkupAlarmGenStatCommTrouble.setDisabledTextColor(ScreenColorConstants.CHAR_INTO_WORK_OFF);
+      }
+      return textFieldbkupAlarmGenStatCommTrouble;
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] 警報詳細テーブルを返します。</p>
@@ -1812,7 +2228,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             tableAlarmDetail = createTable();
 
             // テーブルのサイズと位置を設定
-            tableAlarmDetail.setLocation(8, 120);
+            // IV-V1-2-1 変更行
+            //tableAlarmDetail.setLocation(8, 120);
+            tableAlarmDetail.setLocation(0, 0);
             // v3_2-365 変更行
             //tableAlarmDetail.setSize(1002, 505);
             tableAlarmDetail.setSize(1052, 505);
@@ -1836,7 +2254,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             tableBufferAlarmDetail = createTable();
 
             // バッファテーブルのサイズと位置を設定
-            tableBufferAlarmDetail.setLocation(8, 120);
+            // IV-V1-2-1 変更行
+            //tableBufferAlarmDetail.setLocation(8, 120);
+            tableBufferAlarmDetail.setLocation(0, 0);
             // v3_2-365 変更行
             //tableBufferAlarmDetail.setSize(1002, 505);
             tableBufferAlarmDetail.setSize(1052, 505);
@@ -1855,17 +2275,24 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
+        // IV-V1-2-1 変更開始
         // テーブルを生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+        
+        // IV-V1-2-1 削除開始
         // テーブルの行の高さを23ピクセルで設定
-        table.setPixelHeight(JCTableEnum.ALL, ChngShowBtnConstants.HEAD_ROW_HEIGHT);
+        //table.setPixelHeight(JCTableEnum.ALL, ChngShowBtnConstants.HEAD_ROW_HEIGHT);
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = createColumnHeader();
+        //IBaseTableRowGroup columnHeader = createColumnHeader();
         // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, TABLE_COLUMN_WIDTH);
+        //table.setColumnHeader(columnHeader, TABLE_COLUMN_WIDTH);
         // カラムヘッダのスパン(マージ)を設定。
         //v3_2-365 変更開始
         //table.addSpannedRange(new JCCellRange(0,  0, 2,  0));
@@ -1879,15 +2306,17 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         //table.addSpannedRange(new JCCellRange(0, 10, 2, 10));
         //table.addSpannedRange(new JCCellRange(0, 11, 2, 11));
 
-        table.addSpannedRange(new JCCellRange(0,  0, 2,  0));
-        table.addSpannedRange(new JCCellRange(0,  1, 2,  1));
-        table.addSpannedRange(new JCCellRange(0,  3, 2,  3));
-        table.addSpannedRange(new JCCellRange(0,  5, 2,  5));
-        table.addSpannedRange(new JCCellRange(0,  7, 1,  8));
-        table.addSpannedRange(new JCCellRange(0,  9, 2,  9));
-        table.addSpannedRange(new JCCellRange(0,  10, 2,  10));
-        table.addSpannedRange(new JCCellRange(0,  11, 2,  11));
+        //table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        //table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        //table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        //table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+        //table.addSpannedRange(new JCCellRange(0, 7, 1, 8));
+        //table.addSpannedRange(new JCCellRange(0, 9, 2, 9));
+        //table.addSpannedRange(new JCCellRange(0, 10, 2, 10));
+        //table.addSpannedRange(new JCCellRange(0, 11, 2, 11));
         //v3_2-365 変更終了
+        // IV-V1-2-1 削除終了
+        
         // マウスリスナを登録
         // CWK2-0050 PT3 削除行
 //        ConfirmAlarmDetailMouseAdapter mouseAdapter = new ConfirmAlarmDetailMouseAdapter(this);
@@ -1899,21 +2328,34 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             }
 
             public void mouseMoved(MouseEvent event) {
+                // IV-V1-2-1 変更開始
                 BaseTable table = (BaseTable) event.getComponent();
                 // マウスのポイントされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
-                if ((JCTableEnum.NOTFOUND == cpRow)
-                    || (JCTableEnum.NOTFOUND == cpColumn)) {
-                    table.setCursor(Cursor.getDefaultCursor().getType());
+                //JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+                //int cpRow = cp.row;
+                //int cpColumn = cp.column;
+                //if ((JCTableEnum.NOTFOUND == cpRow)
+                //    || (JCTableEnum.NOTFOUND == cpColumn)) {
+                //    table.setCursor(Cursor.getDefaultCursor().getType());
+                //    return;
+                //}
+                
+                int cpRow = table.rowAtPoint(event.getPoint());
+                int cpColumn = table.columnAtPoint(event.getPoint());
+                
+                if(cpRow == -1) {
                     return;
                 }
+                // IV-V1-2-1 変更終了
 
                 // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+                // IV-V1-2-1 変更行
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
                 // マウスでポイントされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRowGroup = tableDataModel.getTableRow(cpRow);
+                // IV-V1-2-1 変更行
+                //IBaseTableRow tableRowGroup = tableDataModel.getTableRow(cpRow);
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(cpRow);
                 // 行が所属する行グループを取得
                 IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
 
@@ -1930,24 +2372,34 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     if (cpColumn == ConfirmAlarmDetailRowGroup.CELL_EQUIP_TOKUI
                             && !clientCommonInfo.isCustomerUser()) {
 
-                        Object o = table.getTableRow(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_EQUIP_TOKUI);
+                        // IV-V1-2-1 変更行
+                        //Object o = table.getTableRow(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_EQUIP_TOKUI);
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_EQUIP_TOKUI);
                         // 特異情報有りマークが表示されている場合
-                        if (o instanceof Image) {
+                        // IV-V1-2-1 変更行
+                        //if (o instanceof Image) {
+                        if (o instanceof ImageIcon) {
 
                             cursorType = Cursor.HAND_CURSOR;
                         }
                     // 警報特異情報
                     } else if ((cpColumn == ConfirmAlarmDetailRowGroup.CELL_ALARM_TOKUI)
                             && !clientCommonInfo.isCustomerUser()) {
-                        Object o = table.getTableRow(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_ALARM_TOKUI);
-                        if (o instanceof Image) {
+                        // IV-V1-2-1 変更行
+                        //Object o = table.getTableRow(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_ALARM_TOKUI);
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow).getValueAt(ConfirmAlarmDetailRowGroup.CELL_ALARM_TOKUI);
+                        // JIV-V1-2-1 変更行
+                        //if (o instanceof Image) {
+                        if (o instanceof ImageIcon) {
 
                             cursorType = Cursor.HAND_CURSOR;
                         }
                     }
                 }
                 // マウスカーソルを設定
-                table.setCursor(cursorType);
+                // IV-V1-2-1 変更行
+                //table.setCursor(cursorType);
+                table.setCursor(new Cursor(cursorType));
             }
         });
         //  v3_2-365 追加終了
@@ -1956,7 +2408,7 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
 
         return table;
     }
-
+    
     /**
      * <p>[概 要] カラムヘッダーを生成して返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1969,11 +2421,21 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
         // ボーダーサイド変数を生成
-        int cellBorderSide;
+        // IV-V1-2-1 削除行
+        //int cellBorderSide;
+        
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        
         // テーブルヘッダーの行数分ループ
         for (int rowLoop = 0; rowLoop < TABLE_COLUMN_HEADER.length; rowLoop++) {
             // ヘッダーの1行を表す行オブジェクトを生成
             BaseTableRow headerRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+            
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            headerRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
 
             // テーブルヘッダー作成(rowloop:列)
             for (int colLoop = 0; colLoop < TABLE_COLUMN_SIZE; colLoop++) {
@@ -1983,9 +2445,10 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
 
                 // セルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
-
-                cellBorderSide = 0; // ボーダサイド変数の初期化
-                cellStyle.setEditable(false);    // 編集不可設定
+                // IV-V1-2-1 削除行
+                //cellBorderSide = 0; // ボーダサイド変数の初期化
+                // IV-V1-2-1 削除行
+                //cellStyle.setEditable(false);    // 編集不可設定
                 // v3_2-365 変更開始
                 //// ４列目
                 //if (colLoop == SELL_DETAILITEM) {
@@ -2035,77 +2498,293 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                 //    // 上記以外は周り全体にボーダ設定
                 //    cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
                 //}
-                //1列目
-                if (colLoop == SELL_SETUBIITEM || colLoop == SELL_KEIHOSBITEM) {
+                // IV-V1-2-1 変更開始
+                // 1列目：フロア・ＲＥ状態
+                //if (colLoop == SELL_SETUBIITEM || colLoop == SELL_KEIHOSBITEM) {
+                if(colLoop == 0){
 
-                    cellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_BOTTOM;
+                  // cellBorderSide = JCTableEnum.BORDERSIDE_TOP
+                  // | JCTableEnum.BORDERSIDE_LEFT
+                  // | JCTableEnum.BORDERSIDE_BOTTOM;
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
 
-                } else if (colLoop == SELL_SETUBITOKUIITEM || colLoop == SELL_KEIHOSBTOKUIITEM) {
-                    if (rowLoop == 0) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                        | JCTableEnum.BORDERSIDE_RIGHT;
-                    } else if (rowLoop == 1) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT;
-
-                    } else if (rowLoop == 2) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM;
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                        
                     }
-                } else if (colLoop == SELL_DETAILITEM) {
+                    
+                //} else if (colLoop == SELL_SETUBITOKUIITEM || colLoop == SELL_KEIHOSBTOKUIITEM) {
+                // 2列目：設備・号器
+                }else if(colLoop == SELL_SETUBIITEM){
+                    
+                    //if (rowLoop == 0) {
+                    //    cellBorderSide = JCTableEnum.BORDERSIDE_TOP
+                    //    | JCTableEnum.BORDERSIDE_RIGHT;
+                    //} else if (rowLoop == 1) {
+                    //    cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT;
+
+                    //} else if (rowLoop == 2) {
+                    //    cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM;
+                    //}
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                        
+                    }
+                    
+                //} else if (colLoop == SELL_DETAILITEM) {
+                // 3列目：設備特異情報
+                }else if(colLoop == SELL_SETUBITOKUIITEM){
                     // 上、左、右にボーダ設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                                     | JCTableEnum.BORDERSIDE_LEFT
-                                     | JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_TOP
+                    // | JCTableEnum.BORDERSIDE_LEFT
+                    // | JCTableEnum.BORDERSIDE_BOTTOM;
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                        
+                    }
+                    
+                // 4列目：警報種別内容
+                }else if(colLoop == SELL_KEIHOSBITEM){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                        
+                    }
 
                 // ▲▼ボタン(５列目)
-                } else if (colLoop == SELL_DETAILBUTTONITEM) {
-                    // １段(行)目
-                    if (rowLoop == 0) {
-                        // 上にボーダ設定
-                        cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
-                    // ２段(行)目
-                    } else if (rowLoop == 1) {
+                // } else if (colLoop == SELL_DETAILBUTTONITEM) {
+                // // １段(行)目
+                // if (rowLoop == 0) {
+                // // 上にボーダ設定
+                // cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+                // // ２段(行)目
+                // } else if (rowLoop == 1) {
+                // // 最小表示ボタン作成処理
+                // headerRow.setValueAt(getButtonAllHidden(), colLoop);
+                //
+                // // ３段(行)目
+                // } else if (rowLoop == 2) {
+                // // 最大表示ボタン作成処理
+                // headerRow.setValueAt(getButtonAllShow(), colLoop);
+                //
+                // // セルの下、右にボーダ設定
+                // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM
+                // | JCTableEnum.BORDERSIDE_RIGHT;
+                // }
+                    
+                // 5列目：警報種別特異情報
+                }else if(colLoop == SELL_KEIHOSBTOKUIITEM){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                        
+                    }
+                    
+                // 6列目：詳細情報
+                }else if(colLoop == SELL_DETAILITEM){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, false);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, false);
+                        
+                    }
+
+                // 7列目：▲▼ボタン
+                }else if(colLoop == SELL_DETAILBUTTONITEM){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, false);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, false);
+                        
                         // 最小表示ボタン作成処理
                         headerRow.setValueAt(getButtonAllHidden(), colLoop);
 
-                    // ３段(行)目
-                    } else if (rowLoop == 2) {
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+                        
                         // 最大表示ボタン作成処理
                         headerRow.setValueAt(getButtonAllShow(), colLoop);
+                        
+                    }
+                    
+                    // // 発生情報(６列目)３段(行)目のみ左側線あり。
+                    // } else if (colLoop == SELL_DETAILGENITEM) {
+                    // // 上、右、下にボーダ設定
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_TOP
+                    // | JCTableEnum.BORDERSIDE_RIGHT
+                    // | JCTableEnum.BORDERSIDE_BOTTOM;
+                    // // ３段(行)目
+                    // if (rowLoop == 2) {
+                    // // 周り全体にボーダ設定
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
+                    // }
+                    
+                // 8列目：発生情報
+                }else if(colLoop == SELL_DETAILGENITEM){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, false);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, false);
 
-                        // セルの下、右にボーダ設定
-                        cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM
-                                       | JCTableEnum.BORDERSIDE_RIGHT;
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                        
+                    }
+                    
+                // 9列目：復旧情報
+                }else if(colLoop == 8){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, true);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+                        
                     }
 
-                // 発生情報(６列目)３段(行)目のみ左側線あり。
-                } else if (colLoop == SELL_DETAILGENITEM) {
-                    // 上、右、下にボーダ設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                                   | JCTableEnum.BORDERSIDE_RIGHT
-                                   | JCTableEnum.BORDERSIDE_BOTTOM;
-                    // ３段(行)目
-                    if (rowLoop == 2) {
-                        // 周り全体にボーダ設定
-                        cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
-                    }
+                    // // 診断(８列目)枠線あり。
+                    // } else if (colLoop == SELL_CHECKITEM) {
+                    // // 全体にボーダ設定
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
+                    
+                // 10列目：診断
+                }else if(colLoop == 9){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
 
-                // 診断(８列目)枠線あり。
-                } else if (colLoop == SELL_CHECKITEM) {
-                    // 全体にボーダ設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
-                } else {
-                    // 上記以外は周り全体にボーダ設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
-                }
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                        
+                    }
+                    
+                // 11列目：解除情報
+                }else if(colLoop == 10){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                        
+                    }
+                    
+                // 12列目：確認
+                }else if(colLoop == 11){
+                    
+                    if(rowLoop == 0){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+ 
+                    }else if(rowLoop == 1){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+
+                    }else if(rowLoop == 2){
+                        
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+                        
+                    }
+                    
+                    // } else {
+                    // // 上記以外は周り全体にボーダ設定
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
+                    // }
                 // v3_2-365 変更終了
+                }
+                // IV-V1-2-1 変更終了
 
                 // 1セルに対する共通設定処理
                 cellStyle.setHorizontalAlignment(SwingConstants.CENTER);    // 水平位置を中央に設定
                 cellStyle.setVerticalAlignment(SwingConstants.CENTER);      // 垂直位置を中央に設定
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));    // セルボーダを設定
-                cellStyle.setCellBorderSides(cellBorderSide);       // セルボーダサイドを設定
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));    // セルボーダを設定
+                cellStyle.setBorder(cellBorder);       // 枠線を設定
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);       // 背景色を設定
+                // IV-V1-2-1 削除行
+                //cellStyle.setCellBorderSides(cellBorderSide);       // セルボーダサイドを設定
                 headerRow.setCellStyleAt(cellStyle, colLoop);       // セルにセルスタイルを設定
             }
             // カラムヘッダ行グループに追加する
@@ -2146,6 +2825,20 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         setEnterStat(billInfo.getEnterStat());
         // 特定作業中
         setTokuteiOnFlg(billInfo.getTokuteiOnFlg());
+        // IV-V1-2-3 追加開始
+        // Ｂ系ＭＪ警報（共有）件数
+        setMjBComCnt(billInfo.getMjBComCnt());
+        // Ｂ系ＭＮ警報（共有）件数
+        setMnBComCnt(billInfo.getMnBComCnt());
+        // Ｂ系通信異常警報（共有）件数
+        setCommTrblBComCnt(billInfo.getCommTrblBComCnt());
+        // Ｂ系ＭＪ警報件数
+        setMjBCnt(billInfo.getMjBCnt());
+        // Ｂ系ＭＮ警報件数
+        setMnBCnt(billInfo.getMnBCnt());
+        // Ｂ系通信異常警報件数
+        setCommTrblBCnt(billInfo.getCommTrblBCnt());
+        // IV-V1-2-3 追加終了
 
         if (MHH.isDebug()) {
             MHH.debug("ビル情報設定値："
@@ -2160,7 +2853,15 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     + ", kSisnkaiNm = " + kSisnkaiNm
                     + ", engStat = " + engStat
                     + ", enterStat = " + enterStat
-                    + ", tokuteiOnFlg = " + tokuteiOnFlg);
+                    + ", tokuteiOnFlg = " + tokuteiOnFlg
+                    // IV-V1-2-3 追加開始
+                    + ", mjBComCnt = " + mjBComCnt
+                    + ", mnBComCnt = " + mnBComCnt
+                    + ", commTrblBComCnt = " + commTrblBComCnt
+                    + ", mjBCnt = " + mjBCnt
+                    + ", mnBCnt = " + mnBCnt
+                    + ", commTrblBCnt = " + commTrblBCnt);
+                    // IV-V1-2-3 追加終了
         }
 
         // ビル情報更新
@@ -2232,6 +2933,65 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             // 背景色を淡白色に設定
             textFieldBilStatSpecifyWork.setBackground(ScreenColorConstants.BACK_SPE_WORK);
         }
+        
+        // IV-V1-2-3 追加開始
+        // Ｂ系通信異常警報（共有）件数が０件の場合
+        if(billInfo.getCommTrblBCnt() + billInfo.getCommTrblBComCnt() == 0) {
+            // 背景色を小麦色に設定
+            textFieldbkupAlarmGenStatCommTrouble.setBackground(ScreenColorConstants.BACK_COMMTROUBLE_ALARM_OFF);
+            // 文字色を灰色に設定
+            textFieldbkupAlarmGenStatCommTrouble.setDisabledTextColor(ScreenColorConstants.CHAR_COMMTROUBLE_ALARM_OFF);
+          
+            // Ｂ系ＭＪ警報（共有）件数が０件の場合
+            if(billInfo.getMjBCnt() + billInfo.getMjBComCnt() == 0) {
+                // 背景色を小麦色に設定
+                textFieldbkupAlarmGenStatMJ.setBackground(ScreenColorConstants.BACK_MJ_ALARM_OFF);
+                // 文字色を灰色に設定
+                textFieldbkupAlarmGenStatMJ.setDisabledTextColor(ScreenColorConstants.CHAR_MJ_ALARM_OFF);
+            
+            // Ｂ系ＭＪ警報（共有）件数が１件以上の場合
+            }else if(billInfo.getMjBCnt() + billInfo.getMjBComCnt() >= 1) {
+                // 背景色を赤色に設定
+                textFieldbkupAlarmGenStatMJ.setBackground(ScreenColorConstants.BACK_MJ_ALARM_ON);
+                // 文字色を黒色に設定
+                textFieldbkupAlarmGenStatMJ.setDisabledTextColor(ScreenColorConstants.CHAR_MJ_ALARM_ON);
+            }
+          
+            // Ｂ系ＭＮ警報（共有）件数が０件の場合
+            if(billInfo.getMnBCnt() + billInfo.getMnBComCnt() == 0) {
+                // 背景色を小麦色に設定
+                textFieldbkupAlarmGenStatMN.setBackground(ScreenColorConstants.BACK_MN_ALARM_OFF);
+                // 文字色を灰色に設定
+                textFieldbkupAlarmGenStatMN.setDisabledTextColor(ScreenColorConstants.CHAR_MN_ALARM_OFF);
+            
+            // Ｂ系ＭＮ警報（共有）件数が１件以上の場合
+            }else if(billInfo.getMnBCnt() + billInfo.getMnBComCnt() >= 1) {
+                // 背景色を橙色に設定
+                textFieldbkupAlarmGenStatMN.setBackground(ScreenColorConstants.BACK_MN_ALARM_ON);
+                // 文字色を黒色に設定
+                textFieldbkupAlarmGenStatMN.setDisabledTextColor(ScreenColorConstants.CHAR_MN_ALARM_ON);
+            }
+          
+        // Ｂ系通信異常警報（共有）件数が１件の場合
+        } else if(billInfo.getCommTrblBCnt() + billInfo.getCommTrblBComCnt() >= 1) {
+          
+            // 背景色を灰色に設定
+            textFieldbkupAlarmGenStatMJ.setBackground(ScreenColorConstants.BACK_MJ_ALARM_OTHER);
+            // 文字色を黒色に設定
+            textFieldbkupAlarmGenStatMJ.setDisabledTextColor(ScreenColorConstants.CHAR_MJ_ALARM_ON);
+          
+            // 背景色を灰色に設定
+            textFieldbkupAlarmGenStatMN.setBackground(ScreenColorConstants.BACK_MN_ALARM_OTHER);
+            // 文字色を黒色に設定
+            textFieldbkupAlarmGenStatMN.setDisabledTextColor(ScreenColorConstants.CHAR_MN_ALARM_ON);
+          
+            // 背景色を赤色に設定
+            textFieldbkupAlarmGenStatCommTrouble.setBackground(ScreenColorConstants.BACK_COMMTROUBLE_ALARM_ON);
+            // 文字色を黒色に設定
+            textFieldbkupAlarmGenStatCommTrouble.setDisabledTextColor(ScreenColorConstants.CHAR_COMMTROUBLE_ALARM_ON);
+        }
+        // IV-V1-2-3 追加終了
+        
         // v3_2-365 追加開始
         // お客様端末以外の場合、かつ、ビル特異情報有りの場合
         if (!clientInfo.isCustomerUser()
@@ -2626,6 +3386,8 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                 public void run() {
                     viewTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
 
@@ -2687,6 +3449,10 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
 
         // バッファテーブルに行グループを全て追加
         bufferTable.addTableRowGroups(newRowGroupList);
+        // IV-V1-2-1 追加開始
+        bufferTable.revalidate();
+        bufferTable.repaint();
+        // IV-V1-2-1 追加終了
 
         try {
             // AWTイベントディスパッチスレッドで非同期的に実行
@@ -2694,6 +3460,8 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    ((BaseTableDataModel)bufferTable.getModel()).fireTableDataChanged();
                 }
             });
         } catch (InterruptedException e) {
@@ -2734,8 +3502,10 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             bufferTable = tableAlarmDetail;
         }
 
+        // IV-V1-2-1 変更行
         // 表示されているテーブル行数
-        int visibleTableRowCount = viewTable.getSnapShotGroupRowList().size();
+        //int visibleTableRowCount = viewTable.getSnapShotGroupRowList().size();
+        int visibleTableRowCount = viewTable.getSnapShotGroupRowViewList().size();
         // 全イベントの警報情報数
         int allEventAlarmInfoCount = 0;
         for (int i = 0; i < event.length; i++) {
@@ -2761,8 +3531,10 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             return;
         }
 
+        // IV-V1-2-1 変更行
         // 表示されているテーブルよりスナップショットを取得
-        List tableDataList = viewTable.getSnapShotGroupRowList();
+        //List tableDataList = viewTable.getSnapShotGroupRowList();
+        List tableDataList = viewTable.getSnapShotGroupRowViewList();
 
         // テーブル更新フラグ
         boolean tableUpdateFlag = false;
@@ -2942,6 +3714,15 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                         // 警報確認詳細通知
                         evtAlarmConfirmed(event[i].getEventParameters());
                         break;
+                        
+                    // IV-V1-2-3 追加開始
+                    // イベントIDが共有警報受信通知の場合
+                    case MonitoringEvent.COMMON_ALARM:
+
+                        // 共有警報受信通知
+                        eventReceiveCommonAlarm(event[i].getEventParameters());
+                        break;
+                    // IV-V1-2-3 追加終了
 
                     // III-V2-2 追加開始
                     // イベントIDが警報消込通知の場合
@@ -2984,7 +3765,7 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         Collections.sort(tableDataList, new TableRowComparator(sortItem, orderList));
         // バッファテーブルに書き込み
         bufferTable.addTableRowGroups(tableDataList);
-
+        
         try {
             // 表示処理
             SwingUtilities.invokeAndWait(new Runnable() {
@@ -2996,8 +3777,12 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     // CWK2-0147 SP 削除終了
                     viewTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
+                    
                     // スクロールバーの制御
-                    bufferTable.getVertSB().setValue(viewTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //bufferTable.getVertSB().setValue(viewTable.getVertSB().getValue());
                     // ボタン非活性判別処理
                     setEnabledButtons(bufferTable);
                     // CWK2-0147 SP 削除開始
@@ -3123,6 +3908,15 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     // 警報確認通知
                     evtAlarmConfirmed(event.getEventParameters());
                     break;
+                    
+                // IV-V1-2-3 追加開始
+                // イベントIDが共有警報受信通知の場合
+                case MonitoringEvent.COMMON_ALARM:
+
+                    // 共有警報受信通知
+                    eventReceiveCommonAlarm(event.getEventParameters());
+                    break;
+                // IV-V1-2-3 追加終了
 
                 // III-V2-2 追加開始
                 // イベントIDが警報消込通知の場合
@@ -3863,6 +4657,47 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
 
         if (MHH.isDebug()) {
             MHH.debug("evtAlarmConfirmed:End");
+        }
+    }
+    
+    /**
+     * <p>[概 要] 共有警報受信イベントが発生した場合に呼ばれます。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] 2026/03/06 IV-V1-2-3 追加</p>
+     * @param readHelper 警報キャッシュを参照する際に使用するヘルパーオブジェクト
+     * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
+     */
+    private void eventReceiveCommonAlarm(IMonitoringEventParameters readHelper) throws AlarmCacheException {
+      
+        if (MHH.isDebug()) {
+            MHH.debug("eventReceiveCommonAlarm(readHelper):Start");
+        }
+
+        if (!checkBillId(readHelper)) {
+            // 画面上で保持しているビルIDと受信したビルIDが一致しなかった場合
+            return;
+        }
+
+        // 警報確認詳細機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        ConfirmAlarmDetailEventCacheReader reader = new ConfirmAlarmDetailEventCacheReader();
+        // 警報キャッシュマネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // 警報キャッシュの参照処理を実行
+        List confirmAlarmDetailList = (List) manager.readCache(reader, readHelper);
+
+        // 警報キャッシュからビル情報が取得出来た場合
+        if (confirmAlarmDetailList.size() > 0) {
+
+            // 警報キャッシュからデータの取得
+            ConfirmAlarmDetailBillInfo billInfo = (ConfirmAlarmDetailBillInfo)confirmAlarmDetailList.get(CACHE_BILL_INFO);
+            
+            // ビル情報の更新
+            this.setBillInfo(billInfo);
+        }
+
+        if (MHH.isDebug()) {
+            MHH.debug("eventReceiveCommonAlarm(readHelper):End");
         }
     }
 
@@ -5945,11 +6780,15 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         // 可視テーブルの判別
         final BaseTable viewTable = getVisibleTable();
 
+        // IV-V1-2-1 削除行
         // テーブルデータを取得
-        List tableDataList = viewTable.getSnapShotGroupRowList();
+        //List tableDataList = viewTable.getSnapShotGroupRowList();
 
+        // IV-V1-2-1 変更行
         // テーブルデータのサイズを取得
-        int maxSize = tableDataList.size();
+        //int maxSize = tableDataList.size();
+        int maxSize = viewTable.getBaseTableDataModel().getNumRows();
+        
         for (int i = 0; i < maxSize; i++) {
 
             // 行グループを取得
@@ -5973,32 +6812,52 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     //BaseButton button = (BaseButton) tablerow.getValueAt(4);
                     BaseButton button = (BaseButton) tablerow.getValueAt(SELL_DETAILBUTTONITEM);
                     // CW32-0408SI 修正終了
+                    // IV-V1-2-1 変更開始
                     // 詳細行表示の場合
                     if (!hiddenFlag) {
 
                         button.setText("▲");
+                        
+                        // 展開
+                        
+                        // 行格納処理呼び出し
+                        ((ConfirmAlarmDetailRowGroup)tableRowGroup).rowOpenAction(rowCount, hiddenFlag, viewTable);
+                        
+                        i += (rowCount - 1);
+                        
                     } else {
 
                         button.setText("▼");
+                        
+                        // 格納
+                        
+                        // 行展開処理呼び出し
+                        ((ConfirmAlarmDetailRowGroup)tableRowGroup).rowCloseAction(rowCount, hiddenFlag, viewTable);
+                        
+                        i += (rowCount - 1);
+
                     }
+                    // IV-V1-2-1 変更終了
                 }
 
+                // IV-V1-2-1 削除開始
                 // データヴューを取得
-                BaseTableDataView dataView = (BaseTableDataView) viewTable.getDataView();
-                int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
-                if (0 <= viewRowIndex) {
+                //BaseTableDataView dataView = (BaseTableDataView) viewTable.getDataView();
+                //int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
+                //if (0 <= viewRowIndex) {
 
-                    for (int j = ConfirmAlarmDetailCL.DISP_ROW_BOUND; j < rowCount; j++) {
+                //    for (int j = ConfirmAlarmDetailCL.DISP_ROW_BOUND; j < rowCount; j++) {
 
-                        int index = viewRowIndex + j;
-                        // 行グループより行を取得
-                        tablerow = tableRowGroup.getTableRow(j);
-                        // 行の表示フラグを設定
-                        tablerow.setHidden(hiddenFlag);
-                        // 行グループの表示フラグを設定
-                        viewTable.setRowHidden(index, tablerow.isHidden());
-                    }
-                }
+                //        int index = viewRowIndex + j;
+                //        // 行グループより行を取得
+                //        tablerow = tableRowGroup.getTableRow(j);
+                //        // 行の表示フラグを設定
+                //        tablerow.setHidden(hiddenFlag);
+                //        // 行グループの表示フラグを設定
+                //        viewTable.setRowHidden(index, tablerow.isHidden());
+                //    }
+                //}
+                // IV-V1-2-1 削除終了
             }
         }
         if (MHH.isDebug()) {
@@ -6049,12 +6908,14 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
      */
     void confirmBtnActionPerformed(ConfirmAlarmDetailRowGroup rowGroup) {
 
-      // 可視テーブルの判別
-      final BaseTable viewTable = getVisibleTable();
-      // 行のインデックスの設定
-      clickRowIndex = viewTable.getRowIndex(rowGroup);
-      // 警報確認処理
-      confirmActionPerformed(clickRowIndex);
+        // 可視テーブルの判別
+        final BaseTable viewTable = getVisibleTable();
+        // 行のインデックスの設定
+        // IV-V1-2-1 変更行
+        //clickRowIndex = viewTable.getRowIndex(rowGroup);
+        clickRowIndex = viewTable.getRowIndexView(rowGroup);
+        // 警報確認処理
+        confirmActionPerformed(clickRowIndex);
     }
 
     /**
@@ -6070,13 +6931,29 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         dialogAnswer = DIALOG_MANY_ALARM_MASK;
         // 多発警報マスク設定対象の警報情報を設定
         this.setMaskAlarmInfo(mouseClicedAlarmInfo);
-        // ダイアログを生成
-        dialog = MonitoringDialog.createDialog(this,
-                                         "多発警報マスク設定",
-                                         null,
-                                         DialogConstants.BUTTON_KIND_YESNO,
-                                         DialogConstants.MESSAGE_KIND_QUESTION,
-                                         MANY_ALARM_SET_DIALOG);
+        
+        // IV-V1-2-3 変更開始
+        // SMJ警報の場合
+        if(mouseClicedAlarmInfo.getKeihousbtCd() == KeihouSbtCdConstants.SMJ) {
+            // ダイアログを生成
+            dialog = MonitoringDialog.createDialog(this,
+                                           "多発警報マスク設定",
+                                           null,
+                                           DialogConstants.BUTTON_KIND_YESNO,
+                                           DialogConstants.MESSAGE_KIND_QUESTION,
+                                           MANY_ALARM_SMJ_SET_DIALOG);
+        // SMJ警報以外の場合
+        }else {
+            // ダイアログを生成
+            dialog = MonitoringDialog.createDialog(this,
+                                           "多発警報マスク設定",
+                                           null,
+                                           DialogConstants.BUTTON_KIND_YESNO,
+                                           DialogConstants.MESSAGE_KIND_QUESTION,
+                                           MANY_ALARM_SET_DIALOG);
+        }
+        // IV-V1-2-3 変更終了
+        
         // ダイアログを表示
         dialog.showDialog();
     }
@@ -6271,7 +7148,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         final BaseTable viewTable = getVisibleTable();
 
         // 選択行の情報を取得
-        ConfirmAlarmDetailRowGroup alarmRowGroup = (ConfirmAlarmDetailRowGroup)viewTable.getTableRowGroup(index);
+        // IV-V1-2-1 変更行
+        //ConfirmAlarmDetailRowGroup alarmRowGroup = (ConfirmAlarmDetailRowGroup)viewTable.getTableRowGroup(index);
+        ConfirmAlarmDetailRowGroup alarmRowGroup = (ConfirmAlarmDetailRowGroup)viewTable.getTableRowGroupView(index);
         ConfirmAlarmDetailAlarmInfo alarmInfo = alarmRowGroup.getAlarmInfo();
 
         // 行データ格納ビジネスオブジェクト
@@ -6367,7 +7246,7 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             MHH.debug("confirmActionPerformed:End");
         }
     }
-
+    
     /**
      * <p>[概 要] 多発警報マスク設定処理を実行します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -6640,7 +7519,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
             // 可視テーブルの判別
             final BaseTable viewTable = getVisibleTable();
             // 表示されているテーブルよりスナップショットを取得
-            List tableDataList = viewTable.getSnapShotGroupRowList();
+            // IV-V1-2-1 変更行
+            //List tableDataList = viewTable.getSnapShotGroupRowList();
+            List tableDataList = viewTable.getSnapShotGroupRowViewList();
 
             // 警報確認を行った警報をテーブルから削除
             // 警報確認詳細リスト件数分処理繰返し
@@ -6713,7 +7594,9 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
         }
 
         // 表示されているテーブルよりスナップショットを取得
-        List tableDataList = viewTable.getSnapShotGroupRowList();
+        // IV-V1-2-1 変更行
+        //List tableDataList = viewTable.getSnapShotGroupRowList();
+        List tableDataList = viewTable.getSnapShotGroupRowViewList();
 
         ConfirmAlarmBO confAlmBO = (ConfirmAlarmBO) csMessage;
         if (confAlmBO.getProcessResult().equals(ProcessResultConstants.NORMAL)) {
@@ -6762,7 +7645,8 @@ public final class ConfirmAlarmDetailCL extends AbstractAsyncFrame
                     viewTable.setVisible(false);
                     bufferTable.setVisible(true);
                     // スクロールバーの制御
-                    bufferTable.getVertSB().setValue(viewTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //bufferTable.getVertSB().setValue(viewTable.getVertSB().getValue());
                     // ボタン非活性判別処理
                     setEnabledButtons(bufferTable);
                 }

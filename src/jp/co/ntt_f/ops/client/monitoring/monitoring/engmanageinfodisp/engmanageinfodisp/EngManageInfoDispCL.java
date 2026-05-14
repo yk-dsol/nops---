@@ -1,23 +1,53 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.engmanageinfodisp.engmanageinfodisp;
 
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+// IV-V1-2-1 追加終了
 import java.util.ArrayList;
 import java.util.List;
 
+// IV-V1-2-1 追加行
+import javax.swing.JButton;
 import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.monitoring.base.AbstractMonitoringFrame;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -33,22 +63,28 @@ import jp.co.ntt_f.ops.message.cs.monitoring.engmanageinfodisp.engmanageinfodisp
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 
+//IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 /**
  * <p>[概 要] 設備監視システム ＥＮＧ管理情報表示画面クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[履 歴] 2007/01/09 v2_2-15 変更
  *            2007/09/18 v3_1-99 変更</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2026/03/16 IV-V1-2-1 変更。</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 橋本 浩一
  * @author 2007/01/09 李 可 v2_2-15 変更
  * @author 2007/09/18 方 頴慧 v3_1-99 変更
+ * @author 2026/03/16 閔 太盈 IV-V1-2-1 変更
  */
 public class EngManageInfoDispCL extends AbstractMonitoringFrame {
 
@@ -77,36 +113,110 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      */
     private static final String SYSTEM_ERROR_LOG = "LZ00104";
 
+    // IV-V1-2-1 変更開始
     /**
      * エンジン設備情報テーブルカラムヘッダのデータです。
      */
-    private static final String [][] TABLE_COLUMN_HEDAER_ENGINFO = {
-            {"フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転状態",
-                "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転開始時間",
-                //v3_1-99 変更行
+    // private static final String [][] TABLE_COLUMN_HEDAER_ENGINFO = {
+    //         {"フロア",
+    //             "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //             "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転状態",
+    //             "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転開始時間",
+    //             //v3_1-99 変更行
                 //"ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転可能残時間"},
-                "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転可能時間"},
-            {"", "", "", "", ""}
+    //             "ＥＮＧ" + ClientUtil.LINE_SEPARATOR + "運転可能時間"},
+    //         {"", "", "", "", ""}
+    //         };
+    private static final String [][] TABLE_COLUMN_HEDAER_ENGINFO = {
+            {"フロア", "設備・号器", "ＥＮＧ", "ＥＮＧ", "ＥＮＧ"},
+            {"", "資産管理会社", "運転状態", "運転開始時間", "運転可能時間"}
             };
-
+    // IV-V1-2-1 変更終了
+    
+    // IV-V1-2-1 変更行
     /**
      * エンジン設備情報のテーブルカラムヘッダグループの列数です。
      */
+    // private static final int TABLE_COLUMN_SIZE_ENGINFO = TABLE_COLUMN_HEDAER_ENGINFO[0].length;
     private static final int TABLE_COLUMN_SIZE_ENGINFO = TABLE_COLUMN_HEDAER_ENGINFO[0].length;
 
+    // IV-V1-2-1 変更開始
     /**
      * 共有ビル情報のテーブルカラムヘッダのデータです。
      */
+    // private static final String [][] TABLE_COLUMN_HEDAER_COMBILINFO = {
+    //         {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
+    //         {""}
+    //         };
     private static final String [][] TABLE_COLUMN_HEDAER_COMBILINFO = {
-            {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
-            {""}
+            {"ビル"},
+            {"資産管理会社"}
             };
+    // IV-V1-2-1 変更終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダテーブルの背景色です。
+     */
+    private Color headerColor = new Color(205, 205, 205);
+    
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    
+    /**
+     * エンジン設備情報カラムテーブルの列幅です。
+     */
+    private int[] tableEngInfoColumnWidth = {66, 247, 60, 102, 90};
+    
+    /**
+     * エンジン設備情報テーブルの横幅サイズです。
+     */
+    private int tableEngInfoHorSize = 565;
+    
+    /**
+     * ENG管理情報テーブルの列幅です。
+     */
+    private int[] tableComBilInfoHorColumnWidth = {400};
+
+    /**
+     * ENG管理情報テーブルの横幅サイズです。
+     */
+    private int tableComBilInfoHorSize = 400;
+    
+    /**
+     * エンジン情報データテーブルです。
+     */
+    private BaseTable tableEngInfoData = null;
+    
+    /**
+     *  共有ビル情報データテーブルクロールペインです。
+     */
+    private JScrollPane tableComBilInfoDataSPane;
+
+    
+    /**
+     * 共有ビル情報データテーブルです。
+     */
+    private BaseTable tableComBilInfoData = null;
+    
+    /**
+     * 共有ビル情報データテーブルのデータ数です。
+     */
+    private int tableComBilInfoDataCnt = 0;
+    
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+    // IV-V1-2-1 追加終了
 
     /**
      * 共有ビル情報のテーブルカラムヘッダグループの列数です。
      */
+    // IV-V1-2-1 変更行
+    // private static final int TABLE_COLUMN_SIZE_COMBILINFO = TABLE_COLUMN_HEDAER_COMBILINFO[0].length;
     private static final int TABLE_COLUMN_SIZE_COMBILINFO = TABLE_COLUMN_HEDAER_COMBILINFO[0].length;
 
     /**
@@ -217,7 +327,9 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
         //v2_2-15 変更行
         // 秒表示のために、サイズを変更する
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 603, 605));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 619, 605));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 619, 605));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 619 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 605 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フォーカスオーダの設定
@@ -440,19 +552,31 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableEngInfoDefault() {
         if (tableEngInfo == null) {
-            tableEngInfo = new BaseTable();
+            // IV-V1-2-1 削除行
+            // tableEngInfo = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableEngInfo =  new BaseTable(model, tableEngInfoColumnWidth);
+            // IV-V1-2-1 追加終了   
             tableEngInfo.setLocation(10, 73);
+            
             //v2_2-15 変更行
             //tableEngInfo.setSize(580, 220);
-            tableEngInfo.setSize(596, 220);
+            // IV-V1-2-1 変更行
+            // tableEngInfo.setSize(596, 220);
+            tableEngInfo.setSize(tableEngInfoHorSize, TABLE_ROW_HEIGHT * 2);
+            
             tableEngInfo.setAutoscrolls(false);
+            // IV-V1-2-1 削除行
             // テーブルセルエリアに
-            tableEngInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // tableEngInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_ENGINFO);
+            // IV-V1-2-1 削除行
             // テーブルの行の高さを22ピクセルで設定
-            tableEngInfo.setPixelHeight(JCTableEnum.ALL, 22);
+            // tableEngInfo.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_ENGINFO.length; grouploop++) {
@@ -465,7 +589,22 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    
+                    // IV-V1-2-1 追加開始
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -477,20 +616,29 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
             //v2_2-15 変更行
             // 秒表示のために、幅のサイズを変更する
             //int[] columnWidth = {66, 247, 60, 86, 90};
-            int[] columnWidth = {66, 247, 60, 102, 90};
+            // IV-V1-2-1 削除行
+            // int[] columnWidth = {66, 247, 60, 102, 90};
+            
+            // IV-V1-2-1 削除行
             //テーブルへヘッダ行の設定
-            tableEngInfo.setColumnHeader(columnHeader, columnWidth);
+            // tableEngInfo.setColumnHeader(columnHeader, columnWidth);
 
+            // IV-V1-2-1 削除開始
             //カラムヘッダのスパン(マージ)を設定。
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+            // IV-V1-2-1 削除開始
+            
+            // IV-V1-2-1 追加行
+            tableEngInfo.setColumnHeader(columnHeader);
         }
-
+        
         //テーブルリペイント
-        tableEngInfo.repaint();
+        // IV-V1-2-1 削除行
+        // tableEngInfo.repaint();
 
         return tableEngInfo;
     }
@@ -502,17 +650,34 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      * @return エンジン設備情報テーブル
      */
     private BaseTable getTableEngInfo() {
-        if (tableEngInfo == null) {
-            tableEngInfo = new BaseTable();
-            tableEngInfo.setLocation(10, 73);
-            tableEngInfo.setSize(580, 220);
+        // IV-V1-2-1 変更行
+        // if (tableEngInfo == null) {
+        if (tableEngInfoData == null) {
+            
+            // IV-V1-2-1 削除行
+            // tableEngInfo = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableEngInfoData =  new BaseTable(model, tableEngInfoColumnWidth);
+            // IV-V1-2-1 追加終了  
+          
+            // IV-V1-2-1 変更行
+            // tableEngInfo.setLocation(10, 73);
+            tableEngInfoData.setLocation(10, 53 + 20 + (TABLE_ROW_HEIGHT * 2));
+            // IV-V1-2-1 変更行
+            // tableEngInfo.setSize(580, 220);
+            tableEngInfoData.setSize(tableEngInfoHorSize, TABLE_ROW_HEIGHT * 3);
+            
+            // IV-V1-2-1 削除行         
             // テーブルセルエリアに
-            tableEngInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // tableEngInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_ENGINFO);
+            // IV-V1-2-1 削除行         
             // テーブルの行の高さを22ピクセルで設定
-            tableEngInfo.setPixelHeight(JCTableEnum.ALL, 22);
+            // tableEngInfo.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_ENGINFO.length; grouploop++) {
@@ -522,10 +687,14 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                 for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE_ENGINFO; rowloop++) {
                     //カラムヘッダセルの値を設定
                     colRow.setValueAt(TABLE_COLUMN_HEDAER_ENGINFO[grouploop][rowloop], rowloop);
+                    
+                    
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -536,31 +705,43 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
             //列幅
             //v2_2-15 変更行
             // 秒表示のために、幅のサイズを変更する
+            // IV-V1-2-1 削除開始
             //int[] columnWidth = {66, 247, 60, 86, 90};
-            int[] columnWidth = {66, 247, 60, 102, 90};
+            // int[] columnWidth = {66, 247, 60, 102, 90};          
             //テーブルへヘッダ行の設定
-            tableEngInfo.setColumnHeader(columnHeader, columnWidth);
+            // tableEngInfo.setColumnHeader(columnHeader, columnWidth);
 
+            
             //カラムヘッダのスパン(マージ)を設定。
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-            tableEngInfo.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            // tableEngInfo.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+            // IV-V1-2-1 削除終了         
         }
 
         //詳細行を設定する
         // メッセージデータオブジェクトから値を取り出す。
         ArrayList ayyarEngList = setDataEngList();
         int ikSetRsltArray = ayyarEngList.size(); // 件数
+        
         for (int detailloop = 0; detailloop < ikSetRsltArray; detailloop += 3) {
-            tableEngInfo.addTableRowGroup(makeGroupENG(detailloop, ayyarEngList));
+            // IV-V1-2-1 変更行
+            // tableEngInfo.addTableRowGroup(makeGroupENG(detailloop, ayyarEngList));
+            tableEngInfoData.addTableRowGroup(makeGroupENG(detailloop, ayyarEngList));
         }
 
         //テーブルリペイント
-        tableEngInfo.repaint();
-
-        return tableEngInfo;
+        // IV-V1-2-1 削除行        
+        // tableEngInfo.repaint();
+        
+        // IV-V1-2-1 追加行
+        tableEngInfoData.addMouseListener(new EngManageInfoMouseAdapter());
+        
+        // IV-V1-2-1 変更行
+        // return tableEngInfo;
+        return tableEngInfoData;
     }
 
     /**
@@ -588,6 +769,12 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE_ENGINFO);
         BaseTableRow detailRow1 = new BaseTableRow(TABLE_COLUMN_SIZE_ENGINFO);
         BaseTableRow detailRow2 = new BaseTableRow(TABLE_COLUMN_SIZE_ENGINFO);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
 
         // 行ループ
         if (newRowList == null) {
@@ -631,29 +818,50 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseCellStyle setCellStyleENG(int row, int col) {
         BaseCellStyle cellStyle = new BaseCellStyle(); //セルスタイルの生成
+        // IV-V1-2-1 削除開始
         // セルボーダーサイド
-        int cellBorderSide = 0;
-        if (row == 0) {
-
+        // int cellBorderSide = 0;
+        // if (row == 0) {
             // 1行目は上側にセルボーダー有り。下側はなし。
-            cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+            // cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
 
-        } else if (row == 2) {
-
+        // } else if (row == 2) {
             // 最終行のときは下側にセルボーダーを設定。
-            cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-        } else {
-
+            // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+        // } else {
             // 以外は上下のセルボーダー無し
-            cellBorderSide = 0;
-        }
-
+            // cellBorderSide = 0;
+        // }
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加開始
+        switch (row) {
+            case 0: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                
+                break;
+            
+            case 1: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                
+                break;
+            
+            case 2: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+              
+                break;
+          
+         }
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        // IV-V1-2-1 追加終了
+        
+        // IV-V1-2-1 削除開始
         // 左右のセルボーダー有り。
-        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT;
+        // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+        //         | JCTableEnum.BORDERSIDE_RIGHT;
         // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
-
+        // cellStyle.setCellBorderSides(cellBorderSide);
+        // IV-V1-2-1 削除終了
         // セルの編集不可に設定
         cellStyle.setEditable(false);
         switch (col) {
@@ -716,18 +924,30 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableComBilInfoDefault() {
         if (tableComBilInfo == null) {
-            tableComBilInfo = new BaseTable();
+            // IV-V1-2-1 削除行
+            // tableComBilInfo = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableComBilInfo =  new BaseTable(model, tableComBilInfoHorColumnWidth);
+            // IV-V1-2-1 追加終了
+          
             tableComBilInfo.setLocation(10, 318);
-            tableComBilInfo.setSize(417, 220);
+            // IV-V1-2-1 変更行
+            // tableComBilInfo.setSize(417, 220);
+            tableComBilInfo.setSize(tableComBilInfoHorSize, TABLE_ROW_HEIGHT * 2);
+            
+            // IV-V1-2-1 削除行
             // テーブルセルエリアに
-            tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
             //サイズ変更不可カラム数
             //tableComBilInfo.setFrozenColumns(1);
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_COMBILINFO);
+            // IV-V1-2-1 削除行
             // テーブルの行の高さを22ピクセルで設定
-            tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 22);
+            // tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_COMBILINFO.length; grouploop++) {
@@ -739,8 +959,24 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                     colRow.setValueAt(TABLE_COLUMN_HEDAER_COMBILINFO[grouploop][rowloop], rowloop);
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
+                    
+                    // IV-V1-2-1 追加行
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 追加開始
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -749,17 +985,21 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                 columnHeader.addTableRow(colRow);
             }
             //列幅
-            int[] columnWidth = {400};
+            // IV-V1-2-1 削除開始
+            // int[] columnWidth = {400};
             //テーブルへヘッダ行の設定
-            tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
+            // tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
 
             //カラムヘッダのスパン(マージ)を設定。
-            tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-
+            // tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加行
+            tableComBilInfo.setColumnHeader(columnHeader);
         }
-
+        // IV-V1-2-1 削除行
         //テーブルリペイント
-        tableComBilInfo.repaint();
+        // tableComBilInfo.repaint();
 
         return tableComBilInfo;
     }
@@ -771,17 +1011,36 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      * @return 共有ビル情報テーブル
      */
     private BaseTable getTableComBilInfo() {
-        if (tableComBilInfo == null) {
-            tableComBilInfo = new BaseTable();
-            tableComBilInfo.setLocation(10, 318);
-            tableComBilInfo.setSize(417, 220);
+       
+        // IV-V1-2-1 追加開始
+        BaseTable baseTable;
+        BaseTableDataModel model = new BaseTableDataModel();
+        baseTable = new BaseTable(model, tableComBilInfoHorColumnWidth);
+        // IV-V1-2-1 追加終了
+        
+        // IV-V1-2-1 変更行
+        // if (tableComBilInfo == null) {
+        if (tableComBilInfoData == null) {
+            // IV-V1-2-1 削除行
+            // tableComBilInfo = new BaseTable();
+            
+            // IV-V1-2-1 変更行
+            // tableComBilInfo.setLocation(10, 318);
+            baseTable.setLocation(10, 318 + (TABLE_ROW_HEIGHT * 2));
+            
+            // IV-V1-2-1 変更行
+            // tableComBilInfo.setSize(417, 220);
+            baseTable.setSize(tableComBilInfoHorSize, 170);
+            
+            // IV-V1-2-1 削除行
             // テーブルセルエリアに
-            tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_COMBILINFO);
+            // IV-V1-2-1 削除行
             // テーブルの行の高さを22ピクセルで設定
-            tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 22);
+            // tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 22);
 
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_COMBILINFO.length; grouploop++) {
@@ -791,11 +1050,12 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                 for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE_COMBILINFO; rowloop++) {
                     //カラムヘッダセルの値を設定
                     colRow.setValueAt(TABLE_COLUMN_HEDAER_COMBILINFO[grouploop][rowloop], rowloop);
-                    //colRow.
+                    
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -804,27 +1064,37 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                 columnHeader.addTableRow(colRow);
             }
             //列幅
-            int[] columnWidth = {400};
+            // IV-V1-2-1 削除開始
+            // int[] columnWidth = {400};
             //テーブルへヘッダ行の設定
-            tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
+            // tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
 
             //カラムヘッダのスパン(マージ)を設定。
-            tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-
+            // tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // IV-V1-2-1 削除終了
         }
 
         //詳細行を設定する
         // メッセージデータオブジェクトから値を取り出す。
         ArrayList arrayBill = setDataBillList();
         int ikSetRsltArray = arrayBill.size(); // 件数
+        
+        // IV-V1-2-1 追加行
+        tableComBilInfoDataCnt = ikSetRsltArray;
+        
         for (int detailloop = 0; detailloop < ikSetRsltArray; detailloop += 3) {
-            tableComBilInfo.addTableRowGroup(makeGroupComBil(detailloop, arrayBill));
+            // IV-V1-2-1 変更行  
+            // tableComBilInfo.addTableRowGroup(makeGroupComBil(detailloop, arrayBill));
+            baseTable.addTableRowGroup(makeGroupComBil(detailloop, arrayBill));
         }
 
         //テーブルリペイント
-        tableComBilInfo.repaint();
-
-        return tableComBilInfo;
+        // IV-V1-2-1 削除行
+        // tableComBilInfo.repaint();
+         
+        // IV-V1-2-1 変更行
+        // return tableComBilInfo;
+        return baseTable;
     }
 
     /**
@@ -851,6 +1121,12 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
         BaseTableRow detailRow1 = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
         BaseTableRow detailRow2 = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
 
         // 1段目データ格納
         detailRow.setValueAt(newRowList, 0);
@@ -883,23 +1159,47 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseCellStyle setCellStyleComBil(int row) {
         BaseCellStyle cellStyle = new BaseCellStyle(); //セルスタイルの生成
+        // IV-V1-2-1 削除開始
         // セルボーダーサイド
-        int cellBorderSide = 0;
-        if (row == 0) {
+        // int cellBorderSide = 0;
+        // if (row == 0) {
             // 1行目は上側にセルボーダー有り。下側はなし。
-            cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
-        } else if (row == 2) {
+        //     cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+        // } else if (row == 2) {
             // 最終行のときは下側にセルボーダーを設定。
-            cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-        } else {
+        //     cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+        // } else {
             // 以外は上下のセルボーダー無し
-            cellBorderSide = 0;
-        }
+        //     cellBorderSide = 0;
+        // }
         // 左右のセルボーダー有り。
-        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT;
+        // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+        //         | JCTableEnum.BORDERSIDE_RIGHT;
         // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
+        // cellStyle.setCellBorderSides(cellBorderSide);
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加開始
+        switch (row) {
+            case 0: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                
+                break;
+            
+            case 1: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                
+                break;
+            
+            case 2: 
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+              
+                break;
+          
+         }
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        // IV-V1-2-1 追加終了
+        
         // セルの編集不可に設定
         cellStyle.setEditable(false);
         //設備 資産管理会社
@@ -1034,15 +1334,38 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
                     if (MHH.isDebug()) {
                         MHH.debug("executeInfoDisp 共有ビル情報描写テーブル処理");
                     }
+                    // IV-V1-2-1 追加開始
+                    tableComBilInfoData = getTableComBilInfo();
+                    tableComBilInfoData.addMouseListener(new EngManageInfoMouseAdapter());
+                    boolean isScroll = tableComBilInfoDataCnt * TABLE_ROW_HEIGHT > 170;
+                    tableComBilInfoDataSPane = new JScrollPane(isScroll ?  JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED :  JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+                    tableComBilInfoDataSPane.setSize(tableComBilInfoHorSize + 18, tableComBilInfoDataCnt * TABLE_ROW_HEIGHT > 170 ? 170 : tableComBilInfoDataCnt * TABLE_ROW_HEIGHT);
+                    tableComBilInfoDataSPane.setLocation(10, 318 + (TABLE_ROW_HEIGHT * 2));
+                    
+                    tableComBilInfoDataSPane.setViewportView(tableComBilInfoData);
+                    tableComBilInfoDataSPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+                    tableComBilInfoDataSPane.setBorder(new LineBorder(Color.BLACK, 0));
+                    tableComBilInfoDataSPane.setVisible(true);
+                    // IV-V1-2-1 追加終了
+
                     // 共有ビル情報描写処理
-                    tableComBilInfo = getTableComBilInfo();
+                    // IV-V1-2-1 削除行
+                    // tableComBilInfo = getTableComBilInfo();
+                    
+                    // IV-V1-2-1 追加行
+                    panelMain.add(tableComBilInfoDataSPane, null);
                 }
                 if (bkEinfoRslt.getListEngEquipInfoBO() != null || bkEinfoRslt.getListEngEquipInfoBO().size() > 0) {
                     if (MHH.isDebug()) {
                         MHH.debug("executeInfoDisp エンジン設備情報テーブル処理");
                     }
+                                        
                     // エンジン設備情報描写処理
-                    tableEngInfo = getTableEngInfo();
+                    // IV-V1-2-1 削除行
+                    // tableEngInfo = getTableEngInfo();
+                    
+                    // IV-V1-2-1 追加行
+                    panelMain.add(getTableEngInfo());
                 }
             }
 
@@ -1119,6 +1442,7 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
         // メッセージデータオブジェクトから値を取り出す。
         ArrayList bkSetRsltArray = bkEinfoRslt.getListEngEquipInfoBO(); // Array
         int ikSetRsltArray = bkSetRsltArray.size(); // 件数
+        
         // データオブジェクトがnullないしは件数なしの場合は設定値無し
         if (bkSetRsltArray == null || ikSetRsltArray < 0) {
             return null;
@@ -1184,6 +1508,78 @@ public class EngManageInfoDispCL extends AbstractMonitoringFrame {
         cellRowData.add(cellRowData3);
 
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] ＥＮＧ管理情報表示画面のマウスアダプタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/03/16 IV-V1-2-1 追加</p>
+     */
+    private class EngManageInfoMouseAdapter extends MouseAdapter { 
+
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] マウスのクリックされたX,Y座標から
+         *            テーブルのセルの行インデックス、列インデックスを取得し、
+         *        選択行を決定します。</p>
+         * <p>[備 考] 選択行を決定し、MaMaskTableRowGroupクラスを呼び出します。</p>
+         * 
+         * @param event マウスイベント
+         */
+        public void mouseClicked(MouseEvent event) {
+            // 右クリックされたとき
+            try {
+                if(event.getButton() == MouseEvent.BUTTON1) {
+                    // ポップアップメニューが表示されていたら消去する
+                    BaseTable table = (BaseTable) event.getComponent();
+                    
+                    // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                    Point pt = event.getPoint();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    
+                    if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                        return;
+                    }
+                    
+                    // マウスクリックを通知する処理
+                    if (cpRow < table.getRowCount() && cpRow >= 0 &&
+                          cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                  
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                  
+                        // クリックされたオブジェクトがボタンか否かを判定
+                        if (value instanceof JButton) {
+                            if(((JButton)value).isVisible()) {
+                                ((JButton)value).doClick();
+                            }
+                        }
+                 
+                        // テーブルからデータソースを取得
+                        BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                        // マウスでクリックされたテーブル行のインスタンスを取得
+                        IBaseTableRow tableRowGroup = tableDataModel1.getTableRowView(cpRow);
+
+                        // 行が所属する行グループを取得
+                        IBaseTableRowGroup group1 = tableRowGroup.getTableRowGroup();
+                        
+                        if (group1 != null && !group1.isSelected()) {
+                            table.setSelection(group1);
+                        }
+                    }
+                    // カーソルが変更されていなければ処理しない
+                    if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                setErrorMsgDlg(e);
+            }
+        }
+    }
+    // IV-V1-2-1 追加終了
 
 }
 

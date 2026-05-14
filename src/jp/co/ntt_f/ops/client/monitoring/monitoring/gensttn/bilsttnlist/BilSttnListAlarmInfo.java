@@ -1,6 +1,11 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlist;
 
 import java.util.Date;
+// IV-V1-2-3 追加開始
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.base.util.misc.Formatter;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
@@ -15,14 +20,15 @@ import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
  * <p>[概 要] ビル状況一覧機能で使用する警報情報を表現します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/xx/xx 初版。
  *            2006/05/18 CWK2-0015 PT2(CWK2-0292 SI4) 対応。
  *            2006/09/26 CWK2-0119 MA 対応。
  *            2006/12/20 v2_2-15 変更。
  *            2007/04/6  CW22-0255SI バグ修正
- *            2007/09/18 v3_1-99 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/09/18 v3_1-99 変更
+ *            2026/02/09 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/18 原口 雅則 CWK2-0015 PT2(CWK2-0292 SI4) バグ修正
@@ -30,6 +36,7 @@ import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
  * @author 2006/12/20 鄭林琳 v2_2-15 変更
  * @author 2007/04/6  田中 久夫 CW22-0255SI バグ修正
  * @author 2007/09/18 方 頴慧 v3_1-99 変更
+ * @author 2026/02/09 石井 大樹 IV-V1-2-3 変更
  **/
 final class BilSttnListAlarmInfo {
 
@@ -271,6 +278,13 @@ final class BilSttnListAlarmInfo {
      * ビル情報の警報マスク設定フラグです。
      */
     private int keihoMskSetupFlg = NullValueConstants.INT_NULL;
+
+    // IV-V1-2-3 追加開始
+    /**
+     * ビル特異情報フラグです。
+     */
+    private int billTokuiFlag = NullValueConstants.INT_NULL;
+    // IV-V1-2-3 追加終了
 
     /**
      * 発生中警報情報のSMJ(M系)件数です。
@@ -1061,6 +1075,28 @@ final class BilSttnListAlarmInfo {
         }
         return CSV_KEIHO_MASK;
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] ビル特異情報フラグを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ビル特異情報フラグ
+     */
+    int getBillTokuiFlg() {
+        return this.billTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] ビル特異情報フラグを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBillTokuiFlag ビル特異情報フラグ
+     */
+    void setBillTokuiFlg(int newBillTokuiFlag) {
+        this.billTokuiFlag = newBillTokuiFlag;
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] 発生中警報情報のSMJ(M系)件数を取得します。</p>
@@ -2696,6 +2732,65 @@ final class BilSttnListAlarmInfo {
             return TEXT_CALC_ERR;
         }
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+    * <p>[概 要] 「運転可能残時間（分）」を画面と同じ形式（hh:mm H）へ変換します。</p>
+    * <p>[備 考] 列表示（getTableDischargeRemainderTmXxx）とツールチップ表の表示を統一するために使用します。</p>
+    * @param untenImTm 運転可能残時間（分）
+    * @return hh:mm H 形式
+    */
+    String formatHhMmH(int untenImTm) {
+        return chgHhMmTime(untenImTm);
+    }
+    
+    /**
+     * 「蓄電池状態＞最短保持時間」ツールチップ表示用の明細（資産管理会社単位）です。
+     * Key：資産管理会社CD（昇順ソート）
+     */
+    private final Map<Integer, BatteryMinHoldTimeDetail> batMinHoldTimeDetailBySisnkaiCd = new TreeMap<>();
+
+    /**
+     * 「蓄電池状態＞最短保持時間」ツールチップ表示用の明細（資産管理会社単位）です。
+     */
+    static final class BatteryMinHoldTimeDetail {
+        private final int sisnkaiCd;
+        private final String sisnkaiNm;
+        /** -48V の最短保持時間（分）。未設定は INT_NULL */
+        private final int minHoldTime48VMin;
+        /** その他 の最短保持時間（分）。未設定は INT_NULL */
+        private final int minHoldTimeOtherMin;
+
+        BatteryMinHoldTimeDetail(int sisnkaiCd, String sisnkaiNm, int minHoldTime48VMin, int minHoldTimeOtherMin) {
+            this.sisnkaiCd = sisnkaiCd;
+            this.sisnkaiNm = sisnkaiNm;
+            this.minHoldTime48VMin = minHoldTime48VMin;
+            this.minHoldTimeOtherMin = minHoldTimeOtherMin;
+        }
+
+        int getSisnkaiCd() { return sisnkaiCd; }
+        String getSisnkaiNm() { return sisnkaiNm; }
+        int getMinHoldTime48VMin() { return minHoldTime48VMin; }
+        int getMinHoldTimeOtherMin() { return minHoldTimeOtherMin; }
+    }
+
+    /**
+     * 「蓄電池状態＞最短保持時間」ツールチップ表示用明細を追加します。
+     * 資産管理会社CDの昇順で保持されます。
+     */
+    void putBatMinHoldTimeDetail(int sisnkaiCd, String sisnkaiNm, int minHoldTime48VMin, int minHoldTimeOtherMin) {
+        batMinHoldTimeDetailBySisnkaiCd.put(
+                Integer.valueOf(sisnkaiCd),
+                new BatteryMinHoldTimeDetail(sisnkaiCd, sisnkaiNm, minHoldTime48VMin, minHoldTimeOtherMin));
+    }
+
+    /**
+     * 「蓄電池状態＞最短保持時間」ツールチップ表示用明細を返します（資産管理会社CD昇順）。
+     */
+    Map<Integer, BatteryMinHoldTimeDetail> getBatMinHoldTimeDetailBySisnkaiCd() {
+        return Collections.unmodifiableMap(batMinHoldTimeDetailBySisnkaiCd);
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] オブジェクトの文字列表現を返します。</p>

@@ -34,7 +34,8 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.XslFileNameConstants;
 // CWK2-0136MA 追加行
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 
 /**
  * <p>[概 要] 発生状況一覧用の印刷処理をするクラスです。</p>
@@ -42,14 +43,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/02/17 CWK2-0089 SI3 対応。
  *            2006/06/05 CWK2-0270 SI4 対応。
  *            2006/09/27 CWK2-0136 MA  対応。
  *            2006/12/22 v2_2-14 変更
  *            2007/02/08 CW22-7012SI バグ修正
- *            2007/09/19 v3_1-20 変更/p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/09/19 v3_1-20 変更
+ *            2026/02/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
  * @author 2006/02/17 梶村 健太 CWK2-0089 SI3 バグ修正
@@ -58,6 +60,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/12/22 李 可 v2_2-14 変更
  * @author 2007/02/08 李 可 CW22-7012SI バグ修正
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
  */
 public final class GenSttnListPrinter {
 

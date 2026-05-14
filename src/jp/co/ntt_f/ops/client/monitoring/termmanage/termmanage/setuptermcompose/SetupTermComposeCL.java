@@ -5,6 +5,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+//IV-V1-2-1 追加開始
+import java.awt.Point;
+import java.awt.Color;
+//IV-V1-2-1 追加終了
 //CWK2-0278SI4 追加開始
 import java.lang.reflect.InvocationTargetException;
 //CWK2-0278SI4 追加終了
@@ -16,11 +20,20 @@ import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+//IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -30,14 +43,28 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRadioButtonRenderer;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
@@ -50,11 +77,12 @@ import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.setuptermgroup.Se
 import jp.co.ntt_f.ops.common.constants.ProcessResultConstants;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setuptermcompose.SetupTermComposeBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 端末構成設定機能の端末管理画面クラスです。</p>
@@ -62,13 +90,14 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/23 CWK2-0033SP 対応。
  *            2006/04/25 CWK2-0130FC 対応。
  *            2006/05/16 CWK2-0278SI4 対応。
  *            2006/09/16 CWK2-0155MA 対応。
- *            2012/03/29 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/03/29 II-V1-4 変更。
+ *            2026/03/02 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 木下 章子
  * @author 2006/03/23 瀧宮 善正 CWK2-0033SP バグ修正
@@ -76,6 +105,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/05/16 瀧宮 善正 CWK2-0278SI4 ダブルバッファ対応
  * @author 2006/09/16 重井 真   CWK2-0155MA 故障対応
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/03/02 彭 淮靖 IV-V1-2-1 変更
  */
 public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 
@@ -109,12 +139,21 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
     /**
      * テーブルカラムヘッダのデータです。
      */
-    private static final String[][] TABLE_COLUMN_HEDAER = {{"端末名", "故障", "停電", "通信\n異常", ""}, {"", "", "", "", ""}};
-
+    // IV-V1-2-1 変更開始
+    // private static final String[][] TABLE_COLUMN_HEDAER = {{"端末名", "故障", "停電", "通信\n異常", ""}, {"", "", "", "", ""}};
+    private static final String[][] TABLE_COLUMN_HEDAER = {{"端末名", "故障", "停電", "通信", ""}, {"", "", "", "異常", ""}};
+    // IV-V1-2-1 変更終了
     /**
      * テーブルカラムヘッダグループの列数です。
      */
     private static final int TABLE_COLUMN_SIZE = TABLE_COLUMN_HEDAER[0].length;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 行グループにマウスでクリックされた行グループの位置です。
+     */
+    private static int selectedRow = -1;
+    // IV-V1-2-1 追加終了
 
     //CWK2-0278SI4 削除開始
 //    /**
@@ -194,6 +233,13 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      */
     private BaseTable termTable = null;
 
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable HeaderTable = null;
+    // IV-V1-2-1 追加終了
+    
     /**
      * 故障ラジオボタングループです。
      */
@@ -207,8 +253,8 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
     /**
      * 通信異常ラジオボタングループです。
      */
-    private ButtonGroup commErrorGroup = null;
-
+    private ButtonGroup commErrorGroup = null;   
+   
     /**
      * 登録ボタンです。
      */
@@ -301,6 +347,23 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      */
     private boolean isWindowClose = false;
     //CWK2-0130FC 修正終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブルのスクロールペインです。
+     */
+    private JScrollPane sPane = null;
+    
+    /**
+     * テーブルカラムヘッダーのサイズです。
+     */
+    private static final int[] TABLE_COLUMN_WIDTH = {165, 40, 40, 40};
+    
+    /**
+     * テーブルの行のサイズです。
+     */
+    private static final int TABLE_HEADER_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -322,7 +385,9 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         this.setFunctionId(FUNCTION_ID);
 
         this.setTitle("端末構成設定");
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 328, 258));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 328, 258));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 328 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 258 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         this.setContentPane(getMainPanel());
         //フォーカスを設定する。
@@ -369,9 +434,34 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
             mainPanel.add(getAddTermButton(), null);
             mainPanel.add(getEntryButton(), null);
             mainPanel.add(getCloseButton(), null);
-            mainPanel.add(getTable(), null);
-            mainPanel.add(getBufferTable(), null);
+            
+            // IV-V1-2-1 追加開始
+            troubleGroup = new ButtonGroup();
+            powerfailGroup = new ButtonGroup();
+            commErrorGroup = new ButtonGroup();
+            // IV-V1-2-1 追加終了
+                        
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getTable(), null);
+            //mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除終了
             this.getPopupMenu();
+            
+            // IV-V1-2-1 追加開始
+            // ヘッダーテーブル作成
+            HeaderTable = createTable();
+             
+            // ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(10, 65);
+            sPaneHeader.setSize(300, 42);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(HeaderTable);
+            sPaneHeader.setBorder(new LineBorder(Color.RED, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPaneHeader,null);
+            // IV-V1-2-1 追加終了
         }
         return mainPanel;
     }
@@ -544,9 +634,19 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      */
     private BaseTable getBufferTable() {
 
-        if (bufferTable == null) {
-            bufferTable = createTable();
-        }
+      if (bufferTable == null) {
+        // IV-V1-2-1 変更開始
+        // bufferTable = createTable();
+        BaseTableDataModel model = new BaseTableDataModel();
+        bufferTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        // コンパレータを設定
+        bufferTable.setComparator(new DataCompare());
+        //マウスリスナの登録
+        TermComposeTableMouseListener mouseListener = new TermComposeTableMouseListener();
+        bufferTable.addMouseListener(mouseListener);
+        // IV-V1-2-1 変更終了
+        
+    }
         return bufferTable;
     }
 
@@ -559,8 +659,17 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
     private BaseTable getTable() {
 
         if (termTable == null) {
-            termTable = createTable();
-            termTable.setVisible(false);
+          // IV-V1-2-1 変更開始
+          // termTable = createTable();
+          BaseTableDataModel model = new BaseTableDataModel();
+          termTable = new BaseTable(model, TABLE_COLUMN_WIDTH);
+          // コンパレータを設定
+          termTable.setComparator(new DataCompare());
+          //マウスリスナの登録
+          TermComposeTableMouseListener mouseListener = new TermComposeTableMouseListener();
+          termTable.addMouseListener(mouseListener);
+          // IV-V1-2-1 変更終了
+          termTable.setVisible(false);
         }
         return termTable;
     }
@@ -571,11 +680,19 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      * <p>[備 考] 特にありません。</p>
      * @return 端末構成一覧テーブル
      */
-    private BaseTable createTable() {
-        //テーブルの生成
-        BaseTable table = new BaseTable();
-        //セルの選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+    private BaseTable createTable() {      
+        // IV-V1-2-1 変更開始
+        //// テーブルの生成
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+      
+        // IV-V1-2-1 削除開始
+        //// 選択状態を暗くする
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         //カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
@@ -585,38 +702,63 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
             for (int rowLoop = 0; rowLoop < TABLE_COLUMN_SIZE; rowLoop++) {
                 //カラムヘッダセルの値を設定
                 colRow.setValueAt(TABLE_COLUMN_HEDAER[groupLoop][rowLoop], rowLoop);
+                // IV-V1-2-1 追加行
+                // 行の高さを設定
+                colRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
 
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 変更開始
+                // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                if(groupLoop == 0) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, false, true));
+                  
+                } else {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                  
+                }
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                // IV-V1-2-1 変更終了
+                // IV-V1-2-1 削除開始
+                // cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                // cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 削除終了
+                // IV-V1-2-1 追加開始
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 追加終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //カラムヘッダ行グループに追加する
             columnHeader.addTableRow(colRow);
         }
+        // IV-V1-2-1 削除開始
         //列幅
-        int[] columnWidth = {165, 40, 40, 40, 0 };
-        //テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
+        // int[] columnWidth = {165, 40, 40, 40, 0 };
+        // //テーブルへヘッダ行の設定
+        // table.setColumnHeader(columnHeader, columnWidth);
+        //
+        // //テーブルの設定
+        // table.setEnabled(true);
+        // table.setLocation(10, 65);
+        // table.setSize(330, 126);
 
-        //テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(10, 65);
-        table.setSize(330, 126);
-
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-
-        //テーブルヘッダの高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-        //カラムヘッダのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+        // //垂直スクロールバーを必要なときに設定
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        //
+        // //テーブルヘッダの高さを設定
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
+        // //カラムヘッダのスパン(マージ)を設定
+        // table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+        // table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+        // table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+        // table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+        // IV-V1-2-1 削除終了
 
         //ラジオボタングループの生成
         troubleGroup = new ButtonGroup();
@@ -625,10 +767,15 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 
         //コンパレータを設定
         table.setComparator(new DataCompare());
-
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
+        // IV-V1-2-1　削除開始
         //マウスリスナの登録
-        TermComposeTableMouseListener mouseListener = new TermComposeTableMouseListener();
-        table.addMouseListener(mouseListener);
+        //TermComposeTableMouseListener mouseListener = new TermComposeTableMouseListener();
+        //table.addMouseListener(mouseListener);
+        // IV-V1-2-1　削除終了
         return table;
     }
 
@@ -643,6 +790,11 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(TABLE_COLUMN_SIZE);
         //グループ行内ループ
             BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+
+            // IV-V1-2-1 追加行
+            // ボーダー情報変数を生成
+            MyBevelBorder cellBorder = null;
+            
             //列ループ
             for (int rowLoop = 0; rowLoop < TABLE_COLUMN_SIZE; rowLoop++) {
 
@@ -668,7 +820,7 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
                         //セルにラジオボタンを追加する
                         detailRow.setValueAt(troubleRadio, rowLoop);
                         break;
-
+                        
                     case 2:        //停電ラジオボタンを設定
                         BaseRadioButton powerfailRadio = new BaseRadioButton();
                         if (rowBo.getAlarmKindCdPowerfail() == 1) {
@@ -708,19 +860,29 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
                 //セルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成()
                 cellStyle.setEditable(false);                                        //セル編集可否設定()
-                cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+                cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
                 if (rowLoop == 0) {
                     //端末名称のカラム
                     cellStyle.setHorizontalAlignment(JLabel.LEFT);                    //水平位置設定(左詰)
                 }
                 cellStyle.setVerticalAlignment(JLabel.CENTER);                        //垂直位置設定(中央)
                 cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);                                 //セル文字色設定(黒)
-
+                
+                // IV-V1-2-1 追加開始
+                cellStyle.setBorder(cellBorder);                
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                // IV-V1-2-1 追加終了
+                
                 //行にスタイルを設定
                 detailRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //行グループに行を設定
             detailRowGroup.addTableRow(detailRow);
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            detailRow.setHeight(TABLE_HEADER_ROW_HEIGHT);
         return detailRowGroup;
     }
 
@@ -777,12 +939,23 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 //            }
 //        });
         notVisibleTable.addTableRowGroups(tableRow);
+        // IV-V1-2-1 追加開始
+        // テーブルのラジオボタンのカラムレンダラー設定, 故障:getColumn(1); 停電:getColumn(2); 通信異常:getColumn(3)
+        notVisibleTable.getColumnModel().getColumn(1).setCellRenderer(new BaseTableRadioButtonRenderer(notVisibleTable));
+        notVisibleTable.getColumnModel().getColumn(2).setCellRenderer(new BaseTableRadioButtonRenderer(notVisibleTable));
+        notVisibleTable.getColumnModel().getColumn(3).setCellRenderer(new BaseTableRadioButtonRenderer(notVisibleTable));
+        // IV-V1-2-1 追加終了
         try {
             //AWTイベントディスパッチで非同期に実行
             SwingUtilities.invokeAndWait(new Runnable() {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    sPane.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPane.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
@@ -929,6 +1102,21 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      * @param resMessage 結果電文
      */
     protected void executeInfoDisp(SetupTermComposeBO resMessage) {
+        // IV-V1-2-1 追加開始
+        if(sPane == null) {
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(10, 107);
+            sPane.setSize(303, 80);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLUE, 0));
+            sPane.setVisible(true);
+            mainPanel.add(sPane,null); 
+            sPane.setViewportView(getBufferTable());
+        }      
+        // IV-V1-2-1 追加終了
+      
         //CWK2-0130FC 修正開始
         //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
         if (nowFirstOpen) {
@@ -1018,7 +1206,8 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         //選択できない状態にする
         //CWK2-0278SI4 修正開始
 //        termTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-        getVisibleTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除行
+        // getVisibleTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
         //CWK2-0278SI4 修正終了
         // テーブルに登録されているMouseListenerを破棄する。
         //CWK2-0278SI4 修正開始
@@ -1036,16 +1225,22 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         // テーブル内のラジオボタンを非活性にする。
         //CWK2-0278SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel)termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更開始
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel)getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
+        // IV-V1-2-1 変更終了
         //CWK2-0278SI4 修正終了
 
         int numRows = tableDataModel.getNumRows();
-        for (int i = 2; i < numRows; i++) {
+        // IV-V1-2-1 変更行
+        //for (int i = 2; i < numRows; i++) {
+        for (int i = 0; i < numRows; i++) {
             IBaseTableRow tableRow = tableDataModel.getTableRow(i);
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
             ((BaseRadioButton)group.getTableRow(0).getValueAt(1)).setEnabled(false);
             ((BaseRadioButton)group.getTableRow(0).getValueAt(2)).setEnabled(false);
             ((BaseRadioButton)group.getTableRow(0).getValueAt(3)).setEnabled(false);
+
         }
 
         closeButton.requestFocus();               //閉じるボタンにフォーカスを移す
@@ -1149,6 +1344,12 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 //        getTable().setVisible(true);
 //        getBufferTable().setVisible(false);
         getVisibleTable().compareAdditionTableRowGroup(makeGroup(addRowBo));
+        // IV-V1-2-1 追加開始
+        // テーブルのラジオボタンのカラムレンダラー設定, 故障:getColumn(1); 停電:getColumn(2); 通信異常:getColumn(3)
+        getVisibleTable().getColumnModel().getColumn(1).setCellRenderer(new BaseTableRadioButtonRenderer(getVisibleTable()));
+        getVisibleTable().getColumnModel().getColumn(2).setCellRenderer(new BaseTableRadioButtonRenderer(getVisibleTable()));
+        getVisibleTable().getColumnModel().getColumn(3).setCellRenderer(new BaseTableRadioButtonRenderer(getVisibleTable()));
+        // IV-V1-2-1 追加終了
         //CWK2-0278SI4 修正終了
         //コンボボックスから追加された端末を削除する
         termComboBox.removeBaseComboBoxItem(selectItem);
@@ -1169,17 +1370,19 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         // テーブルからデータソースを取得
         // CWK2-0278SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
         // CWK2-0278SI4 修正終了
         numRows = tableDataModel.getNumRows();
-
-        for (int detailRowNum = 2; detailRowNum <= numRows - 1; detailRowNum++) {
+        // IV-V1-2-1 変更行
+        //for (int detailRowNum = 2; detailRowNum <= numRows - 1; detailRowNum++) {
+        for (int detailRowNum = 0; detailRowNum <= numRows - 1; detailRowNum++) {
             // 行を取得
             IBaseTableRow tableRow = tableDataModel.getTableRow(detailRowNum);
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
-
 
             bo = new SetupTermComposeBO();
 
@@ -1241,24 +1444,28 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         boolean powerfailFlg = false;
         boolean commtrblFlg = false;
         boolean ret = true;
-
+        
         // テーブルからデータソースを取得
         // CWK2-0278SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();     
         // CWK2-0278SI4 修正終了
         numRows = tableDataModel.getNumRows();
-
-        for (int detailRowNum = 2; detailRowNum < numRows; detailRowNum++) {
+        
+        // IV-V1-2-1 変更行
+        //for (int detailRowNum = 2; detailRowNum < numRows; detailRowNum++) {
+        for (int detailRowNum = 0; detailRowNum < numRows; detailRowNum++) {
             // 行を取得
             IBaseTableRow tableRow = tableDataModel.getTableRow(detailRowNum);
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
-
+            
             // ラジオボタンをチェックする
             for (int columnNum = 1; columnNum < TABLE_COLUMN_SIZE; columnNum++) {
-
+              
                 switch(columnNum) {
                 case 1:        // 故障ラジオボタン情報をセット
                     BaseRadioButton troubleRadio = new BaseRadioButton();
@@ -1308,10 +1515,13 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 
         //変数初期化
         boolean ret = true;
+
         // テーブルからデータソースを取得
         // CWK2-0278SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行  
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
         // CWk2-0278SI4 修正終了
 
         //登録チェック処理(ラジオボタンが故障、停電、通信異常すべてに1つチェックが入っているか？)
@@ -1333,7 +1543,9 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
                                strMessage);
             dialog.showDialog();
         //テーブル詳細行が1行も追加されていない場合  (3はヘッダ行(2) + 最低登録端末数(1))
-        } else if (tableDataModel.getNumRows() < 3) {
+        // IV-V1-2-1 変更行
+        //} else if (tableDataModel.getNumRows() < 3) {
+        } else if (tableDataModel.getNumRows() < 1) {
             ret = false;
             dialog = getDialog("CB05006",
                                 DialogConstants.MESSAGE_KIND_WARNING,
@@ -1354,9 +1566,19 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         //CWK2-0278SI4 修正開始
 //        IBaseTableRowGroup delTableRowGroup =
 //            (IBaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0);
-        IBaseTableRowGroup delTableRowGroup =
-            (IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+        // IV-V1-2-1 削除開始
+        //IBaseTableRowGroup delTableRowGroup =
+        //  (IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0);
+        // IV-V1-2-1 削除終了
         //CWK2-0278SI4 修正終了
+        // IV-V1-2-1 追加開始
+        // テーブルからデータソースを取得
+        BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
+        IBaseTableRow cntRow = tableDataModel.getTableRow(selectedRow);
+        IBaseTableRowGroup delTableRowGroup = cntRow.getTableRowGroup();
+        //現在選択行のレコードを削除する
+        getVisibleTable().removeTableRowGroup(delTableRowGroup);
+        // IV-V1-2-1 追加終了
 
         //コンボボックスにテーブルから削除されたアイテムを追加
         termComboBox.addBaseComboBoxItem(
@@ -1374,8 +1596,10 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         //CWK2-0278SI4 修正開始
 //        termTable.removeTableRowGroup
 //             ((IBaseTableRowGroup)termTable.getSelectedTableRowGroup().get(0));
-        getVisibleTable().removeTableRowGroup
-            ((IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0));
+        // IV-V1-2-1 削除開始
+        // getVisibleTable().removeTableRowGroup
+        //    ((IBaseTableRowGroup)getVisibleTable().getSelectedTableRowGroup().get(0));
+        // IV-V1-2-1 削除終了
         //CWK2-0278SI4 修正終了
         //追加端末リストワーク
         SetupTermComposeBO addTermWkBo = new SetupTermComposeBO();
@@ -1496,6 +1720,11 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 //                popupMenu.show(termTable, event.getX(), event.getY());
                 popupMenu.show(getVisibleTable(), event.getX(), event.getY());
                 // CWK2-0278SI4 修正修了
+                // IV-V1-2-1 追加開始
+                selectedRow = getVisibleTable().rowAtPoint(event.getPoint());
+                getVisibleTable().setRowSelectionInterval(selectedRow, selectedRow);
+                getVisibleTable().requestFocus();                
+                // IV-V1-2-1 追加終了
             }
         }
     }
@@ -1504,12 +1733,14 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
      * <p>[概 要] テーブルのマウスリスナークラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-1 変更</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved..</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 木下 章子
+     * @author 2026/03/02 彭 淮靖 IV-V1-2-1 変更
      */
     private final class TermComposeTableMouseListener extends MouseAdapter {
 
@@ -1525,10 +1756,16 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
             // 列インデックスを取得
             // CWK2-0278SI4 修正開始
 //            JCCellPosition cp = termTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 削除行
+            //JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
             // CWK2-0278SI4 修正修了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            // IV-V1-2-1 変更開始
+            //int cpRow = cp.row;
+            //int cpColumn = cp.column;
+            Point pt = event.getPoint();
+            int cpRow = getVisibleTable().rowAtPoint(pt);
+            int cpColumn = getVisibleTable().columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -1536,7 +1773,9 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             // CWK2-0278SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisibleTable().getBaseTableDataModel();
             // CWK2-0278SI4 修正修了
 
             // マウスで選択された行を取得
@@ -1544,6 +1783,18 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            // IV-V1-2-1 追加行
+            getVisibleTable().setSelection(group);
+            
+            // IV-V1-2-1 追加開始
+            // ラジオボタンカラムをクリックしたら選択状態を変更
+            if (cpColumn == 1 || cpColumn == 2 || cpColumn == 3) {
+                BaseRadioButton btn = (BaseRadioButton) group.getTableRow(0).getValueAt(cpColumn);
+                btn.setSelected(true);
+                getVisibleTable().repaint();
+                return;
+            }
+            // IV-V1-2-1 追加終了
 
             if (group != null && group instanceof PopupTableRowGroup) {
                 if (group.getTableRow(0).getValueAt(1) != null) {
@@ -1632,8 +1883,10 @@ public final class SetupTermComposeCL extends AbstractMonitoringFrame {
         public int compareTo(Object o) {
 
             return super.getCode().compareTo(((BaseComboBoxItem) o).getCode());
-        }
+        }  
+
     }
+
 }
 /*
  * $Log: SetupTermComposeCL.java,v $

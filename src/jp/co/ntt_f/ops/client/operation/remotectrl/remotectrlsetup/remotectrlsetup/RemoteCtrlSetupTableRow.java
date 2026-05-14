@@ -1,25 +1,39 @@
 package jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCTableEnum;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCTableEnum;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.remotectrlsetup.BillInfoBO;
 import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.remotectrlsetup.EquipInfoBO;
+//IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
 
 
 /**
  * <p>[概 要] 遠隔制御設定画面スプレッドシート（テーブル）の１行です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>[履 歴] 2026/03/10 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
+ * @author 2026/03/10 竹村 昇丸 IV-V1-2-1 変更。
  */
 final class RemoteCtrlSetupTableRow extends BaseTableRowGroup {
 
@@ -182,31 +196,46 @@ final class RemoteCtrlSetupTableRow extends BaseTableRowGroup {
 
         BaseCellStyle style = new BaseCellStyle();
         // セルボーダーサイド
-        int cellBorderSide;
+        //IV-V1-2-1 修正開始
+        //int cellBorderSide;
+        MyBevelBorder cellBorder = null;
+
         if (row == 0) {
             // 1行目は上側にセルボーダー有り。下側はなし。
-            cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+            //cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,true,false,false,false);
         } else {
             // 2行目は下側にセルボーダーを設定。
-            cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+            //cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,false,false,true,false);
         }
         if (column == 1) {
             // 2列目はセルの左側のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+            //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,cellBorder.isTopDrawFlag(),
+                true,cellBorder.isBottomDrawFlag(),false);
             style.setHorizontalAlignment(BaseLabel.LEFT);
         } else if (column == 2) {
             style.setHorizontalAlignment(BaseLabel.RIGHT);
             // 3列目はセルの右側のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+            //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,cellBorder.isTopDrawFlag(),
+                false,cellBorder.isBottomDrawFlag(),true);
         } else {
 
             style.setHorizontalAlignment(BaseLabel.LEFT);
             // それ以外は左右のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                            | JCTableEnum.BORDERSIDE_RIGHT;
+            //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+            //                | JCTableEnum.BORDERSIDE_RIGHT;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,cellBorder.isTopDrawFlag(),
+                true,cellBorder.isBottomDrawFlag(),true);
         }
         style.setVerticalAlignment(BaseLabel.CENTER);
-        style.setCellBorderSides(cellBorderSide);
+        //style.setCellBorderSides(cellBorderSide);
+        style.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
+        //IV-V1-2-1 追加行
+        style.setBackground(BaseColorConstants.BACK_TABLE_CELL);
         style.setEditable(false);
         return style;
     }
@@ -224,7 +253,12 @@ final class RemoteCtrlSetupTableRow extends BaseTableRowGroup {
         cellStyle.setHorizontalAlignment(BaseLabel.CENTER);
         cellStyle.setVerticalAlignment(BaseLabel.CENTER);
         cellStyle.setEditable(false);
-        cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        //IV-V1-2-1 修正開始
+        //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        MyBevelBorder cellBorder = null;
+        cellBorder = new MyBevelBorder(BevelBorder.RAISED,true,true,true,true);
+        cellStyle.setBorder(cellBorder);
+        //IV-V1-2-1 修正終了
         cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
         return cellStyle;
     }

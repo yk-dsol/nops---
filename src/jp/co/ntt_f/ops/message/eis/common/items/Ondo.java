@@ -8,10 +8,12 @@ import jp.co.ntt_f.ops.base.message.eis.items.AbstractSingleByteStringItem;
  * <p>[概 要] 室内温度を表現します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2026/03/25 IV-V1-2-1 バグ修正</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
+ * @author 2026/03/25 石井 大樹 IV-V1-2-1 バグ修正
  */
 public final class Ondo extends AbstractSingleByteStringItem implements IValidatable {
 
@@ -33,7 +35,9 @@ public final class Ondo extends AbstractSingleByteStringItem implements IValidat
     /**
      * 室内温度の最大値です。
      */
-    private static final int MIN = -050;
+    // IV-V1-2-1 変更行
+    //private static final int MIN = -050;
+    private static final int MIN = -50;
 
     /**
      * 室内温度（空白）です。

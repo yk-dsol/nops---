@@ -22,16 +22,18 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/04/03 CWK2-0057 SP  対応。
  *            2006/04/20 CWK2-0190 SI4 対応。
- *            2006/10/12 CWK2-0091 MA  対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/10/12 CWK2-0091 MA  対応。
+ *            2026/03/16 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/04/03 梶村 健太 CWK2-0057 SP  バグ修正
  * @author 2006/04/20 梶村 健太 CWK2-0190 SI4 バグ修正
  * @author 2006/10/12 原口 雅則 CWK2-0091 MA  バグ修正
+ * @author 2026/03/16 申 晙燮 IV-V1-2-3 変更
  */
 final class CommTrblGenSttnListFilterCellOnOff {
 
@@ -683,6 +685,9 @@ final class CommTrblGenSttnListFilterCellOnOff {
         secondTableRow.setFloorErase();
         // RE状態消去
         thirdTableRow.setReStateErase();
+        // IV-V1-2-3 追加行
+        // 特異情報セルを消去
+        firstTableRow.setBillTokuiErase();
     }
 
     /**

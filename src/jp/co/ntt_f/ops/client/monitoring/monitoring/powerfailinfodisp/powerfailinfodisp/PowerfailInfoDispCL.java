@@ -1,9 +1,18 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.powerfailinfodisp.powerfailinfodisp;
 
+// IV-V1-2-1 追加行
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.swing.JLabel;
+// IV-V1-2-1 削除行
+// import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
@@ -12,19 +21,34 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 追加終了
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.base.AbstractMonitoringFrame;
 import jp.co.ntt_f.ops.common.constants.RecvElecTypeConstants;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
@@ -33,23 +57,27 @@ import jp.co.ntt_f.ops.message.cs.monitoring.powerfailinfodisp.powerfailinfodisp
 import jp.co.ntt_f.ops.message.cs.monitoring.powerfailinfodisp.powerfailinfodisp.PowerfailInfoDispRsltMsgBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備監視システム 停電情報表示画面クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 機能名称が「停電」→「受電形態」に変更されています。(v2_2-05)。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/xx/xx 初版。
  *            2007/01/30 v2_2-15,05 変更。
- *            2007/03/12 CW22-0160SI バグ修正。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/03/12 CW22-0160SI バグ修正。
+ *            2026/03/18 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 田島 邦彦
  * @author 2007/01/30 鄭林琳 v2_2-15,05 変更
  * @author 2007/03/12 李可 CW22-0160SI バグ修正
+ * @author 2026/03/18 石井 大樹 IV-V1-2-1 変更
  */
 public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
 
@@ -126,10 +154,33 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseLabel labelComBilInfo = null;
 
+    // IV-V1-2-1 変更行
     /**
-     * 共有ビル情報テーブルです。
+     * 共有ビル情報テーブルです。(データ行)
      */
     private BaseTable tableComBilInfo = null;
+
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブル表示用スクロールペインです。
+     */
+    private JScrollPane sPane = null;
+
+    /**
+     * ヘッダ表示用スクロールペインです。
+     */
+    private JScrollPane headerPane = null;
+
+    /**
+     * ビル情報ヘッダテーブルです。
+     */
+    private BaseTable tableComBilInfoHeader = null;
+
+    /**
+     * 共有ビル情報カラム幅です。
+     */
+    private static final int[] COM_BIL_INFO_COLUMN_WIDTH = {90, 403};
+    // IV-V1-2-1 追加終了
 
     /**
      * 結果電文取得情報結果です。
@@ -203,7 +254,9 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
      * <p>[備 考] 特にありません。</p>
      */
     public PowerfailInfoDispCL() {
-        super(true, false, 520);
+        // IV-V1-2-1 変更行
+        //super(true, false, 520);
+        super(true, false, 520 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -221,7 +274,10 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         // 位置、サイズ設定
         //v2_2-05 変更行
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 536, 490));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 536, 385));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 536, 385));
+        this.setSize(536 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 
+        385 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
         this.setContentPane(getPanelMain());
         //フォーカスオーダーの設定
         this.setFocusOrder();
@@ -364,7 +420,13 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
             //v2_2-05 削除行
             //panelMain.add(getTablePowerfailInfo(), null);
             panelMain.add(labelComBilInfo, null);
-            panelMain.add(getTableComBilInfo(), null);
+            // IV-V1-2-1 追加行
+            // カラムヘッダ
+            panelMain.add(getComBilInfoHeaderScrollPane(), null);
+            // IV-V1-2-1 変更行
+            // panelMain.add(getTableComBilInfo(), null);
+            // データテーブル（スクロール対象）
+            panelMain.add(getComBilInfoScrollPane(), null);
 
             panelMain.add(labelBil, null);
             panelMain.add(getTextFieldBilKana(), null);
@@ -378,6 +440,60 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         }
         return panelMain;
     }
+
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 共有ビル情報テーブル表示用スクロールペインを返します。
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return テーブル表示用スクロールペイン
+     */
+    private JScrollPane getComBilInfoScrollPane() {
+        if (sPane == null) {
+            // テーブル生成
+            getTableComBilInfo();
+
+            sPane = new JScrollPane(
+                    JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+                    JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+            sPane.setLocation(10, 92);
+            sPane.setSize(510, 210);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setViewportView(tableComBilInfo);
+            sPane.setVisible(true);
+        }
+        return sPane;
+    }
+
+    /**
+     * <p>[概 要] 共有ビル情報のヘッダ表示用スクロールペインを返します。</p>
+     * <p>[詳 細] 縦スクロールは行わない固定表示です。</p>
+     * <p>[備 考] 特にありません。</p>
+    * @return ヘッダ表示用スクロールペイン
+    */
+    private JScrollPane getComBilInfoHeaderScrollPane() {
+        if (headerPane == null) {
+            // ヘッダテーブル生成
+            BaseTable headerTable = getTableComBilInfoHeader();
+
+            headerPane = new JScrollPane(
+                    JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                    JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+            headerPane.setLocation(10, 74);
+            headerPane.setSize(510, 21);
+            headerPane.setViewport(new JViewport());
+            headerPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            headerPane.setBorder(new LineBorder(Color.BLACK, 0));
+            headerPane.setViewportView(headerTable);
+            headerPane.setVisible(true);
+        }
+        return headerPane;
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] ビルかなテキストボックスを返します。</p>
@@ -504,7 +620,7 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         if (buttonClose == null) {
             buttonClose = new BaseButton();
             //v2_2-05 変更行
-            //buttonClose.setLocation(412, 425);
+            // buttonClose.setLocation(412, 425);
             buttonClose.setLocation(412, 325);
             buttonClose.setSize(110, 25);
             buttonClose.setText("閉じる");
@@ -721,6 +837,48 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
     //    return cellStyle;
     //}
 
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] カラムヘッダを生成します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return tableComBilInfoHeader
+     */
+    private BaseTable getTableComBilInfoHeader() {
+        if (tableComBilInfoHeader == null) {
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableComBilInfoHeader = new BaseTable(model, COM_BIL_INFO_COLUMN_WIDTH);
+
+            tableComBilInfoHeader.setOpaque(true);
+            tableComBilInfoHeader.setBackground(new Color(205, 205, 205));
+
+            // ヘッダ行を「データ」として1行入れる
+            BaseTableRowGroup headerGroup = new BaseTableRowGroup(TABLE_COLUMN_SIZE_COMBILINFO);
+            BaseTableRow headerRow = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
+
+            for (int col = 0; col < TABLE_COLUMN_SIZE_COMBILINFO; col++) {
+                headerRow.setValueAt(TABLE_COLUMN_HEDAER_COMBILINFO[0][col], col);
+                headerRow.setHeight(21);
+                BaseCellStyle cellStyle = new BaseCellStyle();
+                cellStyle.setEditable(false);
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true));
+
+                headerRow.setCellStyleAt(cellStyle, col);
+            }
+
+            headerGroup.addTableRow(headerRow);
+
+            tableComBilInfoHeader.removeAllData();
+            tableComBilInfoHeader.addTableRowGroup(headerGroup);
+
+            tableComBilInfoHeader.repaint();
+            }   
+        return tableComBilInfoHeader;
+    }
+    // IV-V1-2-1 追加終了
+
     /**
      * <p>[概 要] 共有ビル情報テーブルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -729,58 +887,67 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableComBilInfo() {
         if (tableComBilInfo == null) {
-            tableComBilInfo = new BaseTable();
+            // IV-V1-2-1 変更開始
+            // tableComBilInfo = new BaseTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableComBilInfo = new BaseTable(model, COM_BIL_INFO_COLUMN_WIDTH);
+
             //v2_2-05 変更開始
             //tableComBilInfo.setLocation(10, 200);
-            tableComBilInfo.setLocation(10, 74);
+            //tableComBilInfo.setLocation(10, 74);
+            tableComBilInfo.setLocation(0, 0);
             //tableComBilInfo.setSize(417, 220);
-            tableComBilInfo.setSize(510, 231);
+            tableComBilInfo.setSize(417, 210);
+            tableComBilInfo.setOpaque(true);
             //スクロールバー(垂直)は「表示」に設定
-            tableComBilInfo.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
+            //tableComBilInfo.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
             //v2_2-05 変更終了
+            tableComBilInfo.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 変更終了
 
+            // IV-V1-2-1 削除開始
             // テーブルセルエリア
-            tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // tableComBilInfo.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             //カラムヘッダ行グループの生成
-            BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_COMBILINFO);
-            // テーブルの行の高さを21ピクセルで設定
-            tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 21);
-            //スクロールバー(横)は「非表示」に設定
-            tableComBilInfo.setHorizSBDisplay(2);
+            // BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE_COMBILINFO);
+            // // テーブルの行の高さを21ピクセルで設定
+            // tableComBilInfo.setPixelHeight(JCTableEnum.ALL, 21);
+            // //スクロールバー(横)は「非表示」に設定
+            // tableComBilInfo.setHorizSBDisplay(2);
 
-            // テーブルヘッダー作成
-            for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_COMBILINFO.length; grouploop++) {
-                //カラムヘッダ行の生成
-                BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
+            // // テーブルヘッダー作成
+            // for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER_COMBILINFO.length; grouploop++) {
+            //     //カラムヘッダ行の生成
+            //     BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE_COMBILINFO);
 
-                for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE_COMBILINFO; rowloop++) {
-                    //カラムヘッダセルの値を設定
-                    colRow.setValueAt(TABLE_COLUMN_HEDAER_COMBILINFO[grouploop][rowloop],
-                            rowloop);
-                    //カラムヘッダ行のセルスタイルの設定
-                    BaseCellStyle cellStyle = new BaseCellStyle();
-                    cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                    cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                    cellStyle.setVerticalAlignment(JLabel.CENTER);
-                    colRow.setCellStyleAt(cellStyle, rowloop);
-                }
-                //カラムヘッダ行グループに追加する
-                columnHeader.addTableRow(colRow);
-            }
-            // 列幅
-            // v2_2-05 変更行
-			//int[] columnWidth = {400};
-            int[] columnWidth = {90, 403};
-            // テーブルへヘッダ行の設定
-            tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
+                // for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE_COMBILINFO; rowloop++) {
+                //     //カラムヘッダセルの値を設定
+                //     colRow.setValueAt(TABLE_COLUMN_HEDAER_COMBILINFO[grouploop][rowloop],
+                //             rowloop);
+                //     //カラムヘッダ行のセルスタイルの設定
+                //     BaseCellStyle cellStyle = new BaseCellStyle();
+                //     cellStyle.setEditable(false);
+                //     cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                //     cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //     cellStyle.setVerticalAlignment(JLabel.CENTER);
+                //     colRow.setCellStyleAt(cellStyle, rowloop);
+                // }                
+            // // 列幅
+            // // v2_2-05 変更行
+			// //int[] columnWidth = {400};
+            // int[] columnWidth = {90, 403};
+            // // テーブルへヘッダ行の設定
+            // tableComBilInfo.setColumnHeader(columnHeader, columnWidth);
 
-            // カラムヘッダのスパン(マージ)を設定。
-            // v2_2-05 変更行
-            // tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableComBilInfo.addSpannedRange(new JCCellRange(1, 0, 1, 0));
-
+            // // カラムヘッダのスパン(マージ)を設定。
+            // // v2_2-05 変更行
+            // // tableComBilInfo.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableComBilInfo.addSpannedRange(new JCCellRange(1, 0, 1, 0));
+            // IV-V1-2-1 削除終了
         }
+
+        // IV-V1-2-1 追加行
+        tableComBilInfo.removeAllData();
         //データがない場合
         ArrayList comBilInfoData = setComBilInfoData();
         if (comBilInfoData == null) {
@@ -791,10 +958,18 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         //v2_2-05 変更行
         //for (int detailloop = 0; detailloop < comBilInfoData.size(); detailloop += 3) {
         for (int detailloop = 0; detailloop < comBilInfoData.size(); detailloop += 5) {
+            // IV-V1-2-1 追加行
+            tableComBilInfo.setRowHeight(21);
             tableComBilInfo.addTableRowGroup(makeGroupComBil(detailloop, comBilInfoData));
         }
         //テーブルリペイント
         tableComBilInfo.repaint();
+
+        // IV-V1-2-1 追加行
+        if (sPane != null) {
+            sPane.setViewportView(tableComBilInfo);
+        }
+
         return tableComBilInfo;
     }
 
@@ -833,7 +1008,9 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         //detailRow.setCellStyleAt(setCellStyleComBil(0), 0);
         BaseCellStyle jyudennKeitaiCellStyle = setCellStyleComBil(0, newRowList4);
         // 水平位置設定(中央)
-        jyudennKeitaiCellStyle.setHorizontalAlignment(JLabel.CENTER);
+        // IV-V1-2-1 変更行
+        // jyudennKeitaiCellStyle.setHorizontalAlignment(JLabel.CENTER);
+        jyudennKeitaiCellStyle.setHorizontalAlignment(SwingConstants.CENTER);
         detailRow.setCellStyleAt(jyudennKeitaiCellStyle, 0);
         // 1段目の1データ格納
         detailRow.setValueAt(newRowList1, 1);
@@ -849,11 +1026,15 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         // 2段目データ格納
         detailRow1.setValueAt(newRowList2, 0);
         // セルスタイル格納
-        detailRow1.setCellStyleAt(setCellStyleComBil(1, newRowList4), 0);
+        // IV-V1-2-1 変更行
+        // detailRow1.setCellStyleAt(setCellStyleComBil(1, newRowList4), 0);
+        detailRow1.setCellStyleAt(setCellStyleComBil2(1, newRowList4), 0);
         // 2段目の1データ格納
         detailRow1.setValueAt(newRowList3, 1);
         // セルスタイル格納
-        detailRow1.setCellStyleAt(setCellStyleComBil(1, newRowList4), 1);
+        // IV-V1-2-1 変更行
+        // detailRow1.setCellStyleAt(setCellStyleComBil(1, newRowList4), 1);
+        detailRow1.setCellStyleAt(setCellStyleComBil2(1, newRowList4), 1);
         //v2_2-05 変更終了
 
         //v2_2-05 削除開始
@@ -912,7 +1093,7 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
     //}
 
     /**
-     * <p>[概 要] 共有ビル情報テーブルのセルスタイルを返します。</p>
+     * <p>[概 要] 共有ビル情報テーブルの1行目のセルスタイルを返します。</p>
      * <p>[詳 細] 一セル内の制御を行います。</p>
      * <p>[備 考] 特にありません。</p>
      * <p>[履 歴] v2_2-05 追加</p>
@@ -922,30 +1103,40 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
      */
     private BaseCellStyle setCellStyleComBil(int row, String cellBackColorFlg) {
         BaseCellStyle cellStyle = new BaseCellStyle(); //セルスタイルの生成
-        // セルボーダーサイド
-        int cellBorderSide = 0;
-        if (row == 0) {
-            // 1行目は上側にセルボーダー有り。下側はなし。
-            cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
-        } else if (row == 2) {
-            // 最終行のときは下側にセルボーダーを設定。
-            cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-        } else {
-            // 以外は上下のセルボーダー無し
-            cellBorderSide = 0;
-        }
-        // 左右のセルボーダー有り。
-        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT;
-        // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
+        // IV-V1-2-1 削除開始
+        //  // セルボーダーサイド
+        //  int cellBorderSide = 0;
+        //  if (row == 0) {
+        //      // 1行目は上側にセルボーダー有り。下側はなし。
+        //      cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+        //  } else if (row == 2) {
+        //      // 最終行のときは下側にセルボーダーを設定。
+        //      cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+        //  } else {
+        //      // 以外は上下のセルボーダー無し
+        //      cellBorderSide = 0;
+        //  }
+        //  // 左右のセルボーダー有り。
+        //  cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+        //          | JCTableEnum.BORDERSIDE_RIGHT;
+        //  // セルボーダーサイドを設定
+        //  cellStyle.setCellBorderSides(cellBorderSide);
+        // IV-V1-2-1 削除終了
         // セルの編集不可に設定
         cellStyle.setEditable(false);
         //設備 資産管理会社
         // 水平位置設定(左)
-        cellStyle.setHorizontalAlignment(JLabel.LEFT);
+        // IV-V1-2-1 変更開始
+        // cellStyle.setHorizontalAlignment(JLabel.LEFT);
+        cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
         // 垂直位置設定(中央)
-        cellStyle.setVerticalAlignment(JLabel.CENTER);
+        // cellStyle.setVerticalAlignment(JLabel.CENTER);
+        cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+        // IV-V1-2-1 変更終了
+        // IV-V1-2-1 追加開始
+        cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true,
+                            false, true));
+        // IV-V1-2-1 追加終了
         // セル背景色
         if (String.valueOf(RecvElecTypeConstants.BUSINES_RECVELEC).equals(cellBackColorFlg)) {
             //水色を設定する
@@ -958,6 +1149,41 @@ public class PowerfailInfoDispCL extends AbstractMonitoringFrame {
         // 上下のセルボーダーサイドの設定。
         return cellStyle;
     }
+
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 共有ビル情報テーブルの2行目のセルスタイルを返します。</p>
+     * <p>[詳 細] 一セル内の制御を行います。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] v2_2-05 追加</p>
+     * @param row 行番号
+     * @param cellBackColorFlg 背景色フラグ(0:水色 1:薄黄)
+     * @return セルスタイル
+     */
+    private BaseCellStyle setCellStyleComBil2(int row, String cellBackColorFlg) {
+        BaseCellStyle cellStyle = new BaseCellStyle(); //セルスタイルの生成
+        // セルの編集不可に設定
+        cellStyle.setEditable(false);
+        //設備 資産管理会社
+        // 水平位置設定(左)
+        cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
+        // 垂直位置設定(中央)
+        cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+        cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true,
+                            true, true));
+        // セル背景色
+        if (String.valueOf(RecvElecTypeConstants.BUSINES_RECVELEC).equals(cellBackColorFlg)) {
+            //水色を設定する
+            cellStyle.setBackground(ScreenColorConstants.BACK_SYOYO_BUIL);
+        } else if (String.valueOf(RecvElecTypeConstants.SECOND_RECVELEC).equals(cellBackColorFlg)) {
+            //薄黄を設定する
+            cellStyle.setBackground(ScreenColorConstants.BACK_NIJI_BUIL);
+        }
+
+        // 上下のセルボーダーサイドの設定。
+        return cellStyle;
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 停電情報データを返します。</p>

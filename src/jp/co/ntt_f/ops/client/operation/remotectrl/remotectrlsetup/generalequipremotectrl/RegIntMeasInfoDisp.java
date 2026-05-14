@@ -7,11 +7,21 @@ import java.util.HashMap;
 import java.util.List;
 //CWK2-0227PT2 追加終了
 import javax.swing.JLabel;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
+// IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCTableEnum;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.common.constants.KeihoDtSbtFlgConstants;
@@ -1039,21 +1049,37 @@ final class RegIntMeasInfoDisp {
     static BaseCellStyle getCellStyle(boolean topUmFlg, boolean bottomUmFlg) {
 
         // 通常セルボーダーサイドの設定
-        final int cellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                                   | JCTableEnum.BORDERSIDE_LEFT
-                                   | JCTableEnum.BORDERSIDE_RIGHT
-                                   | JCTableEnum.BORDERSIDE_BOTTOM;
+        // IV-V1-2-1 変更開始
+        //final int cellBorderSide = JCTableEnum.BORDERSIDE_TOP
+        //                           | JCTableEnum.BORDERSIDE_LEFT
+        //                           | JCTableEnum.BORDERSIDE_RIGHT
+        //                           | JCTableEnum.BORDERSIDE_BOTTOM;
+        final MyBevelBorder cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, true, true);
+        // IV-V1-2-1 変更終了
+
         // トップ無しセルボーダーサイドの設定
-        final int noTopCellBorderSide = JCTableEnum.BORDERSIDE_LEFT
-                                   | JCTableEnum.BORDERSIDE_RIGHT
-                                   | JCTableEnum.BORDERSIDE_BOTTOM;
+        // IV-V1-2-1 変更開始
+        //final int noTopCellBorderSide = JCTableEnum.BORDERSIDE_LEFT
+        //                           | JCTableEnum.BORDERSIDE_RIGHT
+        //                           | JCTableEnum.BORDERSIDE_BOTTOM;
+        final MyBevelBorder noTopCellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, true, true);
+        // IV-V1-2-1 変更終了
+
         // ボトム無しセルボーダーサイドの設定
-        final int noBottomCellBorderSide = JCTableEnum.BORDERSIDE_TOP
-                                     | JCTableEnum.BORDERSIDE_LEFT
-                                     | JCTableEnum.BORDERSIDE_RIGHT;
+        // IV-V1-2-1 変更開始
+        //final int noBottomCellBorderSide = JCTableEnum.BORDERSIDE_TOP
+        //                             | JCTableEnum.BORDERSIDE_LEFT
+        //                             | JCTableEnum.BORDERSIDE_RIGHT;
+        final MyBevelBorder noBottomCellBorder = new MyBevelBorder(BevelBorder.RAISED, true, true, false, true);
+        // IV-V1-2-1 変更終了
+
         // トップ無し&ボトム無しセルボーダーサイドの設定
-        final int noTopNoBottomCellBorderSide = JCTableEnum.BORDERSIDE_LEFT
-                                     | JCTableEnum.BORDERSIDE_RIGHT;
+        // IV-V1-2-1 変更開始
+        //final int noTopNoBottomCellBorderSide = JCTableEnum.BORDERSIDE_LEFT
+        //                             | JCTableEnum.BORDERSIDE_RIGHT;
+        final MyBevelBorder noTopNoBottomCellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+        // IV-V1-2-1 変更終了
+
 
         // セルスタイルを生成
         BaseCellStyle cellStyle = new BaseCellStyle();
@@ -1065,13 +1091,19 @@ final class RegIntMeasInfoDisp {
         cellStyle.setEditable(false);
         // 条件によりセルボーダサイドを設定
         if (topUmFlg && bottomUmFlg) {
-            cellStyle.setCellBorderSides(cellBorderSide);
+            // IV-V1-2-1 変更開始
+            //cellStyle.setCellBorderSides(cellBorderSide);
+            cellStyle.setBorder(cellBorder);
         } else if (!topUmFlg && bottomUmFlg) {
-            cellStyle.setCellBorderSides(noTopCellBorderSide);
+            //cellStyle.setCellBorderSides(noTopCellBorderSide);
+            cellStyle.setBorder(noTopCellBorder);
         } else if (topUmFlg && !bottomUmFlg) {
-            cellStyle.setCellBorderSides(noBottomCellBorderSide);
+            //cellStyle.setCellBorderSides(noBottomCellBorderSide);
+            cellStyle.setBorder(noBottomCellBorder);
         } else {
-            cellStyle.setCellBorderSides(noTopNoBottomCellBorderSide);
+            //cellStyle.setCellBorderSides(noTopNoBottomCellBorderSide);
+            cellStyle.setBorder(noTopNoBottomCellBorder);
+            // IV-V1-2-1 変更終了
         }
 
         return cellStyle;

@@ -11,10 +11,12 @@ import jp.co.ntt_f.ops.message.cs.common.AbstractEquipInfoBO;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2, Oracle JDBC Driver 23.8.0</p>
+ * <p>[履 歴] 2026/2/9 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 大藪 有理
+ * @author 2026/2/9 石井 大樹 IV-V1-2-3 変更
  * @see AbstractEquipInfoBO
  */
 public final class EngStrgbatInfoBO extends AbstractEquipInfoBO {
@@ -43,7 +45,14 @@ public final class EngStrgbatInfoBO extends AbstractEquipInfoBO {
      * 運転可能初期時間（分）です。
      */
     private int untenImTm = NullValueConstants.INT_NULL;
-
+    
+    //IV-V1-2-3 追加開始
+    /**
+     * 資産管理会社名です。
+     */
+    private String sisnkaiNm;
+    //IV-V1-2-3 追加終了
+    
     /**
      * <p>[概 要] エンジン・蓄電池CDを取得します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -123,7 +132,29 @@ public final class EngStrgbatInfoBO extends AbstractEquipInfoBO {
     public void setUntenImTm(int newUntenImTm) {
         untenImTm = newUntenImTm;
     }
-
+    
+    //IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 資産管理会社名を取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 資産管理会社名
+     */
+    public String getSisnkaiNm() {
+        return sisnkaiNm;
+    }
+    
+    /**
+     * <p>[概 要] 資産管理会社名を設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSisnkaiNm 資産管理会社名
+     */
+    public void setSisnkaiNm(String newSisnkaiNm) {
+        sisnkaiNm = newSisnkaiNm;
+    }
+    //IV-V1-2-3 追加終了
+    
     /**
      * <p>[概 要] 本オブジェクトの文字列表現を返却します。</p>
      * <p>[詳 細] クラス内に設定されている情報をダンプします。</p>
@@ -143,6 +174,10 @@ public final class EngStrgbatInfoBO extends AbstractEquipInfoBO {
         sb.append(untenDt);
         sb.append(", untenImTm = ");
         sb.append(untenImTm);
+        //IV-V1-2-3 追加開始
+        sb.append(", sisnkaiNm = ");
+        sb.append(sisnkaiNm);
+        //IV-V1-2-3 追加終了
 
         return sb.toString();
 

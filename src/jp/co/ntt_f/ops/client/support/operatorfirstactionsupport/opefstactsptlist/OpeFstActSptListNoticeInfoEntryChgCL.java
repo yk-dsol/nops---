@@ -14,6 +14,8 @@ import javax.swing.JSpinner;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 
 import jp.co.ntt_f.ops.base.message.cs.AbstractCsMessage;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
@@ -45,10 +47,12 @@ import jp.co.ntt_f.ops.message.cs.support.operatorfirstactionsupport.opefstactsp
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
  * <p>[履 歴] 2007/11/09 v3_2-35 新規</p>
  * <p>[履 歴] 2008/03/27 CW32-0411 SI修正。</p>
- * <p>Copyright(c) 2007,2008 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/04/14 IV-V1-2-1 対応</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2007/11/9　胡　佳平  初版
  * @author 2008/03/27 胡　佳平 CW32-0411 SI修正
+ * @author 2026/04/14 久保田 萌実 IV-V1-2-1 対応
  */
 public class OpeFstActSptListNoticeInfoEntryChgCL extends AbstractFrame implements ActionListener {
     /**
@@ -223,7 +227,9 @@ public class OpeFstActSptListNoticeInfoEntryChgCL extends AbstractFrame implemen
        setFunctionId(FUNCTION_ID);
        this.setTitle(FUNCTION_NAME);
        getContentPane().setLayout(null);
-       setSize(740, 480);
+       // IV-V1-2-1 変更行
+       // setSize(740, 480);
+       setSize(740 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 480 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
        // スクリーンサイズを取得
        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
        // 画面の中央

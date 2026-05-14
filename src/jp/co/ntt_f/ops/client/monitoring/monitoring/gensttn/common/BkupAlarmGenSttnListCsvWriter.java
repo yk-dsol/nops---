@@ -8,16 +8,20 @@ import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 
 /**
  * <p>[概 要] B系発生状況一覧用のＣＳＶ出力処理をするクラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - なし。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
  */
 public final class BkupAlarmGenSttnListCsvWriter {
 

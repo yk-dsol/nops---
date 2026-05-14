@@ -19,13 +19,15 @@ import jp.co.nttcom.raspberry.common.connection.IBusinessObject;
  * <p>[概 要] 接続済み装置件数取得クラスです。</p>
  * <p>[詳 細] 検索キー(監視装置ＩＤ:sotiId)です。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
  * <p>[履 歴] 2006/03/14 CWK2-0194 SI3 対応。
  *            2006/07/20 CWK2-0172 PT2 対応。</p>
  * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] IV-V1-2-1 対応。</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鈴木 大介
  * @author 2006/07/20 広瀬 直之 CWK2-0172PT2 故障対応
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 public class MonitoringConnectCountSelectDAO extends AbstractSelectDAO {
 
@@ -143,7 +145,13 @@ public class MonitoringConnectCountSelectDAO extends AbstractSelectDAO {
         // CWK2-0172PT2 削除終了
 
         // 監視装置ＩＤを配列に格納します。
-        String[] sotiId = alarmMaskSetupReqBO.getSotiId();
+        // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+        // String[] sotiId = alarmMaskSetupReqBO.getSotiId();
+        String[] sotiId = new String[alarmMaskSetupReqBO.getSotiId().getSotiId().size()];
+        for (int i = 0; i < alarmMaskSetupReqBO.getSotiId().getSotiId().size(); i++) {
+            sotiId[i] = alarmMaskSetupReqBO.getSotiId().getSotiId().get(i);
+        }
+        // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
         // 監視装置ＩＤの繰返し件数を取得します。
         int sotiCnt = Integer.valueOf(((AlarmMaskSetupReqBO)bo).getRepeatSotiId().trim()).intValue();
 

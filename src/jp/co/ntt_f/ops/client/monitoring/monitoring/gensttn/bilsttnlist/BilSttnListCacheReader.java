@@ -26,17 +26,19 @@ import jp.co.ntt_f.ops.common.constants.TikiTansiSbtCdConstants;
  * <p>[詳 細] 初期表示または非同期警報または状態変化警報または
  *            共有警報または多発マスク解除通知受信の際に使用されます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/12/19 CWK2-0334 PT 対応。
  *            2006/09/26 CWK2-0119 MA 対応。
  *            2007/04/6   CW22-0255SI バグ修正</p>
  *            2007/09/18  v3_1-99 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2026/02/09 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/09/26 原口 雅則 CWK2-0119 MA 対応
  * @author 2007/04/6 田中 久夫 CW22-0255SI バグ修正
  * @author 2007/09/18 方 頴慧 v3_1-99 変更
+ * @author 2026/02/09 石井 大樹 IV-V1-2-3 変更
  */
 final class BilSttnListCacheReader extends AbstractAlarmCacheReader {
 
@@ -179,6 +181,9 @@ final class BilSttnListCacheReader extends AbstractAlarmCacheReader {
                 bilSttnListAlarmInfo.setBkupREFlag(billInfo.getBkupREFlag());
                 // ビル情報の警報マスク設定フラグ
                 bilSttnListAlarmInfo.setKeihoMskSetupFlg(billInfo.getKeihoMskSetupFlg());
+                // IV-V1-2-3 追加行
+                // ビル特異情報有無フラグ
+                bilSttnListAlarmInfo.setBillTokuiFlg(billInfo.getBilTokuInfoFlg());
 
                 // 発生中警報情報のＳＭＪ（Ｍ系）
                 bilSttnListAlarmInfo.setSmjMnCnt(udgenAlarmInfo.getSmjMnCnt());

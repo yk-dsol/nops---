@@ -34,14 +34,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 各チェック処理クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, WebLogic 12.2.1, Oracle JDBC Driver 12.1.0.2.0</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
  * <p>[履 歴] 2012/08/30 NPS-SI-NF-002 対応。
  *            2017/05/15 III-V1-5-1 変更。</p>
- * <p>Copyright(c) 2005, 2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>        2026/03/17 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.6 $</p>
  * @author 鈴木 貞祥
  * @author 2012/08/30 林 範そく NPS-SI-NF-002 対応
  * @author 2017/05/15 李 恵真 III-V1-5-1 変更
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 final class ManageSttnChkBC extends AbstractOperationBusinessComponent {
 
@@ -453,8 +455,18 @@ final class ManageSttnChkBC extends AbstractOperationBusinessComponent {
 
         String chkRet = AlarmMaskResultConstants.NORMAL;
 
-        String[] sotiId = receivedMessage.getSotiId();
-        String[] keihoMskId = receivedMessage.getKeihoMskId();
+        // IV-V1-2-1 変更開始　String[]→SotiIdIdArrayBO, String[]→KeihoMskIdArrayBO
+        // String[] sotiId = receivedMessage.getSotiId();
+        // String[] keihoMskId = receivedMessage.getKeihoMskId();
+        String[] sotiId = new String[receivedMessage.getSotiId().getSotiId().size()];
+        for (int i = 0; i < receivedMessage.getSotiId().getSotiId().size(); i++) {
+            sotiId[i] = receivedMessage.getSotiId().getSotiId().get(i);
+        }
+        String[] keihoMskId = new String[receivedMessage.getKeihoMskId().getkeihoMskId().size()];
+        for (int i = 0; i < receivedMessage.getKeihoMskId().getkeihoMskId().size(); i++) {
+            keihoMskId[i] = receivedMessage.getKeihoMskId().getkeihoMskId().get(i);
+        }
+        // IV-V1-2-1 変更終了　String[]→SotiIdIdArrayBO, String[]→KeihoMskIdArrayBO
         int intRepeatSotiId = NullValueConstants.INT_NULL;
         int intRepeatKeihoMskId = NullValueConstants.INT_NULL;
 

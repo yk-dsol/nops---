@@ -26,7 +26,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
@@ -39,6 +41,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
@@ -92,7 +96,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報登録(ＢＬ・業拡[監視対象])1/2です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/8 CWK2-0052PT 対応。
  *            2006/2/20 CWK2-0089 SI3 リソース改善 対応。
  *            2006/5/9 CWK2-0181 SI4 対応。
@@ -108,8 +112,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2009/09/01 v4-3-3 削除。
  *            2012/04/02 II-V1-4 変更。
  *            2012/08/08 CWII-1528SI バグ修正。
- *            2012/08/27 CWII-1533 SIバグ修正。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/08/27 CWII-1533 SIバグ修正。
+ *            2026/03/06 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/2/8 千葉 哲也 CWK2-0052PT、CWK2-0574SI2 バグ修正
@@ -128,6 +133,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2012/04/02 水野 陽一 II-V1-4 変更
  * @author 2012/08/09 水野 陽一 CWII-1528SI バグ改修
  * @author 2012/08/27 林 範そく CWII-1533 SIバグ修正
+ * @author 2026/03/06 西川 徹   IV-V1-2-1 削除
  */
 public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         implements IMessageReceiver, IBilSrchCallBack, IParameterReceiver,
@@ -148,12 +154,12 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
      * コンボ情報取得時電文ID です。
      */
     private static final String MESSAGE_ID = "BF0501";
-
-    /**
-     * 対応区分設定画面ID です。
-     */
-    private static final String TAIOU_KUBN_ID = "F010600";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 対応区分設定画面ID です。
+    // */
+    //private static final String TAIOU_KUBN_ID = "F010600";
+    // IV-V1-2-1 削除終了
     /**
      * 入力必須チェックに失敗した場合に出力するダイアログのメッセージＩＤです。
      */
@@ -171,12 +177,12 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
      * 未来日時警告メッセージＩＤです。
      */
     private static final String IS_FUTURETIME_ERROR = "CZ00118";
-
-    /**
-     * システムエラーメッセージIDです。
-     */
-    private static final String SIS_ERROR = "CZ00102";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * システムエラーメッセージIDです。
+    // */
+    //private static final String SIS_ERROR = "CZ00102";
+    // IV-V1-2-1 削除開始
     /**
      * メーカ公開情報、FDC情報をクリアする場合のメッセージIDです。
      */
@@ -470,10 +476,12 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
     //private BaseButton fdcButton = null;
     // v4-3-3 削除終了
 
+    // IV-V1-2-1 削除開始
     /**
      * メーカ公開ボタンです。
      */
-    private BaseButton makerKoukaiButton = null;
+    // private BaseButton makerKoukaiButton = null;
+    // IV-V1-2-1 削除終了
 
     /**
      * 戻るボタンです。
@@ -679,7 +687,10 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         this.setTitle(FUNCTION_NAME);
 
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 560));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 560));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 560 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
 
         // 画面項目フォーカスを設定します。
@@ -1017,7 +1028,8 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
                 if (resBO.getProcessResult()
                         .equals(ProcessResultConstants.ERROR)) {
                     endFlg = reqBO.getInitFlg();
-                    String msgId = resBO.getDialogMessageId();
+                    // IV-V1-2-1 削除行
+                    //String msgId = resBO.getDialogMessageId();
                     return;
                 }
             }
@@ -1348,8 +1360,10 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
                                 || searchKeihoREffectiveCheckBox.isSelected())));
         //CWK2-0176PT2 修正終了
 
-        // FDC、メーカ公開ボタンの活性・非活性を制御します。
-        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除開始
+//        // FDC、メーカ公開ボタンの活性・非活性を制御します。
+//        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除終了
 
         // v4-3-3 削除開始
         //contrlItemsEnabled(fdcButton, setubiComboBox.getSelectedIndex() > 0
@@ -1437,7 +1451,8 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         int selected = cbx[idx].getSelectedIndex();
         String sitendCd = areaComboBox.getSelectedCode();
         String billId = billComboBox.getSelectedCode();
-        String sotiId = setubiComboBox.getSelectedCode();
+        // IV-V1-2-1 削除行
+        //String sotiId = setubiComboBox.getSelectedCode();
 
         // 画面入力値をリクエストBOへセットします。
         SupportEntryBO dataBO = new SupportEntryBO();
@@ -1465,8 +1480,11 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         // 現在情報をクリアします。
         clearComboBox(srchFlg, idx + 1);
 
-        // FDC、メーカ公開ボタンの活性・非活性を制御します。
-        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除開始
+//        // FDC、メーカ公開ボタンの活性・非活性を制御します。
+//        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除終了
+        
         // v4-3-3 削除開始
         //contrlItemsEnabled(fdcButton, setubiComboBox.getSelectedIndex() > 0
         //        && johosbtComboBox.getSelectedIndex() > 0);
@@ -1571,8 +1589,11 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
 
         // 設備・号器
         int selectIndex = setubiComboBox.getSelectedIndex();
-        // FDC、メーカ公開ボタンの活性・非活性を制御します。
-        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除開始
+//        // FDC、メーカ公開ボタンの活性・非活性を制御します。
+//        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除終了
+        
         // v4-3-3 削除開始
         //contrlItemsEnabled(fdcButton, setubiComboBox.getSelectedIndex() > 0
         //        && johosbtComboBox.getSelectedIndex() > 0);
@@ -2745,22 +2766,23 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
      * <p>[備 考] 特にありません。</p>
      * @return メーカ公開ボタン
      */
-    private BaseButton getMakerKoukaiButton() {
-        if (makerKoukaiButton == null) {
-            makerKoukaiButton = new BaseButton();
-            makerKoukaiButton.setBounds(220, 490, 110, 25);
-            makerKoukaiButton.setText("メーカ公開");
-            final AbstractFrame frame = this;
-            makerKoukaiButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // ボタン押下時処理
-                    makerKoukaiButtonActionPerformed(frame, e);
-                }
-            });
-        }
-        return makerKoukaiButton;
-    }
-
+    // IV-V1-2-1 削除終了
+//    private BaseButton getMakerKoukaiButton() {
+//        if (makerKoukaiButton == null) {
+//            makerKoukaiButton = new BaseButton();
+//            makerKoukaiButton.setBounds(220, 490, 110, 25);
+//            makerKoukaiButton.setText("メーカ公開");
+//            final AbstractFrame frame = this;
+//            makerKoukaiButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    // ボタン押下時処理
+//                    makerKoukaiButtonActionPerformed(frame, e);
+//                }
+//            });
+//        }
+//      return makerKoukaiButton;
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 閉じるボタンを返します。</p>
      * <p>[詳 細] 閉じるボタン専用のアクションリスナーを登録します。</p>
@@ -2848,7 +2870,8 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
             mainPanel.add(getBackButton(), null);
             // v4-3-3 削除行
             //mainPanel.add(getFdcButton(), null);
-            mainPanel.add(getMakerKoukaiButton(), null);
+            // IV-V1-2-1 削除行
+            // mainPanel.add(getMakerKoukaiButton(), null);
         }
         return mainPanel;
     }
@@ -3124,8 +3147,11 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         // イベントを有効にします。
         invalFlg = false;
 
-        // FDC、メーカ公開ボタンの活性・非活性を制御します。
-        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除開始
+//        // FDC、メーカ公開ボタンの活性・非活性を制御します。
+//        contrlItemsEnabled(makerKoukaiButton, setubiComboBox.getSelectedIndex() > 0);
+        // IV-V1-2-1 削除終了
+
         // v4-3-3 削除開始
         //contrlItemsEnabled(fdcButton, setubiComboBox.getSelectedIndex() > 0
         //        && johosbtComboBox.getSelectedIndex() > 0);
@@ -3247,67 +3273,69 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
      * @param e イベントアクション
      */
     protected void makerKoukaiButtonActionPerformed(AbstractFrame frame, ActionEvent e) {
-        if (makerOpenSetupListCL != null && makerOpenSetupListCL.isDisplayable()) {
-            return;
-        }
-
-        // 自画面への受け渡しパラメータ編集
-        makerCpWork = new MakerOpenSetupListCP();
-        makerCpWork.setReturnCallBackCP(getMakerCallBackCp());
-
-        // 画面にセットされた情報をBOに格納します。
-        // エリア情報セット
-        if (areaComboBox.getSelectedIndex() > 0) {
-            makerCpWork.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().substring(1)));
-            makerCpWork.setArea(getComboSelName(areaComboBox));
-            makerCpWork.setOpcSbtCd(Integer.parseInt(areaComboBox.getSelectedCode().substring(0, 1)));
-        }
-
-        // 県域情報セット
-        makerCpWork.setEigyoCd(getComboSelCode(kenikiComboBox));
-        makerCpWork.setKeniki(getComboSelName(kenikiComboBox));
-
-        // サービスセンタ情報セット
-        makerCpWork.setScCd(getComboSelCode(scComboBox));
-        makerCpWork.setSc(getComboSelName(scComboBox));
-
-        // ビル情報セット
-        if (billComboBox.getSelectedIndex() > 0) {
-            makerCpWork.setBillId(billComboBox.getSelectedCode());
-        }
-        makerCpWork.setBill(getComboSelName(billComboBox));
-
-        // フロア情報セット
-        makerCpWork.setFloorCd(getComboSelCode(floorComboBox));
-        makerCpWork.setFloor(getComboSelName(floorComboBox));
-
-        // 設備情報セット
-        if (setubiComboBox.getSelectedIndex() > 0) {
-            String selectCd = setubiComboBox.getSelectedCode();
-            // 監視装置ID
-            makerCpWork.setKanshiSetubiId(selectCd.substring(1));
-            // 対応装置種別CD
-            makerCpWork.setTaiouSotiSbtCd(Integer.parseInt(selectCd.substring(0, 1)));
-
-            // 設備１セット＋設備２セット
-            String[] sotiNms = getSetubiNames();
-            //CWK2-0028MA 修正開始
-            //makerCpWork.setSetubi(sotiNms[0] + " " + sotiNms[1]);
-            makerCpWork.setSetubi(sotiNms[0]);
-            //CWK2-0028MA 修正終了
-
-            // 号器セット
-            if (sotiNms[2] != null && sotiNms[2].length() > 0) {
-                makerCpWork.setGoki(Integer.parseInt(sotiNms[2]));
-            }
-        }
-
-       // 起動モード
-        makerCpWork.setKidoMode(MakerOpenSetupListCP.KIDO_FLG_RELATION);
-       // 画面生成とオープン
-       makerOpenSetupListCL = new MakerOpenSetupListCL();
-       makerOpenSetupListCL.receiveParameter(frame, makerCpWork);
-       makerOpenSetupListCL.setVisible(true);
+      // IV-V1-2-1 削除開始
+//        if (makerOpenSetupListCL != null && makerOpenSetupListCL.isDisplayable()) {
+//            return;
+//        }
+//
+//        // 自画面への受け渡しパラメータ編集
+//        makerCpWork = new MakerOpenSetupListCP();
+//        makerCpWork.setReturnCallBackCP(getMakerCallBackCp());
+//
+//        // 画面にセットされた情報をBOに格納します。
+//        // エリア情報セット
+//        if (areaComboBox.getSelectedIndex() > 0) {
+//            makerCpWork.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().substring(1)));
+//            makerCpWork.setArea(getComboSelName(areaComboBox));
+//            makerCpWork.setOpcSbtCd(Integer.parseInt(areaComboBox.getSelectedCode().substring(0, 1)));
+//        }
+//
+//        // 県域情報セット
+//        makerCpWork.setEigyoCd(getComboSelCode(kenikiComboBox));
+//        makerCpWork.setKeniki(getComboSelName(kenikiComboBox));
+//
+//        // サービスセンタ情報セット
+//        makerCpWork.setScCd(getComboSelCode(scComboBox));
+//        makerCpWork.setSc(getComboSelName(scComboBox));
+//
+//        // ビル情報セット
+//        if (billComboBox.getSelectedIndex() > 0) {
+//            makerCpWork.setBillId(billComboBox.getSelectedCode());
+//        }
+//        makerCpWork.setBill(getComboSelName(billComboBox));
+//
+//        // フロア情報セット
+//        makerCpWork.setFloorCd(getComboSelCode(floorComboBox));
+//        makerCpWork.setFloor(getComboSelName(floorComboBox));
+//
+//        // 設備情報セット
+//        if (setubiComboBox.getSelectedIndex() > 0) {
+//            String selectCd = setubiComboBox.getSelectedCode();
+//            // 監視装置ID
+//            makerCpWork.setKanshiSetubiId(selectCd.substring(1));
+//            // 対応装置種別CD
+//            makerCpWork.setTaiouSotiSbtCd(Integer.parseInt(selectCd.substring(0, 1)));
+//
+//            // 設備１セット＋設備２セット
+//            String[] sotiNms = getSetubiNames();
+//            //CWK2-0028MA 修正開始
+//            //makerCpWork.setSetubi(sotiNms[0] + " " + sotiNms[1]);
+//            makerCpWork.setSetubi(sotiNms[0]);
+//            //CWK2-0028MA 修正終了
+//
+//            // 号器セット
+//            if (sotiNms[2] != null && sotiNms[2].length() > 0) {
+//                makerCpWork.setGoki(Integer.parseInt(sotiNms[2]));
+//            }
+//        }
+//
+//       // 起動モード
+//        makerCpWork.setKidoMode(MakerOpenSetupListCP.KIDO_FLG_RELATION);
+//       // 画面生成とオープン
+//       makerOpenSetupListCL = new MakerOpenSetupListCL();
+//       makerOpenSetupListCL.receiveParameter(frame, makerCpWork);
+//       makerOpenSetupListCL.setVisible(true);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3527,7 +3555,8 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
         comboBox.addBaseComboBoxItem(empty);
 
         int idx = 0;
-        String bkcode = "";
+        // IV-V1-2-1 削除行
+        //String bkcode = "";
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 Map row = (Map) dataList.get(i);
@@ -4235,7 +4264,8 @@ public class SeBlExbizMonitorTarget1CL extends AbstractSupportFrame
      * @return 比較結果値
      */
     private boolean isStrEquals(String str1, String str2) {
-        boolean isEquals = false;
+        // IV-V1-2-1 削除行
+        //boolean isEquals = false;
         str1 = str1 == null ? "" : str1;
         str2 = str2 == null ? "" : str2;
         return str2.equals(str1);

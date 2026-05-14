@@ -1,13 +1,29 @@
 package jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup;
 
+//IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionListener;
+//IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.ButtonGroup;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+//IV-V1-2-1 追加終了
 import javax.swing.WindowConstants;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加開始
+import javax.swing.border.LineBorder;
+import javax.swing.table.TableColumn;
+//IV-V1-2-1 追加終了
+//IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
 import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
@@ -18,15 +34,28 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroupFinder;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroupFinder;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroupFinder;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.operation.base.AbstractOperationFrame;
@@ -50,14 +79,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 遠隔制御設定画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/07/27 CWK2-0051MA 対応</p>
  * <p>[履 歴] 2007/01/11 v2_2-49 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/10 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 福井 紀隆
  * @author 2006/07/27 伊藤正顕 CWK2-0051MA 故障修正
  * @author 2007/01/11 服部 俊平 v2_2-49 変更
+ * @author 2026/03/10 竹村 昇丸 IV-V1-2-1 変更
  */
 public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
     IBilSrchCallBack {
@@ -136,12 +167,12 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
      * 遠隔制御設定画面画面引渡パラメータです。
      */
     private IRemoteCtrlSetupReceParamCP cp;
-
-    /**
-     * 遠隔制御設定のフレームです。
-     */
-    private RemoteCtrlSetupCL frameCL = this;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 遠隔制御設定のフレームです。
+    // */
+    //private RemoteCtrlSetupCL frameCL = this;
+    // IV-V1-2-1 削除終了
     /**
      * コンテントペインです。
      */
@@ -266,6 +297,23 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
      */
     private BilSrchCL bilSrchCL = null;
     //CWK2-0051MA 追加終了
+
+    //IV-V1-2-1 追加開始
+    /**
+     * 遠隔制御設定テーブル用スクロールペインです。
+     */
+    private JScrollPane sPane;
+    
+    /**
+     * 遠隔制御設定テーブルヘッダです。
+     */
+    private BaseTable headerTable = null;
+
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -787,14 +835,23 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
 
         if (enabled) {
             // 選択状態のセル範囲のコレクションを取得
-            List selection = getVisibleTable().getSelectedTableRowGroup();
-            MHH.debug(String.valueOf(selection));
+            //IV-V1-2-1 変更開始
+            //List selection = getVisibleTable().getSelectedTableRowGroup();
+            //MHH.debug(String.valueOf(selection));
+            BaseTable table = getVisibleTable();
+            int[] selectedRows = table.getSelectedRows();
+            BaseTableRow tableRow = (BaseTableRow) table.getSelectedTableRowGroup(selectedRows[0]);
 
-            if (selection != null && 1 == selection.size() && billInfo != null) {
+            //if (selection != null && 1 == selection.size() && billInfo != null) {
+            if (selectedRows != null && 1 == selectedRows.length && billInfo != null) {
+            //IV-V1-2-1 変更終了
+
 
                 // 選択行が1行ある場合
                 // 選択中の監視装置IDを取得
-                RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) selection.get(0);
+                //IV-V1-2-1 変更行
+                //RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) selection.get(0);
+                RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) tableRow.getTableRowGroup();
                 String selectSotiId = selectedTableRow.getNextFrameCP().getSotiId();
                 if (!childFrmSotiId.contains(selectSotiId)) {
                     // 選択した監視装置IDの
@@ -1096,9 +1153,15 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
 
         MHH.debug("実行ボタン押下");
         // 選択行を取得
-        List l = getVisibleTable().getSelectedTableRowGroup();
-
-        RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) l.get(0);
+        //IV-V1-2-1 変更開始
+        //List l = getVisibleTable().getSelectedTableRowGroup();
+        BaseTable table = this.getVisibleTable();
+        int[] selectedRows = table.getSelectedRows();
+        BaseTableRow tableRow = (BaseTableRow) table.getSelectedTableRowGroup(selectedRows[0]);
+        //RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) l.get(0);
+        RemoteCtrlSetupTableRow selectedTableRow = (RemoteCtrlSetupTableRow) tableRow.getTableRowGroup();
+        selectedTableRow.addTableRow(tableRow);
+        //IV-V1-2-1 変更終了
 
         RemoteCtrlSetupDelivParamCP newNextFrameCP = selectedTableRow.getNextFrameCP();
 
@@ -1457,9 +1520,39 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
             jContentPane.add(getPanelBuildingSelection(), null);
             jContentPane.add(getPanelEquipmentSelection(), null);
             jContentPane.add(getButtonExecution(), null);
+            //IV-V1-2-1 削除開始
+            //jContentPane.add(getTable1(), null);
+            //jContentPane.add(getTable2(), null);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 追加開始
+            //テーブル用のスクロールペインを生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(10, 227);
+            sPane.setSize(922,337);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK,0));
+            sPane.setVisible(true);
 
-            jContentPane.add(getTable1(), null);
-            jContentPane.add(getTable2(), null);
+            //ヘッダーテーブル作成
+            headerTable = createHeaderTable();
+            headerTable.setLocation(10, 190);
+            
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(10, 190);
+            sPaneHeader.setSize(922, 36);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            jContentPane.add(sPaneHeader,null);
+
+            //テーブルを作成
+            getTable1();
+            getTable2();
+            jContentPane.add(sPane,null);
+            //IV-V1-2-1 追加終了
             jContentPane.add(getButtonClose(), null);
             jContentPane.setOpaque(true);
 
@@ -1724,11 +1817,52 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
         if (table1.isVisible()) {
             table1.setVisible(false);
             table2.setVisible(true);
+            //IV-V1-2-1 追加行
+            sPane.setViewportView(table2);
         } else {
             table1.setVisible(true);
             table2.setVisible(false);
+            //IV-V1-2-1 追加行
+            sPane.setViewportView(table1);
         }
     }
+
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 遠隔制御設定テーブルヘッダを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param frame 自画面オブジェクト
+     * @return 遠隔制御設定テーブル
+     */
+    private static BaseTable createHeaderTable() {
+
+            //BaseTable table = new BaseTable();
+            //テーブルの生成
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            //int[] columnWidth = {72, 320, 30, 260, 230};
+            int[] columnWidth = {72, 350, 0, 250, 230};
+            BaseTable table = new BaseTable(model, columnWidth);
+
+            table.setRowHeight(36);
+            table.reshape(0, 0, 0, 0);
+            //table.setBounds(10, 190, 940, 36);
+            table.setBounds(10, 190, 902, 36);
+            table.setColumnHeader(RemoteCtrlSetupTableRow.createColumnHeader());
+            //IV-V1-2-1 追加開始
+            TableColumn column = table.getColumnModel().getColumn(2);
+            column.setMinWidth(0);
+            column.setMaxWidth(0);
+            column.setPreferredWidth(0);
+            //IV-V1-2-1 追加終了
+
+            //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            table.setVisible(true);
+
+        return table;
+    }
+    //IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 遠隔制御設定テーブルを返します。</p>
@@ -1739,18 +1873,61 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
      */
     private static BaseTable createTable(RemoteCtrlSetupCL frame) {
 
-            BaseTable table = new BaseTable();
-
-            table.setPixelHeight(JCTableEnum.ALL, 21);
+            //IV-V1-2-1 修正開始
+            //BaseTable table = new BaseTable();
+            //テーブルの生成
+            BaseTableDataModel model = new BaseTableDataModel();
+            // テーブルヘッダー列幅
+            int[] columnWidth = {72, 320, 30, 250, 230};
+            BaseTable table = new BaseTable(model, columnWidth);
+            //table.setPixelHeight(JCTableEnum.ALL, 21);
+            table.setRowHeight(21);
             table.reshape(0, 0, 0, 0);
-            table.setBounds(10, 190, 940, 373);
-            table.setColumnHeader(RemoteCtrlSetupTableRow.createColumnHeader(),
-                new int[] {72, 320, 30, 260, 230});
+            //table.setBounds(10, 190, 940, 373);
+            table.setBounds(10, 227, 902, 337);
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除開始
+            //table.setColumnHeader(RemoteCtrlSetupTableRow.createColumnHeader(),
+            //    new int[] {72, 320, 30, 260, 230});
 
-            table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-            table.addSpannedRange(new JCCellRange(0, 1, 0, 2));
-            table.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            table.addSelectListener(new RemoteCtrlSetupSelectAdapter(frame));
+            //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            //table.addSpannedRange(new JCCellRange(0, 1, 0, 2));
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //table.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            table.setOpaque(false);
+            table.setBackground(new Color(0, 0, 0, 0));
+            //IV-V1-2-1 修正終了
+            //IV-V1-2-1 削除行
+            //table.addSelectListener(new RemoteCtrlSetupSelectAdapter(frame));
+            //IV-V1-2-1 追加開始
+            table.addMouseMotionListener(new MouseMotionListener() {
+              public void mouseDragged(MouseEvent event) {
+                }
+              public void mouseMoved(MouseEvent event) {
+                    BaseTable table = (BaseTable) event.getComponent();
+                    
+                 // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                    Point pt = event.getPoint();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    // テーブル外を選択していた場合は処理を終了
+                    if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                        return;
+                    }
+                }
+            });
+            // マウスリスナーを登録
+            table.addMouseListener(new MouseAdapter() {
+
+                public void mouseClicked(MouseEvent event) {
+
+                    if(event.getButton() == MouseEvent.BUTTON1) {
+                      frame.mouseLeftClickActnPerformed(event, frame);
+                    }
+                }
+            });
+            //IV-V1-2-1 追加終了
             table.setVisible(false);
 
         return table;
@@ -1859,7 +2036,10 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
     private void initialize() {
 
         // 画面のサイズを設定
-        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 956, 640));
+        //IV-V1-2-1 修正行
+        //super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 956, 640));
+        super.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 956 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 640 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         super.setFunctionId(FUNCTION_ID);
 
@@ -2028,6 +2208,49 @@ public final class RemoteCtrlSetupCL extends AbstractOperationFrame implements
         nextFrameCP.setMacsEquipKbn(equipInfo.getMacsEquipKbn());
         return nextFrameCP;
     }
+
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 左クリックのマウスイベントです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param e マウスイベント
+     */
+    private void mouseLeftClickActnPerformed(MouseEvent e, RemoteCtrlSetupCL remoteCtrlSetupCL) {
+        if (e.getComponent() instanceof BaseTable) {
+          BaseTable table = (BaseTable) e.getComponent();
+            // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+            Point pt = e.getPoint();
+            int cpRow = table.rowAtPoint(pt);
+            int cpColumn = table.columnAtPoint(pt);
+            // テーブル外を選択していた場合は処理を終了
+            if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                return;
+            }
+            if(cpRow < table.getRowCount() && cpRow >= 0 &&
+                   cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                // IV-V1-2-1 削除開始
+                //Object value = table.getValueAt(cpRow, cpColumn);
+                // IV-V1-2-1 削除終了
+                //テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getBaseTableDataModel();
+                //マウスでクリックされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                //行が所属する行グループを取得
+                //IBaseTableRowGroup group = tableRow.getTableRowGroup();
+                RemoteCtrlSetupTableRow group = (RemoteCtrlSetupTableRow) tableRow.getTableRowGroup();
+                String sotiId = group.getNextFrameCP().getSotiId();
+                table.setSelection(group);
+                remoteCtrlSetupCL.setSelectedRow(sotiId);
+                table.setRowSelectionInterval(cpRow, cpRow);
+                remoteCtrlSetupCL.setEnabledButtonExecution(true);
+                table.repaint();
+
+                
+            }
+        }
+    }
+    //IV-V1-2-1 追加終了
 }
 
 /*

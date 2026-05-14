@@ -12,6 +12,8 @@ import javax.swing.JPasswordField;
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 // III-V1-5-1 追加行
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
@@ -40,11 +42,13 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
  * <p>[環 境] JavaSE8, Raspberry 1.4.1, WebLogic 12.2.1, Oracle JDBC Driver 12.1.0.2.0</p>
  * <p>[履 歴] 2007/06/04 故障管理ID:0000354 対応。
  * <p>[履 歴] 2017/06/01 III-V1-5-1 変更</p>
+ * <p>[履 歴] 2026/04/15 IV-V1-2-1 変更。</p>
  * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 安藤 友一
  * @author 2007/06/04 方頴慧 故障管理ID:0000354 対応 
  * @author 2017/06/01 土屋 裕児  III-V1-5-1 変更
+ * @author 2026/04/15 久保田 萌実 IV-V1-2-1 変更
  */
 public final class ChangePasswordCL extends AbstractFrame implements IMessageReceiver, IParameterReceiver {
 
@@ -175,12 +179,12 @@ public final class ChangePasswordCL extends AbstractFrame implements IMessageRec
      * 閉じるボタンです。
      */
     private BaseButton closeBtn = null;
-
-    /**
-     * この画面がクローズされているかどうかを示します。
-     */
-    private boolean closed = false;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * この画面がクローズされているかどうかを示します。
+    // */
+    //private boolean closed = false;
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] コンストラクタです。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -223,8 +227,9 @@ public final class ChangePasswordCL extends AbstractFrame implements IMessageRec
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
         // III-V1-5-1 変更
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 270, 250));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 350, 250));
-
+        // IV-V1-2-1 変更行        
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 350, 250));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 350 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 250 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getMainPanel());
 

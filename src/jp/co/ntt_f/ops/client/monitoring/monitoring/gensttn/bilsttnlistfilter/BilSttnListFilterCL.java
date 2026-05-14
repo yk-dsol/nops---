@@ -21,6 +21,7 @@ import java.util.List;
 // IV-V1-2-3 追加開始
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 // IV-V1-2-3 追加終了
 
 import javax.swing.JLabel;
@@ -39,35 +40,41 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.XMLUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
-// IV-V1-2-1 削除行
-//import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
+import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-//TODO IV-V1-2-1 追加開始（後でパッケージ名変更予定）
+// IV-V1-2-1 変更行
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
-//import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
+// IV-V1-2-1 変更行
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-3 追加行
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+// IV-V1-2-1 削除行
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-//TODO IV-V1-2-1 追加終了（後でパッケージ名変更予定）
+// IV-V1-2-1 追加行
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 
-//TODO IV-V1-2-1 変更開始（後でパッケージ名変更予定）
+// IV-V1-2-1 変更開始
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
-//TODO IV-V1-2-1 変更終了（後でパッケージ名変更予定）
+// IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
@@ -77,11 +84,9 @@ import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
-// IV-V1-2-3 追加行
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AlarmConfirmedEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AsyncEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.CommonAlarmEventParameters;
-// TODO IV-V1-2-1 変更行（後でパッケージ名変更予定）
+// IV-V1-2-1 変更行
 //import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.KeihoMskChangeEventParameters;
@@ -91,8 +96,10 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.StateChangeEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.TokuteiFlgEventParameters;
-// IV-V1-2-3 追加行
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheException;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheManager;
 // IV-V1-2-3 追加開始
@@ -130,6 +137,8 @@ import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.PreregiListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.ServcntListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.SitenListBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import com.sun.jdi.Value;
 // IV-V1-2-1 削除開始
 //import com.klg.jclass.table.JCCellRange;
 //import com.klg.jclass.table.JCTableEnum;
@@ -139,7 +148,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 設備監視システム ビル状況一覧（フィルタ）機能の画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/14 CWK2-0194 PT  対応。
  *            2006/05/04 CWK2-0233 SI4 対応。
  *            2006/05/29 CWK2-0144 FC  対応。
@@ -152,9 +161,10 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2007/09/18 v3_1-99 変更。
  *            2007/09/19 v3_1-20 変更。
  *            2012/08/31 CWII-1562 SIバグ修正。
- *            2026/02/02 IV-V1-2-1 変更。</p>
- * <p>Copyright(c) 2005,2026 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision$</p>
+ *            2026/02/09 IV-V1-2-1 変更。
+ *            2026/02/09 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/03/14 梶村 健太 CWK2-0194 PT  バグ修正
  * @author 2006/05/04 原口 雅則 CWK2-0233 SI4 バグ修正
@@ -168,7 +178,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/09/18 方 頴慧 v3_1-99 変更
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
  * @author 2012/08/31 林 範そく CWII-1562 SIバグ修正
- * @author 2026/02/02 金 スヒョン IV-V1-2-1 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-3 変更
  */
 public class BilSttnListFilterCL extends  AbstractAsyncFrame
     implements IDoubleBufferedTableOwner, ISortCondInputCallBack {
@@ -176,7 +187,7 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id$";
+    private static final String rcsid = "$Id: BilSttnListFilterCL.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * 機能 ID にビル状況一覧(フィルタ)の画面ID を設定します。
@@ -223,7 +234,7 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
     // IV-V1-2-1 変更行
     //public static final int[] TABLE_COLUMN_WIDTH = {0, 0, 0, 140,
     //        0, 254, 0, 21, 21, 16, 50, 50, 50, 50, 21, 102, 23, 23, 23, 60, 21, 60, 0, 0, 0, 0, 0, 0, 0, 0};
-    public static final int[] TABLE_COLUMN_WIDTH = {130,230, 21, 21, 21, 16, 50, 50, 50, 50, 16, 102, 23, 23, 23, 60, 21, 80};
+    public static final int[] TABLE_COLUMN_WIDTH = {140,254, 25, 21, 21, 16, 50, 50, 50, 50, 21, 102, 23, 23, 23, 60, 21, 80};
 
     /**
      * 並べ替え条件画面への引渡し情報です。
@@ -544,12 +555,6 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
      *  スクロールペインです。
      */
     private JScrollPane sPane;
-    
-    /**
-     * スクロールバーの幅です。
-     */
-    private static final int WIDTH_SCROLL_BAR = 19;
-    
     // IV-V1-2-1 追加終了
 
     /**
@@ -560,7 +565,9 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
      */
     public BilSttnListFilterCL() {
 
-        super(true, true, 1024);
+        // IV-V1-2-1 変更行
+        //super(true, true, 1024);
+        super(true, true, 1069 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -576,7 +583,10 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 625));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 625));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1069+ GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT,
+        625 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フォーカストラヴァーサルポリシーを生成
@@ -725,11 +735,9 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
             
             // IV-V1-2-1 追加開始
             // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
-            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-            // IV-V1-2-1 変更行
-            //sPane.setLocation(8, 189);
-            sPane.setLocation(8, 289);
-            sPane.setSize(990, 270);
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(8, 278);
+            sPane.setSize(1044, 267);
             sPane.setViewport(new JViewport());
             sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
             sPane.setBorder(new LineBorder(Color.BLACK, 0));
@@ -743,18 +751,14 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
             
             // ヘッダーテーブルにカラムヘッダーを設定
             headerTable.setColumnHeader(columnHeader);
-            // IV-V1-2-1 変更行
-            //headerTable.setLocation(8,120);
-            headerTable.setLocation(8,220);
-            headerTable.setSize(1052, 69);
+            headerTable.setLocation(8,215);
+            headerTable.setSize(1052, 63);
             
             // ヘッダーテーブル用のスクロールペインを生成
             // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
             JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-            // IV-V1-2-1 変更行
-            //sPaneHeader.setLocation(8, 120);
-            sPaneHeader.setLocation(8, 220);
-            sPaneHeader.setSize(1052, 69);
+            sPaneHeader.setLocation(8, 215);
+            sPaneHeader.setSize(1052, 63);
             sPaneHeader.setVisible(true);
             sPaneHeader.setViewportView(headerTable);
             sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
@@ -771,22 +775,34 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
             panelMain.add(sPane,null);
             // IV-V1-2-1 追加終了
 
-            // IV-V1-2-1 削除開始
+            
             // コンテントペインコンポーネントリスナーを生成
-            //ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
+            ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
             // 描画する領域の高さを設定
-            //cpca.setViewHeight(590);
+            cpca.setViewHeight(590);
+            // IV-V1-2-1 修正開始
             // ヘッダ区画の高さを設定
             //cpca.setHeaderHeight(215);
+            cpca.setHeaderHeight(278);
             // リサイズコンポネント区画の最低描画の高さを設定
-            //cpca.setMinimumResizeHeight(110);
+            //cpca.setMinimumResizeHeight(69);
+            cpca.setMinimumResizeHeight(45);
+            // IV-V1-2-1 修正終了
             // フッタ区画の高さを設定
-            //cpca.setFooterHeight(35);
-            // 再配置するコンポーネントを登録(リサイズしない)
-            //cpca.addRelocationComponent(getFooterPanel());
-            // メインパネルにコンテントペインコンポーネントリスナーを登録
-            //panelMain.addComponentListener(cpca);
+            cpca.setFooterHeight(35);
+            // IV-V1-2-1 削除開始
+            // リサイズと再配置するコンポーネントを登録
+            //cpca.addResizeComponent(tableSrcList);
+            // リサイズと再配置するコンポーネントを登録
+            //cpca.addResizeComponent(bufferTableSrcList);
             // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加行
+            cpca.addResizeComponent(sPane);
+            // 再配置するコンポーネントを登録(リサイズしない)
+            cpca.addRelocationComponent(getFooterPanel());
+            // メインパネルにコンテントペインコンポーネントリスナーを登録
+            panelMain.addComponentListener(cpca);
+            
         }
         return panelMain;
     }
@@ -826,7 +842,9 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
 
             footerPanel = new BasePanel();
             footerPanel.setLocation(0, 560);
-            footerPanel.setSize(1020, 30);
+            // IV-V1-2-1 変更行
+            //footerPanel.setSize(1020, 30);
+            footerPanel.setSize(1060, 30);
             footerPanel.setLayout(null);
             footerPanel.add(getButtonClose(), null);
         }
@@ -1067,7 +1085,9 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         if (buttonClose == null) {
 
             buttonClose = new BaseButton();
-            buttonClose.setLocation(894, 0);
+            // IV-V1-2-1 変更行
+            //buttonClose.setLocation(894, 0);
+            buttonClose.setLocation(930, 0);
             buttonClose.setText("閉じる");
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
         }
@@ -2038,7 +2058,66 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         
         // テーブルのデータモデルを生成
         BaseTableDataModel model = new BaseTableDataModel();
-        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH);
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH) {
+            // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+        
+                Object value = getValueAt(row,col);
+                
+                // 特異情報有りマークが表示されている場合
+                if(value instanceof ImageIcon) {
+                    return TextHelper.createTokuiInfoToolTipText();
+                }
+                
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(row);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+                
+                
+                // 蓄電池最短保持時間の詳細情報表示
+                if (col == BilSttnListFilterRowGroup.DISCHARTIM_COL) {
+                    // ツールチップ表示
+                    String detail;
+                    
+                    // 最短保持時間表示有無判断
+                    boolean isRowNotBlank = value != null && !value.toString().trim().isEmpty();
+                    
+                    try {
+                        // 最短保持時間が表示されている場合
+                        if(isRowNotBlank) {
+                            detail = buildToolTipTable(group);
+                            return detail;
+                        }
+                      
+                    } catch (AlarmCacheException event) {
+                        // 例外が存在しない場合及びインスタンスが InterruptedException 以外の場合
+                        if (!(event.getCause() != null && event.getCause() instanceof InterruptedException)) {
+
+                            // システム異常ログを出力
+                            writeFatalErroLog(ID_SYSTEM_ERROR_LOG, event);
+
+                            // 画面終了フラグを終了に設定
+                            setFrameEndFlag(true);
+
+                            // エラーダイアログを表示
+                            showErrorDialog(ID_SYSTEM_ERROR);
+                        }
+                    }
+                } else {
+                    // ツールチップ非表示
+                    setToolTipText(null);
+                }
+                
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
         // IV-V1-2-1 変更終了
 
         // IV-V1-2-1 削除開始
@@ -2107,7 +2186,6 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         table.addMouseMotionListener(new MouseMotionListener() {
 
             public void mouseDragged(MouseEvent event) {
-
             }
 
             public void mouseMoved(MouseEvent event) {
@@ -2139,18 +2217,11 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
                     // ビル特異情報
                     if (cpColumn == BilSttnListFilterRowGroup.BLINM_COL_TOKUI) {
                         Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
-                                .getValueAt(BilSttnListFilterRowGroup.BLINM_COL);
+                                .getValueAt(BilSttnListFilterRowGroup.BLINM_COL_TOKUI);
                         // 特異情報有りマークが表示されている場合
                         if (o instanceof ImageIcon) {
-                            table.setToolTipText("特異情報有り");
+                            cursorType = Cursor.HAND_CURSOR;
                         }
-                    }
-
-                    // 蓄電池最短保持時間
-                    if (cpColumn == BilSttnListFilterRowGroup.DISCHARTIM_COL) {
-                        // ツールチップ表示
-                        String detail = buildToolTipTable(group);
-                        table.setToolTipText(detail);
                     }
                 }
                 // マウスカーソルを設定
@@ -2172,184 +2243,162 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      * @param group ビル状況一覧フィルタ機能で使用する行グループ
      * @return 詳細情報表示用HTMLテーブル文字列
+     * @throws AlarmCacheException 
      */
-    private String buildToolTipTable(IBaseTableRowGroup group) {
-
+    private String buildToolTipTable(IBaseTableRowGroup group) throws AlarmCacheException {
+      
         // 詳細情報表示用HTMLテーブル文字列
         StringBuilder tooltip = new StringBuilder();
-
+        
         BilSttnListFilterRowGroup rowGroup = (BilSttnListFilterRowGroup) group;
         BilSttnListFilterAlarmInfo alarmInfo = rowGroup.getAlarmInfo();
 
         // ビルＩＤ取得
         String bilId = alarmInfo.getBillId();
-        // 警報情報リスト
-        List alarmInfoList = null;
 
-        // 警報キャッシュの参照処理のオブジェクトを生成
-        BilSttnListFilterCacheReader reader = new BilSttnListFilterCacheReader();
-        // 警報キャッシュマネージャを取得
+        // ビル情報を格納するリスト
+        List billInfoList = new ArrayList();
+
+        // 蓄電池最短保持時間の詳細情報表示処理で使用するビル情報取得処理のオブジェクトを生成
+        BilSttnListFilterBillInfoCacheReader reader = new BilSttnListFilterBillInfoCacheReader();
+        // ビル情報取得マネージャを取得
         AlarmCacheManager manager = AlarmCacheManager.getInstance();
-        // イベントパラメータ生成処理
-        AlarmConfirmedEventParameters params = new AlarmConfirmedEventParameters();
-        // ビルID設定
-        params.setBillId(bilId);
-        // イベントオブジェクト構築
-        MonitoringEvent event =
-                new MonitoringEvent(null, MonitoringEvent.ALARM_CONFIRMED, params);
+        // ビル情報の取得処理を実行
+        billInfoList = (List) manager.readCache(reader, bilId);
+        BillInfo billInfo = (BillInfo) billInfoList.get(0);
 
-        try {
-            // 警報キャッシュの参照処理を実行
-            alarmInfoList = (List) manager.readCache(reader, event);
+        // ビル情報から設備運転状態情報を取得
+        List equipOpeStatInfoList = new ArrayList();
+        equipOpeStatInfoList = billInfo.getEquipOpeStatInfoList();
 
-            // 取得したビルＩＤをキーに、ビル情報を取得
-            BillInfo billInfo = (BillInfo) alarmInfoList.get(0);
+        // ビル情報から発生中警報情報を取得
+        UdgenAlarmInfo udgenAlarmInfo = billInfo.getUdgenAlarmInfo();
 
-            // ビル情報から設備運転状態情報を取得
-            List equipOpeStatInfoList = billInfo.getEquipOpeStatInfoList();
+        // 詳細情報表示用ＭＡＰを作成
+        Map<Integer, BilSttnListFilterDetailInfo> detailInfomap = new HashMap<Integer, BilSttnListFilterDetailInfo>();
 
-            // ビル情報から発生中警報情報を取得
-            UdgenAlarmInfo udgenAlarmInfo = billInfo.getUdgenAlarmInfo();
+        // 詳細情報表示パラメータを作成
+        BilSttnListFilterDetailInfo detailInfo = new BilSttnListFilterDetailInfo();
 
-            // 詳細情報表示用ＭＡＰを作成
-            Map<Integer, BilSttnListFilterDetailInfo> detailInfomap =
-                    new HashMap<Integer, BilSttnListFilterDetailInfo>();
+        int equipOpeStatInfoListCount = equipOpeStatInfoList.size();
+      
+        // 設備運転状態情報の数分ループを開始
+        for (int i = 0; i < equipOpeStatInfoListCount; i++) {
 
-            // 詳細情報表示パラメータを作成
-            BilSttnListFilterDetailInfo detailInfo = null;
+            // 発生中警報情報の蓄電池放電中件数が0件以下の場合、以降の処理をスキップし、次のループ処理に移る
+            if (udgenAlarmInfo.getAccumuDischgCnt() < 0) {
+                continue;
+            }
 
+            // ビル情報から発生・復旧識別が発生かつ、地気端子種別が「蓄電池放電」の警報情報を取得
+            List alarmInfoList = billInfo.findAlarmInfoList(new BilSttnListFilterTargetFinder());
 
-            int equipOpeStatInfoListCount = equipOpeStatInfoList.size();
-            // 設備運転状態情報の数分ループを開始
-            for (int i = 0; i < equipOpeStatInfoListCount; i++) {
+            // 取得した警報情報の数分ループ処理を開始
+            int alarmInfoListCount = alarmInfoList.size();
+        
+            for (int j = 0; j < alarmInfoListCount; j++) {
 
-                // 発生中警報情報の蓄電池放電中件数が0件以下の場合、以降の処理をスキップし、次のループ処理に移る
-                if (udgenAlarmInfo.getAccumuDischgCnt() < 0) {
-                    continue;
-                }
+                // 警報情報
+                AlarmInfo cacheAlarmInfo = (AlarmInfo) alarmInfoList.get(j);
+          
+                // 設備運転状態情報
+                EquipOpeStatInfo equipOpeStatInfo = (EquipOpeStatInfo) equipOpeStatInfoList.get(i);
 
-                // ビル情報から発生・復旧識別が発生かつ、地気端子種別が「蓄電池放電」の警報情報を取得
-                List billInfoList =
-                        billInfo.findAlarmInfoList(new BilSttnListFilterTargetFinder());
+                // 警報情報の監視装置ＩＤと/設備運転状態情報の監視装置ＩＤが同じ場合
+                if (cacheAlarmInfo.getSotiId().equals(equipOpeStatInfo.getSotiId())) {
 
-                // 取得した警報情報の数分ループ処理を開始
-                int billInfoListCount = billInfoList.size();
-                for (int j = 0; j < billInfoListCount; j++) {
+                    // 設備運転状態情報のエンジン・蓄電池ＣＤが蓄電池（－４８Ｖ系）だった場合
+                    if (equipOpeStatInfo.getEngbatsbtCd().equals(EngBatSbtCdConstants.BAT_48V)) {
 
-                    // 警報情報
-                    AlarmInfo billInfoTarget = (AlarmInfo) billInfoList.get(j);
-                    // 設備運転状態情報
-                    EquipOpeStatInfo equipOpeStatInfo =
-                            (EquipOpeStatInfo) equipOpeStatInfoList.get(j);
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
 
-                    // 警報情報の監視装置ＩＤと/設備運転状態情報の監視装置ＩＤが同じ場合
-                    if (billInfoTarget.getSotiId() == equipOpeStatInfo.getSotiId()) {
-                        // 設備運転状態情報のエンジン・蓄電池ＣＤが蓄電池（－４８Ｖ系）だった場合
-                        if (equipOpeStatInfo
-                                .getEngbatsbtCd() == EngBatSbtCdConstants.BAT_48V) {
-                            // 設備運転状態情報の資産管理会社ＣＤが存在する場合
-                            if (equipOpeStatInfo
-                                    .getSSisnkaiCd() != NullValueConstants.INT_NULL) {
-                                // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
-                                detailInfo = detailInfomap
-                                        .get(equipOpeStatInfo.getSSisnkaiCd());
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
 
-                                // 詳細情報表示パラメータの最短保持時間(-48V)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
-                                if (detailInfo.getMinHoldingTime48() > equipOpeStatInfo
-                                        .getUntenImTm()) {
-                                    // 最短保持時間(-48V)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
-                                    detailInfo.setMinHoldingTime48(
-                                            equipOpeStatInfo.getUntenImTm());
-                                    detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),
-                                            detailInfo);
-                                }
-                            } else {
-                                // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
-                                detailInfo
-                                        .setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
-                                detailInfo.setMinHoldingTime48(
-                                        equipOpeStatInfo.getUntenImTm());
-                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),
-                                        detailInfo);
+                            // 詳細情報表示パラメータの最短保持時間(-48V)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTime48() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(-48V)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
                             }
                         } else {
-                            // 設備運転状態情報の資産管理会社ＣＤが存在する場合
-                            if (equipOpeStatInfo
-                                    .getSSisnkaiCd() != NullValueConstants.INT_NULL) {
-                                // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
-                                detailInfo = detailInfomap
-                                        .get(equipOpeStatInfo.getSSisnkaiCd());
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                        }
+                    } else {
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
 
-                                // 詳細情報表示パラメータの最短保持時間(-48V)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
-                                if (detailInfo.getMinHoldingTimeOth() > equipOpeStatInfo
-                                        .getUntenImTm()) {
-                                    // 最短保持時間(-48V)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
-                                    detailInfo.setMinHoldingTimeOth(
-                                            equipOpeStatInfo.getUntenImTm());
-                                    detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),
-                                            detailInfo);
-                                }
-                            } else {
-                                // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
-                                detailInfo
-                                        .setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
-                                detailInfo.setMinHoldingTimeOth(
-                                        equipOpeStatInfo.getUntenImTm());
-                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),
-                                        detailInfo);
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
+
+                            // 詳細情報表示パラメータの最短保持時間(その他)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTimeOth() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(その他)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),detailInfo);
                             }
+                        } else {
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
                         }
                     }
                 }
-
-                // 詳細情報表示用ＭＡＰをキー（資産管理会社ＣＤ）の昇順にソート
-                List<Integer> detailInfoSortList =
-                        new ArrayList<Integer>(detailInfomap.keySet());
-                Collections.sort(detailInfoSortList);
-
-                // 詳細情報表示用の表作成
-                tooltip.append("<html>");
-                tooltip.append("<table border='1' cellpadding='3' cellspacing='0'>");
-
-                // 詳細情報表示用ＭＡＰの要素数分ループを開始
-                for (Integer Key : detailInfoSortList) {
-                    detailInfo = detailInfomap.get(Key);
-
-                    // 詳細情報表示パラメータの最短保持時間(-48V)の値が初期値以外の場合
-                    // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「-48V」、3列目に詳細情報表示パラメータの最短保持時間(-48V)を設定する。
-                    if (detailInfo.getMinHoldingTime48() != NullValueConstants.INT_NULL) {
-                        tooltip.append("<tr>");
-                        tooltip.append("<td>").append(detailInfo.getSSisnkaiNm())
-                                .append("</td>");
-                        tooltip.append("<td>-48V</td>");
-                        tooltip.append("<td>").append(detailInfo.getMinHoldingTime48())
-                                .append("</td>");
-                        tooltip.append("<tr>");
-                    }
-                    // 詳細情報表示パラメータの最短保持時間(その他)の値が初期値以外の場合
-                    // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「その他」、3列目に詳細情報表示パラメータの最短保持時間(その他)を設定する。
-                    if (detailInfo
-                            .getMinHoldingTimeOth() != NullValueConstants.INT_NULL) {
-                        tooltip.append("<tr>");
-                        tooltip.append("<td>").append(detailInfo.getSSisnkaiNm())
-                                .append("</td>");
-                        tooltip.append("<td>その他</td>");
-                        tooltip.append("<td>").append(detailInfo.getMinHoldingTimeOth())
-                                .append("</td>");
-                        tooltip.append("<tr>");
-                    }
-                }
-                tooltip.append("</table>");
-                tooltip.append("</html>");
-
             }
-        } catch (AlarmCacheException e) {
-            e.printStackTrace();
+            
+            if(detailInfomap.isEmpty()) {
+                continue;
+            }
+
+            // 詳細情報表示用ＭＡＰをキー（資産管理会社ＣＤ）の昇順にソート
+            Map<Integer, BilSttnListFilterDetailInfo> sortedDetailInfomap = new TreeMap(detailInfomap);
+
+            // 詳細情報表示用の表作成
+            tooltip.append("<html>");
+            tooltip.append("<table border='1' cellpadding='3' cellspacing='0'>");
+
+            // 詳細情報表示用ＭＡＰの要素数分ループを開始
+            for(BilSttnListFilterDetailInfo sortedDetailInfo : sortedDetailInfomap.values()) {
+        
+                 // 詳細情報表示パラメータの最短保持時間(-48V)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「-48V」、3列目に詳細情報表示パラメータの最短保持時間(-48V)を設定する。
+                if (sortedDetailInfo.getMinHoldingTime48() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>-48V</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTime48())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+                // 詳細情報表示パラメータの最短保持時間(その他)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「その他」、3列目に詳細情報表示パラメータの最短保持時間(その他)を設定する。
+                if (sortedDetailInfo.getMinHoldingTimeOth() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>その他</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTimeOth())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+            }
+            tooltip.append("</table>");
+            tooltip.append("</html>");
         }
-
+        
         // 詳細情報表示用の表をツールチップに設定
-        return tooltip.toString();
-
+        if(!tooltip.isEmpty()) {
+            return tooltip.toString();
+        } else {
+            return null;
+        }
+      
     }
     // IV-V1-2-3 追加終了
 
@@ -3576,9 +3625,6 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
                 comboBox.addBaseComboBoxItem(item);
             }
         }
-        
-        comboBox.setSelectedIndex(0);
-        
     }
 
     /**
@@ -4121,6 +4167,7 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         // テーブル行の1行目
         FirstTableRow firstRow =
             (FirstTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.FIRST_TABLE_ROW);
+
         // 入局状態を設定
         firstRow.setEnterStat(alarmInfo.getTableEnterStat());
         // 警報マスクを設定
@@ -4187,7 +4234,8 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
                                             FirstTableRow firstRow) {
 
         // セルスタイル
-        BaseCellStyle cellStyle;
+        // IV-V1-2-1 削除行
+        //BaseCellStyle cellStyle;
 
         // IV-V1-2-1 削除開始
         // // セルスタイルを取得
@@ -4284,7 +4332,8 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         SecondTableRow secondRow) {
 
       // セルスタイル
-      BaseCellStyle cellStyle;
+      // IV-V1-2-1 削除行
+      //BaseCellStyle cellStyle;
 
       // IV-V1-2-1 削除開始
       // // MJ(B系)セルスタイルを取得
@@ -4344,26 +4393,28 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
      * @param newColor   背景色
      * @param keihoCount 警報件数
      */
-    private void setCellColor(BaseCellStyle cellStyle,
-        Color newColor,
-        int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // 警報件数が0件より上の場合
-            if (keihoCount > 0) {
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
+    // IV-V1-2-1 削除開始
+//    private void setCellColor(BaseCellStyle cellStyle,
+//                                Color newColor,
+//                                int keihoCount) {
+//
+//        // グレーアウトでない場合
+//        if (cellStyle.getBackground() == null
+//                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
+//
+//            // 警報件数が0件より上の場合
+//            if (keihoCount > 0) {
+//
+//                //セル背景色設定
+//                cellStyle.setBackground(newColor);
+//            } else {
+//
+//                // セルのデフォルト背景色を設定
+//                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+//            }
+//        }
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] テーブル更新時にＥＮＧ台数のセルの背景色を設定をします。</p>
@@ -4374,33 +4425,35 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
      * @param newColor   背景色
      * @param keihoCount 警報件数
      */
-    private void setEngCellColor(BaseCellStyle cellStyle,
-                                int engFlag,
-                                Color newColor,
-                                int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // CWK2-0233 SI4 修正開始
-            //// 警報件数が0件より上の場合ないしはエンジン無(共有)の場合
-            //if (keihoCount > 0 || (engFlag == EngineFlgConstants.NONE_COMMON)) {
-            // ＥＮＧ有 または ＥＮＧ有（共有） または ＥＮＧ無（共有）の場合
-            if (engFlag == EngineFlgConstants.EXIST
-                    || engFlag == EngineFlgConstants.EXIST_COMMON
-                    || engFlag == EngineFlgConstants.NONE_COMMON) {
-            // CWK2-0233 SI4 修正終了
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
+    // IV-V1-2-1 削除開始
+//    private void setEngCellColor(BaseCellStyle cellStyle,
+//                                int engFlag,
+//                                Color newColor,
+//                                int keihoCount) {
+//
+//        // グレーアウトでない場合
+//        if (cellStyle.getBackground() == null
+//                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
+//
+//            // CWK2-0233 SI4 修正開始
+//            //// 警報件数が0件より上の場合ないしはエンジン無(共有)の場合
+//            //if (keihoCount > 0 || (engFlag == EngineFlgConstants.NONE_COMMON)) {
+//            // ＥＮＧ有 または ＥＮＧ有（共有） または ＥＮＧ無（共有）の場合
+//            if (engFlag == EngineFlgConstants.EXIST
+//                    || engFlag == EngineFlgConstants.EXIST_COMMON
+//                    || engFlag == EngineFlgConstants.NONE_COMMON) {
+//            // CWK2-0233 SI4 修正終了
+//
+//                //セル背景色設定
+//                cellStyle.setBackground(newColor);
+//            } else {
+//
+//                // セルのデフォルト背景色を設定
+//                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+//            }
+//        }
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] イベント取得データを行グループと比較し削除します。</p>
@@ -4466,8 +4519,10 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
                 if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
 
                     // テーブル行の1行目
-                    FirstTableRow firstRow =
-                        (FirstTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除開始
+//                    FirstTableRow firstRow =
+//                        (FirstTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除終了
 
                     // IV-V1-2-1 変更行
                     // セルスタイルを取得
@@ -4546,7 +4601,8 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
         // ビル状況一覧フィルタ機能で使用する行グループ
         BilSttnListFilterRowGroup rowGroup;
         // テーブル行の1行目
-        FirstTableRow firstRow;
+        // IV-V1-2-1 削除行
+        //FirstTableRow firstRow;
         // テーブル行の2行目
         SecondTableRow secondRow;
         // 現在時刻のlong値
@@ -4561,7 +4617,8 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
             alarmInfo = rowGroup.getAlarmInfo();
 
             // テーブル行の1行目を取得
-            firstRow = (FirstTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.FIRST_TABLE_ROW);
+            // IV-V1-2-1 削除行
+            //firstRow = (FirstTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.FIRST_TABLE_ROW);
             // テーブル行の2行目を取得
             secondRow = (SecondTableRow) rowGroup.getTableRow(BilSttnListFilterRowGroup.SECOND_TABLE_ROW);
 
@@ -4714,20 +4771,13 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
     // IV-V1-2-3 追加開始
     /**
      * <p>[概 要] ビル状況一覧フィルタ機能で使用する警報情報抽出条件です。</p>
-     * <p>[詳 細] 初期表示または非同期警報または状態変化警報または
-     *            警報確認または多発マスク解除通知受信の際に使用されます。</p>
+     * <p>[詳 細] 蓄電池最短保持時間の詳細情報表示処理の際に使用されます。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
-     * <p>$Revision$</p>
-     * @author 服部 真一
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * @author 金スヒョン
      */
     private static final class BilSttnListFilterTargetFinder implements IAlarmInfoFinder {
-
-        /**
-         * 履歴情報格納変数です。
-         */
-        private static final String rcsid = "$Id$";
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -4759,5 +4809,8 @@ public class BilSttnListFilterCL extends  AbstractAsyncFrame
 }
 
 /*
- * $Log$
+ * $Log: BilSttnListFilterCL.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
  */

@@ -31,7 +31,11 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -81,7 +85,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報変更(ＢＬ[監視対象外])1/2です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/20 CWK2-0089 SI3 リソース改善 対応。
  *            2006/5/21 CWK2-0012 FC 故障処理票記述漏れ分の追加修正。
  *            2006/05/23 CWK2-0060FC 対応。
@@ -94,8 +98,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2008/01/23 v3_2-35 削除。</p>
  *            2012/04/02 II-V1-4 変更。
  *            2012/08/31 CWII-1562 SIバグ修正。
- *            2016/12/06 故障管理ID：0002506 対応。</p>
- * <p>Copyright(c) 2005,2016 NTT FACILITIES. All rights reserved.</p>
+ *            2016/12/06 故障管理ID：0002506 対応。
+ *            2026/04/15 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/2/20 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -111,6 +116,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2012/04/02 水野 陽一 II-V1-4 変更
  * @author 2012/08/31 林 範そく CWII-1562 SIバグ修正
  * @author 2016/12/06 李 恵真 故障管理ID：0002506 対応
+ * @author 2026/04/15 久保田 萌実 IV-V1-2-1 変更
  */
 public class ScBlMonitorOutTarget1CL
         extends AbstractSupportFrame
@@ -595,7 +601,9 @@ public class ScBlMonitorOutTarget1CL
         // タイトル
         this.setTitle(FUNCTION_NAME);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 595));
+        // IV-V1-2-1 変更行        
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 595));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 595 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // 画面項目のフォーカスを設定します。
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -1238,7 +1246,8 @@ public class ScBlMonitorOutTarget1CL
         String sitendCd = areaComboBox.getSelectedCode();
         String eigyoCd = kenikiComboBox.getSelectedCode();
         String scCd = scComboBox.getSelectedCode();
-        String billId = billComboBox.getSelectedCode();
+        // IV-V1-2-1 削除行
+        //String billId = billComboBox.getSelectedCode();
         String sisanCd = sisnkaiComboBox.getSelectedCode();
 
         // コンボボックスの配列を生成する
@@ -2962,7 +2971,8 @@ public class ScBlMonitorOutTarget1CL
         comboBox.addBaseComboBoxItem(empty);
 
         int idx = 0;
-        String bkcode = "";
+        // IV-V1-2-1 削除行
+        //tring bkcode = "";
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 Map row = (Map) dataList.get(i);
@@ -3332,7 +3342,8 @@ public class ScBlMonitorOutTarget1CL
      * @return 比較結果値
      */
     private boolean isStrEquals(String str1, String str2) {
-        boolean isEquals = false;
+        // IV-V1-2-1 削除行
+        //boolean isEquals = false;
         str1 = str1 == null ? "" : str1;
         str2 = str2 == null ? "" : str2;
         return str2.equals(str1);

@@ -21,14 +21,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/08/04 CWK2-0072 MA  対応。
  *            2006/08/30 CWK2-0035 MA  対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2026/03/16 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/08/04 梶村 健太 CWK2-0072 MA  バグ修正
  * @author 2006/08/30 原口 雅則 CWK2-0035 MA  バグ修正
+ * @author 2026/03/16 申 晙燮 IV-V1-2-3 変更
  */
 final class CommTrblGenSttnListCacheReader extends AbstractAlarmCacheReader {
 
@@ -204,6 +206,9 @@ final class CommTrblGenSttnListCacheReader extends AbstractAlarmCacheReader {
                 commTrblGenSttnListAlarmInfo.setNewestSinsetuFlg(alarmInfo.getNewestSinsetuFlg());
                 // 警報情報の最新対応中フラグ
                 commTrblGenSttnListAlarmInfo.setNewestTaiocyuFlg(alarmInfo.getNewestTaiocyuFlg());
+                // IV-V1-2-3 追加行
+                // 警報情報の最新多発警報マスク中フラグ
+                commTrblGenSttnListAlarmInfo.setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
                 // 警報情報の最新設定値識別CD1
                 commTrblGenSttnListAlarmInfo.setNewestSetteisbtCd1(alarmInfo.getNewestSetteisbtCd1());
                 // 警報情報の最新時間しきい値1設定値
@@ -243,6 +248,14 @@ final class CommTrblGenSttnListCacheReader extends AbstractAlarmCacheReader {
                 commTrblGenSttnListAlarmInfo.setSisnjgshCd(alarmInfo.getSisnjgshCd());
                 // 警報情報の最新資産管理事業所名称
                 commTrblGenSttnListAlarmInfo.setNewestSisnjgshNm(alarmInfo.getNewestSisnjgshNm());
+                // IV-V1-2-3 追加開始
+                // ビル特異情報有無フラグ
+                commTrblGenSttnListAlarmInfo.setBillTokuiFlag(billInfo.getBilTokuInfoFlg());
+                // 警報特異情報有無フラグ
+                commTrblGenSttnListAlarmInfo.setGenTokuiFlag(alarmInfo.getKeihoTokuInfoFlg());
+                // 装置特異情報有無フラグ
+                commTrblGenSttnListAlarmInfo.setSotiTokuiFlag(alarmInfo.getSotiTokuInfoFlg());
+                // IV-V1-2-3 追加終了
 
                 // 通信異常発生状況一覧機能で使用する警報情報を追加
                 bufferAlarmInfoList.add(commTrblGenSttnListAlarmInfo);

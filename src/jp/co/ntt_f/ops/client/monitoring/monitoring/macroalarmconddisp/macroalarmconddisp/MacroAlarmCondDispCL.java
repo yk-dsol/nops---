@@ -1,13 +1,26 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.macroalarmconddisp.macroalarmconddisp;
 
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
@@ -26,17 +39,35 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+
+
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.base.AbstractMonitoringFrame;
@@ -44,27 +75,36 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.common.MeasureValueUtil;
 import jp.co.ntt_f.ops.message.cs.monitoring.macroalarmconddisp.macroalarmconddisp.MacroAlarmCondDispBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.macroalarmconddisp.macroalarmconddisp.MacroAlarmCondDispListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.macroalarmconddisp.macroalarmconddisp.MacroAlarmReqMsgBO;
+
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
 import jp.co.ntt_f.ops.message.cs.monitoring.macroalarmconddisp.macroalarmconddisp.MacroAlarmGenCondBO;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
+
 
 /**
  * <p>[概 要] マクロ警報条件表示です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/12/19 CWK2-0330 PT  対応。
- *            2006/06/22 CWK2-0138 PT2 対応。
- *            2006/12/26 v2_2-15 変更。</p>
- *            2007/05/14 CW22-0151SI 変更。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *           2006/06/22 CWK2-0138 PT2 対応。
+ *           2006/12/26 v2_2-15 変更。</p>
+ *           2007/05/14 CW22-0151SI 変更。
+ *           2026/02/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2006/06/22 原口 雅則 CWK2-0138 PT2 バグ修正
  * @author 2006/12/26 鄭林琳 v2_2-15 変更
  * @author 2007/05/14 方頴慧 CW22-0151SI 変更
+ * @author 2026/02/20 閔 太盈 IV-V1-2-1 変更
  */
 public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
 
@@ -132,7 +172,18 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      * 設定値識別ＣＤの値が「4」の時の設定値識別名称の定数です。
      */
     private static final String MEAS_SETUP_MIN_VALUE = "設定値（下限）";
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
 
+    /**
+     * 各カラムの幅です。
+     */
+    int[] columnWidth = {130, 260, 250, 204, 26, 115};
+    // IV-V1-2-1 追加終了
     /**
      * 復旧場合の表示日時です。
      */
@@ -155,32 +206,54 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
     /**
      * マクロ警報テーブルカラムヘッダのデータです。
      */
+    // IV-V1-2-1 変更開始
+    // private static final String[][] TABLE_COLUMN_HEDAER = {
+    //        {"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ",
+    //            "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア",
+    //            "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //            "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類",
+    //            "",
+    //            "日時" + ClientUtil.LINE_SEPARATOR + "状況"},
+    //        {"", "", "", "", "", ""},
+    //        {"", "", "", "", "", ""}};
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            {"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ",
-                "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類",
-                "",
-                "日時" + ClientUtil.LINE_SEPARATOR + "状況"},
-            {"", "", "", "", "", ""},
-            {"", "", "", "", "", ""}};
+          {"エリア", "ビル", "設備・号器", "警報種別", "", "日時"},
+          {"県域", "資産管理会社", "資産管理会社", "警報内容", "", "状況"},
+          {"サービスセンタ", "フロア", "", "対応分類", "", ""}};
+    // IV-V1-2-1 変更終了
 
     /**
      * マクロ警報発生条件テーブルカラムヘッダのデータです。
      */
+    // IV-V1-2-1 変更開始
+    // private static final String[][] TABLE_GEN_COLUMN_HEDAER = {
+    //       {"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ",
+    //             "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア",
+    //             "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //            "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類",
+    //            "",
+    //            "設定条件" + ClientUtil.LINE_SEPARATOR + "日時" + ClientUtil.LINE_SEPARATOR + "状況"},
+    //       {"", "", "", "", "", ""},
+    //       {"", "", "", "", "", ""}};
     private static final String[][] TABLE_GEN_COLUMN_HEDAER = {
-            {"エリア" + ClientUtil.LINE_SEPARATOR + "県域" + ClientUtil.LINE_SEPARATOR + "サービスセンタ",
-                "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社" + ClientUtil.LINE_SEPARATOR + "フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR + "対応分類",
-                "",
-                "設定条件" + ClientUtil.LINE_SEPARATOR + "日時" + ClientUtil.LINE_SEPARATOR + "状況"},
-            {"", "", "", "", "", ""},
-            {"", "", "", "", "", ""}};
+          {"エリア", "ビル", "設備・号器", "警報種別","", "設定条件"},
+          {"県域", "資産管理会社", "資産管理会社", "警報内容","", "日時"},
+          {"サービスセンタ", "フロア", "", "対応分類","", "状況"}};
+    // IV-V1-2-1 変更終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     *  ヘッダースクロールペインです。
+     */
+    private JScrollPane macroAlarmDataSPane;
+    //IV-V1-2-1 追加終了
+    
     /**
      * テーブルカラムヘッダグループの列数です。
      */
-    private static final int TABLE_COLUMN_SIZE = TABLE_COLUMN_HEDAER[0].length;
+    // IV-V1-2-1 変更行
+    // private static final int TABLE_COLUMN_SIZE = TABLE_COLUMN_HEDAER[0].length;
+    private static final int TABLE_COLUMN_SIZE = 6;
 
     /**
      * グループのヘッダの行数です。
@@ -223,10 +296,22 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
     }
 
     /**
-     * マクロ警報テーブル です。
+     * マクロ警報テーブルです。
      */
     private BaseTable tableMacroAlarm = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * マクロ警報データテーブルです。
+     */
+    private BaseTable tableMacroAlarmData = null;
+    
+    /**
+     * マクロ警報データテーブルの表示状態です。
+     */
+    private boolean tableMacroAlarmDataOpenStatus = true;
+    // IV-V1-2-1 追加終了
+    
     /**
      * マクロ警報テーブル（マクロ警報発生条件テーブル）の行カウントです。
      */
@@ -238,10 +323,22 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
     private int macroGenMainSize = 0;
 
     /**
-     * マクロ警報発生条件テーブル です。
+     * マクロ警報発生条件テーブルです。
      */
     private BaseTable tableMacroAlarmGen = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * マクロ警報発生条件データテーブルです。
+     */
+    private BaseTable tableMacroAlarmGenData = null;
+ 
+    /**
+     * マクロ警報発生条件データテーブルの表示状態です。
+     */
+    private boolean tableMacroAlarmGenDataOpenStatus = true;
+    // IV-V1-2-1 追加終了
+    
     /**
      * マクロ警報のラベルです。
      */
@@ -251,6 +348,20 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      * マクロ警報発生条件のラベルです。
      */
     private BaseLabel labelMacroAlarmGen = null;
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダテーブル行の縦のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+     
+    /**
+     * データテーブル行の縦のテーブル行のサイズです。
+     */
+    private static final int DATA_ROW_HEIGHT =  21;
+    // IV-V1-2-1 追加終了
+     
+    
 
     /**
      * <p>[概 要] 初期処理です。</p>
@@ -266,8 +377,11 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
         this.setTitle(FUNCTION_NAME);
 
         // 位置、サイズ設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1028, 542));
-
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1028, 542));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1028 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 542 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+        
+        
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
 
@@ -427,18 +541,29 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableMacroAlarm() {
         if (tableMacroAlarm == null) {
-            tableMacroAlarm = new BaseTable();
-
+          
+            // IV-V1-2-1 削除行
+            // tableMacroAlarm = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableMacroAlarm = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
+            
+            // IV-V1-2-1 削除行
             // テーブルの高さを23ピクセルで設定
-            tableMacroAlarm.setPixelHeight(JCTableEnum.ALL, 23);
+            // tableMacroAlarm.setPixelHeight(JCTableEnum.ALL, 23);
 
+            // IV-V1-2-1 削除行
             // セルタイプを設定
-            tableMacroAlarm.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
+            // tableMacroAlarm.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            
             // テーブルのサイズと位置を設定
             tableMacroAlarm.setLocation(10, 30);
-            tableMacroAlarm.setSize(1002, 138);
-
+            // IV-V1-2-1 変更行
+            // tableMacroAlarm.setSize(1002, 138);
+            tableMacroAlarm.setSize(985, TABLE_ROW_HEIGHT * 3);
+            
             // カラムヘッダーを生成(カラム数)
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
@@ -448,12 +573,57 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
 
                 for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE; rowloop++) {
+                  
+                    // IV-V1-2-1 追加行
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                  
                     //カラムヘッダセルの値を設定
                     colRow.setValueAt(TABLE_COLUMN_HEDAER[grouploop][rowloop], rowloop);
                     //colRow.
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
+                    
+                    // IV-V1-2-1 追加開始
+                    if (grouploop == 0) {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                                  false, false));
+                        
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false,
+                                  false, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                                  false, true));
+                        }
+                    } else if(grouploop == 1) {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  false, false)); 
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, false,
+                                  false, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  false, true));
+                        }
+                    } else {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  true, false));
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, false,
+                                  true, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  true, true));
+                        }
+
+                    }
+                    // IV-V1-2-1 追加終了
+                    
                     // ▼ボタン
                     if (rowloop == 4) {
                             // 2段目
@@ -494,62 +664,76 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                             colRow.setValueAt(buttonAllShow, rowloop);
                         }
                     }
+                     
+                    
+                  // IV-V1-2-1 削除開始
+                  // セルボーダーサイド
+                  // int cellBorderSide = 0;
+                  // 左右のセルボーダーサイドの設定。
+                  // if (rowloop == 3) {
+                  // 3列目ボタンはセルの左側のセルボーダー有り。
+                  //   cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                  // } else if (rowloop == 4) {
+                  //   4列目はセルのセルの右側のセルボーダー有り。
+                  //   cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                  // } else {
+                  //   それ以外は左右のセルボーダー有り。
+                  //   cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                  // }
 
-                    // セルボーダーサイド
-                    int cellBorderSide = 0;
+                  // 上下のセルボーダーサイドを設定
+                  // if (grouploop == 0) {
+                  //     if (rowloop != 4) {
 
-                    // 左右のセルボーダーサイドの設定。
-                    if (rowloop == 3) {
-                        // 3列目ボタンはセルの左側のセルボーダー有り。
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
-                    } else if (rowloop == 4) {
-                        // 4列目はセルのセルの右側のセルボーダー有り。
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
-                    } else {
-                        // それ以外は左右のセルボーダー有り。
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                    }
+                  //     カラムヘッダの0行目のときは上下側ボーダー有り
+                  //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM;
+                   
+                  //  } else {
+                  //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                  //  }
+                  // } else if (grouploop == 2 || rowloop >= 5 && grouploop == 1) {
+                  //   cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                  // }
 
-                    // 上下のセルボーダーサイドを設定
-                    if (grouploop == 0) {
-                        if (rowloop != 4) {
-
-                            // カラムヘッダの0行目のときは上下側ボーダー有り
-                            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                            | JCTableEnum.BORDERSIDE_BOTTOM;
-                        } else {
-                            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
-                        }
-                    } else if (grouploop == 2 || rowloop >= 5 && grouploop == 1) {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
-                    }
-
-                    // セルボーダーサイドを設定
-                    cellStyle.setCellBorderSides(cellBorderSide);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
-                    cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                    cellStyle.setVerticalAlignment(JLabel.CENTER);
-                    colRow.setCellStyleAt(cellStyle, rowloop);
+                  // セルボーダーサイドを設定
+                
+                  // cellStyle.setCellBorderSides(cellBorderSide);
+                  // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+                  // IV-V1-2-1 削除終了
+                    
+                  // IV-V1-2-1 追加行
+                  cellStyle.setBackground(new Color(205, 205, 205));
+                  
+                  cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                  cellStyle.setVerticalAlignment(JLabel.CENTER);
+                  colRow.setCellStyleAt(cellStyle, rowloop);
                 }
                 //カラムヘッダ行グループに追加する
                 columnHeader.addTableRow(colRow);
             }
-
+            
+            // IV-V1-2-1 削除開始
             // 列幅
-            int[] columnWidth = {130, 260, 250, 204, 26, 115};
+            // int[] columnWidth = {130, 260, 250, 204, 26, 115};
 
-            //テーブルへヘッダ行の設定
-            tableMacroAlarm.setColumnHeader(columnHeader, columnWidth);
+            // テーブルへヘッダ行の設定
+            // tableMacroAlarm.setColumnHeader(columnHeader, columnWidth);
 
             //カラムヘッダのスパン(マージ)を設定。
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-            tableMacroAlarm.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+            // tableMacroAlarm.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加行
+            tableMacroAlarm.setColumnHeader(columnHeader);
         }
-
+        // IV-V1-2-1 追加行
+        tableMacroAlarm.repaint();
+        
         return tableMacroAlarm;
     }
 
@@ -561,17 +745,27 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableMacroAlarmGen() {
         if (tableMacroAlarmGen == null) {
-            tableMacroAlarmGen = new BaseTable();
-
+            // IV-V1-2-1 削除行
+            // tableMacroAlarmGen = new BaseTable();
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableMacroAlarmGen = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
+            
             // テーブルの高さを23ピクセルに設定
-            tableMacroAlarmGen.setPixelHeight(JCTableEnum.ALL, 23);
+            // IV-V1-2-1 削除行
+            // tableMacroAlarmGen.setPixelHeight(JCTableEnum.ALL, 23);
 
             // セルタイプを設定
-            tableMacroAlarmGen.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 削除行
+            // tableMacroAlarmGen.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
             // テーブルのサイズと位置を設定
             tableMacroAlarmGen.setLocation(10, 198);
-            tableMacroAlarmGen.setSize(1002, 276);
+            // IV-V1-2-1 変更行
+            // tableMacroAlarmGen.setSize(1002, 276);
+            tableMacroAlarmGen.setSize(985, TABLE_ROW_HEIGHT * 3);
 
             //カラムヘッダ行グループの生成
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
@@ -588,6 +782,50 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                     //カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
+                    
+                    // IV-V1-2-1 追加行
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    // IV-V1-2-1 追加開始
+                    if (grouploop == 0) {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                                  false, false));
+                        
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, false,
+                                  false, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                                  false, true));
+                        }
+                    } else if(grouploop == 1) {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  false, false)); 
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, false,
+                                  false, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  false, true));
+                        }
+                    } else {
+                        if(rowloop == 3) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  true, false));
+                        } else if(rowloop == 4) {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, false,
+                                  true, true));
+                        } else {
+                            cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                                  true, true));
+                        }
+                    }
+                    // IV-V1-2-1 追加終了
+                    
+                    
                     // ▼ボタン
                     if (rowloop == 4) {
                             // 2段目
@@ -629,39 +867,43 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                         }
                     }
 
+                    // IV-V1-2-1 削除開始
                     // セルボーダーサイド
-                    int cellBorderSide = 0;
+                    // int cellBorderSide = 0;
 
                     // 左右のセルボーダーサイドの設定。
-                    if (rowloop == 3) {
-                        // 3列目ボタンはセルの左側のセルボーダー有り
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
-                    } else if (rowloop == 4) {
-                        // 4列目はセルのセルの右側のセルボーダー有り
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
-                    } else {
-                        // それ以外は左右のセルボーダー有り
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                    }
+                    // if (rowloop == 3) {
+                           // 3列目ボタンはセルの左側のセルボーダー有り
+                    //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                    // } else if (rowloop == 4) {
+                           // 4列目はセルのセルの右側のセルボーダー有り
+                    //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    // } else {
+                           // それ以外は左右のセルボーダー有り
+                    //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                    // }
 
                     // 上下のセルボーダーサイドを設定
-                    if (grouploop == 0) {
-                        if (rowloop != 4) {
-
-                            // カラムヘッダの0行目のときは上下側ボーダー有り
-                            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                            | JCTableEnum.BORDERSIDE_BOTTOM;
-                        } else {
-                            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
-                        }
-                    } else if (grouploop == 2 || rowloop >= 5 && grouploop == 1) {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
-                    }
+                    // if (grouploop == 0) {
+                    //     if (rowloop != 4) {
+                               // カラムヘッダの0行目のときは上下側ボーダー有り
+                    //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+                    //         | JCTableEnum.BORDERSIDE_BOTTOM;
+                    //     } else {
+                    //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                    //     }
+                    // } else if (grouploop == 2 || rowloop >= 5 && grouploop == 1) {
+                    //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    // }
 
                     // セルボーダーサイドを設定
-                    cellStyle.setCellBorderSides(cellBorderSide);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
-
+                    // cellStyle.setCellBorderSides(cellBorderSide);
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_ETCHED_OUT));
+                    // IV-V1-2-1 削除終了
+                    
+                    // IV-V1-2-1 追加行
+                    cellStyle.setBackground(new Color(205, 205, 205));
+                    
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
@@ -671,17 +913,22 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
             }
 
             //列幅
-            int[] columnWidth = {130, 260, 250, 204, 26, 115};
-            //テーブルへヘッダ行の設定
-            tableMacroAlarmGen.setColumnHeader(columnHeader, columnWidth);
-
+            // IV-V1-2-1 削除開始
+            // int[] columnWidth = {130, 260, 250, 204, 26, 115};
+            // テーブルへヘッダ行の設定
+            // tableMacroAlarmGen.setColumnHeader(columnHeader, columnWidth);
+  
             //カラムヘッダのスパン(マージ)を設定。
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-            tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+            // tableMacroAlarmGen.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加行
+            tableMacroAlarmGen.setColumnHeader(columnHeader);
         }
         return tableMacroAlarmGen;
     }
@@ -738,7 +985,7 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
             // 表示用のテーブル行全体リストに追加
             macroDispRowAll.add(listDispRowMain.get(i));
         }
-
+        
         // マクロ警報発生条件のメインデータのサイズを取得（ヘッダーの"▲▼"ボタンに使用）
         if (macroInfoFlg == 1) {
             macroGenMainSize = macroDispRowAll.size();
@@ -756,14 +1003,14 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 macroDispRowAll.add(listDispRowDetail.get(i));
             }
         }
-
+     
         // 行グループを生成
         detailRowGroup = new BaseTableRowGroup(TABLE_COLUMN_SIZE, macroRowSize);
 
         // 表示用テーブル行全体リストの数だけループ(行データ)
         int rowAllCnt = macroDispRowAll.size();
         for (int rowloop = 0; rowloop < rowAllCnt; rowloop++) {
-
+            
             // 一覧テーブルの単行を生成
             BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
 
@@ -808,21 +1055,24 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 // 表示用のテーブル行全体リストのサイズを判定して4列目の場合
                 } else if (rowAllCnt == MAIN_DATA_HEADER_ROW && column == 4) {
                     detailRow.setValueAt("", column);
-
+    
                 // 上記以外の場合
                 } else {
                     // テーブルの単行に設定
                     detailRow.setValueAt(macroDispRow.get(column), column);
                 }
-
+                
+                // IV-V1-2-1 追加行
+                detailRow.setHeight(DATA_ROW_HEIGHT);
+                    
                 // セルスタイルを設定
                 // CWK2-0138 PT2 修正開始
                 //detailRow.setCellStyleAt(setCellStyle(rowloop, column, macroRowSize,
                 //        macroAlaramBO.getKeihouSbtCD(), macroAlaramBO.getHeHuNM()), column);
                 detailRow.setCellStyleAt(setCellStyle(rowloop, column, macroRowSize,
-                        macroAlaramBO.getKeihouSbtCD(), macroAlaramBO.getHeHuFlg()), column);
+                      macroAlaramBO.getKeihouSbtCD(), macroAlaramBO.getHeHuFlg()), column);
                 // CWK2-0138 PT2 修正終了
-                }
+            }
 
             // マクロ警報テーブルの行グループに追加
             detailRowGroup.addTableRow(detailRow);
@@ -861,37 +1111,65 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
 
         // セルスタイルの生成
         BaseCellStyle cellStyle = new BaseCellStyle();
-
+        
+        // IV-V1-2-1 削除開始
         // セルボーダーサイド
-        int cellBorderSide = 0;
-        if (row == 0) {
-            // 1行目は上側にセルボーダー有り。下側はなし。
-            cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
-        } else if (row == groupSize - 1) {
-            // 最終行のときは下側にセルボーダーを設定。
-            cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
-        } else {
-            // 以外は上下のセルボーダー無し
-            cellBorderSide = 0;
-        }
-
+        // int cellBorderSide = 0;
+        // if (row == 0) {
+               // 1行目は上側にセルボーダー有り。下側はなし。
+        //     cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+        // } else if (row == groupSize - 1) {
+               // 最終行のときは下側にセルボーダーを設定。
+        //     cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+        // } else {
+               // 以外は上下のセルボーダー無し
+        //     cellBorderSide = 0;
+        // }
+        
         // 左右のセルボーダーサイドの設定。
-        if (col == 3) {
-
-            // 3列目ボタンはセルの左側のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
-        } else if (col == 4) {
-
-            // 4列目はセルのセルの右側のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+        // if (col == 3) {
+               // 3列目ボタンはセルの左側のセルボーダー有り。
+        //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+        // } else if (col == 4) {
+               // 4列目はセルのセルの右側のセルボーダー有り。
+        //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+        // } else {
+               // それ以外は左右のセルボーダー有り。
+        //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+        // }
+        // IV-V1-2-1 削除終了
+        
+        // IV-V1-2-1 追加開始
+        if(row == 0) {
+            if(col == 3) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
+            
+            } else if(col == 4) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            
+            } else {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            
+            }
         } else {
-
-            // それ以外は左右のセルボーダー有り。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+            if(col == 3) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
+            
+            } else if(col == 4) {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));    
+            
+            } else {
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+            
+            }
         }
 
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        // IV-V1-2-1 追加終了
+      
         // セルボーダーサイドを設定
-        cellStyle.setCellBorderSides(cellBorderSide);
+        // IV-V1-2-1 削除行
+        // cellStyle.setCellBorderSides(cellBorderSide);
 
         // セルの編集不可に設定
         cellStyle.setEditable(false);
@@ -937,8 +1215,13 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                     //        alarmSbtCD,
                     //        newDispRest);
                     setCellColor(cellStyle,
-                            alarmSbtCD,
-                            heHuFlg);
+                    alarmSbtCD,
+                    heHuFlg);
+                    // IV-V1-2-1 追加開始
+                    if(row == 0 && col == 4) {
+                      cellStyle.setForeground(new Color(0 ,0 ,0));
+                    } 
+                    // IV-V1-2-1 追加終了
                     // CWK2-0138 PT2 修正終了
                 } else {
                     // セル文字色設定
@@ -1149,15 +1432,18 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
     private void macroButtonAllHiddenActionPerformed(ActionEvent e) {
 
         // テーブルデータ取得
-        IBaseTableRowGroup group = tableMacroAlarm.getTableRowGroup(0);
+        // IV-V1-2-1 変更行
+        // IBaseTableRowGroup group = tableMacroAlarm.getTableRowGroup(0);
+        IBaseTableRowGroup group = tableMacroAlarmData.getTableRowGroup(0);
 
         // データが存在するときボタン処理を行います。
+        //  IV-V1-2-1 削除行
         if (group != null) {
-
-            // 一番目の行を取得
+        
+            //  一番目の行を取得
             IBaseTableRow tablerow = group.getTableRow(0);
-
-            // ボタン列が空でない場合
+        
+            //  ボタン列が空でない場合
             if (!tablerow.getValueAt(4).equals("")) {
                 BaseButton button = (BaseButton) tablerow.getValueAt(4);
                 if (button != null) {
@@ -1165,7 +1451,9 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 }
             }
         }
-        tableMacroAlarm.repaint();
+        // IV-V1-2-1 変更行
+        // tableMacroAlarm.repaint();
+        tableMacroAlarmData.repaint();
     }
 
 
@@ -1179,15 +1467,16 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
     private void macroButtonAllShowActionPerformed(ActionEvent e) {
 
         // テーブルデータ取得
-        IBaseTableRowGroup group = tableMacroAlarm.getTableRowGroup(0);
-
+        // IV-V1-2-1 変更行
+        // IBaseTableRowGroup group = tableMacroAlarm.getTableRowGroup(0);
+        IBaseTableRowGroup group = tableMacroAlarmData.getTableRowGroup(0);
         // データが存在するときボタン処理を行います。
         if (group != null) {
-
+          
             // 一番目の行を取得
             IBaseTableRow tablerow = group.getTableRow(0);
-
-            // ボタン列が空でない場合
+      
+             // ボタン列が空でない場合
             if (!tablerow.getValueAt(4).equals("")) {
                 BaseButton button = (BaseButton) tablerow.getValueAt(4);
                 if (button != null) {
@@ -1195,7 +1484,9 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 }
             }
         }
-        tableMacroAlarm.repaint();
+        // IV-V1-2-1 変更行
+        // tableMacroAlarm.repaint();
+        tableMacroAlarmData.repaint();
     }
 
 
@@ -1219,19 +1510,34 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
             // 表示フラグを判定
             if (!hidden) {
                 button.setText("▲");
+            
+                // IV-V1-2-1 追加開始
+                if(!tableMacroAlarmDataOpenStatus)
+                    rowOpenAction(rowCount, hidden, tableMacroAlarmData);
+                tableMacroAlarmDataOpenStatus = true;
+                // IV-V1-2-1 追加終了
             } else {
                 button.setText("▼");
-            }
-            BaseTableDataView view = (BaseTableDataView) tableMacroAlarm.getDataView();
-            int viewRowIndex = view.getViewRowIndex(group);
-            if (0 <= viewRowIndex) {
-                for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
-                    int index = viewRowIndex + i;
-                    IBaseTableRow tablerow = group.getTableRow(i);
-                    tablerow.setHidden(hidden);
-                    tableMacroAlarm.setRowHidden(index, tablerow.isHidden());
-                }
-            }
+                
+                // IV-V1-2-1 追加開始
+                if(tableMacroAlarmDataOpenStatus)
+                    rowCloseAction(rowCount, hidden, tableMacroAlarmData);
+                tableMacroAlarmDataOpenStatus = false;
+                // IV-V1-2-1 追加終了
+            } 
+            
+            // IV-V1-2-1 削除開始
+            // BaseTableDataView view = (BaseTableDataView) tableMacroAlarm.getDataView();
+            // int viewRowIndex = view.getViewRowIndex(group);
+            // if (0 <= viewRowIndex) {
+            //     for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
+            //         int index = viewRowIndex + i;
+            //         IBaseTableRow tablerow = group.getTableRow(i);
+            //         tablerow.setHidden(hidden);
+            //         tableMacroAlarm.setRowHidden(index, tablerow.isHidden());
+            //     }
+            // }
+            // IV-V1-2-1 削除終了
         }
     }
 
@@ -1244,12 +1550,17 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      */
     private void macroGenButtonAllHiddenActionPerformed(ActionEvent e) {
 
+        // IV-V1-2-1 削除行
         // 行サイズを取得
-        int size = macroGenMainSize;
-
+        // int size = macroGenMainSize;
+        
         // テーブルデータ取得
-        for (int i = 0; i < size; i++) {
-            IBaseTableRowGroup group = tableMacroAlarmGen.getTableRowGroup(i);
+        // IV-V1-2-1 変更行
+        // for (int i = 0; i < size; i++) {
+        for (int i = 0; i < 1; i++) {
+            // IV-V1-2-1 変更行
+            // IBaseTableRowGroup group = tableMacroAlarmGen.getTableRowGroup(i);
+            IBaseTableRowGroup group = tableMacroAlarmGenData.getTableRowGroup(i);
             if (group == null) {
                 continue;
             }
@@ -1277,12 +1588,17 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
      */
     private void macroGenButtonAllShowActionPerformed(ActionEvent e) {
 
+        // IV-V1-2-1 削除行
         // 行サイズを取得
-        int size = macroGenMainSize;
+        // int size = macroGenMainSize;
 
         // テーブルデータ取得
-        for (int i = 0; i < size; i++) {
-            IBaseTableRowGroup group = tableMacroAlarmGen.getTableRowGroup(i);
+        // IV-V1-2-1 変更行
+        // for (int i = 0; i < size; i++) {
+        for (int i = 0; i < 1; i++) {
+            // IV-V1-2-1 変更行
+            // IBaseTableRowGroup group = tableMacroAlarmGen.getTableRowGroup(i);
+            IBaseTableRowGroup group = tableMacroAlarmGenData.getTableRowGroup(i);
             if (group == null) {
                 continue;
             }
@@ -1298,7 +1614,9 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
                 }
             }
         }
-        tableMacroAlarmGen.repaint();
+        // IV-V1-2-1 変更行
+        // tableMacroAlarmGen.repaint();
+        tableMacroAlarmGenData.repaint();
     }
 
 
@@ -1316,36 +1634,106 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
 
         // 対象の行グループの行数を取得
         int rowCount = group.getGroupRowCount();
-
         // 対象の行グループの行数を判定
         if (MAIN_DATA_HEADER_ROW < rowCount) {
             // 表示フラグを判定
             if (!hidden) {
                 button.setText("▲");
+              
+                // IV-V1-2-1 追加開始
+                if(!tableMacroAlarmGenDataOpenStatus)
+                    rowOpenAction(rowCount, hidden, tableMacroAlarmGenData);
+                tableMacroAlarmGenDataOpenStatus = true;
+                int macroAlarmGenHeaderSPaneHeight = DATA_ROW_HEIGHT * tableMacroAlarmGenData.getBaseTableDataModel().getNumRows();
+                tableMacroAlarmGenData.setSize(985, macroAlarmGenHeaderSPaneHeight);
+                // IV-V1-2-1 追加終了
+                
             } else {
                 button.setText("▼");
+              
+                // IV-V1-2-1 追加開始
+                if(tableMacroAlarmGenDataOpenStatus)
+                    rowCloseAction(rowCount, hidden, tableMacroAlarmGenData);
+                tableMacroAlarmGenDataOpenStatus = false;
+                int macroAlarmGenHeaderSPaneHeight = DATA_ROW_HEIGHT * (tableMacroAlarmGenData.getBaseTableDataModel().getNumRows() - (tableMacroAlarmGenData.getBaseTableDataModel().getNumRows() - 3));
+                tableMacroAlarmGenData.setSize(985, macroAlarmGenHeaderSPaneHeight);
+                // IV-V1-2-1 追加終了
             }
-            BaseTableDataView view = (BaseTableDataView) tableMacroAlarmGen.getDataView();
-            int viewRowIndex = view.getViewRowIndex(group);
-            if (0 <= viewRowIndex) {
-                for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
-                    int index = viewRowIndex + i;
-                    IBaseTableRow tablerow = group.getTableRow(i);
-                    tablerow.setHidden(hidden);
-                    tableMacroAlarmGen.setRowHidden(index, tablerow.isHidden());
-                }
-            }
+            // IV-V1-2-1 削除開始
+            // BaseTableDataView view = (BaseTableDataView) tableMacroAlarmGen.getDataView();
+            // int viewRowIndex = view.getViewRowIndex(group);
+            // if (0 <= viewRowIndex) {
+            //     for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
+            //         int index = viewRowIndex + i;
+            //         IBaseTableRow tablerow = group.getTableRow(i);
+            //         tablerow.setHidden(hidden);
+            //         tableMacroAlarmGen.setRowHidden(index, tablerow.isHidden());
+            //     }
+            // }
+            // IV-V1-2-1 削除終了
         }
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 行の表示行変更ボタン押下時の行格納処理です。</p>
+     * <p>[詳 細] 行の表示行変更ボタンが押下された場合に呼び出されます。
+     *            その時々の状態において、表示、非表示処理が切り替わります。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 追加。</p>
+     * @param rowCount 行数
+     * @param hidden 表示フラグ
+     * @param viewTable 画面に表示されているテーブル
+     */
+    public void rowCloseAction(int rowCount, boolean hidden, BaseTable viewTable) {
+     
+        if (hidden) {
+            BaseTableDataModel tableDataModel = viewTable.getBaseTableDataModel();
+            for (int i = rowCount - 1; i >= MAIN_DATA_HEADER_ROW; i--) {
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(i);
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+                IBaseTableRow tableRow = group.getTableRow(i);
+                tableRow.setHidden(true);
+                viewTable.setRowHidden(i, tableRow.isHidden(), group, tableRow);
+            }
+            
+        }
+    }
+   
+    /**
+     * <p>[概 要] 行の表示行変更ボタン押下時の行展開処理です。</p>
+     * <p>[詳 細] 行の表示行変更ボタンが押下された場合に呼び出されます。
+     *            その時々の状態において、表示、非表示処理が切り替わります。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 追加。</p>
+     * @param e イベントオブジェクト
+     */
+    public void rowOpenAction(int rowCount, boolean hidden, BaseTable viewTable) {
+        if (!hidden) {
+            BaseTableDataModel tableDataModel = viewTable.getBaseTableDataModel(); 
+            for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRow(i);
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+                IBaseTableRow tableRow = group.getTableRow(i);
+                tableRow.setHidden(false);
+                viewTable.setRowHidden(i, tableRow.isHidden(), group, tableRow);
+                IBaseTableRow row = viewTable.getBaseTableDataModel().getTableRowView(i);
+            }
+
+        }
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] マクロ警報情報の詳細行非表示及び表示ボタンのアクションイベントを受け取るためのアダプターです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更</p>
+     * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 久保 崇
+     * @author 2026/02/09 閔 太盈 IV-V1-2-1 変更
      */
     private final class MacroTableRowButtonActionAdapter implements ActionListener {
 
@@ -1384,26 +1772,47 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
          */
         public void actionPerformed(ActionEvent e) {
             // 表示状態フラグを反転して取得。
-            boolean hidden = !group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
-
+            // IV-V1-2-1 変更行
+            // boolean hidden = !group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
+            boolean hidden = group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
+            
             int rowCount = group.getGroupRowCount();
             if (MAIN_DATA_HEADER_ROW < rowCount) {
                 // 詳細行あり
-                if (!hidden) {
+                // IV-V1-2-1 削除開始
+                //if (!hidden) {
+                if (hidden) {
                     button.setText("▲");
+                    
+                    // IV-V1-2-1 追加開始
+                    // 行展開処理呼び出し                    
+                    if(!tableMacroAlarmDataOpenStatus)
+                        rowOpenAction(rowCount, false, tableMacroAlarmData);
+                    tableMacroAlarmDataOpenStatus = true;
+                    // IV-V1-2-1 追加終了
                 } else {
                     button.setText("▼");
+                    
+                    // 行格納処理呼び出し
+                    // IV-V1-2-1 追加開始
+                    if(tableMacroAlarmDataOpenStatus)
+                        rowCloseAction(rowCount, true, tableMacroAlarmData);
+                    tableMacroAlarmDataOpenStatus = false;
+                    // IV-V1-2-1 追加開始
                 }
-                BaseTableDataView view = (BaseTableDataView) tableMacroAlarm.getDataView();
-                int viewRowIndex = view.getViewRowIndex(group);
-                if (0 <= viewRowIndex) {
-                    for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
-                        int index = viewRowIndex + i;
-                        IBaseTableRow tablerow = group.getTableRow(i);
-                        tablerow.setHidden(hidden);
-                        tableMacroAlarm.setRowHidden(index, tablerow.isHidden());
-                    }
-                }
+                
+            // IV-V1-2-1 削除開始
+            // BaseTableDataView view = (BaseTableDataView) tableMacroAlarm.getDataView();
+            // int viewRowIndex = view.getViewRowIndex(group);
+            // if (0 <= viewRowIndex) {
+            //     for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
+            //         int index = viewRowIndex + i;
+            //         IBaseTableRow tablerow = group.getTableRow(i);
+            //         tablerow.setHidden(hidden);
+            //         tableMacroAlarm.setRowHidden(index, tablerow.isHidden());
+            //     }
+            // }
+            // IV-V1-2-1 削除終了
             }
         }
     }
@@ -1454,26 +1863,59 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
          */
         public void actionPerformed(ActionEvent e) {
             // 表示状態フラグを反転して取得。
-            boolean hidden = !group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
-
+            // IV-V1-2-1 変更行
+            // boolean hidden = !group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
+            boolean hidden = group.getTableRow(MAIN_DATA_HEADER_ROW).isHidden();
+            
             int rowCount = group.getGroupRowCount();
             if (MAIN_DATA_HEADER_ROW < rowCount) {
                 // 詳細行あり
-                if (!hidden) {
+                // IV-V1-2-1 変更行
+                // if (!hidden) {
+                if (hidden) {
                     button.setText("▲");
+
+                    // IV-V1-2-1 追加開始
+                    // 行展開処理呼び出し                    
+                    if(!tableMacroAlarmGenDataOpenStatus)
+                        rowOpenAction(rowCount, false, tableMacroAlarmGenData);
+                    tableMacroAlarmGenDataOpenStatus = true;
+                    int macroAlarmGenHeaderSPaneHeight = DATA_ROW_HEIGHT * tableMacroAlarmGenData.getBaseTableDataModel().getNumRows();
+                    tableMacroAlarmGenData.setSize(985, macroAlarmGenHeaderSPaneHeight);
+                    // IV-V1-2-1 追加終了
+                    
                 } else {
                     button.setText("▼");
+                    
+                    // IV-V1-2-1 追加開始
+                    // 行格納処理呼び出し
+                    if(tableMacroAlarmGenDataOpenStatus)
+                       rowCloseAction(rowCount, true, tableMacroAlarmGenData);
+                    tableMacroAlarmGenDataOpenStatus = false;
+                    int macroAlarmGenHeaderSPaneHeight = DATA_ROW_HEIGHT * (tableMacroAlarmGenData.getBaseTableDataModel().getNumRows() - (tableMacroAlarmGenData.getBaseTableDataModel().getNumRows() - 3));
+                    tableMacroAlarmGenData.setSize(985, macroAlarmGenHeaderSPaneHeight);
+                    // IV-V1-2-1 追加開始
                 }
-                BaseTableDataView view = (BaseTableDataView) tableMacroAlarmGen.getDataView();
-                int viewRowIndex = view.getViewRowIndex(group);
-                if (0 <= viewRowIndex) {
-                    for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
-                        int index = viewRowIndex + i;
-                        IBaseTableRow tablerow = group.getTableRow(i);
-                        tablerow.setHidden(hidden);
-                        tableMacroAlarmGen.setRowHidden(index, tablerow.isHidden());
-                    }
-                }
+                
+                // IV-V1-2-1 追加行
+                tableMacroAlarmGenData.repaint();
+                
+                // IV-V1-2-1 削除開始
+                // BaseTableDataView view = (BaseTableDataView) tableMacroAlarmGen.getDataView();
+                // int viewRowIndex = view.getViewRowIndex(group);
+                // int viewRowIndex = view.getRowIndexView(group);
+                // if (0 <= viewRowIndex) {
+                //     for (int i = MAIN_DATA_HEADER_ROW; i < rowCount; i++) {
+                //         int index = viewRowIndex + i;
+                //         IBaseTableRow tablerow = group.getTableRow(i);
+                //         tablerow.setHidden(hidden);
+                //         tableMacroAlarmGen.setRowHidden(index, tablerow.isHidden());
+                //         tableMacroAlarmGenData.setRowHidden(index - 1, hidden, group, tablerow);
+                //     }
+                // }
+                // IV-V1-2-1 削除終了
+                
+                
             }
         }
     }
@@ -1792,14 +2234,23 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
         // メッセージデータオブジェクトから値を取り出す。
         MacroAlarmCondDispBO macroAlarmCondDispBO = (MacroAlarmCondDispBO) rslt;
 
+        // IV-V1-2-1 追加開始
+        BaseTableDataModel model1 = new BaseTableDataModel();
+        BaseTableDataModel model2 = new BaseTableDataModel();
+        tableMacroAlarmData = new BaseTable(model1, columnWidth);
+        tableMacroAlarmGenData = new BaseTable(model2, columnWidth);
+        // IV-V1-2-1 追加終了
+        
+        // IV-V1-2-1 削除開始
         // マクロ警報情報画面テーブル作成
-        BaseTable newMacroAlaramTable = getTableMacroAlarm();
-        tableMacroAlarm = newMacroAlaramTable;
+        // BaseTable newMacroAlaramTable = getTableMacroAlarm();
+        // tableMacroAlarm = newMacroAlaramTable;
 
         // マクロ警報発生条件画面テーブル作成
-        BaseTable newMacroAlaramGenTable = getTableMacroAlarmGen();
-        tableMacroAlarmGen = newMacroAlaramGenTable;
-
+        // BaseTable newMacroAlaramGenTable = getTableMacroAlarmGen();
+        // tableMacroAlarmGen = newMacroAlaramGenTable;
+        // IV-V1-2-1 削除終了
+        
         // マクロ警報情報の取得
         MacroAlarmGenCondBO macroAlaramBO = macroAlarmCondDispBO.getMacroAlarmBO();
 
@@ -1810,9 +2261,25 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
 
         // マクロ警報情報が取得できた際、テーブルに行グループを作成して追加
         if (macroAlaramBO != null) {
-            tableMacroAlarm.addTableRowGroup(createTableRowGroup(macroAlaramBO, macroFlg));
+          // IV-V1-2-1 変更行
+          // tableMacroAlarm.addTableRowGroup(createTableRowGroup(macroAlaramBO, macroFlg));
+          tableMacroAlarmData.addTableRowGroup(createTableRowGroup(macroAlaramBO, macroFlg));
         }
-
+        
+        // IV-V1-2-1 追加開始
+        tableMacroAlarmData.addMouseListener(new MacroAlarmCondTableMouseAdapter());
+        tableMacroAlarmData.setSize(13, DATA_ROW_HEIGHT * 3);
+        macroAlarmDataSPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        macroAlarmDataSPane.setLocation(10, 30 + (DATA_ROW_HEIGHT * 3));
+        macroAlarmDataSPane.setSize(985 + 18, DATA_ROW_HEIGHT * 3);
+        macroAlarmDataSPane.setViewport(new JViewport());
+        macroAlarmDataSPane.setViewportView(tableMacroAlarmData);
+        macroAlarmDataSPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+        macroAlarmDataSPane.setBorder(new LineBorder(Color.BLACK, 0));
+        macroAlarmDataSPane.setVisible(true);
+        panelMain.add(macroAlarmDataSPane, null);
+        // IV-V1-2-1 追加終了
+        
         // マクロ警報発生条件リストの取得
         List macroGenList = macroAlarmCondDispBO.getMacroAlarmGenCondList();
 
@@ -1824,8 +2291,19 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
             MacroAlarmGenCondBO macroAlaramGenBO = (MacroAlarmGenCondBO)macroGenList.get(i);
 
             // 行グループの作成
-            tableMacroAlarmGen.addTableRowGroup(createTableRowGroup(macroAlaramGenBO, macorGenFlag));
+            //IV-V1-2-1 変更行
+            // tableMacroAlarmGen.addTableRowGroup(createTableRowGroup(macroAlaramGenBO, macorGenFlag));
+            tableMacroAlarmGenData.addTableRowGroup(createTableRowGroup(macroAlaramGenBO, macorGenFlag));
         }
+        // IV-V1-2-1 追加開始
+        tableMacroAlarmGenData.setLocation(10, 198 + (TABLE_ROW_HEIGHT * 3));
+        int macroAlarmGenHeaderSPaneHeight = DATA_ROW_HEIGHT * tableMacroAlarmGenData.getRowCount();
+        tableMacroAlarmGenData.setSize(985, macroAlarmGenHeaderSPaneHeight);
+        tableMacroAlarmGenData.addMouseListener(new MacroAlarmCondTableMouseAdapter());
+        panelMain.add(tableMacroAlarmGenData);
+        tableMacroAlarmGen.addMouseListener(new MacroAlarmCondTableMouseAdapter());
+        tableMacroAlarmGenData.repaint();
+        // IV-V1-2-1 追加終了
 
         //号器が取得出来なかった場合、「????」を設定します。
         String goki = null;
@@ -1861,6 +2339,77 @@ public class MacroAlarmCondDispCL extends AbstractMonitoringFrame {
         this.setTitle(sbTitle.toString());
 
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 多発警報マスク一覧・多発警報解除のマウスアダプタです。</p>
+     * <p>[詳 細] 行が右クリックされたときにコンテキストメニューを表示させます。</p>
+     * <p>[備 考] 選択行は、MaMaskTableRowGroupクラスでグループ化されます。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/20 IV-V1-2-1 追加</p>
+     */
+    private class MacroAlarmCondTableMouseAdapter extends MouseAdapter { 
+
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] マウスのクリックされたX,Y座標から
+         *            テーブルのセルの行インデックス、列インデックスを取得し、
+         *        選択行を決定します。</p>
+         * <p>[備 考] 選択行を決定し、MaMaskTableRowGroupクラスを呼び出します。</p>
+         * 
+         * @param event マウスイベント
+         */
+        public void mouseClicked(MouseEvent event) {
+            // 右クリックされたとき
+            try {
+                // II-V1-4 変更行
+                if(event.getButton() == MouseEvent.BUTTON1) {
+                    // ポップアップメニューが表示されていたら消去する
+                    BaseTable table = (BaseTable) event.getComponent();
+                    // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                    Point pt = event.getPoint();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                        return;
+                    }
+              
+                    // マウスクリックを通知する処理
+                    if (cpRow < table.getRowCount() && cpRow >= 0 &&
+                          cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                  
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                  
+                        // クリックされたオブジェクトがボタンか否かを判定
+                        if (value instanceof JButton) {
+                            if(((JButton)value).isVisible()) {
+                                ((JButton)value).doClick();
+                            }
+                        }
+                 
+                        // テーブルからデータソースを取得
+                        BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                        // マウスでクリックされたテーブル行のインスタンスを取得
+                        IBaseTableRow tableRowGroup = tableDataModel1.getTableRowView(cpRow);
+
+                        // 行が所属する行グループを取得
+                        IBaseTableRowGroup group1 = tableRowGroup.getTableRowGroup();
+        
+                        if (group1 != null && !group1.isSelected() && table.getY() != 30 && table.getY() != 198) {
+                            table.setSelection(group1);
+                        }
+                    }
+                    // カーソルが変更されていなければ処理しない
+                    if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                setErrorMsgDlg(e);
+            }
+        }
+    }
+    // IV-V1-2-1 追加終了
 }
 
 /*

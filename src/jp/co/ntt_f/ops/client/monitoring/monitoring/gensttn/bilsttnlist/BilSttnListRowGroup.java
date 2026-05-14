@@ -1,42 +1,72 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttnlist;
 
 import javax.swing.JLabel;
-
+// IV-V1-2-1 追加開始
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractMonitoringRowGroup;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractMonitoringRowGroup;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.base.jtable.AbstractMonitoringRowGroup;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.CommonAlarmTermKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.common.constants.EngineFlgConstants;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.common.constants.TokuiFlgConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 追加行
+import java.awt.Color;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] ビル状況一覧機能で使用する行グループです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/xx/xx 初版。
  *            2006/05/04 CWK2-0233 SI4 対応。
  *            2006/05/18 CWK2-0015 PT2(CWK2-0292 SI4) 対応。
  *            2006/12/20 v2_2-15 変更。</p>
  *            2007/09/18 v3_1-99 変更。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2026/02/09 IV-V1-2-1 変更。</p>
+ *            2026/02/09 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/04 原口 雅則 CWK2-0233 SI4 バグ修正
  * @author 2006/05/18 原口 雅則 CWK2-0015 PT2(CWK2-0292 SI4) バグ修正
  * @author 2006/12/20 鄭林琳 v2_2-15 変更
  * @author 2007/09/18 方頴慧 v3_1-99 変更
+ * @author 2026/02/09 石井 大樹 IV-V1-2-1 変更
+ * @author 2026/02/09 石井 大樹 IV-V1-2-3 変更
  */
 final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
@@ -71,99 +101,129 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
     public static final int PREBRANCHCD_COL = 2;
 
     /**
-     * 県域名項目の列番(3)です。
+     * 県域名項目の列番(0)です。
      */
-    public static final int PREBRANCHNM_COL = 3;
+    // IV-V1-2-1 変更行
+    //public static final int PREBRANCHNM_COL = 3;
+    public static final int PREBRANCHNM_COL = 0;
+
+    // IV-V1-2-1 削除開始
+    // /**
+    //  * ビルID・資産管理会社CD項目の列番(4)です。
+    //  */
+    // public static final int BLIID_COL = 4;
+    // IV-V1-2-1 削除終了
 
     /**
-     * ビルID・資産管理会社CD項目の列番(4)です。
+     * ビル名称・資産管理会社名称項目の列番(1)です。
      */
-    public static final int BLIID_COL = 4;
+    // IV-V1-2-1 変更行
+    //public static final int BLINM_COL = 5;
+    public static final int BLINM_COL = 1;
 
+    // IV-V1-2-1 追加開始
     /**
-     * ビル名称・資産管理会社名称項目の列番(5)です。
+     * ビル名称・資産管理会社名称特異情報項目の列番(2)です。
      */
-    public static final int BLINM_COL = 5;
-
+    public static final int BLINM_COL_TOKUI = 2;
+    // IV-V1-2-1 追加終了
+    
     /**
      * ビル読み仮名項目の列番(6)です。
      */
     public static final int BLINMKANA_COL = 6;
 
+    // IV-V1-2-1 変更開始
     /**
-     * 入局項目の列番(7)です。
+     * 入局項目の列番(3)です。
      */
-    public static final int ENTER_COL = 7;
+    //public static final int ENTER_COL = 7;
+    public static final int ENTER_COL = 3;
 
     /**
-     * 警報マスク項目の列番(8)です。
+     * 警報マスク項目の列番(4)です。
      */
-    public static final int ALARMMSK_COL = 8;
+    //public static final int ALARMMSK_COL = 8;
+    public static final int ALARMMSK_COL = 4;
 
     /**
-     * 故障 M,B項目の列番(9)です。
+     * 故障 M,B項目の列番(5)です。
      */
-    public static final int TRBLMB_COL = 9;
+    //public static final int TRBLMB_COL = 9;
+    public static final int TRBLMB_COL = 5;
 
     /**
-     * SMJ項目の列番(10)です。
+     * SMJ項目の列番(6)です。
      */
-    public static final int SMJ_COL = 10;
+    //public static final int SMJ_COL = 10;
+    public static final int SMJ_COL = 6;
 
     /**
-     * MJ項目の列番(11)です。
+     * MJ項目の列番(7)です。
      */
-    public static final int MJ_COL = 11;
+    //public static final int MJ_COL = 11;
+    public static final int MJ_COL = 7;
 
     /**
-     * MN項目の列番(12)です。
+     * MN項目の列番(8)です。
      */
-    public static final int MN_COL = 12;
+    //public static final int MN_COL = 12;
+    public static final int MN_COL = 8;
 
     /**
-     * 通信異常項目の列番(13)です。
+     * 通信異常項目の列番(9)です。
      */
-    public static final int COMMTBMN_COL = 13;
+    //public static final int COMMTBMN_COL = 13;
+    public static final int COMMTBMN_COL = 9;
 
     /**
-     * 停電項目の列番(14)です。
+     * 停電項目の列番(10)です。
      */
-    public static final int POWER_COL = 14;
+    //public static final int POWER_COL = 14;
+    public static final int POWER_COL = 10;
 
     /**
-     * M系発生日時・経過時間項目の列番(15)です。
+     * M系発生日時・経過時間項目の列番(11)です。
      */
-    public static final int MAINGENTIM_COL = 15;
+    //public static final int MAINGENTIM_COL = 15;
+    public static final int MAINGENTIM_COL = 11;
 
     /**
-     * ENG状態・台数項目の列番(16)です。
+     * ENG状態・台数項目の列番(12)です。
      */
-    public static final int ENGNUM_COL = 16;
+    //public static final int ENGNUM_COL = 16;
+    public static final int ENGNUM_COL = 12;
 
     /**
-     * ENG状態・運転項目の列番(17)です。
+     * ENG状態・運転項目の列番(13)です。
      */
-    public static final int ENGOPT_COL = 17;
+    //public static final int ENGOPT_COL = 17;
+    public static final int ENGOPT_COL = 13;
 
     /**
-     * ENG状態・故障項目の列番(18)です。
+     * ENG状態・故障項目の列番(14)です。
      */
-    public static final int ENGTBL_COL = 18;
+    //public static final int ENGTBL_COL = 18;
+    public static final int ENGTBL_COL = 14;
 
     /**
-     * ENG状態・運転可能時間項目の列番(19)です。
+     * ENG状態・運転可能時間項目の列番(15)です。
      */
-    public static final int ENGOPTTIM_COL = 19;
+    //public static final int ENGOPTTIM_COL = 19;
+    public static final int ENGOPTTIM_COL = 15;
 
     /**
-     * 充電項目の列番(20)です。
+     * 充電項目の列番(16)です。
      */
-    public static final int DISCHARGE_COL = 20;
+    //public static final int DISCHARGE_COL = 20;
+    public static final int DISCHARGE_COL = 16;
 
     /**
-     * 放電残時間項目の列番(21)です。
+     * 放電残時間項目の列番(17)です。
      */
-    public static final int DISCHARTIM_COL = 21;
+    //public static final int DISCHARTIM_COL = 21;
+    public static final int DISCHARTIM_COL = 17;
+    // IV-V1-2-1 変更終了
 
     /**
      * 特定作業中項目の列番(22)です。
@@ -228,17 +288,23 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
     /**
      * テーブルカラムヘッダのデータです。
      */
+    // IV-V1-2-1 変更行
+    // private static final String[][] TABLE_COLUMN_HEDAER = {
+    //         //v2_2-15変更行
+    //         //{"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "警マ\n報ス\n　ク", "", "故障",
+    //         {"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "マ\nス\nク", "", "故障",
+    //                 "", "", "通信\n異常", "", "停電", "ＥＮＧ状態", "", "", "", "蓄電池状態", "", "", "", "", "", "", "", "", ""},
+    //         {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Ｍ系発生日時", "台\n数", "運\n転", "故\n障", "運転可能\n時間",
+    //         //v3_1-99 変更行
+    //         //"充\n電", "放電\n残時間", "", "", "", "", "", "", "", ""},
+    //         "充\n電", "最短保持\n時間", "", "", "", "", "", "", "", ""},
+    //         {"", "", "", "", "", "", "", "", "", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "",
+    //                 "Ｍ系経過時間", "", "", "", "", "", "", "", "", "", "", "", "", "", ""}};
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            //v2_2-15変更行
-            //{"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "警マ\n報ス\n　ク", "", "故障",
-            {"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "マ\nス\nク", "", "故障",
-                    "", "", "通信\n異常", "", "停電", "ＥＮＧ状態", "", "", "", "蓄電池状態", "", "", "", "", "", "", "", "", ""},
-            {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Ｍ系発生日時", "台\n数", "運\n転", "故\n障", "運転可能\n時間",
-            //v3_1-99 変更行
-            //"充\n電", "放電\n残時間", "", "", "", "", "", "", "", ""},
-            "充\n電", "最短保持\n時間", "", "", "", "", "", "", "", ""},
-            {"", "", "", "", "", "", "", "", "", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "",
-                    "Ｍ系経過時間", "", "", "", "", "", "", "", "", "", "", "", "", "", ""}};
+            {"県域", "ビル", "", "入", "マ", "", "", "故障", "", "通信", "", "停電", "Ｅ", "Ｎ", "Ｇ", "状態", "", "蓄電池状態"},
+            {"サービスセンタ",  "資産管理会社" , "", "", "ス", "", "", "", "", "異常", "", "Ｍ系発生日時", "台", "運", "故", "運転可能", "充", "最短保持"},
+            {"", "",  "","局", "ク", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "", "Ｍ系経過時間", "数", "転", "障", "時間", "電", "時間"}};
+
 
     /**
      * テーブルカラムヘッダグループの列数です。
@@ -259,6 +325,28 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
      * 端末共通情報です。
      */
     private ClientCommonInfo clientInfo = ClientCommonInfo.getInstance();
+
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブルヘッダー行のサイズです。
+     */
+    private static final int TABLE_HEADER_HEIGHT = 21;
+    
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
+
+    // IV-V1-2-3 追加開始
+    /**
+     * 特異情報有りマークです。
+     */
+    private static final ImageIcon IMAGE_ICON_UPDATE =
+        new ImageIcon(ClientCommonPathConstants.IMAGE_PATH
+                                + ClientUtil.FILE_SEPARATOR
+                                + "tokui_mark_s.gif");
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -286,6 +374,15 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
         //----------------------------
         // 1行目クラスのインスタンスを生成
         FirstTableRow firstRow = new FirstTableRow(this.getColumnSize());
+
+        // IV-V1-2-3 追加開始
+        // ビル名称・資産管理会社名称特異情報を設定
+        if (this.alarmInfo.getBillTokuiFlg() == TokuiFlgConstants.FLG_ON) {
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, BLINM_COL_TOKUI);
+        } else {
+            firstRow.setValueAt("", BLINM_COL_TOKUI);
+        }
+        // IV-V1-2-3 追加終了
 
         // 県域支店名称を設定
         firstRow.setEigyoNm(this.alarmInfo.getTableEigyoNm());
@@ -321,6 +418,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
         firstRow.setAccumuChgCnt(this.alarmInfo.getTableAccumuChgCnt());
         // 蓄電池状態/放電残時間(-48V)を設定
         firstRow.setDischgRemainder48VTm(this.alarmInfo.getTableDischargeRemainderTmV48());
+
+        // IV-V1-2-1 追加行
+        // 行高さ設定
+        firstRow.setHeight(TABLE_ROW_HEIGHT);
 
         // 行グループに1行目追加
         this.addTableRow(firstRow);
@@ -364,19 +465,30 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
         // 蓄電池放電残時間(その他)を設定
         secondRow.setDischgRemainderOtherTm(this.alarmInfo.getTableDischargeRemainderTmOther());
 
+        // IV-V1-2-3 追加行
+        alarmInfo.putBatMinHoldTimeDetail(alarmInfo.getKSisnkaiCd(),alarmInfo.getKSisnkaiNm(),alarmInfo.getBat48VUntenImTm(),alarmInfo.getBatOtherUntenImTm());
+        
+        // IV-V1-2-1 追加行
+        // 行高さ設定
+        secondRow.setHeight(TABLE_ROW_HEIGHT);
+
         // 行グループに2行目追加
         this.addTableRow(secondRow);
 
         // 最終行処理
         int rowCount = this.getGroupRowCount();
+        // IV-V1-2-1 変更開始
         // ツールチップ文字列を設定
         // エリア名を設定
-        this.addToolTipText(new JCCellRange(0, PREBRANCHNM_COL, rowCount - 1, PREBRANCHNM_COL),
+        //this.addToolTipText(new JCCellRange(0, PREBRANCHNM_COL, rowCount - 1, PREBRANCHNM_COL),
+        this.addToolTipText(new BaseTableCellRange(0, PREBRANCHNM_COL, rowCount - 1, PREBRANCHNM_COL),
                 TextHelper.createAreaToolTip(alarmInfo.getSitenNm()));
 
         // ビル読み仮名を設定
-        this.addToolTipText(new JCCellRange(0, BLINM_COL, rowCount - 1, BLINM_COL),
+        //this.addToolTipText(new JCCellRange(0, BLINM_COL, rowCount - 1, BLINM_COL),
+        this.addToolTipText(new BaseTableCellRange(0, BLINM_COL, rowCount - 1, BLINM_COL),
                 TextHelper.createBilToolTip(alarmInfo.getBillKnm()));
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -396,67 +508,204 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             //カラムヘッダ行の生成
             BaseTableRow colRow = new BaseTableRow(TABLE_COLUMN_SIZE);
 
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            colRow.setHeight(TABLE_HEADER_HEIGHT);
+
             for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE; rowloop++) {
 
                 //カラムヘッダセルの値を設定
                 colRow.setValueAt(TABLE_COLUMN_HEDAER[grouploop][rowloop], rowloop);
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
+
+                // IV-V1-2-1 追加開始
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // IV-V1-2-1 追加終了
+
+                // IV-V1-2-1 削除開始
                 // 編集不可を設定
-                cellStyle.setEditable(false);
+                // cellStyle.setEditable(false);
 
-                // ボーダーサイドを生成
-                int cellBorderSide = 0;
-                // 故障MB列、停電列の場合
-                if (rowloop == TRBLMB_COL || rowloop == POWER_COL) {
+                // // ボーダーサイドを生成
+                // int cellBorderSide = 0;
+                // // 故障MB列、停電列の場合
+                // if (rowloop == TRBLMB_COL || rowloop == POWER_COL) {
 
-                    if (grouploop == 0) {
+                //     if (grouploop == 0) {
 
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT;
-                    } else {
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT;
+                //     } else {
 
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM
-                                                        | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                    }
-                // SMJ列の場合
-                } else if (rowloop == SMJ_COL) {
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM
+                //                                         | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //     }
+                // // SMJ列の場合
+                // } else if (rowloop == SMJ_COL) {
 
-                    if (grouploop == 2) {
+                //     if (grouploop == 2) {
 
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_ALL;
-                    } else {
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_ALL;
+                //     } else {
 
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM
-                                                        | JCTableEnum.BORDERSIDE_RIGHT;
-                    }
-                // M系発生日時、M系経過時間列の場合
-                } else if (rowloop == MAINGENTIM_COL) {
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM
+                //                                         | JCTableEnum.BORDERSIDE_RIGHT;
+                //     }
+                // // M系発生日時、M系経過時間列の場合
+                // } else if (rowloop == MAINGENTIM_COL) {
 
+                //     // 0行目の場合
+                //     if (grouploop == 0) {
+
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM
+                //                                         | JCTableEnum.BORDERSIDE_RIGHT;
+                //     } else if (grouploop == 1) {
+
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+                //                                         | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //     } else {
+
+                //         cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM
+                //                                         | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                //     }
+
+                // } else {
+
+                //     cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_ALL;
+                // }
+                // IV-V1-2-1 削除終了
+
+                // IV-V1-2-1 追加開始
+                // 行数を判定
+                if (grouploop == 0) {
                     // 0行目の場合
-                    if (grouploop == 0) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                            false, true));
 
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_BOTTOM
-                                                        | JCTableEnum.BORDERSIDE_RIGHT;
-                    } else if (grouploop == 1) {
-
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                                                        | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
-                    } else {
-
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM
-                                                        | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                    if (rowloop == BLINM_COL) {
+                        // ビル名称・資産管理会社名称項目の列番(1)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                true, false, false));
+                    } else if (rowloop == BLINM_COL_TOKUI) {
+                        // ビル名称・資産管理会社名称の特異情報項目の列番(2)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, false, true));
                     }
 
-                } else {
+                    if (rowloop == TRBLMB_COL) {
+                        // 故障 M,Bの列番(5)の場合
 
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_ALL;
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                true, false, false));
+                    } else if (rowloop == SMJ_COL || rowloop == MJ_COL) {
+                        // SMJ項目の列番(6),MJ項目の列番(7)いずれかの場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, false, false));
+                    } else if (rowloop == MN_COL) {
+                        // MN項目の列番(8)の場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, false, true));
+                    }
+
+                    if (rowloop == POWER_COL) {
+                        // 停電項目の列番(10)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                true, false, false));
+
+                    } else if (rowloop == MAINGENTIM_COL) {
+                        // M系発生日時・経過時間項目の列番(11)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, true, true));
+                    }
+
+                    if (rowloop == ENGNUM_COL) {
+                        // ENG状態・台数の列番(12)の場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                true, true, false));
+                    } else if (rowloop == ENGOPT_COL || rowloop == ENGTBL_COL) {
+                        // ENG状態・運転の列番(13),ENG状態・故障の列番(14)いずれかの場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, true, false));
+                    } else if (rowloop == ENGOPTTIM_COL) {
+                        // ENG状態・運転可能時間の列番(15)の場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, true, true));
+                        cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
+                    }
+
+                    if (rowloop == DISCHARGE_COL) {
+                        // 充電項目の列番(16)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                true, true, false));
+                    } else if (rowloop == DISCHARTIM_COL) {
+                        // 放電残時間項目の列番(17)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true,
+                                false, true, true));
+                    }
+                } else if (grouploop == 1) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                            false, true));
+
+                    if (rowloop == BLINM_COL) {
+                        // ビル名称・資産管理会社名称項目の列番(1)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                true, false, false));
+                    } else if (rowloop == BLINM_COL_TOKUI) {
+                        // ビル名称・資産管理会社名称特異情報項目の列番(2)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                false, false, true));
+                    }
+
+                    if (rowloop == TRBLMB_COL) {
+                        // 故障 M,Bの列番(5)の場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                true, false, false));
+                    } else if (rowloop == SMJ_COL || rowloop == MJ_COL) {
+                        // SMJ項目の列番(6),MJ項目の列番(7)いずれかの場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                false, true, false));
+                    } else if (rowloop == MN_COL) {
+                        // MN項目の列番(8)の場合
+
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                false, true, true));
+                    }
+                } else if (grouploop == 2) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                            true, true));
+
+                    if (rowloop == BLINM_COL) {
+                        // ビル名称・資産管理会社名称項目の列番(1)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                true, true, false));
+                    } else if (rowloop == BLINM_COL_TOKUI) {
+                        // ビル名称・資産管理会社名称特異情報項目の列番(2)の場合
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false,
+                                false, true, true));
+                    }
                 }
+                // IV-V1-2-1 追加終了
+
+                // IV-V1-2-1 削除開始
                 // セルスタイルにセルボーダーを設定
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                // セルスタイルにセルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                // // セルスタイルにセルボーダーサイドを設定
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                // cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 削除終了
                 colRow.setCellStyleAt(cellStyle, rowloop);
             }
             //カラムヘッダ行グループに追加する
@@ -537,8 +786,13 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            // IV-V1-2-1 追加行
+            // 背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, PREBRANCHNM_COL);
 
@@ -550,8 +804,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // 特定作業中かつお客様端末でない場合
             if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON
                     && !clientInfo.isCustomerUser()) {
@@ -561,8 +817,37 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
                 // セル文字サイズ
                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
             }
+            // IV-V1-2-1 追加行
+            // 背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL);
+
+            // IV-V1-2-1 追加開始
+            // 2列目(ビル/資産管理会社名称の特異情報項目)セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 水平位置設定(中央)
+             cellStyle.setHorizontalAlignment(JLabel.CENTER);
+            // 垂直位置設定(下寄せ)
+             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // セル下線消し
+            cellStyle.setBorder(
+                    new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            // 特定作業中かつお客様端末でない場合
+            if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON
+                    && !clientInfo.isCustomerUser()) {
+
+                // セル文字色設
+                cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
+                // セル文字サイズ
+                cellStyle.setFont(FontFactory.getDefaultBoldFont());
+            }
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, BLINM_COL_TOKUI);
+            // IV-V1-2-1 追加終了
 
             // 3列目(入局)セルスタイル設定処理
             // セルスタイル初期化
@@ -574,8 +859,13 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セル文字色設定
             cellStyle.setForeground(ScreenColorConstants.CHAR_INTO_WORK_SPRE);
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENTER_COL);
 
@@ -584,13 +874,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // お客様端末の場合
             if (clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
@@ -604,10 +901,15 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 5列目(故障/M)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行 
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(左寄せ)
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, TRBLMB_COL);
 
@@ -631,8 +933,19 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_SMJ);
+            // IV-V1-2-1 追加開始
+                // セル文字色設定
+                cellStyle.setForeground(ScreenColorConstants.CHAR_SMJ);
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+              // セル文字色設定
+              cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
+            // IV-V1-2-1 追加終了  
             }
             // CWK2-0015 PT2(CWK2-0292 SI4) 修正終了
+            // IV-V1-2-1 追加行 
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -664,8 +977,15 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MJ);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // CWK2-0015 PT2(CWK2-0292 SI4) 修正終了
+            // IV-V1-2-1 追加行 
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -695,8 +1015,15 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MN);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // CWK2-0015 PT2(CWK2-0292 SI4) 修正終了
+            // IV-V1-2-1 追加行 
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -709,6 +1036,8 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 9列目(通信異常)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 通信異常設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isCommTroubleFlg() && clientInfo.isCustomerUser()) {
 
@@ -721,6 +1050,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_COMM_TRBL);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -734,6 +1068,8 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 10列目(停電)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行 
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 停電が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isPowerFailureFlg() && clientInfo.isCustomerUser()) {
 
@@ -746,6 +1082,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_POWERFAIL);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -760,13 +1101,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 停電が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isPowerFailureFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
@@ -779,8 +1127,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // CWK2-0233 SI4 修正開始
             //// ENG台数が0台以上の場合
             //// またはENG(運転)(共有)台数が0台以上の場合
@@ -798,6 +1148,12 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_PIECE);
+
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -812,8 +1168,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // エンジン運転設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineOperationFlg() && clientInfo.isCustomerUser()) {
 
@@ -826,6 +1184,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_OPE);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -840,8 +1203,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // エンジン故障設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineTroubleFlg() && clientInfo.isCustomerUser()) {
 
@@ -854,6 +1219,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_TRBL);
+			// IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -868,13 +1238,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // エンジン運転設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineOperationFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+			// IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
@@ -887,13 +1264,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 蓄電池充電設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isBatteryChargeFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
@@ -908,13 +1292,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル下線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
-                                                                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
+            //                                                         | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 蓄電池放電設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isBatteryDischargeFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
@@ -1161,8 +1552,13 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, PREBRANCHNM_COL);
 
@@ -1174,17 +1570,42 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, false));
+            // セル背景色設定
+            // IV-V1-2-1 追加行
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL);
 
+            // IV-V1-2-1 追加開始
+            // 2列目(ビル/資産管理会社の称特異情報項目)セルスタイル設定処理
+            // セルスタイル初期化
+            cellStyle = new BaseCellStyle();
+            // 水平位置設定(中央)
+            cellStyle.setHorizontalAlignment(JLabel.LEFT);
+            // 垂直位置設定(下寄せ)
+            cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, true, true));
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // セルスタイル設定
+            this.setCellStyleAt(cellStyle, BLINM_COL_TOKUI);
+            // IV-V1-2-1 追加終了
+            
             // 3列目(入局)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENTER_COL);
 
@@ -1192,13 +1613,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // お客様端末の場合
             if (clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ALARMMSK_COL);
@@ -1212,7 +1640,14 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // CWK2-0015 PT2(CWK2-0292 SI4) 追加終了
             // 水平位置設定(左寄せ)
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
@@ -1229,7 +1664,14 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1252,7 +1694,15 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MJ);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1277,7 +1727,14 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MN);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1302,7 +1759,14 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_COMM_TRBL);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
+            // IV-V1-2-1 追加行
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1320,7 +1784,13 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1334,13 +1804,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // 停電設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isPowerFailureFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
@@ -1353,8 +1830,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // CWK2-0233 SI4 修正開始
             //// ENG台数が0台以上の場合
             //// またはENG(運転)(共有)台数が0台以上の場合
@@ -1372,6 +1851,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_PIECE);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGNUM_COL);
@@ -1380,8 +1864,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // ENG運転設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineOperationFlg() && clientInfo.isCustomerUser()) {
 
@@ -1394,6 +1880,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_OPE);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGOPT_COL);
@@ -1402,8 +1893,10 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // ENG故障設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineTroubleFlg() && clientInfo.isCustomerUser()) {
 
@@ -1416,6 +1909,11 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_TRBL);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGTBL_COL);
@@ -1424,13 +1922,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // エンジン運転設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isEngineOperationFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGOPTTIM_COL);
@@ -1439,13 +1944,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // 蓄電池充電設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isBatteryChargeFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, DISCHARGE_COL);
@@ -1454,13 +1966,20 @@ final class BilSttnListRowGroup extends AbstractMonitoringRowGroup {
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
             // セル上線消し
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
-                                                                       | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
+            //                                                            | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
             // 蓄電池放電設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isBatteryDischargeFlg() && clientInfo.isCustomerUser()) {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+            // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             }
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);

@@ -15,8 +15,14 @@ import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.operation.common.gui.widgets.OperationSpinner;
 import jp.co.ntt_f.ops.client.operation.common.text.OperationFormat;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
@@ -26,12 +32,14 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[概 要] ＭＡＣＳ空調遠隔制御スプレッドシート（テーブル）の１行です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] J2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>[履 歴] 2006/07/31 CWK2-0219PT2 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>[履 歴] 2006/07/31 CWK2-0219PT2 対応。
+ *             2026/03/06 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 伊藤 正顕
  * @author 2006/07/31 伊藤 正顕 CWK2-0219PT2 対応
+ * @author 2026/03/06 竹村 昇丸 IV-V1-2-1 変更
  */
 final class MACSAirconRemoteCtrlTableRowGroup extends BaseTableRowGroup {
 

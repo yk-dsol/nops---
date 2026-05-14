@@ -36,6 +36,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelper;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
@@ -45,7 +47,8 @@ import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.IBilInfoCP;
@@ -63,7 +66,8 @@ import jp.co.ntt_f.ops.client.common.gui.menu.WorkPlanListDispCP;
 //import jp.co.ntt_f.ops.client.common.gui.menu.WorkPlanListDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.util.misc.SsoBrowserLauncher;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -93,8 +97,8 @@ import jp.co.nttf.sso.common.SSOConst;
  *            2010/12/03 v4-02 対応。<br>
  *            2017/05/26 III-V1-5-10 変更。<br>
  *            2017/12/18 III-V1-5-11 変更。<br>
-  *            2026/02/10 IV-V1-2-1 変更。</p>
- * <p>Copyright(c) 2005,2026 NTT Anode Energy Corporation. All rights reserved.</p>
+ *            2026/02/10 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 鎌田 佳代子
  * @author 2006/02/24 伊藤 正顕 CWK2-0089 SI3 JTEST改善
@@ -244,10 +248,12 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
      */
     private BaseButton buttonPrintOut = null;
 
-    /**
-     * 運転状態情報画面です。
-     */
-    private OpeStatInfoDispCL opeStatInfoDispCL = this;
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 運転状態情報画面です。
+    // */
+    //private OpeStatInfoDispCL opeStatInfoDispCL = this;
+    // IV-V1-2-1 削除終了
 
     /**
      * 運転状態情報表示画面受取パラメータです。
@@ -334,10 +340,12 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
      */
     private BasePanel panelEquipInfo = null;
 
-    /**
-     * コンテキストメニューです。
-     */
-    private BaseFilterPopupMenu popup = null;
+    // IV-V1-2-1 削除開始
+    ///**
+    // * コンテキストメニューです。
+    // */
+    //private BaseFilterPopupMenu popup = null;
+    // IV-V1-2-1 削除終了
 
     /**
      * ビルテキストフィールドです。
@@ -488,7 +496,9 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
      */
     public OpeStatInfoDispCL() {
 
-        super(true, true, 765);
+        //IV-V1-2-1 修正行
+        //super(true, true, 765);
+        super(true, true, 765 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
 
         initialize();
     }
@@ -786,26 +796,27 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void clearOpeStatInfoDisp() {
-
-        comboboxFlag = false;
-
-        this.textFieldSiten.setText(null);
-        this.textFieldEigyo.setText(null);
-        this.textFieldSc.setText(null);
-        this.textFieldBill.setText(null);
-        this.textFieldBill.setToolTipText(null);
-        this.textFieldFloor.setText(null);
-        this.textFieldEquipGoki.setText(null);
-        this.textFieldSisnkai.setText(null);
-        this.textFieldSisnjgsh.setText(null);
-        this.comboBoxOpeStatInfoItem.removeAllItems();
-        this.labelOpeStatInfo.setText(null);
-        this.labelMessage.setText(null);
-
-        comboboxFlag = true;
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void clearOpeStatInfoDisp() {
+//
+//        comboboxFlag = false;
+//
+//        this.textFieldSiten.setText(null);
+//        this.textFieldEigyo.setText(null);
+//        this.textFieldSc.setText(null);
+//        this.textFieldBill.setText(null);
+//        this.textFieldBill.setToolTipText(null);
+//        this.textFieldFloor.setText(null);
+//        this.textFieldEquipGoki.setText(null);
+//        this.textFieldSisnkai.setText(null);
+//        this.textFieldSisnjgsh.setText(null);
+//        this.comboBoxOpeStatInfoItem.removeAllItems();
+//        this.labelOpeStatInfo.setText(null);
+//        this.labelMessage.setText(null);
+//
+//        comboboxFlag = true;
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] コンポーネントの活性／非活性を設定します。</p>
@@ -1274,7 +1285,10 @@ public final class OpeStatInfoDispCL extends AbstractOperationFrame
         this.setFunctionId(FUNCTION_ID);
         this.setTitle(FUNCTION_NAME);
 
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 765, 560));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 765, 560));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 765 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 560 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         this.setContentPane(getJContentPane());
 

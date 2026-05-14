@@ -21,18 +21,29 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataView;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
@@ -43,7 +54,9 @@ import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskUnLockEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
@@ -90,8 +103,10 @@ import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.PreregiListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.ServcntListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.SitenListBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備監視システム 停電発生状況一覧（フィルタ）機能の画面です。</p>
@@ -99,14 +114,15 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/04/20 CWK2-0188 SI4 対応。
  *            2006/05/23 CWK2-0304 SI4 対応。
  *            2006/06/21 CWK2-0231 PT2 対応。
  *            2006/08/24 CWK2-0087 FC2 対応。
  *            2006/09/07 CWK2-0050 PT3 対応。
- *            2006/10/20 CWK2-0091 MA  対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/10/20 CWK2-0091 MA  対応。
+ *            2026/03/30 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 山中 泉
  * @author 2006/04/20 梶村 健太 CWK2-0188 SI4 バグ修正
@@ -115,6 +131,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/08/24 鈴木 加奈 CWK2-0087 FC2 メッセージ変更
  * @author 2006/09/07 西村 正英 CWK2-0050 PT3 バグ修正
  * @author 2006/10/20 原口 雅則 CWK2-0091 MA  バグ修正
+ * @author 2026/03/30 彭 淮靖 IV-V1-2-1 削除
  */
 public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
     implements IDoubleBufferedTableOwner, ISortCondInputCallBack {
@@ -419,67 +436,68 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void initialize() {
-
-        // 機能IDを設定
-        this.setFunctionId(FUNCTION_ID);
-        // タイトルを設定
-        this.setTitle(FUNCTION_NAME);
-        // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
-        // コンテントペインを設定
-        this.setContentPane(getPanelMain());
-
-        // フォーカストラヴァーサルポリシーを生成します。
-        BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
-        // 「並べ替えボタン」をフォーカスオーダー次に設します。
-        order.addOrderComponent(getButtonSort());
-        // 「印刷ボタン」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getButtonPrint());
-        // 「ファイル出力ボタン」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getButtonOutPut());
-        // 「エリアコンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxArea());
-        // 「県域コンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxPrefArea());
-        // 「サービスセンタコンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxServCent());
-        // 「ビルコンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxBil());
-        // 「資産管理会社（ビル）コンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxAsstManageBil());
-        // 「資産管理会社（設備）コンボボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getComboBoxAsstManageEquip());
-        // 「ＳＭＪチェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxSMJ());
-        // 「ＭＪチェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxMJ());
-        // 「ＭＮチェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxMN());
-        // 「通信異常チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxCommTrbl());
-        // 「停電チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxPowerfail());
-        // 「ＥＮＧ故障チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxEngTrbl());
-        // 「放電チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxDischarge());
-        // 「試験チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxTest());
-        // 「新設チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxNewly());
-        // 「診断チェックボックス」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getCheckBoxCheck());
-        // 「検索ボタン」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getButtonSrch());
-        // 「閉じるボタン」をフォーカスオーダー次に設定します。
-        order.addOrderComponent(getButtonClose());
-
-        // フォーカストラヴァーサルポリシーをフレームに設定
-        this.setFocusTraversalPolicy(order);
-
-        // 初期画面のフィルタ情報を保持
-        filterObject = new GenSttnListFilterObject();
-        filterObject.setInitFlg(true);
+        // IV-V1-2-1 削除開始
+        // // 機能IDを設定
+        // this.setFunctionId(FUNCTION_ID);
+        // // タイトルを設定
+        // this.setTitle(FUNCTION_NAME);
+        // // 位置とサイズを設定
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
+        // // コンテントペインを設定
+        // this.setContentPane(getPanelMain());
+        //
+        // // フォーカストラヴァーサルポリシーを生成します。
+        // BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
+        // // 「並べ替えボタン」をフォーカスオーダー次に設します。
+        // order.addOrderComponent(getButtonSort());
+        // // 「印刷ボタン」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getButtonPrint());
+        // // 「ファイル出力ボタン」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getButtonOutPut());
+        // // 「エリアコンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxArea());
+        // // 「県域コンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxPrefArea());
+        // // 「サービスセンタコンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxServCent());
+        // // 「ビルコンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxBil());
+        // // 「資産管理会社（ビル）コンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxAsstManageBil());
+        // // 「資産管理会社（設備）コンボボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getComboBoxAsstManageEquip());
+        // // 「ＳＭＪチェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxSMJ());
+        // // 「ＭＪチェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxMJ());
+        // // 「ＭＮチェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxMN());
+        // // 「通信異常チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxCommTrbl());
+        // // 「停電チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxPowerfail());
+        // // 「ＥＮＧ故障チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxEngTrbl());
+        // // 「放電チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxDischarge());
+        // // 「試験チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxTest());
+        // // 「新設チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxNewly());
+        // // 「診断チェックボックス」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getCheckBoxCheck());
+        // // 「検索ボタン」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getButtonSrch());
+        // // 「閉じるボタン」をフォーカスオーダー次に設定します。
+        // order.addOrderComponent(getButtonClose());
+        //
+        // // フォーカストラヴァーサルポリシーをフレームに設定
+        // this.setFocusTraversalPolicy(order);
+        //
+        // // 初期画面のフィルタ情報を保持
+        // filterObject = new GenSttnListFilterObject();
+        // filterObject.setInitFlg(true);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -489,36 +507,39 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return panelMain メインパネル
      */
     private BasePanel getPanelMain() {
-
-        if (panelMain == null) {
-
-            panelMain = new BasePanel();
-            panelMain.setLayout(null);
-            panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTablePowerfailGenSttnListFilter(), null);
-            panelMain.add(getBufferTablePowerfailGenSttnListFilter(), null);
-            panelMain.add(getPanelFooter(), null);
-
-            // コンテントペインコンポーネントリスナーを生成
-            ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
-            // 描画する領域の高さを設定
-            cpca.setViewHeight(665);
-            // ヘッダ区画の高さを設定
-            cpca.setHeaderHeight(190);
-            // リサイズコンポネント区画の最低描画の高さを設定
-            cpca.setMinimumResizeHeight(161);
-            // フッタ区画の高さを設定
-            cpca.setFooterHeight(40);
-            // リサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(getTablePowerfailGenSttnListFilter());
-            cpca.addResizeComponent(getBufferTablePowerfailGenSttnListFilter());
-            // 再配置するコンポーネントを登録(リサイズしない)
-            cpca.addRelocationComponent(getPanelFooter());
-
-            // メインパネルにコンテントペインコンポーネントリスナーを登録
-            panelMain.addComponentListener(cpca);
-        }
-        return panelMain;
+        // IV-V1-2-1 削除開始
+        // if (panelMain == null) {
+        //
+        //     panelMain = new BasePanel();
+        //     panelMain.setLayout(null);
+        //     panelMain.add(getPanelHeader(), null);
+        //     panelMain.add(getTablePowerfailGenSttnListFilter(), null);
+        //     panelMain.add(getBufferTablePowerfailGenSttnListFilter(), null);
+        //     panelMain.add(getPanelFooter(), null);
+        //
+        //     // コンテントペインコンポーネントリスナーを生成
+        //     ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
+        //     // 描画する領域の高さを設定
+        //     cpca.setViewHeight(665);
+        //     // ヘッダ区画の高さを設定
+        //     cpca.setHeaderHeight(190);
+        //     // リサイズコンポネント区画の最低描画の高さを設定
+        //     cpca.setMinimumResizeHeight(161);
+        //     // フッタ区画の高さを設定
+        //     cpca.setFooterHeight(40);
+        //     // リサイズと再配置するコンポーネントを登録
+        //     cpca.addResizeComponent(getTablePowerfailGenSttnListFilter());
+        //     cpca.addResizeComponent(getBufferTablePowerfailGenSttnListFilter());
+        //     // 再配置するコンポーネントを登録(リサイズしない)
+        //     cpca.addRelocationComponent(getPanelFooter());
+        //
+        //     // メインパネルにコンテントペインコンポーネントリスナーを登録
+        //     panelMain.addComponentListener(cpca);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelMain;
+        return null;
     }
 
     /**
@@ -528,19 +549,22 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ヘッダーパネル
      */
     protected BasePanel getPanelHeader() {
-
-        if (panelHeader == null) {
-
-            panelHeader = new BasePanel();
-            panelHeader.setLayout(null);
-            panelHeader.setLocation(8, 5);
-            panelHeader.setSize(1002, 180);
-            panelHeader.add(getButtonSort(), null);
-            panelHeader.add(getButtonOutPut(), null);
-            panelHeader.add(getButtonPrint(), null);
-            panelHeader.add(getPanelFilter(), null);
-        }
-        return panelHeader;
+        // IV-V1-2-1 削除開始
+        // if (panelHeader == null) {
+        //
+        //     panelHeader = new BasePanel();
+        //     panelHeader.setLayout(null);
+        //     panelHeader.setLocation(8, 5);
+        //     panelHeader.setSize(1002, 180);
+        //     panelHeader.add(getButtonSort(), null);
+        //     panelHeader.add(getButtonOutPut(), null);
+        //     panelHeader.add(getButtonPrint(), null);
+        //     panelHeader.add(getPanelFilter(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelHeader;
+        return null;
     }
 
     /**
@@ -550,16 +574,19 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return フッターパネル
      */
     protected BasePanel getPanelFooter() {
-
-        if (panelFooter == null) {
-
-            panelFooter = new BasePanel();
-            panelFooter.setLayout(null);
-            panelFooter.setLocation(8, 635);
-            panelFooter.setSize(1002, 30);
-            panelFooter.add(getButtonClose(), null);
-        }
-        return panelFooter;
+        // IV-V1-2-1 削除開始
+        // if (panelFooter == null) {
+        //
+        //     panelFooter = new BasePanel();
+        //     panelFooter.setLayout(null);
+        //     panelFooter.setLocation(8, 635);
+        //     panelFooter.setSize(1002, 30);
+        //     panelFooter.add(getButtonClose(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelFooter;
+        return null;
     }
 
     /**
@@ -569,35 +596,38 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 並べ替えボタン
      */
     private BaseButton getButtonSort() {
-
-        if (buttonSort == null) {
-
-            buttonSort = new BaseButton("並べ替え");
-            buttonSort.setLocation(0, 0);
-            buttonSort.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-
-                    try {
-
-                        // 並べ替え実行処理
-                        buttonSortActionPerformed(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return buttonSort;
+        // IV-V1-2-1 削除開始
+        // if (buttonSort == null) {
+        //
+        //     buttonSort = new BaseButton("並べ替え");
+        //     buttonSort.setLocation(0, 0);
+        //     buttonSort.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //
+        //             try {
+        //
+        //                 // 並べ替え実行処理
+        //                 buttonSortActionPerformed(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return buttonSort;
+        return null;
     }
 
     /**
@@ -607,35 +637,38 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 印刷ボタン
      */
     private BaseButton getButtonPrint() {
-
-        if (buttonPrint == null) {
-
-            buttonPrint = new BaseButton("印刷");
-            buttonPrint.setLocation(115, 0);
-            buttonPrint.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-
-                    try {
-
-                        // 印刷実行処理
-                        buttonPrintActionPerformed(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return buttonPrint;
+        // IV-V1-2-1 削除開始
+        // if (buttonPrint == null) {
+        //
+        //     buttonPrint = new BaseButton("印刷");
+        //     buttonPrint.setLocation(115, 0);
+        //     buttonPrint.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //
+        //             try {
+        //
+        //                 // 印刷実行処理
+        //                 buttonPrintActionPerformed(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return buttonPrint;
+        return null;
     }
 
     /**
@@ -645,35 +678,38 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ファイル出力ボタン
      */
     private BaseButton getButtonOutPut() {
-
-        if (buttonOutPut == null) {
-
-            buttonOutPut = new BaseButton("ファイル出力");
-            buttonOutPut.setLocation(230, 0);
-            buttonOutPut.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-
-                    try {
-
-                        // ファイル出力実行処理
-                        buttonOutPutActionPerformed(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return buttonOutPut;
+        // IV-V1-2-1 削除開始
+        // if (buttonOutPut == null) {
+        //
+        //     buttonOutPut = new BaseButton("ファイル出力");
+        //     buttonOutPut.setLocation(230, 0);
+        //     buttonOutPut.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //
+        //             try {
+        //
+        //                 // ファイル出力実行処理
+        //                 buttonOutPutActionPerformed(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return buttonOutPut;
+        return null;
     }
 
     /**
@@ -683,31 +719,34 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return panelFilter フィルタ項目パネル
      */
     private BasePanel getPanelFilter() {
-
-        if (panelFilter == null) {
-
-            panelFilter = new BasePanel();
-            panelFilter.setLayout(null);
-            panelFilter.setBorder(new BaseTitledBorder("フィルタ項目"));
-            panelFilter.setLocation(0, 30);
-            panelFilter.setSize(995, 150);
-            panelFilter.add(getLabelArea(), null);
-            panelFilter.add(getLabelPrefArea(), null);
-            panelFilter.add(getLabelServCent(), null);
-            panelFilter.add(getLabelBil(), null);
-            panelFilter.add(getLabelAsstManageBil(), null);
-            panelFilter.add(getLabelAsstManageEquip(), null);
-            panelFilter.add(getComboBoxArea(), null);
-            panelFilter.add(getComboBoxPrefArea(), null);
-            panelFilter.add(getComboBoxServCent(), null);
-            panelFilter.add(getComboBoxBil(), null);
-            panelFilter.add(getComboBoxAsstManageBil(), null);
-            panelFilter.add(getComboBoxAsstManageEquip(), null);
-            panelFilter.add(getButtonSrch(), null);
-            panelFilter.add(getPanelAlarm(), null);
-            panelFilter.add(getPanelEquip(), null);
-        }
-        return panelFilter;
+        // IV-V1-2-1 削除開始
+        // if (panelFilter == null) {
+        //
+        //     panelFilter = new BasePanel();
+        //     panelFilter.setLayout(null);
+        //     panelFilter.setBorder(new BaseTitledBorder("フィルタ項目"));
+        //     panelFilter.setLocation(0, 30);
+        //     panelFilter.setSize(995, 150);
+        //     panelFilter.add(getLabelArea(), null);
+        //     panelFilter.add(getLabelPrefArea(), null);
+        //     panelFilter.add(getLabelServCent(), null);
+        //     panelFilter.add(getLabelBil(), null);
+        //     panelFilter.add(getLabelAsstManageBil(), null);
+        //     panelFilter.add(getLabelAsstManageEquip(), null);
+        //     panelFilter.add(getComboBoxArea(), null);
+        //     panelFilter.add(getComboBoxPrefArea(), null);
+        //     panelFilter.add(getComboBoxServCent(), null);
+        //     panelFilter.add(getComboBoxBil(), null);
+        //     panelFilter.add(getComboBoxAsstManageBil(), null);
+        //     panelFilter.add(getComboBoxAsstManageEquip(), null);
+        //     panelFilter.add(getButtonSrch(), null);
+        //     panelFilter.add(getPanelAlarm(), null);
+        //     panelFilter.add(getPanelEquip(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelFilter;
+        return null;
     }
 
     /**
@@ -717,14 +756,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return エリアラベル
      */
     private BaseLabel getLabelArea() {
-
-        if (labelArea == null) {
-
-            labelArea = new BaseLabel("エリア ：");
-            labelArea.setLocation(25, 15);
-            labelArea.setSize(60, 20);
-        }
-        return labelArea;
+        // IV-V1-2-1 削除開始
+        // if (labelArea == null) {
+        //
+        //     labelArea = new BaseLabel("エリア ：");
+        //     labelArea.setLocation(25, 15);
+        //     labelArea.setSize(60, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return labelArea;
+        return null;
     }
 
     /**
@@ -734,40 +776,43 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return エリアコンボボックス
      */
     private BaseComboBox getComboBoxArea() {
-
-        if (comboBoxArea == null) {
-
-            comboBoxArea = new BaseComboBox();
-            comboBoxArea.setLocation(85, 15);
-            comboBoxArea.setSize(90, 20);
-            comboBoxArea.setSelectedIndex(-1);
-            comboBoxArea.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-
-                    try {
-
-                        if (comboBoxFlg) {
-                            return;
-                        }
-                        comboBoxAreaItemStateChanged(e);
-
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return comboBoxArea;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxArea == null) {
+        //
+        //     comboBoxArea = new BaseComboBox();
+        //     comboBoxArea.setLocation(85, 15);
+        //     comboBoxArea.setSize(90, 20);
+        //     comboBoxArea.setSelectedIndex(-1);
+        //     comboBoxArea.addItemListener(new ItemListener() {
+        //         public void itemStateChanged(ItemEvent e) {
+        //
+        //             try {
+        //
+        //                 if (comboBoxFlg) {
+        //                     return;
+        //                 }
+        //                 comboBoxAreaItemStateChanged(e);
+        //
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxArea;
+        return null;
     }
 
     /**
@@ -777,14 +822,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 県域ラベル
      */
     private BaseLabel getLabelPrefArea() {
-
-        if (labelPrefArea == null) {
-
-            labelPrefArea = new BaseLabel("県域 ：");
-            labelPrefArea.setLocation(267, 15);
-            labelPrefArea.setSize(48, 20);
-        }
-        return labelPrefArea;
+        // IV-V1-2-1 削除開始
+        // if (labelPrefArea == null) {
+        //
+        //     labelPrefArea = new BaseLabel("県域 ：");
+        //     labelPrefArea.setLocation(267, 15);
+        //     labelPrefArea.setSize(48, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return labelPrefArea;
+        return null;
     }
 
     /**
@@ -794,38 +842,41 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 県域コンボボックス
      */
     private BaseComboBox getComboBoxPrefArea() {
-
-        if (comboBoxPrefArea == null) {
-
-            comboBoxPrefArea = new BaseComboBox();
-            comboBoxPrefArea.setLocation(315, 15);
-            comboBoxPrefArea.setSize(90, 20);
-            comboBoxPrefArea.addItemListener(new ItemListener() {
-                public void itemStateChanged(ItemEvent e) {
-
-                    try {
-
-                        if (comboBoxFlg) {
-                            return;
-                        }
-                        comboBoxPrefAreaItemStateChanged(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return comboBoxPrefArea;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxPrefArea == null) {
+        //
+        //     comboBoxPrefArea = new BaseComboBox();
+        //     comboBoxPrefArea.setLocation(315, 15);
+        //     comboBoxPrefArea.setSize(90, 20);
+        //     comboBoxPrefArea.addItemListener(new ItemListener() {
+        //         public void itemStateChanged(ItemEvent e) {
+        //
+        //             try {
+        //
+        //                 if (comboBoxFlg) {
+        //                     return;
+        //                 }
+        //                 comboBoxPrefAreaItemStateChanged(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxPrefArea;
+        return null;
     }
 
     /**
@@ -835,14 +886,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return サービスセンタラベル
      */
     private BaseLabel getLabelServCent() {
-
-        if (labelServCent == null) {
-
-            labelServCent = new BaseLabel("サービスセンタ ：");
-            labelServCent.setLocation(453, 15);
-            labelServCent.setSize(110, 20);
-        }
-        return labelServCent;
+        // IV-V1-2-1 削除開始
+        // if (labelServCent == null) {
+        //
+        //     labelServCent = new BaseLabel("サービスセンタ ：");
+        //     labelServCent.setLocation(453, 15);
+        //     labelServCent.setSize(110, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行      
+        // return labelServCent;
+        return null;
     }
 
     /**
@@ -852,39 +906,42 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return サービスセンタコンボボックス
      */
     private BaseComboBox getComboBoxServCent() {
-
-        if (comboBoxServCent == null) {
-
-            comboBoxServCent = new BaseComboBox();
-            comboBoxServCent.setLocation(563, 15);
-            comboBoxServCent.setSize(150, 20);
-            comboBoxServCent.addItemListener(new ItemListener() {
-
-                public void itemStateChanged(ItemEvent e) {
-
-                    try {
-
-                        if (comboBoxFlg) {
-                            return;
-                        }
-                        comboBoxServCentItemStateChanged(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return comboBoxServCent;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxServCent == null) {
+        //
+        //     comboBoxServCent = new BaseComboBox();
+        //     comboBoxServCent.setLocation(563, 15);
+        //     comboBoxServCent.setSize(150, 20);
+        //     comboBoxServCent.addItemListener(new ItemListener() {
+        //
+        //         public void itemStateChanged(ItemEvent e) {
+        //
+        //             try {
+        //
+        //                 if (comboBoxFlg) {
+        //                     return;
+        //                 }
+        //                 comboBoxServCentItemStateChanged(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxServCent;
+        return null;
     }
 
     /**
@@ -894,14 +951,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ビルラベル
      */
     private BaseLabel getLabelBil() {
-
-        if (labelBil == null) {
-
-            labelBil = new BaseLabel("ビル   ：");
-            labelBil.setLocation(25, 40);
-            labelBil.setSize(60, 20);
-        }
-        return labelBil;
+        // IV-V1-2-1 削除開始
+        // if (labelBil == null) {
+        //
+        //     labelBil = new BaseLabel("ビル   ：");
+        //     labelBil.setLocation(25, 40);
+        //     labelBil.setSize(60, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return labelBil;
+        return null;
     }
 
     /**
@@ -911,14 +971,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ビルコンボボックス
      */
     private BaseComboBox getComboBoxBil() {
-
-        if (comboBoxBil == null) {
-
-            comboBoxBil = new BaseComboBox();
-            comboBoxBil.setLocation(85, 40);
-            comboBoxBil.setSize(190, 20);
-        }
-        return comboBoxBil;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxBil == null) {
+        //
+        //     comboBoxBil = new BaseComboBox();
+        //     comboBoxBil.setLocation(85, 40);
+        //     comboBoxBil.setSize(190, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxBil;
+        return null;
     }
 
     /**
@@ -928,14 +991,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 資産管理会社（ビル）ラベル
      */
     private BaseLabel getLabelAsstManageBil() {
-
-        if (labelAsstManageBil == null) {
-
-            labelAsstManageBil = new BaseLabel("資産管理会社（ビル） ：");
-            labelAsstManageBil.setLocation(288, 40);
-            labelAsstManageBil.setSize(145, 20);
-        }
-        return labelAsstManageBil;
+        // IV-V1-2-1 削除開始
+        // if (labelAsstManageBil == null) {
+        //
+        //     labelAsstManageBil = new BaseLabel("資産管理会社（ビル） ：");
+        //     labelAsstManageBil.setLocation(288, 40);
+        //     labelAsstManageBil.setSize(145, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return labelAsstManageBil;
+        return null;
     }
 
     /**
@@ -945,14 +1011,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 資産管理会社（ビル）コンボボックス
      */
     private BaseComboBox getComboBoxAsstManageBil() {
-
-        if (comboBoxAsstManageBil == null) {
-
-            comboBoxAsstManageBil = new BaseComboBox();
-            comboBoxAsstManageBil.setLocation(433, 40);
-            comboBoxAsstManageBil.setSize(280, 20);
-        }
-        return comboBoxAsstManageBil;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxAsstManageBil == null) {
+        //
+        //     comboBoxAsstManageBil = new BaseComboBox();
+        //     comboBoxAsstManageBil.setLocation(433, 40);
+        //     comboBoxAsstManageBil.setSize(280, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxAsstManageBil;
+        return null;
     }
 
     /**
@@ -962,14 +1031,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 資産管理会社（設備）ラベル
      */
     private BaseLabel getLabelAsstManageEquip() {
-
-        if (labelAsstManageEquip == null) {
-
-            labelAsstManageEquip = new BaseLabel("資産管理会社（設備） ：");
-            labelAsstManageEquip.setLocation(288, 65);
-            labelAsstManageEquip.setSize(145, 20);
-        }
-        return labelAsstManageEquip;
+        // IV-V1-2-1 削除開始
+        // if (labelAsstManageEquip == null) {
+        //
+        //     labelAsstManageEquip = new BaseLabel("資産管理会社（設備） ：");
+        //     labelAsstManageEquip.setLocation(288, 65);
+        //     labelAsstManageEquip.setSize(145, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return labelAsstManageEquip;
+        return null;
     }
 
     /**
@@ -979,14 +1051,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 資産管理会社（設備）コンボボックス
      */
     private BaseComboBox getComboBoxAsstManageEquip() {
-
-        if (comboBoxAsstManageEquip == null) {
-
-            comboBoxAsstManageEquip = new BaseComboBox();
-            comboBoxAsstManageEquip.setLocation(433, 65);
-            comboBoxAsstManageEquip.setSize(280, 20);
-        }
-        return comboBoxAsstManageEquip;
+        // IV-V1-2-1 削除開始
+        // if (comboBoxAsstManageEquip == null) {
+        //
+        //     comboBoxAsstManageEquip = new BaseComboBox();
+        //     comboBoxAsstManageEquip.setLocation(433, 65);
+        //     comboBoxAsstManageEquip.setSize(280, 20);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return comboBoxAsstManageEquip;
+        return null;
     }
 
     /**
@@ -996,23 +1071,26 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return panelAlarm 警報パネル
      */
     private BasePanel getPanelAlarm() {
-
-        if (panelAlarm == null) {
-
-            panelAlarm = new BasePanel();
-            panelAlarm.setLayout(null);
-            panelAlarm.setLocation(10, 90);
-            panelAlarm.setSize(630, 50);
-            panelAlarm.setBorder(new BaseTitledBorder("警報"));
-            panelAlarm.add(getCheckBoxSMJ(), null);
-            panelAlarm.add(getCheckBoxMJ(), null);
-            panelAlarm.add(getCheckBoxMN(), null);
-            panelAlarm.add(getCheckBoxCommTrbl(), null);
-            panelAlarm.add(getCheckBoxPowerfail(), null);
-            panelAlarm.add(getCheckBoxEngTrbl(), null);
-            panelAlarm.add(getCheckBoxDischarge(), null);
-        }
-        return panelAlarm;
+        // IV-V1-2-1 削除開始
+        // if (panelAlarm == null) {
+        //
+        //     panelAlarm = new BasePanel();
+        //     panelAlarm.setLayout(null);
+        //     panelAlarm.setLocation(10, 90);
+        //     panelAlarm.setSize(630, 50);
+        //     panelAlarm.setBorder(new BaseTitledBorder("警報"));
+        //     panelAlarm.add(getCheckBoxSMJ(), null);
+        //     panelAlarm.add(getCheckBoxMJ(), null);
+        //     panelAlarm.add(getCheckBoxMN(), null);
+        //     panelAlarm.add(getCheckBoxCommTrbl(), null);
+        //     panelAlarm.add(getCheckBoxPowerfail(), null);
+        //     panelAlarm.add(getCheckBoxEngTrbl(), null);
+        //     panelAlarm.add(getCheckBoxDischarge(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelAlarm;
+        return null;
     }
 
     /**
@@ -1022,15 +1100,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ＳＭＪチェックボックス
      */
     private BaseCheckBox getCheckBoxSMJ() {
-
-        if (checkBoxSMJ == null) {
-
-            checkBoxSMJ = new BaseCheckBox("ＳＭＪ");
-            checkBoxSMJ.setLocation(5, 20);
-            checkBoxSMJ.setSize(85, 20);
-            checkBoxSMJ.setEnabled(false);
-        }
-        return checkBoxSMJ;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxSMJ == null) {
+        //
+        //     checkBoxSMJ = new BaseCheckBox("ＳＭＪ");
+        //     checkBoxSMJ.setLocation(5, 20);
+        //     checkBoxSMJ.setSize(85, 20);
+        //     checkBoxSMJ.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxSMJ;
+        return null;
     }
 
     /**
@@ -1040,15 +1121,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ＭＪチェックボックス
      */
     private BaseCheckBox getCheckBoxMJ() {
-
-        if (checkBoxMJ == null) {
-
-            checkBoxMJ = new BaseCheckBox("ＭＪ");
-            checkBoxMJ.setLocation(90, 20);
-            checkBoxMJ.setSize(90, 20);
-            checkBoxMJ.setEnabled(false);
-        }
-        return checkBoxMJ;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxMJ == null) {
+        //
+        //     checkBoxMJ = new BaseCheckBox("ＭＪ");
+        //     checkBoxMJ.setLocation(90, 20);
+        //     checkBoxMJ.setSize(90, 20);
+        //     checkBoxMJ.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxMJ;
+        return null;
     }
 
     /**
@@ -1058,15 +1142,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ＭＮチェックボックス
      */
     private BaseCheckBox getCheckBoxMN() {
-
-        if (checkBoxMN == null) {
-
-            checkBoxMN = new BaseCheckBox("ＭＮ");
-            checkBoxMN.setLocation(180, 20);
-            checkBoxMN.setSize(90, 20);
-            checkBoxMN.setEnabled(false);
-        }
-        return checkBoxMN;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxMN == null) {
+        //
+        //     checkBoxMN = new BaseCheckBox("ＭＮ");
+        //     checkBoxMN.setLocation(180, 20);
+        //     checkBoxMN.setSize(90, 20);
+        //     checkBoxMN.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxMN;
+        return null;
     }
 
     /**
@@ -1076,15 +1163,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 通信異常チェックボックス
      */
     private BaseCheckBox getCheckBoxCommTrbl() {
-
-        if (checkBoxCommTrbl == null) {
-
-            checkBoxCommTrbl = new BaseCheckBox("通信異常");
-            checkBoxCommTrbl.setLocation(270, 20);
-            checkBoxCommTrbl.setSize(90, 20);
-            checkBoxCommTrbl.setEnabled(false);
-        }
-        return checkBoxCommTrbl;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxCommTrbl == null) {
+        //
+        //     checkBoxCommTrbl = new BaseCheckBox("通信異常");
+        //     checkBoxCommTrbl.setLocation(270, 20);
+        //     checkBoxCommTrbl.setSize(90, 20);
+        //     checkBoxCommTrbl.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxCommTrbl;
+        return null;
     }
 
     /**
@@ -1094,15 +1184,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 停電チェックボックス
      */
     private BaseCheckBox getCheckBoxPowerfail() {
-
-        if (checkBoxPowerfail == null) {
-
-            checkBoxPowerfail = new BaseCheckBox("停電");
-            checkBoxPowerfail.setLocation(360, 20);
-            checkBoxPowerfail.setSize(90, 20);
-            checkBoxPowerfail.setEnabled(false);
-        }
-        return checkBoxPowerfail;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxPowerfail == null) {
+        //
+        //     checkBoxPowerfail = new BaseCheckBox("停電");
+        //     checkBoxPowerfail.setLocation(360, 20);
+        //     checkBoxPowerfail.setSize(90, 20);
+        //     checkBoxPowerfail.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了 
+        // IV-V1-2-1 変更行
+        // return checkBoxPowerfail;
+        return null;
     }
 
     /**
@@ -1112,15 +1205,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return ＥＮＧ故障チェックボックス
      */
     private BaseCheckBox getCheckBoxEngTrbl() {
-
-        if (checkBoxEngTrbl == null) {
-
-            checkBoxEngTrbl = new BaseCheckBox("ＥＮＧ故障");
-            checkBoxEngTrbl.setLocation(450, 20);
-            checkBoxEngTrbl.setSize(90, 20);
-            checkBoxEngTrbl.setEnabled(false);
-        }
-        return checkBoxEngTrbl;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxEngTrbl == null) {
+        //
+        //     checkBoxEngTrbl = new BaseCheckBox("ＥＮＧ故障");
+        //     checkBoxEngTrbl.setLocation(450, 20);
+        //     checkBoxEngTrbl.setSize(90, 20);
+        //     checkBoxEngTrbl.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxEngTrbl;
+        return null;
     }
 
     /**
@@ -1130,15 +1226,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 放電チェックボックス
      */
     private BaseCheckBox getCheckBoxDischarge() {
-
-        if (checkBoxDischarge == null) {
-
-            checkBoxDischarge = new BaseCheckBox("放電");
-            checkBoxDischarge.setLocation(540, 20);
-            checkBoxDischarge.setSize(80, 20);
-            checkBoxDischarge.setEnabled(false);
-        }
-        return checkBoxDischarge;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxDischarge == null) {
+        //
+        //     checkBoxDischarge = new BaseCheckBox("放電");
+        //     checkBoxDischarge.setLocation(540, 20);
+        //     checkBoxDischarge.setSize(80, 20);
+        //     checkBoxDischarge.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxDischarge;
+        return null;
     }
 
     /**
@@ -1148,19 +1247,22 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return panelAlarm 設備状態パネル
      */
     private BasePanel getPanelEquip() {
-
-        if (panelEquip == null) {
-
-            panelEquip = new BasePanel();
-            panelEquip.setLayout(null);
-            panelEquip.setLocation(640, 90);
-            panelEquip.setSize(187, 50);
-            panelEquip.setBorder(new BaseTitledBorder("設備状態"));
-            panelEquip.add(getCheckBoxTest(), null);
-            panelEquip.add(getCheckBoxNewly(), null);
-            panelEquip.add(getCheckBoxCheck(), null);
-        }
-        return panelEquip;
+        // IV-V1-2-1 削除開始
+        // if (panelEquip == null) {
+        //
+        //     panelEquip = new BasePanel();
+        //     panelEquip.setLayout(null);
+        //     panelEquip.setLocation(640, 90);
+        //     panelEquip.setSize(187, 50);
+        //     panelEquip.setBorder(new BaseTitledBorder("設備状態"));
+        //     panelEquip.add(getCheckBoxTest(), null);
+        //     panelEquip.add(getCheckBoxNewly(), null);
+        //     panelEquip.add(getCheckBoxCheck(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return panelEquip;
+        return null;
     }
 
     /**
@@ -1170,15 +1272,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 試験チェックボックス
      */
     private BaseCheckBox getCheckBoxTest() {
-
-        if (checkBoxTest == null) {
-
-            checkBoxTest = new BaseCheckBox("試験");
-            checkBoxTest.setLocation(5, 20);
-            checkBoxTest.setSize(60, 20);
-            checkBoxTest.setSelected(true);
-        }
-        return checkBoxTest;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxTest == null) {
+        //
+        //     checkBoxTest = new BaseCheckBox("試験");
+        //     checkBoxTest.setLocation(5, 20);
+        //     checkBoxTest.setSize(60, 20);
+        //     checkBoxTest.setSelected(true);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxTest;
+        return null;
     }
 
     /**
@@ -1188,15 +1293,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 新設チェックボックス
      */
     private BaseCheckBox getCheckBoxNewly() {
-
-        if (checkBoxNewly == null) {
-
-            checkBoxNewly = new BaseCheckBox("新設");
-            checkBoxNewly.setLocation(60, 20);
-            checkBoxNewly.setSize(60, 20);
-            checkBoxNewly.setSelected(true);
-        }
-        return checkBoxNewly;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxNewly == null) {
+        //
+        //     checkBoxNewly = new BaseCheckBox("新設");
+        //     checkBoxNewly.setLocation(60, 20);
+        //     checkBoxNewly.setSize(60, 20);
+        //     checkBoxNewly.setSelected(true);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxNewly;
+        return null;
     }
 
     /**
@@ -1206,15 +1314,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 診断チェックボックス
      */
     private BaseCheckBox getCheckBoxCheck() {
-
-        if (checkBoxCheck == null) {
-
-            checkBoxCheck = new BaseCheckBox("診断");
-            checkBoxCheck.setLocation(115, 20);
-            checkBoxCheck.setSize(60, 20);
-            checkBoxCheck.setSelected(true);
-        }
-        return checkBoxCheck;
+        // IV-V1-2-1 削除開始
+        // if (checkBoxCheck == null) {
+        //
+        //     checkBoxCheck = new BaseCheckBox("診断");
+        //     checkBoxCheck.setLocation(115, 20);
+        //     checkBoxCheck.setSize(60, 20);
+        //     checkBoxCheck.setSelected(true);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return checkBoxCheck;
+        return null;
     }
 
     /**
@@ -1224,35 +1335,38 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 検索ボタン
      */
     private BaseButton getButtonSrch() {
-
-        if (buttonSrch == null) {
-
-            buttonSrch = new BaseButton("検索");
-            buttonSrch.setLocation(870, 105);
-            buttonSrch.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-
-                    try {
-
-                        // 検索実行処理
-                        buttonSrchActionPerformed(e);
-                    } catch (Exception exception) {
-
-                        // システム異常ログを出力
-                        // CWK2-0087 FC2 修正行
-                        //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
-                        writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
-
-                        // 画面終了フラグを終了に設定
-                        setFrameEndFlag(true);
-
-                        // エラーダイアログを表示
-                        showErrorDialog(ID_SYSTEM_ERROR);
-                    }
-                }
-            });
-        }
-        return buttonSrch;
+        // IV-V1-2-1 削除開始
+        // if (buttonSrch == null) {
+        //
+        //     buttonSrch = new BaseButton("検索");
+        //     buttonSrch.setLocation(870, 105);
+        //     buttonSrch.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //
+        //             try {
+        //
+        //                 // 検索実行処理
+        //                 buttonSrchActionPerformed(e);
+        //             } catch (Exception exception) {
+        //
+        //                 // システム異常ログを出力
+        //                 // CWK2-0087 FC2 修正行
+        //                 //writeFatalErroLog(ID_SYSTEM_ERROR, exception);
+        //                 writeFatalErroLog(ID_SYSTEM_ERROR_LOG, exception);
+        //
+        //                 // 画面終了フラグを終了に設定
+        //                 setFrameEndFlag(true);
+        //
+        //                 // エラーダイアログを表示
+        //                 showErrorDialog(ID_SYSTEM_ERROR);
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return buttonSrch;
+        return null;
     }
 
     /**
@@ -1262,17 +1376,20 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 停電発生状況一覧（フィルタ）テーブル
      */
     private BaseTable getTablePowerfailGenSttnListFilter() {
-
-        if (tablePowerfailGenSttnListFilter == null) {
-
-            tablePowerfailGenSttnListFilter = createTable();
-            // テーブルのサイズと位置を設定
-            tablePowerfailGenSttnListFilter.setLocation(8, 190);
-            tablePowerfailGenSttnListFilter.setSize(1002, 435);
-            // テーブルを表示に設定
-            tablePowerfailGenSttnListFilter.setVisible(true);
-        }
-        return tablePowerfailGenSttnListFilter;
+        // IV-V1-2-1 削除開始
+        // if (tablePowerfailGenSttnListFilter == null) {
+        //
+        //     tablePowerfailGenSttnListFilter = createTable();
+        //     // テーブルのサイズと位置を設定
+        //     tablePowerfailGenSttnListFilter.setLocation(8, 190);
+        //     tablePowerfailGenSttnListFilter.setSize(1002, 435);
+        //     // テーブルを表示に設定
+        //     tablePowerfailGenSttnListFilter.setVisible(true);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-21 変更行
+        // return tablePowerfailGenSttnListFilter;
+        return null;
     }
 
     /**
@@ -1282,17 +1399,20 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 停電発生状況一覧（フィルタ）バッファテーブル
      */
     private BaseTable getBufferTablePowerfailGenSttnListFilter() {
-
-        if (bufferTablePowerfailGenSttnListFilter == null) {
-
-            bufferTablePowerfailGenSttnListFilter = createTable();
-            // テーブルのサイズと位置を設定
-            bufferTablePowerfailGenSttnListFilter.setLocation(8, 190);
-            bufferTablePowerfailGenSttnListFilter.setSize(1002, 435);
-            // バッファテーブルを非表示に設定
-            bufferTablePowerfailGenSttnListFilter.setVisible(false);
-        }
-        return bufferTablePowerfailGenSttnListFilter;
+        // IV-V1-2-1 削除開始
+        // if (bufferTablePowerfailGenSttnListFilter == null) {
+        //
+        //     bufferTablePowerfailGenSttnListFilter = createTable();
+        //     // テーブルのサイズと位置を設定
+        //     bufferTablePowerfailGenSttnListFilter.setLocation(8, 190);
+        //     bufferTablePowerfailGenSttnListFilter.setSize(1002, 435);
+        //     // バッファテーブルを非表示に設定
+        //     bufferTablePowerfailGenSttnListFilter.setVisible(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bufferTablePowerfailGenSttnListFilter;
+        return null;
     }
 
     /**
@@ -1302,43 +1422,44 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 生成されたテーブル
      */
     private BaseTable createTable() {
-
-        // テーブルを生成
-        BaseTable table = new BaseTable();
-
-        // テーブルの行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 23);
-
-        // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
-        // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = PowerfailGenSttnListFilterRowGroup.createColumnHeader(this);
-
-        // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, PowerfailGenSttnListFilterRowGroup.TABLE_COLUMN_WIDTH);
-
-        // テーブルのカラムヘッダーのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
-        table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
-        table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
-        table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
-        table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
-
-        // テーブルにマウスリスナを登録
-        // CWK2-0050 PT3 削除行
-//        PowerfailGenSttnListFilterMouseAdapter mouseAdapter = new PowerfailGenSttnListFilterMouseAdapter(this);
-        table.addMouseListener(mouseAdapter);
-        // CWK2-0050 PT3 削除行
-//        table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
-
-        return table;
+        // IV-V1-2-1 削除開始
+        // // テーブルを生成
+        // BaseTable table = new BaseTable();
+        //
+        // // テーブルの行の高さを設定
+        // table.setPixelHeight(JCTableEnum.ALL, 23);
+        //
+        // // セルタイプを設定
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //
+        // // カラムヘッダーを生成
+        // IBaseTableRowGroup columnHeader = PowerfailGenSttnListFilterRowGroup.createColumnHeader(this);
+        //
+        // // テーブルにカラムヘッダーを設定
+        // table.setColumnHeader(columnHeader, PowerfailGenSttnListFilterRowGroup.TABLE_COLUMN_WIDTH);
+        //
+        // // テーブルのカラムヘッダーのスパン(マージ)を設定
+        // table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        // table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        // table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+        // table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        // table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+        // table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+        // table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
+        // table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
+        // table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
+        // table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
+        // table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        //
+        // // テーブルにマウスリスナを登録
+        // // CWK2-0050 PT3 削除行
+//      //   PowerfailGenSttnListFilterMouseAdapter mouseAdapter = new PowerfailGenSttnListFilterMouseAdapter(this);
+        // table.addMouseListener(mouseAdapter);
+        // // CWK2-0050 PT3 削除行
+//      //   table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
+        // IV-V1-2-1 削除終了
+        // return table;
+        return null;
     }
 
     /**
@@ -1348,15 +1469,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 閉じるボタン
      */
     private BaseButton getButtonClose() {
-
-        if (buttonClose == null) {
-
-            buttonClose = new BaseButton("閉じる");
-            buttonClose.setLocation(892, 0);
-            // 閉じるボタン専用のアクションリスナーを登録
-            buttonClose.addActionListener(new CloseButtonActionAdapter(this));
-        }
-        return buttonClose;
+        // IV-V1-2-1 削除開始
+        // if (buttonClose == null) {
+        //
+        //     buttonClose = new BaseButton("閉じる");
+        //     buttonClose.setLocation(892, 0);
+        //     // 閉じるボタン専用のアクションリスナーを登録
+        //     buttonClose.addActionListener(new CloseButtonActionAdapter(this));
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return buttonClose;
+        return null;
     }
 
     /**
@@ -1366,11 +1490,12 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void buttonSortActionPerformed(ActionEvent e) {
-
-        // 並べ替え条件入力画面を生成
-        sortCondInputCL = new SortCondInputCL(this, LIST_ITEM_VALUE);
-        // 並べ替え条件入力画面を表示
-        sortCondInputCL.displaySortCondInput();
+        // IV-V1-2-1 削除開始
+        // // 並べ替え条件入力画面を生成
+        // sortCondInputCL = new SortCondInputCL(this, LIST_ITEM_VALUE);
+        // // 並べ替え条件入力画面を表示
+        // sortCondInputCL.displaySortCondInput();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1380,127 +1505,128 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void buttonPrintActionPerformed(ActionEvent e) {
-
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-
-        List filterTable = new ArrayList();
-        List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        int tableCount = rowGroupList.size();
-        for (int i = 0; i < tableCount; i++) {
-
-            // 行グループを1件取得
-            PowerfailGenSttnListFilterRowGroup rowGroup =
-                (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
-            // 行グループが活性状態の場合
-            if (!rowGroup.getRowGroupFilterFlg()) {
-
-                filterTable.add(rowGroup);
-            }
-        }
-
-        // xml 作成処理
-        String xml = GenSttnListPrinter.getXml(filterTable, FUNCTION_ID);
-
-        // xml → html 変換処理
-        String html = null;
-
-        try {
-
-            html = GenSttnListPrinter.getHtml(xml, FUNCTION_ID);
-        } catch (XsltHelperException exception) {
-
-            // システム異常ログを出力
-            writeFatalErroLog(ID_OUTPUT_ERROR, exception);
-
-            // 画面終了フラグを未終了に設定
-            setFrameEndFlag(false);
-
-            // エラーダイアログを表示
-            showErrorDialog(ID_OUTPUT_ERROR);
-            return;
-        }
-
-        // html ファイル出力処理
-        FileOutputStream fos = null;
-        String path = null;
-
-        try {
-
-            // ファイル名の取得
-            String filename = FileNameMaker.makeHtmlFileName(FUNCTION_NAME);
-
-            // ファイルを出力するディレクトリのチェック
-            File f = new File(ClientCommonPathConstants.HTML_PATH);
-            if (!f.exists()) {
-
-                // ディレクトリが存在しなければ作成
-                f.mkdirs();
-            }
-
-            path = ClientCommonPathConstants.HTML_PATH + ClientUtil.FILE_SEPARATOR + filename;
-            // FileOutputStream
-            fos = new FileOutputStream(path);
-            fos.write(html.getBytes());
-        } catch (FileNotFoundException exception) {
-
-            // システム異常ログを出力
-            writeFatalErroLog(ID_OUTPUT_ERROR, exception);
-
-            // 画面終了フラグを未終了に設定
-            setFrameEndFlag(false);
-
-            // エラーダイアログを表示
-            showErrorDialog(ID_OUTPUT_ERROR);
-        } catch (IOException exception) {
-
-            // システム異常ログを出力
-            writeFatalErroLog(ID_OUTPUT_ERROR, exception);
-
-            // 画面終了フラグを未終了に設定
-            setFrameEndFlag(false);
-
-            // エラーダイアログを表示
-            showErrorDialog(ID_OUTPUT_ERROR);
-        } finally {
-
-            if (fos != null) {
-
-                try {
-
-                    fos.close();
-                } catch (IOException exception) {
-
-                    // システム異常ログを出力
-                    writeFatalErroLog(ID_OUTPUT_ERROR, exception);
-
-                    // 画面終了フラグを未終了に設定
-                    setFrameEndFlag(false);
-
-                    // エラーダイアログを表示
-                    showErrorDialog(ID_OUTPUT_ERROR);
-                }
-            }
-        }
-
-        // ブラウザ表示処理
-        if (path != null) {
-
-            try {
-
-                HtmlUtil.showie(path);
-            } catch (IOException exception) {
-
-                // システム異常ログを出力
-                writeFatalErroLog(ID_DISP_ERROR, exception);
-
-                // 画面終了フラグを未終了に設定
-                setFrameEndFlag(false);
-
-                // エラーダイアログを表示
-                showErrorDialog(ID_DISP_ERROR);
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        //
+        // List filterTable = new ArrayList();
+        // List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // int tableCount = rowGroupList.size();
+        // for (int i = 0; i < tableCount; i++) {
+        //
+        //     // 行グループを1件取得
+        //     PowerfailGenSttnListFilterRowGroup rowGroup =
+        //         (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
+        //     // 行グループが活性状態の場合
+        //     if (!rowGroup.getRowGroupFilterFlg()) {
+        //
+        //         filterTable.add(rowGroup);
+        //     }
+        // }
+        //
+        // // xml 作成処理
+        // String xml = GenSttnListPrinter.getXml(filterTable, FUNCTION_ID);
+        //
+        // // xml → html 変換処理
+        // String html = null;
+        //
+        // try {
+        //
+        //     html = GenSttnListPrinter.getHtml(xml, FUNCTION_ID);
+        // } catch (XsltHelperException exception) {
+        //
+        //     // システム異常ログを出力
+        //     writeFatalErroLog(ID_OUTPUT_ERROR, exception);
+        //
+        //     // 画面終了フラグを未終了に設定
+        //     setFrameEndFlag(false);
+        //
+        //     // エラーダイアログを表示
+        //     showErrorDialog(ID_OUTPUT_ERROR);
+        //     return;
+        // }
+        //
+        // // html ファイル出力処理
+        // FileOutputStream fos = null;
+        // String path = null;
+        //
+        // try {
+        //
+        //     // ファイル名の取得
+        //     String filename = FileNameMaker.makeHtmlFileName(FUNCTION_NAME);
+        //
+        //     // ファイルを出力するディレクトリのチェック
+        //     File f = new File(ClientCommonPathConstants.HTML_PATH);
+        //     if (!f.exists()) {
+        //
+        //         // ディレクトリが存在しなければ作成
+        //        f.mkdirs();
+        //     }
+        //
+        //     path = ClientCommonPathConstants.HTML_PATH + ClientUtil.FILE_SEPARATOR + filename;
+        //     // FileOutputStream
+        //     fos = new FileOutputStream(path);
+        //     fos.write(html.getBytes());
+        // } catch (FileNotFoundException exception) {
+        //
+        //     // システム異常ログを出力
+        //     writeFatalErroLog(ID_OUTPUT_ERROR, exception);
+        //
+        //     // 画面終了フラグを未終了に設定
+        //     setFrameEndFlag(false);
+        //
+        //     // エラーダイアログを表示
+        //     showErrorDialog(ID_OUTPUT_ERROR);
+        // } catch (IOException exception) {
+        //
+        //     // システム異常ログを出力
+        //     writeFatalErroLog(ID_OUTPUT_ERROR, exception);
+        //
+        //     // 画面終了フラグを未終了に設定
+        //     setFrameEndFlag(false);
+        //
+        //     // エラーダイアログを表示
+        //     showErrorDialog(ID_OUTPUT_ERROR);
+        // } finally {
+        //
+        //     if (fos != null) {
+        //
+        //         try {
+        //
+        //             fos.close();
+        //         } catch (IOException exception) {
+        //
+        //             // システム異常ログを出力
+        //             writeFatalErroLog(ID_OUTPUT_ERROR, exception);
+        //
+        //             // 画面終了フラグを未終了に設定
+        //             setFrameEndFlag(false);
+        //
+        //             // エラーダイアログを表示
+        //             showErrorDialog(ID_OUTPUT_ERROR);
+        //         }
+        //     }
+        // }
+        //
+        // // ブラウザ表示処理
+        // if (path != null) {
+        //
+        //     try {
+        //
+        //         HtmlUtil.showie(path);
+        //     } catch (IOException exception) {
+        //
+        //         // システム異常ログを出力
+        //         writeFatalErroLog(ID_DISP_ERROR, exception);
+        //
+        //         // 画面終了フラグを未終了に設定
+        //         setFrameEndFlag(false);
+        //
+        //         // エラーダイアログを表示
+        //         showErrorDialog(ID_DISP_ERROR);
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1510,38 +1636,39 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void buttonOutPutActionPerformed(ActionEvent e) {
-
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-
-        try {
-
-            List filterTable = new ArrayList();
-            List rowGroupList = visibleTable.getSnapShotGroupRowList();
-            int tableCount = rowGroupList.size();
-            for (int i = 0; i < tableCount; i++) {
-
-                // 行グループを1件取得
-                PowerfailGenSttnListFilterRowGroup rowGroup =
-                    (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
-                // 行グループが活性状態の場合
-                if (!rowGroup.getRowGroupFilterFlg()) {
-
-                    filterTable.add(rowGroup);
-                }
-            }
-            GenSttnListCsvWriter.outputCsv(filterTable, this);
-        } catch (CsvHelperException exception) {
-
-            // システム異常ログを出力
-            writeFatalErroLog(ID_OUTPUT_ERROR, exception);
-
-            // 画面終了フラグを未終了に設定
-            setFrameEndFlag(false);
-
-            // エラーダイアログを表示
-            showErrorDialog(ID_OUTPUT_ERROR);
-        }
+        // IV-V1-2-1 削除開始
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        //
+        // try {
+        //
+        //     List filterTable = new ArrayList();
+        //     List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        //     int tableCount = rowGroupList.size();
+        //     for (int i = 0; i < tableCount; i++) {
+        //
+        //         // 行グループを1件取得
+        //         PowerfailGenSttnListFilterRowGroup rowGroup =
+        //             (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
+        //         // 行グループが活性状態の場合
+        //         if (!rowGroup.getRowGroupFilterFlg()) {
+        //
+        //             filterTable.add(rowGroup);
+        //         }
+        //     }
+        //     GenSttnListCsvWriter.outputCsv(filterTable, this);
+        // } catch (CsvHelperException exception) {
+        //
+        //     // システム異常ログを出力
+        //     writeFatalErroLog(ID_OUTPUT_ERROR, exception);
+        //
+        //     // 画面終了フラグを未終了に設定
+        //     setFrameEndFlag(false);
+        //
+        //     // エラーダイアログを表示
+        //     showErrorDialog(ID_OUTPUT_ERROR);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1552,66 +1679,67 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param hiddenFlag 非表示の場合は true、そうでなければ false
      */
     void buttonAllHiddenChangedActionPerformed(ActionEvent e, boolean hiddenFlag) {
-
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-
-        // スナップショットを取得
-        List snapshot = visibleTable.getSnapShotGroupRowList();
-
-        int maxSize = snapshot.size();
-        for (int i = 0; i < maxSize; i++) {
-
-            // 行グループを取得
-            PowerfailGenSttnListFilterRowGroup tableRowGroup = (PowerfailGenSttnListFilterRowGroup) snapshot.get(i);
-            // 行グループの行数を取得
-            int rowCount = tableRowGroup.getGroupRowCount();
-            // 行グループの行数を判定(3行以上の場合は、詳細行有り)
-            if (PowerfailGenSttnListFilterRowGroup.DISP_ROW_BOUND < rowCount) {
-
-                // 行グループより1番目の行を取得
-                IBaseTableRow tablerow = tableRowGroup.getTableRow(0);
-                // 1番目の行に詳細行表示ボタン又は詳細行非表示ボタンがある場合
-                if (!tablerow.getValueAt(4).equals("")) {
-
-                    // 1番目の行より詳細行表示ボタン又は詳細行非表示ボタンを取得
-                    BaseButton button = (BaseButton) tablerow.getValueAt(4);
-
-                    // 詳細行表示の場合
-                    if (!hiddenFlag) {
-
-                        button.setText("▲");
-                        // 発生計測値情報表示フラグに表示を設定
-                        tableRowGroup.setGenMeasValInfoFlg(true);
-                    } else {
-
-                        button.setText("▼");
-                        // 発生計測値情報表示フラグに非表示を設定
-                        tableRowGroup.setGenMeasValInfoFlg(false);
-                    }
-                }
-
-                // フィルタがかかっていない場合
-                if (!tableRowGroup.getRowGroupFilterFlg()) {
-                    // データヴューを取得
-                    BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
-                    int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
-                    if (0 <= viewRowIndex) {
-
-                        for (int j = PowerfailGenSttnListFilterRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
-
-                            int index = viewRowIndex + j;
-                            // 行グループより行を取得
-                            tablerow = tableRowGroup.getTableRow(j);
-                            // 行の表示フラグを設定
-                            tablerow.setHidden(hiddenFlag);
-                            // 行グループの表示フラグを設定
-                            visibleTable.setRowHidden(index, tablerow.isHidden());
-                        }
-                    }
-                }
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        //
+        // // スナップショットを取得
+        // List snapshot = visibleTable.getSnapShotGroupRowList();
+        //
+        // int maxSize = snapshot.size();
+        // for (int i = 0; i < maxSize; i++) {
+        //
+        //     // 行グループを取得
+        //     PowerfailGenSttnListFilterRowGroup tableRowGroup = (PowerfailGenSttnListFilterRowGroup) snapshot.get(i);
+        //     // 行グループの行数を取得
+        //     int rowCount = tableRowGroup.getGroupRowCount();
+        //     // 行グループの行数を判定(3行以上の場合は、詳細行有り)
+        //     if (PowerfailGenSttnListFilterRowGroup.DISP_ROW_BOUND < rowCount) {
+        //
+        //         // 行グループより1番目の行を取得
+        //         IBaseTableRow tablerow = tableRowGroup.getTableRow(0);
+        //         // 1番目の行に詳細行表示ボタン又は詳細行非表示ボタンがある場合
+        //         if (!tablerow.getValueAt(4).equals("")) {
+        //
+        //             // 1番目の行より詳細行表示ボタン又は詳細行非表示ボタンを取得
+        //             BaseButton button = (BaseButton) tablerow.getValueAt(4);
+        //
+        //             // 詳細行表示の場合
+        //             if (!hiddenFlag) {
+        //
+        //                 button.setText("▲");
+        //                 // 発生計測値情報表示フラグに表示を設定
+        //                 tableRowGroup.setGenMeasValInfoFlg(true);
+        //             } else {
+        //
+        //                 button.setText("▼");
+        //                 // 発生計測値情報表示フラグに非表示を設定
+        //                 tableRowGroup.setGenMeasValInfoFlg(false);
+        //             }
+        //         }
+        //
+        //         // フィルタがかかっていない場合
+        //         if (!tableRowGroup.getRowGroupFilterFlg()) {
+        //             // データヴューを取得
+        //             BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
+        //             int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
+        //             if (0 <= viewRowIndex) {
+        //
+        //                 for (int j = PowerfailGenSttnListFilterRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
+        //
+        //                     int index = viewRowIndex + j;
+        //                     // 行グループより行を取得
+        //                     tablerow = tableRowGroup.getTableRow(j);
+        //                     // 行の表示フラグを設定
+        //                     tablerow.setHidden(hiddenFlag);
+        //                     // 行グループの表示フラグを設定
+        //                     visibleTable.setRowHidden(index, tablerow.isHidden());
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1621,47 +1749,48 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void comboBoxAreaItemStateChanged(ItemEvent e) {
-
-        comboBoxFlg = true;
-
-        // エリアコンボボックスから選択されているアイテムのコードを取得
-        GenSttnListFilterComboBoxItem item =
-            (GenSttnListFilterComboBoxItem) comboBoxArea.getSelectedItem();
-        int code = NullValueConstants.INT_NULL;
-        if (item != null) {
-            code = item.getIntCode();
-        }
-
-        if (code != NullValueConstants.INT_NULL) {
-            // 県域コンボボックスをブロック支店で絞り込み
-            this.comboBoxPrefArea.filterItem(String.valueOf(code));
-            // 県域コンボボックスを活性化
-            this.comboBoxPrefArea.setEnabled(true);
-
-            // サービスセンタコンボボックスのリストを削除
-            this.comboBoxServCent.removeAllItems();
-            // ビルコンボボックスのリストを削除
-            this.comboBoxBil.removeAllItems();
-            // サービスセンタコンボボックスは非活性
-            this.comboBoxServCent.setEnabled(false);
-            // ビルコンボボックスは非活性
-            comboBoxBil.setEnabled(false);
-
-        } else {
-            // 県域コンボボックスのリストを削除
-            comboBoxPrefArea.removeAllItems();
-            // サービスセンタコンボボックスのリストを削除
-            comboBoxServCent.removeAllItems();
-            // ビルコンボボックスのリストを削除
-            comboBoxBil.removeAllItems();
-            // 県域コンボボックスは非活性
-            comboBoxPrefArea.setEnabled(false);
-            // サービスセンタコンボボックスは非活性
-            comboBoxServCent.setEnabled(false);
-            // ビルコンボボックスは非活性
-            comboBoxBil.setEnabled(false);
-        }
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // エリアコンボボックスから選択されているアイテムのコードを取得
+        // GenSttnListFilterComboBoxItem item =
+        //     (GenSttnListFilterComboBoxItem) comboBoxArea.getSelectedItem();
+        // int code = NullValueConstants.INT_NULL;
+        // if (item != null) {
+        //     code = item.getIntCode();
+        // }
+        //
+        // if (code != NullValueConstants.INT_NULL) {
+        //     // 県域コンボボックスをブロック支店で絞り込み
+        //     this.comboBoxPrefArea.filterItem(String.valueOf(code));
+        //     // 県域コンボボックスを活性化
+        //     this.comboBoxPrefArea.setEnabled(true);
+        //
+        //     // サービスセンタコンボボックスのリストを削除
+        //     this.comboBoxServCent.removeAllItems();
+        //     // ビルコンボボックスのリストを削除
+        //     this.comboBoxBil.removeAllItems();
+        //     // サービスセンタコンボボックスは非活性
+        //     this.comboBoxServCent.setEnabled(false);
+        //     // ビルコンボボックスは非活性
+        //     comboBoxBil.setEnabled(false);
+        //
+        // } else {
+        //     // 県域コンボボックスのリストを削除
+        //     comboBoxPrefArea.removeAllItems();
+        //     // サービスセンタコンボボックスのリストを削除
+        //     comboBoxServCent.removeAllItems();
+        //     // ビルコンボボックスのリストを削除
+        //     comboBoxBil.removeAllItems();
+        //     // 県域コンボボックスは非活性
+        //     comboBoxPrefArea.setEnabled(false);
+        //     // サービスセンタコンボボックスは非活性
+        //     comboBoxServCent.setEnabled(false);
+        //     // ビルコンボボックスは非活性
+        //     comboBoxBil.setEnabled(false);
+        // }
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1671,34 +1800,35 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void comboBoxPrefAreaItemStateChanged(ItemEvent e) {
-
-        comboBoxFlg = true;
-
-        // 県域コンボボックスから選択されているアイテムのコードを取得
-        GenSttnListFilterEigyoComboBoxItem item =
-            (GenSttnListFilterEigyoComboBoxItem) comboBoxPrefArea.getSelectedItem();
-
-        if (item != null && item.getPreregiListBO() != null) {
-            // サービスセンタコンボボックスをブロック支店で絞り込み
-            this.comboBoxServCent.filterItem(item.getPreregiListBO());
-            // サービスセンタコンボボックスを活性化
-            this.comboBoxServCent.setEnabled(true);
-
-            // ビルコンボボックスのリストを削除
-            this.comboBoxBil.removeAllItems();
-            // ビルコンボボックスは非活性
-            comboBoxBil.setEnabled(false);
-        } else {
-            // サービスセンタコンボボックスのリストを削除
-            this.comboBoxServCent.removeAllItems();
-            // ビルコンボボックスのリストを削除
-            this.comboBoxBil.removeAllItems();
-            // サービスセンタコンボボックスは非活性
-            comboBoxServCent.setEnabled(false);
-            // ビルコンボボックスは非活性
-            comboBoxBil.setEnabled(false);
-        }
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // 県域コンボボックスから選択されているアイテムのコードを取得
+        // GenSttnListFilterEigyoComboBoxItem item =
+        //     (GenSttnListFilterEigyoComboBoxItem) comboBoxPrefArea.getSelectedItem();
+        //
+        // if (item != null && item.getPreregiListBO() != null) {
+        //     // サービスセンタコンボボックスをブロック支店で絞り込み
+        //     this.comboBoxServCent.filterItem(item.getPreregiListBO());
+        //     // サービスセンタコンボボックスを活性化
+        //     this.comboBoxServCent.setEnabled(true);
+        //
+        //     // ビルコンボボックスのリストを削除
+        //     this.comboBoxBil.removeAllItems();
+        //     // ビルコンボボックスは非活性
+        //     comboBoxBil.setEnabled(false);
+        // } else {
+        //     // サービスセンタコンボボックスのリストを削除
+        //     this.comboBoxServCent.removeAllItems();
+        //     // ビルコンボボックスのリストを削除
+        //     this.comboBoxBil.removeAllItems();
+        //     // サービスセンタコンボボックスは非活性
+        //     comboBoxServCent.setEnabled(false);
+        //     // ビルコンボボックスは非活性
+        //     comboBoxBil.setEnabled(false);
+        // }
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1708,25 +1838,26 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void comboBoxServCentItemStateChanged(ItemEvent e) {
-
-        comboBoxFlg = true;
-
-        // 県域コンボボックスから選択されているアイテムのコードを取得
-        GenSttnListFilterScComboBoxItem item =
-            (GenSttnListFilterScComboBoxItem) comboBoxServCent.getSelectedItem();
-
-        if (item != null && item.getServcntListBO() != null) {
-            // ビルコンボボックスをサービスセンタで絞り込み
-            this.comboBoxBil.filterItem(item.getServcntListBO());
-            // ビルコンボボックスを活性化
-            this.comboBoxBil.setEnabled(true);
-        } else {
-            // ビルコンボボックスのリストを削除
-            this.comboBoxBil.removeAllItems();
-            // ビルコンボボックスは非活性
-            comboBoxBil.setEnabled(false);
-        }
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // 県域コンボボックスから選択されているアイテムのコードを取得
+        // GenSttnListFilterScComboBoxItem item =
+        //     (GenSttnListFilterScComboBoxItem) comboBoxServCent.getSelectedItem();
+        //
+        // if (item != null && item.getServcntListBO() != null) {
+        //     // ビルコンボボックスをサービスセンタで絞り込み
+        //     this.comboBoxBil.filterItem(item.getServcntListBO());
+        //     // ビルコンボボックスを活性化
+        //     this.comboBoxBil.setEnabled(true);
+        // } else {
+        //     // ビルコンボボックスのリストを削除
+        //     this.comboBoxBil.removeAllItems();
+        //     // ビルコンボボックスは非活性
+        //     comboBoxBil.setEnabled(false);
+        // }
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1736,19 +1867,20 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param e アクションイベント
      */
     private void buttonSrchActionPerformed(ActionEvent e) {
-
-        // フィルタオブジェクトの生成
-        filterObject = createFilterObject();
-
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-        // 行グループリストを取得
-        List rowGroupList = visibleTable.getSnapShotGroupRowList();
-
-        // フィルタ項目で入力した条件を元に表示・非表示を判定
-        filteringRowGroupList(rowGroupList);
-        // セルの表示・非表示処理
-        PowerfailGenSttnListFilterCellOnOff.setCellOnOff(rowGroupList);
+        // IV-V1-2-1 削除開始
+        // // フィルタオブジェクトの生成
+        // filterObject = createFilterObject();
+        //
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        // // 行グループリストを取得
+        // List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        //
+        // // フィルタ項目で入力した条件を元に表示・非表示を判定
+        // filteringRowGroupList(rowGroupList);
+        // // セルの表示・非表示処理
+        // PowerfailGenSttnListFilterCellOnOff.setCellOnOff(rowGroupList);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1758,20 +1890,21 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param rowGroupList 行グループリスト
      */
     private void filteringRowGroupList(List rowGroupList) {
-
-        if (MHH.isDebug()) {
-            MHH.debug("フィルタ条件：" + filterObject.toString());
-        }
-
-        int maxSize = rowGroupList.size();
-        for (int i = 0; i < maxSize; i++) {
-
-            // 行グループを1件取得
-            PowerfailGenSttnListFilterRowGroup rowGroup =
-                (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
-            // 表示・非表示
-            filteringRowGroup(rowGroup);
-        }
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("フィルタ条件：" + filterObject.toString());
+        // }
+        //
+        // int maxSize = rowGroupList.size();
+        // for (int i = 0; i < maxSize; i++) {
+        //
+        //     // 行グループを1件取得
+        //     PowerfailGenSttnListFilterRowGroup rowGroup =
+        //         (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
+        //     // 表示・非表示
+        //     filteringRowGroup(rowGroup);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1781,15 +1914,16 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param rowGroup 行グループ
      */
     private void filteringRowGroup(PowerfailGenSttnListFilterRowGroup rowGroup) {
-
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo =
-            (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
-
-        if (filterObject.isFilterTableRow(alarmInfo, alarmInfo.getTikitansisbtCd())) {
-            rowGroup.changeFilterOn();
-        } else {
-            rowGroup.changeFilterOff();
-        }
+        // IV-V1-2-1 削除開始
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo =
+        //     (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
+        //
+        // if (filterObject.isFilterTableRow(alarmInfo, alarmInfo.getTikitansisbtCd())) {
+        //     rowGroup.changeFilterOn();
+        // } else {
+        //     rowGroup.changeFilterOff();
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1799,68 +1933,70 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return フィルタ項目オブジェクト
      */
     GenSttnListFilterObject createFilterObject() {
-
-        GenSttnListFilterObject newFilterObject = new GenSttnListFilterObject();
-
-        // エリアコンボボックスの選択
-        GenSttnListFilterComboBoxItem selection =
-            (GenSttnListFilterComboBoxItem) getComboBoxArea().getSelectedItem();
-        if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
-            newFilterObject.setSelectedSitenCd(selection.getIntCode());
-        }
-
-        // 県域番号コンボボックスの選択
-        GenSttnListFilterEigyoComboBoxItem selectionPref =
-            (GenSttnListFilterEigyoComboBoxItem) getComboBoxPrefArea().getSelectedItem();
-        if (selectionPref != null && selectionPref.getPreregiListBO() != null) {
-            newFilterObject.setSelectedEigyoCd(selectionPref.getPreregiListBO().getEigyoCd());
-        }
-
-        // サービスセンタコンボボックスの選択
-        GenSttnListFilterScComboBoxItem selectionServ =
-            (GenSttnListFilterScComboBoxItem) getComboBoxServCent().getSelectedItem();
-        if (selectionServ != null && selectionServ.getServcntListBO() != null) {
-            newFilterObject.setSelectedScCd(selectionServ.getServcntListBO().getScCd());
-        }
-        // ビルコンボボックスの選択
-        GenSttnListFilterBillComboBoxItem selectionBil =
-            (GenSttnListFilterBillComboBoxItem) getComboBoxBil().getSelectedItem();
-        if (selectionBil != null && selectionBil.getBilListBO() != null) {
-            newFilterObject.setSelectedBillId(selectionBil.getBilListBO().getBillId());
-        }
-        // 資産管理会社（ビル）コンボボックスの選択
-        selection = (GenSttnListFilterComboBoxItem) getComboBoxAsstManageBil().getSelectedItem();
-        if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
-            newFilterObject.setSelectedBillSisnkaiCd(selection.getIntCode());
-        }
-        // 資産管理会社（設備）コンボボックスの選択
-        selection = (GenSttnListFilterComboBoxItem) getComboBoxAsstManageEquip().getSelectedItem();
-        if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
-            newFilterObject.setSelectedEquipSisnkaiCd(selection.getIntCode());
-        }
-
-        // ＳＭＪチェックボックスの選択状態
-        newFilterObject.setSmj(getCheckBoxSMJ().isSelected());
-        // ＭＪチェックボックスの選択状態
-        newFilterObject.setMj(getCheckBoxMJ().isSelected());
-        // ＭＮチェックボックスの選択状態
-        newFilterObject.setMn(getCheckBoxMN().isSelected());
-        // 通信異常チェックボックスの選択状態
-        newFilterObject.setCommTrbl(getCheckBoxCommTrbl().isSelected());
-        // 停電チェックボックスの選択状態
-        newFilterObject.setPowerfail(getCheckBoxPowerfail().isSelected());
-        // ENG故障チェックボックスの選択状態
-        newFilterObject.setEngTrbl(getCheckBoxEngTrbl().isSelected());
-        // 放電チェックボックスの選択状態
-        newFilterObject.setDischarge(getCheckBoxDischarge().isSelected());
-        // 試験チェックボックスの選択状態
-        newFilterObject.setTest(getCheckBoxTest().isSelected());
-        // 新設チェックボックスの選択状態
-        newFilterObject.setNewT(getCheckBoxNewly().isSelected());
-        // 診断チェックボックスの選択状態
-        newFilterObject.setCheck(getCheckBoxCheck().isSelected());
-
-        return newFilterObject;
+        // IV-V1-2-1 削除開始
+        // GenSttnListFilterObject newFilterObject = new GenSttnListFilterObject();
+        //
+        // // エリアコンボボックスの選択
+        // GenSttnListFilterComboBoxItem selection =
+        //     (GenSttnListFilterComboBoxItem) getComboBoxArea().getSelectedItem();
+        // if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
+        //     newFilterObject.setSelectedSitenCd(selection.getIntCode());
+        // }
+        //
+        // // 県域番号コンボボックスの選択
+        // GenSttnListFilterEigyoComboBoxItem selectionPref =
+        //     (GenSttnListFilterEigyoComboBoxItem) getComboBoxPrefArea().getSelectedItem();
+        // if (selectionPref != null && selectionPref.getPreregiListBO() != null) {
+        //     newFilterObject.setSelectedEigyoCd(selectionPref.getPreregiListBO().getEigyoCd());
+        // }
+        //
+        // // サービスセンタコンボボックスの選択
+        // GenSttnListFilterScComboBoxItem selectionServ =
+        //     (GenSttnListFilterScComboBoxItem) getComboBoxServCent().getSelectedItem();
+        // if (selectionServ != null && selectionServ.getServcntListBO() != null) {
+        //     newFilterObject.setSelectedScCd(selectionServ.getServcntListBO().getScCd());
+        // }
+        // // ビルコンボボックスの選択
+        // GenSttnListFilterBillComboBoxItem selectionBil =
+        //     (GenSttnListFilterBillComboBoxItem) getComboBoxBil().getSelectedItem();
+        // if (selectionBil != null && selectionBil.getBilListBO() != null) {
+        //     newFilterObject.setSelectedBillId(selectionBil.getBilListBO().getBillId());
+        // }
+        // // 資産管理会社（ビル）コンボボックスの選択
+        // selection = (GenSttnListFilterComboBoxItem) getComboBoxAsstManageBil().getSelectedItem();
+        // if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
+        //     newFilterObject.setSelectedBillSisnkaiCd(selection.getIntCode());
+        // }
+        // // 資産管理会社（設備）コンボボックスの選択
+        // selection = (GenSttnListFilterComboBoxItem) getComboBoxAsstManageEquip().getSelectedItem();
+        // if (selection != null && selection.getIntCode() != NullValueConstants.INT_NULL) {
+        //     newFilterObject.setSelectedEquipSisnkaiCd(selection.getIntCode());
+        // }
+        //
+        // // ＳＭＪチェックボックスの選択状態
+        // newFilterObject.setSmj(getCheckBoxSMJ().isSelected());
+        // // ＭＪチェックボックスの選択状態
+        // newFilterObject.setMj(getCheckBoxMJ().isSelected());
+        // // ＭＮチェックボックスの選択状態
+        // newFilterObject.setMn(getCheckBoxMN().isSelected());
+        // // 通信異常チェックボックスの選択状態
+        // newFilterObject.setCommTrbl(getCheckBoxCommTrbl().isSelected());
+        // // 停電チェックボックスの選択状態
+        // newFilterObject.setPowerfail(getCheckBoxPowerfail().isSelected());
+        // // ENG故障チェックボックスの選択状態
+        // newFilterObject.setEngTrbl(getCheckBoxEngTrbl().isSelected());
+        // // 放電チェックボックスの選択状態
+        // newFilterObject.setDischarge(getCheckBoxDischarge().isSelected());
+        // // 試験チェックボックスの選択状態
+        // newFilterObject.setTest(getCheckBoxTest().isSelected());
+        // // 新設チェックボックスの選択状態
+        // newFilterObject.setNewT(getCheckBoxNewly().isSelected());
+        // // 診断チェックボックスの選択状態
+        // newFilterObject.setCheck(getCheckBoxCheck().isSelected());
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return newFilterObject;
+        return null;
     }
 
     /**
@@ -1869,15 +2005,16 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     public void displayPowerfailGenSttnListFilter() {
-
-        // 画面終了フラグを終了に設定
-        setFrameEndFlag(true);
-
-        // 警報キャッシュへ初期読み込みを行うスレッドを生成
-        PowerfailGenSttnListFilterFrameInitThread thread =
-            new PowerfailGenSttnListFilterFrameInitThread(this);
-        // 警報キャッシュへ初期読み込みを行うスレッドを開始
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // 画面終了フラグを終了に設定
+        // setFrameEndFlag(true);
+        //
+        // // 警報キャッシュへ初期読み込みを行うスレッドを生成
+        // PowerfailGenSttnListFilterFrameInitThread thread =
+        //     new PowerfailGenSttnListFilterFrameInitThread(this);
+        // // 警報キャッシュへ初期読み込みを行うスレッドを開始
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1893,13 +2030,14 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
                                ICsMessage newResponseMessage,
                                String[] newPriorityCode,
                                boolean[] newPriorityOrder) {
-
-        priorityCode = newPriorityCode;
-        priorityOrder = newPriorityOrder;
-        // ビル情報、設備情報更新
-        setTableBillInfo(newRowGroupList, null);
-        // テーブルの更新
-        updPowerfailGenSttnListFilterTable(newRowGroupList, newResponseMessage);
+        // IV-V1-2-1 削除開始
+        // priorityCode = newPriorityCode;
+        // priorityOrder = newPriorityOrder;
+        // // ビル情報、設備情報更新
+        // setTableBillInfo(newRowGroupList, null);
+        // // テーブルの更新
+        // updPowerfailGenSttnListFilterTable(newRowGroupList, newResponseMessage);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1910,11 +2048,12 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newResponseMessage 発生状況一覧応答電文
      */
     public void initLoadTable(List newRowGroupList, ICsMessage newResponseMessage) {
-
-        // ビル情報、設備情報更新
-        setTableBillInfo(newRowGroupList, null);
-        // テーブルの更新
-        updPowerfailGenSttnListFilterTable(newRowGroupList, newResponseMessage);
+        // IV-V1-2-1 削除開始
+        // // ビル情報、設備情報更新
+        // setTableBillInfo(newRowGroupList, null);
+        // // テーブルの更新
+        // updPowerfailGenSttnListFilterTable(newRowGroupList, newResponseMessage);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1925,63 +2064,64 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newResponseMessage 発生状況一覧応答電文
      */
     private void updPowerfailGenSttnListFilterTable(List newRowGroupList, ICsMessage newResponseMessage) {
-
-        // 発生状況一覧応答電文を取得
-        GenSttnListRsltMsgBO responseMessage = (GenSttnListRsltMsgBO) newResponseMessage;
-
-        // 発生状況一覧応答電文がある場合
-        if (responseMessage != null) {
-
-            // コンボボックスの更新
-            updateComboBox(responseMessage);
-
-            // フィルタ項目の再設定
-            filterItemReset();
-        }
-
-        // 表示されているテーブル
-        final BaseTable visibleTable;
-        // バッファテーブル
-        final BaseTable bufferTable;
-
-        // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
-        if (tablePowerfailGenSttnListFilter.isVisible()) {
-
-            visibleTable = tablePowerfailGenSttnListFilter;
-            bufferTable = bufferTablePowerfailGenSttnListFilter;
-        } else {
-
-            visibleTable = bufferTablePowerfailGenSttnListFilter;
-            bufferTable = tablePowerfailGenSttnListFilter;
-        }
-
-        // バッファテーブルに行グループを全て追加
-        bufferTable.addTableRowGroups(newRowGroupList);
-
-        try {
-            // AWTイベントディスパッチスレッドで非同期的に実行
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    visibleTable.setVisible(false);
-                    bufferTable.setVisible(true);
-                    // スナップショットを取得
-                    List rowGroupList = bufferTable.getSnapShotGroupRowList();
-                    // フィルタ項目で入力した条件を元に表示・非表示を判定
-                    filteringRowGroupList(rowGroupList);
-                    // セルの表示・非表示処理
-                    PowerfailGenSttnListFilterCellOnOff.setCellOnOff(rowGroupList);
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-
-        // 表示されているテーブルのカラムヘッダー以外の全行を削除
-        visibleTable.removeAllData();
-        // ボタンを活性化または非活性化
-        doEnabledButton();
+        // IV-V1-2-1 削除開始
+        // // 発生状況一覧応答電文を取得
+        // GenSttnListRsltMsgBO responseMessage = (GenSttnListRsltMsgBO) newResponseMessage;
+        //
+        // // 発生状況一覧応答電文がある場合
+        // if (responseMessage != null) {
+        //
+        //     // コンボボックスの更新
+        //     updateComboBox(responseMessage);
+        //
+        //     // フィルタ項目の再設定
+        //     filterItemReset();
+        // }
+        //
+        // // 表示されているテーブル
+        // final BaseTable visibleTable;
+        // // バッファテーブル
+        // final BaseTable bufferTable;
+        //
+        // // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
+        // if (tablePowerfailGenSttnListFilter.isVisible()) {
+        //
+        //     visibleTable = tablePowerfailGenSttnListFilter;
+        //     bufferTable = bufferTablePowerfailGenSttnListFilter;
+        // } else {
+        //
+        //     visibleTable = bufferTablePowerfailGenSttnListFilter;
+        //     bufferTable = tablePowerfailGenSttnListFilter;
+        // }
+        //
+        // // バッファテーブルに行グループを全て追加
+        // bufferTable.addTableRowGroups(newRowGroupList);
+        //
+        // try {
+        //     // AWTイベントディスパッチスレッドで非同期的に実行
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             visibleTable.setVisible(false);
+        //             bufferTable.setVisible(true);
+        //             // スナップショットを取得
+        //             List rowGroupList = bufferTable.getSnapShotGroupRowList();
+        //             // フィルタ項目で入力した条件を元に表示・非表示を判定
+        //             filteringRowGroupList(rowGroupList);
+        //             // セルの表示・非表示処理
+        //             PowerfailGenSttnListFilterCellOnOff.setCellOnOff(rowGroupList);
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        //
+        // // 表示されているテーブルのカラムヘッダー以外の全行を削除
+        // visibleTable.removeAllData();
+        // // ボタンを活性化または非活性化
+        // doEnabledButton();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1991,26 +2131,27 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newResponseMessage 発生状況一覧応答電文
      */
     private void updateComboBox(ICsMessage newResponseMessage) {
-
-        GenSttnListRsltMsgBO response = (GenSttnListRsltMsgBO) newResponseMessage;
-
-        // 県域・サービスセンタ・ビルコンボボックスを非活性に設定
-        comboBoxPrefArea.setEnabled(false);
-        comboBoxServCent.setEnabled(false);
-        comboBoxBil.setEnabled(false);
-
-        // エリア
-        updateComboBoxArea(comboBoxArea, response.getArrayBlockList());
-        // 県域
-        updateComboBoxPrefArea(comboBoxPrefArea, response.getArrayKenikiList());
-        // サービスセンタ
-        updateComboBoxServCent(comboBoxServCent, response.getArrayScList());
-        // ビル
-        updateComboBoxBil(comboBoxBil, response.getArrayBilList());
-        // 資産管理会社（ビル）
-        updateComboBoxAsstBil(comboBoxAsstManageBil, response.getArrayBilAsstList());
-        // 資産管理会社（設備）
-        updateComboBoxAsstEquip(comboBoxAsstManageEquip, response.getArrayEquipAsstList());
+        // IV-V1-2-1 削除開始
+        // GenSttnListRsltMsgBO response = (GenSttnListRsltMsgBO) newResponseMessage;
+        //
+        // // 県域・サービスセンタ・ビルコンボボックスを非活性に設定
+        // comboBoxPrefArea.setEnabled(false);
+        // comboBoxServCent.setEnabled(false);
+        // comboBoxBil.setEnabled(false);
+        //
+        // // エリア
+        // updateComboBoxArea(comboBoxArea, response.getArrayBlockList());
+        // // 県域
+        // updateComboBoxPrefArea(comboBoxPrefArea, response.getArrayKenikiList());
+        // // サービスセンタ
+        // updateComboBoxServCent(comboBoxServCent, response.getArrayScList());
+        // // ビル
+        // updateComboBoxBil(comboBoxBil, response.getArrayBilList());
+        // // 資産管理会社（ビル）
+        // updateComboBoxAsstBil(comboBoxAsstManageBil, response.getArrayBilAsstList());
+        // // 資産管理会社（設備）
+        // updateComboBoxAsstEquip(comboBoxAsstManageEquip, response.getArrayEquipAsstList());
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2021,28 +2162,29 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList ブロック支店リスト情報
      */
     private void updateComboBoxArea(BaseComboBox comboBox, List newList) {
-
-        comboBoxFlg = true;
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        SitenListBO[] listBO = (SitenListBO[]) newList.toArray(new SitenListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
-                NullValueConstants.INT_NULL);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterComboBoxItem(listBO[i].getSitenNm(), listBO[i].getSitenCd());
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
-
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // SitenListBO[] listBO = (SitenListBO[]) newList.toArray(new SitenListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
+        //         NullValueConstants.INT_NULL);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterComboBoxItem(listBO[i].getSitenNm(), listBO[i].getSitenCd());
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        //
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2053,27 +2195,28 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList 県域支店リスト情報
      */
     private void updateComboBoxPrefArea(BaseComboBox comboBox, List newList) {
-
-        comboBoxFlg = true;
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        PreregiListBO[] listBO = (PreregiListBO[]) newList.toArray(new PreregiListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterEigyoComboBoxItem item = new GenSttnListFilterEigyoComboBoxItem(null);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterEigyoComboBoxItem(listBO[i]);
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
-
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // PreregiListBO[] listBO = (PreregiListBO[]) newList.toArray(new PreregiListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterEigyoComboBoxItem item = new GenSttnListFilterEigyoComboBoxItem(null);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterEigyoComboBoxItem(listBO[i]);
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        //
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2084,27 +2227,28 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList サービスセンタリスト情報
      */
     private void updateComboBoxServCent(BaseComboBox comboBox, List newList) {
-
-        comboBoxFlg = true;
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        ServcntListBO[] listBO = (ServcntListBO[]) newList.toArray(new ServcntListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterScComboBoxItem item = new GenSttnListFilterScComboBoxItem(null);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterScComboBoxItem(listBO[i]);
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
-
-        comboBoxFlg = false;
+        // IV-V1-2-1 削除開始
+        // comboBoxFlg = true;
+        //
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // ServcntListBO[] listBO = (ServcntListBO[]) newList.toArray(new ServcntListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterScComboBoxItem item = new GenSttnListFilterScComboBoxItem(null);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterScComboBoxItem(listBO[i]);
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        //
+        // comboBoxFlg = false;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2115,23 +2259,24 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList ビルリスト情報
      */
     private void updateComboBoxBil(BaseComboBox comboBox, List newList) {
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        BilListBO[] listBO = (BilListBO[]) newList.toArray(new BilListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterBillComboBoxItem item = new GenSttnListFilterBillComboBoxItem(null);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterBillComboBoxItem(listBO[i]);
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // BilListBO[] listBO = (BilListBO[]) newList.toArray(new BilListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterBillComboBoxItem item = new GenSttnListFilterBillComboBoxItem(null);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterBillComboBoxItem(listBO[i]);
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2142,27 +2287,27 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList ブロック支店情報
      */
     private void updateComboBoxAsstBil(BaseComboBox comboBox, List newList) {
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        BilAsstManageCoListBO[] listBO = (BilAsstManageCoListBO[]) newList
-            .toArray(new BilAsstManageCoListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
-                NullValueConstants.INT_NULL);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterComboBoxItem(listBO[i].getSisnkaiNm(),
-                        listBO[i].getSisnkaiCd());
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
-
+        // IV-V1-2-1 削除開始
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // BilAsstManageCoListBO[] listBO = (BilAsstManageCoListBO[]) newList
+        //     .toArray(new BilAsstManageCoListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
+        //         NullValueConstants.INT_NULL);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterComboBoxItem(listBO[i].getSisnkaiNm(),
+        //                 listBO[i].getSisnkaiCd());
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2173,26 +2318,27 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newList ブロック支店情報
      */
     private void updateComboBoxAsstEquip(BaseComboBox comboBox, List newList) {
-
-        // アイテムの削除
-        comboBox.removeAllBaseComboBoxItem();
-
-        EquipAsstManageCoListBO[] listBO = (EquipAsstManageCoListBO[]) newList
-            .toArray(new EquipAsstManageCoListBO[0]);
-        int length = listBO.length;
-
-        // コンボボックスの一番上は表示無しのアイテムを設定
-        GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
-                NullValueConstants.INT_NULL);
-        comboBox.addBaseComboBoxItem(item);
-
-        for (int i = 0; i < length; i++) {
-            if (listBO[i] != null) {
-                item = new GenSttnListFilterComboBoxItem(listBO[i].getSisnkaiNm(),
-                        listBO[i].getSisnkaiCd());
-                comboBox.addBaseComboBoxItem(item);
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // // アイテムの削除
+        // comboBox.removeAllBaseComboBoxItem();
+        //
+        // EquipAsstManageCoListBO[] listBO = (EquipAsstManageCoListBO[]) newList
+        //     .toArray(new EquipAsstManageCoListBO[0]);
+        // int length = listBO.length;
+        //
+        // // コンボボックスの一番上は表示無しのアイテムを設定
+        // GenSttnListFilterComboBoxItem item = new GenSttnListFilterComboBoxItem("",
+        //         NullValueConstants.INT_NULL);
+        // comboBox.addBaseComboBoxItem(item);
+        //
+        // for (int i = 0; i < length; i++) {
+        //     if (listBO[i] != null) {
+        //         item = new GenSttnListFilterComboBoxItem(listBO[i].getSisnkaiNm(),
+        //                 listBO[i].getSisnkaiCd());
+        //         comboBox.addBaseComboBoxItem(item);
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2201,75 +2347,76 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void filterItemReset() {
-
-        // エリアの再選択
-        int sitenCd = filterObject.getSelectedSitenCd();
-        if (sitenCd != NullValueConstants.INT_NULL) {
-            // 前回の選択状態を設定
-            setComboBoxSelection(comboBoxArea, sitenCd);
-        } else {
-            // 前回の選択状態がない場合
-            comboBoxArea.setSelectedIndex(0);
-        }
-
-        // 県域の再選択
-        for (int i = 1; i < comboBoxPrefArea.getItemCount(); i++) {
-            GenSttnListFilterEigyoComboBoxItem item =
-                (GenSttnListFilterEigyoComboBoxItem) comboBoxPrefArea.getItemAt(i);
-            if (item.getPreregiListBO().getEigyoCd() == filterObject.getSelectedEigyoCd()) {
-                comboBoxPrefArea.setSelectedIndex(i);
-                break;
-            }
-        }
-
-        // サービスセンタの再選択
-        for (int i = 1; i < comboBoxServCent.getItemCount(); i++) {
-            GenSttnListFilterScComboBoxItem item =
-                (GenSttnListFilterScComboBoxItem) comboBoxServCent.getItemAt(i);
-            if (item.getServcntListBO().getScCd() == filterObject.getSelectedScCd()) {
-                comboBoxServCent.setSelectedIndex(i);
-                break;
-            }
-        }
-
-        // ビルの再選択
-        for (int i = 1; i < comboBoxBil.getItemCount(); i++) {
-            GenSttnListFilterBillComboBoxItem item =
-                (GenSttnListFilterBillComboBoxItem) comboBoxBil.getItemAt(i);
-            if (item.getBilListBO().getBillId().equals(filterObject.getSelectedBillId())) {
-                comboBoxBil.setSelectedIndex(i);
-                break;
-            }
-        }
-
-        // 資産管理会社（ビル）の再選択
-        int bilSisnkaiCd = filterObject.getSelectedBillSisnkaiCd();
-        if (bilSisnkaiCd != NullValueConstants.INT_NULL) {
-            // 前回の選択状態を設定
-            setComboBoxSelection(comboBoxAsstManageBil, bilSisnkaiCd);
-        } else {
-            // 前回の選択状態がない場合
-            comboBoxAsstManageBil.setSelectedIndex(0);
-        }
-
-        // 資産管理会社（設備）の再選択
-        int equipSisnkaiCd = filterObject.getSelectedEquipSisnkaiCd();
-        if (equipSisnkaiCd != NullValueConstants.INT_NULL) {
-            // 前回の選択状態を設定
-            setComboBoxSelection(comboBoxAsstManageEquip, equipSisnkaiCd);
-        } else {
-            // 前回の選択状態がない場合
-            comboBoxAsstManageEquip.setSelectedIndex(0);
-        }
-
-        if (!filterObject.isInitFlg()) {
-            // 試験
-            checkBoxTest.setSelected(filterObject.isTest());
-            // 新設
-            checkBoxNewly.setSelected(filterObject.isNewT());
-            // 診断
-            checkBoxCheck.setSelected(filterObject.isCheck());
-        }
+        // IV-V1-2-1 削除開始
+        // // エリアの再選択
+        // int sitenCd = filterObject.getSelectedSitenCd();
+        // if (sitenCd != NullValueConstants.INT_NULL) {
+        //     // 前回の選択状態を設定
+        //     setComboBoxSelection(comboBoxArea, sitenCd);
+        // } else {
+        //     // 前回の選択状態がない場合
+        //     comboBoxArea.setSelectedIndex(0);
+        // }
+        //
+        // // 県域の再選択
+        // for (int i = 1; i < comboBoxPrefArea.getItemCount(); i++) {
+        //     GenSttnListFilterEigyoComboBoxItem item =
+        //         (GenSttnListFilterEigyoComboBoxItem) comboBoxPrefArea.getItemAt(i);
+        //     if (item.getPreregiListBO().getEigyoCd() == filterObject.getSelectedEigyoCd()) {
+        //         comboBoxPrefArea.setSelectedIndex(i);
+        //         break;
+        //     }
+        // }
+        //
+        // // サービスセンタの再選択
+        // for (int i = 1; i < comboBoxServCent.getItemCount(); i++) {
+        //     GenSttnListFilterScComboBoxItem item =
+        //         (GenSttnListFilterScComboBoxItem) comboBoxServCent.getItemAt(i);
+        //     if (item.getServcntListBO().getScCd() == filterObject.getSelectedScCd()) {
+        //         comboBoxServCent.setSelectedIndex(i);
+        //         break;
+        //     }
+        // }
+        //
+        // // ビルの再選択
+        // for (int i = 1; i < comboBoxBil.getItemCount(); i++) {
+        //     GenSttnListFilterBillComboBoxItem item =
+        //         (GenSttnListFilterBillComboBoxItem) comboBoxBil.getItemAt(i);
+        //     if (item.getBilListBO().getBillId().equals(filterObject.getSelectedBillId())) {
+        //         comboBoxBil.setSelectedIndex(i);
+        //         break;
+        //     }
+        // }
+        //
+        // // 資産管理会社（ビル）の再選択
+        // int bilSisnkaiCd = filterObject.getSelectedBillSisnkaiCd();
+        // if (bilSisnkaiCd != NullValueConstants.INT_NULL) {
+        //     // 前回の選択状態を設定
+        //     setComboBoxSelection(comboBoxAsstManageBil, bilSisnkaiCd);
+        // } else {
+        //     // 前回の選択状態がない場合
+        //     comboBoxAsstManageBil.setSelectedIndex(0);
+        // }
+        //
+        // // 資産管理会社（設備）の再選択
+        // int equipSisnkaiCd = filterObject.getSelectedEquipSisnkaiCd();
+        // if (equipSisnkaiCd != NullValueConstants.INT_NULL) {
+        //     // 前回の選択状態を設定
+        //     setComboBoxSelection(comboBoxAsstManageEquip, equipSisnkaiCd);
+        // } else {
+        //     // 前回の選択状態がない場合
+        //     comboBoxAsstManageEquip.setSelectedIndex(0);
+        // }
+        //
+        // if (!filterObject.isInitFlg()) {
+        //     // 試験
+        //     checkBoxTest.setSelected(filterObject.isTest());
+        //     // 新設
+        //     checkBoxNewly.setSelected(filterObject.isNewT());
+        //     // 診断
+        //     checkBoxCheck.setSelected(filterObject.isCheck());
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2281,22 +2428,23 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 選択状態のアイテムのコード
      */
     private static int setComboBoxSelection(BaseComboBox comboBox, int code) {
-
-        int length = comboBox.getItemCount();
-        for (int i = 0; i < length; i++) {
-
-            GenSttnListFilterComboBoxItem item = (GenSttnListFilterComboBoxItem) comboBox
-                .getItemAt(i);
-            if (item != null) {
-                if (item.getIntCode() == code) {
-                    comboBox.setSelectedIndex(i);
-                    return code;
-                }
-            }
-        }
-        if (0 < length) {
-            comboBox.setSelectedIndex(0);
-        }
+        // IV-V1-2-1 削除開始
+        // int length = comboBox.getItemCount();
+        // for (int i = 0; i < length; i++) {
+        //
+        //     GenSttnListFilterComboBoxItem item = (GenSttnListFilterComboBoxItem) comboBox
+        //         .getItemAt(i);
+        //     if (item != null) {
+        //         if (item.getIntCode() == code) {
+        //             comboBox.setSelectedIndex(i);
+        //             return code;
+        //         }
+        //     }
+        // }
+        // if (0 < length) {
+        //     comboBox.setSelectedIndex(0);
+        // }
+        // IV-V1-2-1 削除終了
         return NullValueConstants.INT_NULL;
     }
 
@@ -2307,42 +2455,43 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newRowGroupList 停電発生状況一覧（フィルタ）機能で使用する行グループリスト
      */
     public void sortPowerfailGenSttnListFilterTable(List newRowGroupList) {
-
-        // 表示されているテーブル
-        final BaseTable visibleTable;
-        // バッファテーブル
-        final BaseTable bufferTable;
-
-        // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
-        if (tablePowerfailGenSttnListFilter.isVisible()) {
-
-            visibleTable = tablePowerfailGenSttnListFilter;
-            bufferTable = bufferTablePowerfailGenSttnListFilter;
-        } else {
-
-            visibleTable = bufferTablePowerfailGenSttnListFilter;
-            bufferTable = tablePowerfailGenSttnListFilter;
-        }
-
-        // バッファテーブルに行グループを全て追加
-        bufferTable.addTableRowGroups(newRowGroupList);
-
-        try {
-            // AWTイベントディスパッチスレッドで非同期的に実行
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    visibleTable.setVisible(false);
-                    bufferTable.setVisible(true);
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-
-        // 表示されているテーブルのカラムヘッダー以外の全行を削除
-        visibleTable.removeAllData();
+        // IV-V1-2-1 削除開始
+        // // 表示されているテーブル
+        // final BaseTable visibleTable;
+        // // バッファテーブル
+        // final BaseTable bufferTable;
+        //
+        // // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
+        // if (tablePowerfailGenSttnListFilter.isVisible()) {
+        //
+        //     visibleTable = tablePowerfailGenSttnListFilter;
+        //     bufferTable = bufferTablePowerfailGenSttnListFilter;
+        // } else {
+        //
+        //     visibleTable = bufferTablePowerfailGenSttnListFilter;
+        //     bufferTable = tablePowerfailGenSttnListFilter;
+        // }
+        //
+        // // バッファテーブルに行グループを全て追加
+        // bufferTable.addTableRowGroups(newRowGroupList);
+        //
+        // try {
+        //     // AWTイベントディスパッチスレッドで非同期的に実行
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             visibleTable.setVisible(false);
+        //             bufferTable.setVisible(true);
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        //
+        // // 表示されているテーブルのカラムヘッダー以外の全行を削除
+        // visibleTable.removeAllData();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2353,13 +2502,14 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param answer ボタン押下結果
      */
     public void receiveDialogAnswer(int answer) {
-
-        // 画面を終了する場合
-        if (isFrameClosed()) {
-
-            // 閉じる実行処理
-            closeActionPerformed();
-        }
+        // IV-V1-2-1 削除開始
+        // // 画面を終了する場合
+        // if (isFrameClosed()) {
+        //
+        //     // 閉じる実行処理
+        //     closeActionPerformed();
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2368,22 +2518,23 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     public void closeActionPerformed() {
-
-        // 監視画面管理のインスタンスを取得
-        MonitoringScreenManager manager = MonitoringScreenManager.getInstance();
-
-        // 監視画面管理より停電発生状況一覧（フィルタ）画面を削除
-        MonitoringScreenManager.getInstance().removeAlarmListener(FUNCTION_ID);
-        // 監視画面管理に停電発生状況一覧画面が登録されている場合
-        if (manager.isValid(PowerfailGenSttnListCL.FUNCTION_ID)) {
-            // 停電発生状況一覧画面のフィルタボタンを活性化または非活性化に設定
-            manager.setEnabledFilterButton(PowerfailGenSttnListCL.FUNCTION_ID);
-        }
-
-        // メニューインジケータへ停電発生状況一覧画面が閉じられたことを通知
-        MenuIndicatorCL.getInstance().menuReturn(FUNCTION_ID);
-        // フレームを破棄
-        dispose();
+        // IV-V1-2-1 削除開始
+        // // 監視画面管理のインスタンスを取得
+        // MonitoringScreenManager manager = MonitoringScreenManager.getInstance();
+        //
+        // // 監視画面管理より停電発生状況一覧（フィルタ）画面を削除
+        // MonitoringScreenManager.getInstance().removeAlarmListener(FUNCTION_ID);
+        // // 監視画面管理に停電発生状況一覧画面が登録されている場合
+        // if (manager.isValid(PowerfailGenSttnListCL.FUNCTION_ID)) {
+        //     // 停電発生状況一覧画面のフィルタボタンを活性化または非活性化に設定
+        //     manager.setEnabledFilterButton(PowerfailGenSttnListCL.FUNCTION_ID);
+        // }
+        //
+        // // メニューインジケータへ停電発生状況一覧画面が閉じられたことを通知
+        // MenuIndicatorCL.getInstance().menuReturn(FUNCTION_ID);
+        // // フレームを破棄
+        // dispose();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2394,13 +2545,16 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 現在停電発生状況一覧（フィルタ）機能の画面に表示されているテーブル
      */
     public BaseTable getVisibleTable() {
-
-        // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
-        if (tablePowerfailGenSttnListFilter.isVisible()) {
-            return tablePowerfailGenSttnListFilter;
-        } else {
-            return bufferTablePowerfailGenSttnListFilter;
-        }
+        // IV-V1-2-1 削除開始
+        // // 停電発生状況一覧（フィルタ）テーブルが表示されている場合
+        // if (tablePowerfailGenSttnListFilter.isVisible()) {
+        //     return tablePowerfailGenSttnListFilter;
+        // } else {
+        //     return bufferTablePowerfailGenSttnListFilter;
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 追加行 
+        return null;
     }
 
     /**
@@ -2410,74 +2564,75 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param event 監視情報管理から送られてくる非同期警報
      */
     public void monitoringEventDispatched(MonitoringEvent event) {
-
-        try {
-
-            // イベントIDを判定
-            switch (event.getId()) {
-            // イベントIDが初期ロード情報表示通知の場合
-            case MonitoringEvent.INITIAL_LOAD_DISP:
-
-                // 初期ロード情報開始通知
-                evtInitializeLoadDisp();
-                break;
-            // イベントIDが非同期警報受信通知の場合
-            case MonitoringEvent.ASYNC_ALARM:
-
-                // 非同期警報受信通知
-                evtHidokiAlarm(event.getEventParameters());
-                break;
-
-            // イベントIDが状態変化受信通知の場合
-            case MonitoringEvent.STATE_CHANGE_ALARM:
-
-                // 状態変化受信通知
-                evtChangeState(event.getEventParameters());
-                break;
-            // イベントIDがマスク設定通知の場合
-            case MonitoringEvent.MASK_ON:
-
-                // マスク設定通知
-                evtMaskOn(event.getEventParameters());
-                break;
-            // イベントIDがマスク解除通知の場合
-            case MonitoringEvent.MASK_OFF:
-
-                // マスク解除通知
-                evtMaskOff(event.getEventParameters());
-                break;
-            // イベントIDが特定作業中フラグ更新通知の場合
-            case MonitoringEvent.TOKUTEI_FLG_UPDATE:
-
-                // 特定作業中フラグ更新通知
-                evtUpdTokutei((TokuteiFlgEventParameters) event.getEventParameters());
-                break;
-            default:
-
-                break;
-            }
-
-            // コンポーネントの再描画
-            repaint();
-        } catch (AlarmCacheException e) {
-
-            // 例外が存在しない場合及びインスタンスが InterruptedException 以外の場合
-            if (!(e.getCause() != null && e.getCause() instanceof InterruptedException)) {
-
-                // システム異常ログを出力
-                // CWK2-0087 FC2 修正行
-                //writeFatalErroLog(ID_SYSTEM_ERROR, e);
-                writeFatalErroLog(ID_SYSTEM_ERROR_LOG, e);
-
-                // 画面終了フラグを終了に設定
-                setFrameEndFlag(true);
-
-                // エラーダイアログを表示
-                showErrorDialog(ID_SYSTEM_ERROR);
-            }
-        }
-        // ボタンを活性化または非活性化
-        doEnabledButton();
+        // IV-V1-2-1 削除開始
+        // try {
+        //
+        //     // イベントIDを判定
+        //     switch (event.getId()) {
+        //     // イベントIDが初期ロード情報表示通知の場合
+        //     case MonitoringEvent.INITIAL_LOAD_DISP:
+        //
+        //         // 初期ロード情報開始通知
+        //         evtInitializeLoadDisp();
+        //         break;
+        //     // イベントIDが非同期警報受信通知の場合
+        //     case MonitoringEvent.ASYNC_ALARM:
+        //
+        //         // 非同期警報受信通知
+        //         evtHidokiAlarm(event.getEventParameters());
+        //         break;
+        //
+        //     // イベントIDが状態変化受信通知の場合
+        //     case MonitoringEvent.STATE_CHANGE_ALARM:
+        //
+        //         // 状態変化受信通知
+        //         evtChangeState(event.getEventParameters());
+        //         break;
+        //     // イベントIDがマスク設定通知の場合
+        //     case MonitoringEvent.MASK_ON:
+        //
+        //         // マスク設定通知
+        //         evtMaskOn(event.getEventParameters());
+        //         break;
+        //     // イベントIDがマスク解除通知の場合
+        //     case MonitoringEvent.MASK_OFF:
+        //
+        //         // マスク解除通知
+        //         evtMaskOff(event.getEventParameters());
+        //         break;
+        //     // イベントIDが特定作業中フラグ更新通知の場合
+        //     case MonitoringEvent.TOKUTEI_FLG_UPDATE:
+        //
+        //         // 特定作業中フラグ更新通知
+        //         evtUpdTokutei((TokuteiFlgEventParameters) event.getEventParameters());
+        //         break;
+        //     default:
+        //
+        //         break;
+        //     }
+        //
+        //     // コンポーネントの再描画
+        //     repaint();
+        // } catch (AlarmCacheException e) {
+        //
+        //     // 例外が存在しない場合及びインスタンスが InterruptedException 以外の場合
+        //     if (!(e.getCause() != null && e.getCause() instanceof InterruptedException)) {
+        //
+        //         // システム異常ログを出力
+        //         // CWK2-0087 FC2 修正行
+        //         //writeFatalErroLog(ID_SYSTEM_ERROR, e);
+        //         writeFatalErroLog(ID_SYSTEM_ERROR_LOG, e);
+        //
+        //         // 画面終了フラグを終了に設定
+        //         setFrameEndFlag(true);
+        //
+        //         // エラーダイアログを表示
+        //         showErrorDialog(ID_SYSTEM_ERROR);
+        //     }
+        // }
+        // // ボタンを活性化または非活性化
+        // doEnabledButton();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2487,35 +2642,36 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newSortCondInputCP 並べ替え条件入力画面から受け取った遷移パラメータ情報
      */
     public void sortCondInputCallBack(SortCondInputCP newSortCondInputCP) {
-
-        // 前回の遷移パラメータ情報と同じ場合
-        if (!newSortCondInputCP.hasChanged()) {
-
-            return;
-        }
-
-        // 並べ替え条件入力画面から受け取った遷移パラメータ情報を設定
-        this.sortCondInputCP = newSortCondInputCP;
-
-        priorityCode[0] = LIST_ITEM_VALUE[newSortCondInputCP.getFirstSelectedIndex()][1];
-        priorityCode[1] = LIST_ITEM_VALUE[newSortCondInputCP.getSecondSelectedIndex()][1];
-        priorityCode[2] = LIST_ITEM_VALUE[newSortCondInputCP.getThirdSelectedIndex()][1];
-        priorityCode[3] = LIST_ITEM_VALUE[0][1];
-
-        priorityOrder[0] = sortCondInputCP.isFirstOrderAscending();
-        priorityOrder[1] = sortCondInputCP.isSecondOrderAscending();
-        priorityOrder[2] = sortCondInputCP.isThirdOrderAscending();
-        priorityOrder[3] = true;
-
-        // 画面終了フラグを未終了に設定
-        setFrameEndFlag(false);
-
-        // 停電発生状況一覧（フィルタ）テーブルの並べ替えを非同期で行う為のスレッドを生成
-        PowerfailGenSttnListFilterTableSortThread thread =
-            new PowerfailGenSttnListFilterTableSortThread(this, priorityCode, priorityOrder);
-
-        // 停電発生状況一覧（フィルタ）テーブルの並べ替えを非同期で行う為のスレッドを開始
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // 前回の遷移パラメータ情報と同じ場合
+        // if (!newSortCondInputCP.hasChanged()) {
+        //
+        //     return;
+        // }
+        //
+        // // 並べ替え条件入力画面から受け取った遷移パラメータ情報を設定
+        // this.sortCondInputCP = newSortCondInputCP;
+        //
+        // priorityCode[0] = LIST_ITEM_VALUE[newSortCondInputCP.getFirstSelectedIndex()][1];
+        // priorityCode[1] = LIST_ITEM_VALUE[newSortCondInputCP.getSecondSelectedIndex()][1];
+        // priorityCode[2] = LIST_ITEM_VALUE[newSortCondInputCP.getThirdSelectedIndex()][1];
+        // priorityCode[3] = LIST_ITEM_VALUE[0][1];
+        //
+        // priorityOrder[0] = sortCondInputCP.isFirstOrderAscending();
+        // priorityOrder[1] = sortCondInputCP.isSecondOrderAscending();
+        // priorityOrder[2] = sortCondInputCP.isThirdOrderAscending();
+        // priorityOrder[3] = true;
+        //
+        // // 画面終了フラグを未終了に設定
+        // setFrameEndFlag(false);
+        //
+        // // 停電発生状況一覧（フィルタ）テーブルの並べ替えを非同期で行う為のスレッドを生成
+        // PowerfailGenSttnListFilterTableSortThread thread =
+        //     new PowerfailGenSttnListFilterTableSortThread(this, priorityCode, priorityOrder);
+        //
+        // // 停電発生状況一覧（フィルタ）テーブルの並べ替えを非同期で行う為のスレッドを開始
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2525,14 +2681,17 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 並べ替え条件入力画面へ譲渡する遷移パラメータ情報
      */
     public SortCondInputCP getSortCondInputCP() {
-
-        // 遷移パラメータ情報がない場合
-        if (sortCondInputCP == null) {
-
-            // 遷移パラメータ情報を生成
-            sortCondInputCP = new SortCondInputCP();
-        }
-        return sortCondInputCP;
+        // IV-V1-2-1 削除開始
+        // // 遷移パラメータ情報がない場合
+        // if (sortCondInputCP == null) {
+        //
+        //     // 遷移パラメータ情報を生成
+        //     sortCondInputCP = new SortCondInputCP();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return sortCondInputCP;
+        return null;
     }
 
     /**
@@ -2542,8 +2701,9 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 画面を終了するなら true、そうでなければ false
      */
     private boolean isFrameClosed() {
-
-        return frameEndFlag;
+        // IV-V1-2-1 変更行
+        // return frameEndFlag;
+        return false;
     }
 
     /**
@@ -2553,8 +2713,8 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param newFrameEndFlag 画面終了フラグ
      */
     void setFrameEndFlag(boolean newFrameEndFlag) {
-
-        this.frameEndFlag = newFrameEndFlag;
+        // IV-V1-2-1 削除行
+        // this.frameEndFlag = newFrameEndFlag;
     }
 
     /**
@@ -2563,14 +2723,15 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void evtInitializeLoadDisp() {
-
-        // 画面終了フラグを終了に設定
-        setFrameEndFlag(true);
-
-        // 停電発生状況一覧（フィルタ）テーブルの更新処理を非同期で行う為のスレッドを生成
-        PowerfailGenSttnListFilterTableUpdThread thread =
-            new PowerfailGenSttnListFilterTableUpdThread(this, priorityCode, priorityOrder);
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // 画面終了フラグを終了に設定
+        // setFrameEndFlag(true);
+        //
+        // // 停電発生状況一覧（フィルタ）テーブルの更新処理を非同期で行う為のスレッドを生成
+        // PowerfailGenSttnListFilterTableUpdThread thread =
+        //     new PowerfailGenSttnListFilterTableUpdThread(this, priorityCode, priorityOrder);
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2581,280 +2742,281 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
      */
     private void evtHidokiAlarm(Object readHelper) throws AlarmCacheException {
-
-        if (MHH.isDebug()) {
-            MHH.debug("非同期警報受信イベント処理開始");
-        }
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
-        List alarmInfoList = null;
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルを取得
-        //BaseTable visibleTable = getVisibleTable();
-        final BaseTable visibleTable = getVisibleTable();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
-        PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
-        // 警報キャッシュマネージャを取得
-        AlarmCacheManager manager = AlarmCacheManager.getInstance();
-        // 警報キャッシュの参照処理を実行
-        alarmInfoList = (List) manager.readCache(reader, readHelper);
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルより行グループリストを取得
-        //List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        final List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo;
-
-        // 並べ替え条件が変更されていない場合
-        if (priorityCode[0] == LIST_ITEM_VALUE[0][1]
-            && priorityCode[1] == LIST_ITEM_VALUE[0][1]
-            && priorityCode[2] == LIST_ITEM_VALUE[0][1]) {
-
-            int alarmInfoListCount = alarmInfoList.size();
-            for (int i = 0; i < alarmInfoListCount; i++) {
-
-                // 警報情報リストより警報情報を取得
-                alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-
-                // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
-                    && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                    // 警報ID一致フラグ
-                    boolean genidChkFlg = false;
-
-                    int rowGroupListCount = rowGroupList.size();
-                    for (int j = 0; j < rowGroupListCount; j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup rowGroup
-                            = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
-
-                            genidChkFlg = true;
-                            break;
-                        }
-                    }
-
-                    // 警報ID一致フラグが一致しなかった場合
-                    if (!genidChkFlg) {
-
-                        // CWK2-0304 SI4 修正開始
-                        //// 警報情報より行グループを生成
-                        //PowerfailGenSttnListFilterRowGroup rowGroup =
-                        //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        //// 追加する行グループの位置を取得
-                        //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-
-                        // 警報情報より行グループを生成
-                        final PowerfailGenSttnListFilterRowGroup rowGroup
-                            = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        // 追加する行グループの位置を取得
-                        final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                        // CWK2-0304 SI4 修正終了
-
-                        // 行グループリストの指定位置に行グループを追加
-                        rowGroupList.add(rowIndex, rowGroup);
-
-                        // CWK2-0304 SI4 修正開始
-                        //// フィルタ条件表示・非表示設定
-                        //filteringRowGroup(rowGroup);
-                        //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                        //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        //// 表示されているテーブルの指定位置に行グループを挿入
-                        //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                        try {
-                            // AWTイベントディスパッチスレッドで非同期的に実行
-                            SwingUtilities.invokeAndWait(new Runnable() {
-                                public void run() {
-                                    // 表示されているテーブルの指定位置に行グループを挿入
-                                    visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                    // フィルタ条件表示・非表示設定
-                                    filteringRowGroup(rowGroup);
-                                    // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                    PowerfailGenSttnListFilterCellOnOff
-                                        .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                }
-                            });
-                        } catch (InterruptedException e) {
-                            // 対応する必要はありません
-                        } catch (InvocationTargetException e) {
-                            // 対応する必要はありません
-                        }
-                        // CWK2-0304 SI4 修正終了
-                    }
-
-                // 発生・復旧識別が「発生・復旧」の場合
-                } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
-
-                    int rowGroupListCount = rowGroupList.size();
-                    for (int j = 0; j < rowGroupListCount; j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup rowGroup
-                            = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
-
-                          // 行グループリストより行グループを削除
-                            IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
-                            // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
-                            // 表示されているテーブルより行グループを削除
-                            visibleTable.removeTableRowGroup(removeTarget);
-                            // 以降の処理は不要
-                            break;
-                        }
-                    }
-                }
-            }
-
-        // 並べ替え条件が変更されている場合
-        } else {
-
-            // ソート用比較オブジェクトを設定
-            visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
-
-            int alarmInfoListCount = alarmInfoList.size();
-            for (int i = 0; i < alarmInfoListCount; i++) {
-
-                // 警報情報より行グループを生成
-                alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-
-                // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
-                    && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                    // 警報ID一致フラグ
-                    boolean genIdChkFlg = false;
-
-                    int rowGroupListCount = rowGroupList.size();
-                    for (int j = 0; j < rowGroupListCount; j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup tableRowGroup
-                            = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == tableRowGroup.getAlarmInfo().getGenId()) {
-
-                            genIdChkFlg = true;
-                            break;
-                        }
-                    }
-
-                    // 警報ID一致フラグが一致しなかった場合
-                    if (!genIdChkFlg) {
-
-                        // CWK2-0304 SI4 修正開始
-                        //// 警報情報より行グループを生成
-                        //PowerfailGenSttnListFilterRowGroup rowGroup =
-                        //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        //// 追加する行グループの位置を取得
-                        //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-
-                        // 警報情報より行グループを生成
-                        final PowerfailGenSttnListFilterRowGroup rowGroup
-                            = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        // 追加する行グループの位置を取得
-                        final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                        // CWK2-0304 SI4 修正終了
-
-                        // 行グループリストの指定位置に行グループを追加
-                        rowGroupList.add(rowIndex, rowGroup);
-
-                        // CWK2-0304 SI4 修正開始
-                        //// フィルタ条件表示・非表示設定
-                        //filteringRowGroup(rowGroup);
-                        //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                        //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        //// 表示されているテーブルの指定位置に行グループを挿入
-                        //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                        try {
-                            // AWTイベントディスパッチスレッドで非同期的に実行
-                            SwingUtilities.invokeAndWait(new Runnable() {
-                                public void run() {
-                                    // 表示されているテーブルの指定位置に行グループを挿入
-                                    visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                    // フィルタ条件表示・非表示設定
-                                    filteringRowGroup(rowGroup);
-                                    // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                    PowerfailGenSttnListFilterCellOnOff
-                                        .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                }
-                            });
-                        } catch (InterruptedException e) {
-                            // 対応する必要はありません
-                        } catch (InvocationTargetException e) {
-                            // 対応する必要はありません
-                        }
-                        // CWK2-0304 SI4 修正終了
-                    }
-
-                // 発生・復旧識別が「発生・復旧」の場合
-                } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
-
-                    for (int j = 0; j < rowGroupList.size(); j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup rowGroup =
-                            (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
-
-                            // 行グループリストより行グループを削除
-                            IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
-                            // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
-                            // 表示されているテーブルより行グループを削除
-                            visibleTable.removeTableRowGroup(removeTarget);
-                            // 以降の処理は不要
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
-        // 警報確認無しのステータスで電文受信した場合、警報キャッシュ側の情報は削除される
-        // 同様に、画面上の警報も削除を行う
-        // 警報ＩＤ重複チェックを行うためのHashSetを取得
-        HashSet genIdCheckSet = this.getGenIdCheckSet((List) manager.readCache(reader, null));
-        for (int i = rowGroupList.size() - 1; i >= 0; i--) {
-
-            // 行グループ削除判定フラグがtrueの場合
-            if (this.judgeDeleteRowGroup(genIdCheckSet,
-                    (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i), readHelper)) {
-
-                // 行グループリストより行グループを削除
-                IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(i);
-                // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
-                PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
-                // 表示されているテーブルより行グループを削除
-                visibleTable.removeTableRowGroup(removeTarget);
-            }
-        }
-
-        // CWK2-0304 SI4 修正開始
-        //// 表示されているテーブルより行グループリストを取得
-        //rowGroupList = visibleTable.getSnapShotGroupRowList();
-        ////同じビルの警報情報をすべて更新
-        //setTableBillInfo(rowGroupList, readHelper);
-
-        // 同じビルの警報情報をすべて更新
-        setTableBillInfo(visibleTable.getSnapShotGroupRowList(), readHelper);
-        // CWK2-0304 SI4 修正終了
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("非同期警報受信イベント処理開始");
+        // }
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
+        // List alarmInfoList = null;
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルを取得
+        // //BaseTable visibleTable = getVisibleTable();
+        // final BaseTable visibleTable = getVisibleTable();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        // PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
+        // // 警報キャッシュマネージャを取得
+        // AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // // 警報キャッシュの参照処理を実行
+        // alarmInfoList = (List) manager.readCache(reader, readHelper);
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルより行グループリストを取得
+        // //List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // final List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo;
+        //
+        // // 並べ替え条件が変更されていない場合
+        // if (priorityCode[0] == LIST_ITEM_VALUE[0][1]
+        //     && priorityCode[1] == LIST_ITEM_VALUE[0][1]
+        //     && priorityCode[2] == LIST_ITEM_VALUE[0][1]) {
+        //
+        //     int alarmInfoListCount = alarmInfoList.size();
+        //     for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //         // 警報情報リストより警報情報を取得
+        //         alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //
+        //         // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //         if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+        //             && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //             // 警報ID一致フラグ
+        //             boolean genidChkFlg = false;
+        //
+        //             int rowGroupListCount = rowGroupList.size();
+        //             for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                     genidChkFlg = true;
+        //                     break;
+        //                 }
+        //             }
+        //
+        //             // 警報ID一致フラグが一致しなかった場合
+        //             if (!genidChkFlg) {
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// 警報情報より行グループを生成
+        //                 //PowerfailGenSttnListFilterRowGroup rowGroup =
+        //                 //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 //// 追加する行グループの位置を取得
+        //                 //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //
+        //                 // 警報情報より行グループを生成
+        //                 final PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 // 追加する行グループの位置を取得
+        //                 final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //                 // CWK2-0304 SI4 修正終了
+        //
+        //                 // 行グループリストの指定位置に行グループを追加
+        //                 rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// フィルタ条件表示・非表示設定
+        //                 //filteringRowGroup(rowGroup);
+        //                 //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                 //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 //// 表示されているテーブルの指定位置に行グループを挿入
+        //                 //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                 try {
+        //                     // AWTイベントディスパッチスレッドで非同期的に実行
+        //                     SwingUtilities.invokeAndWait(new Runnable() {
+        //                         public void run() {
+        //                             // 表示されているテーブルの指定位置に行グループを挿入
+        //                             visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                             // フィルタ条件表示・非表示設定
+        //                             filteringRowGroup(rowGroup);
+        //                             // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                             PowerfailGenSttnListFilterCellOnOff
+        //                                 .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                         }
+        //                     });
+        //                 } catch (InterruptedException e) {
+        //                     // 対応する必要はありません
+        //                 } catch (InvocationTargetException e) {
+        //                     // 対応する必要はありません
+        //                 }
+        //                 // CWK2-0304 SI4 修正終了
+        //             }
+        //
+        //         // 発生・復旧識別が「発生・復旧」の場合
+        //         } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
+        //
+        //             int rowGroupListCount = rowGroupList.size();
+        //             for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                   // 行グループリストより行グループを削除
+        //                     IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
+        //                     // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
+        //                     // 表示されているテーブルより行グループを削除
+        //                     visibleTable.removeTableRowGroup(removeTarget);
+        //                     // 以降の処理は不要
+        //                     break;
+        //                 }
+        //             }
+        //         }
+        //     }
+        //
+        // // 並べ替え条件が変更されている場合
+        // } else {
+        //
+        //     // ソート用比較オブジェクトを設定
+        //     visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
+        //
+        //     int alarmInfoListCount = alarmInfoList.size();
+        //     for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //         // 警報情報より行グループを生成
+        //         alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //
+        //         // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //         if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+        //             && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //             // 警報ID一致フラグ
+        //             boolean genIdChkFlg = false;
+        //
+        //             int rowGroupListCount = rowGroupList.size();
+        //             for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup tableRowGroup
+        //                     = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == tableRowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                     genIdChkFlg = true;
+        //                     break;
+        //                 }
+        //             }
+        //
+        //             // 警報ID一致フラグが一致しなかった場合
+        //             if (!genIdChkFlg) {
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// 警報情報より行グループを生成
+        //                 //PowerfailGenSttnListFilterRowGroup rowGroup =
+        //                 //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 //// 追加する行グループの位置を取得
+        //                 //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //
+        //                 // 警報情報より行グループを生成
+        //                 final PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 // 追加する行グループの位置を取得
+        //                 final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //                 // CWK2-0304 SI4 修正終了
+        //
+        //                 // 行グループリストの指定位置に行グループを追加
+        //                 rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// フィルタ条件表示・非表示設定
+        //                 //filteringRowGroup(rowGroup);
+        //                 //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                 //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 //// 表示されているテーブルの指定位置に行グループを挿入
+        //                 //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                 try {
+        //                     // AWTイベントディスパッチスレッドで非同期的に実行
+        //                     SwingUtilities.invokeAndWait(new Runnable() {
+        //                         public void run() {
+        //                             // 表示されているテーブルの指定位置に行グループを挿入
+        //                             visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                             // フィルタ条件表示・非表示設定
+        //                             filteringRowGroup(rowGroup);
+        //                             // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                             PowerfailGenSttnListFilterCellOnOff
+        //                                 .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                         }
+        //                     });
+        //                 } catch (InterruptedException e) {
+        //                     // 対応する必要はありません
+        //                 } catch (InvocationTargetException e) {
+        //                     // 対応する必要はありません
+        //                 }
+        //                 // CWK2-0304 SI4 修正終了
+        //             }
+        //
+        //         // 発生・復旧識別が「発生・復旧」の場合
+        //         } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
+        //
+        //             for (int j = 0; j < rowGroupList.size(); j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup rowGroup =
+        //                     (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                     // 行グループリストより行グループを削除
+        //                     IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
+        //                     // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
+        //                     // 表示されているテーブルより行グループを削除
+        //                     visibleTable.removeTableRowGroup(removeTarget);
+        //                     // 以降の処理は不要
+        //                     break;
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
+        //
+        // // 警報確認無しのステータスで電文受信した場合、警報キャッシュ側の情報は削除される
+        // // 同様に、画面上の警報も削除を行う
+        // // 警報ＩＤ重複チェックを行うためのHashSetを取得
+        // HashSet genIdCheckSet = this.getGenIdCheckSet((List) manager.readCache(reader, null));
+        // for (int i = rowGroupList.size() - 1; i >= 0; i--) {
+        //
+        //     // 行グループ削除判定フラグがtrueの場合
+        //     if (this.judgeDeleteRowGroup(genIdCheckSet,
+        //             (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i), readHelper)) {
+        //
+        //         // 行グループリストより行グループを削除
+        //         IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(i);
+        //         // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
+        //         PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
+        //         // 表示されているテーブルより行グループを削除
+        //         visibleTable.removeTableRowGroup(removeTarget);
+        //     }
+        // }
+        //
+        // // CWK2-0304 SI4 修正開始
+        // //// 表示されているテーブルより行グループリストを取得
+        // //rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // ////同じビルの警報情報をすべて更新
+        // //setTableBillInfo(rowGroupList, readHelper);
+        //
+        // // 同じビルの警報情報をすべて更新
+        // setTableBillInfo(visibleTable.getSnapShotGroupRowList(), readHelper);
+        // // CWK2-0304 SI4 修正終了
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2865,247 +3027,248 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @throws AlarmCacheException 警報キャッシュの I/O に失敗したことを示す例外
      */
     private void evtChangeState(Object readHelper) throws AlarmCacheException {
-
-        if (MHH.isDebug()) {
-            MHH.debug("状態変化受信イベント処理開始");
-        }
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
-        List alarmInfoList = null;
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルを取得
-        //BaseTable visibleTable = getVisibleTable();
-        final BaseTable visibleTable = getVisibleTable();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
-        PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
-        // 警報キャッシュマネージャを取得
-        AlarmCacheManager manager = AlarmCacheManager.getInstance();
-        // 状態変化受信警報キャッシュの参照処理を実行
-        alarmInfoList = (List) manager.readCache(reader, readHelper);
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルより行グループリストを取得
-        //List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        final List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo;
-
-        // ソート用比較オブジェクトを設定
-        visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
-
-        int alarmInfoListCount = alarmInfoList.size();
-        for (int i = 0; i < alarmInfoListCount; i++) {
-
-            // 警報情報リストより警報情報を取得
-            alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-            int rowGroupListCount = rowGroupList.size();
-            int j = 0;
-            do {
-
-                if (j ==  rowGroupListCount) {
-
-                    // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                    if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
-                        && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                        // CWK2-0304 SI4 修正開始
-                        // 警報情報より行グループを生成
-                        //PowerfailGenSttnListFilterRowGroup rowGroup = new PowerfailGenSttnListFilterRowGroup(
-                        //        this, alarmInfo);
-                        final PowerfailGenSttnListFilterRowGroup rowGroup
-                            = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        // CWK2-0304 SI4 修正終了
-
-                        // 並べ替え条件が変更されていない場合
-                        if (priorityCode[0] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                            && priorityCode[1] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                            && priorityCode[2] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                            && priorityCode[3] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]) {
-
-                            // CWK2-0304 SI4 修正開始
-                            // 追加するRowGroupの位置を取得
-                            //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                            final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                            // CWK2-0304 SI4 修正終了
-
-                            // 行グループリストの指定位置に行グループを追加
-                            rowGroupList.add(rowIndex, rowGroup);
-
-                            // CWK2-0304 SI4 修正開始
-                            //// フィルタ条件表示・非表示設定
-                            //filteringRowGroup(rowGroup);
-                            //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                            //// 表示されているテーブルの指定位置に行グループを挿入
-                            //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                            try {
-                                // AWTイベントディスパッチスレッドで非同期的に実行
-                                SwingUtilities.invokeAndWait(new Runnable() {
-                                    public void run() {
-                                        // 表示されているテーブルの指定位置に行グループを挿入
-                                        visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                        // フィルタ条件表示・非表示設定
-                                        filteringRowGroup(rowGroup);
-                                        // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                        PowerfailGenSttnListFilterCellOnOff
-                                            .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                    }
-                                });
-                            } catch (InterruptedException e) {
-                                // 対応する必要はありません
-                            } catch (InvocationTargetException e) {
-                                // 対応する必要はありません
-                            }
-                            // CWK2-0304 SI4 修正終了
-                        } else {
-
-                            // CWK2-0304 SI4 修正開始
-                            // 追加する行グループの位置を取得
-                            //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                            final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                            // CWK2-0304 SI4 修正終了
-
-                            // 行グループリストの指定位置に行グループを追加
-                            rowGroupList.add(rowIndex, rowGroup);
-
-                            // CWK2-0304 SI4 修正開始
-                            //// フィルタ条件表示・非表示設定
-                            //filteringRowGroup(rowGroup);
-                            //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                            //// 表示されているテーブルの指定位置に行グループを挿入
-                            //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                            try {
-                                // AWTイベントディスパッチスレッドで非同期的に実行
-                                SwingUtilities.invokeAndWait(new Runnable() {
-                                    public void run() {
-                                        // 表示されているテーブルの指定位置に行グループを挿入
-                                        visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                        // フィルタ条件表示・非表示設定
-                                        filteringRowGroup(rowGroup);
-                                        // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                        PowerfailGenSttnListFilterCellOnOff
-                                            .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                    }
-                                });
-                            } catch (InterruptedException e) {
-                                // 対応する必要はありません
-                            } catch (InvocationTargetException e) {
-                                // 対応する必要はありません
-                            }
-                            // CWK2-0304 SI4 修正終了
-                        }
-
-                    }
-                    break;
-                }
-
-                // 行グループリストより行グループを取得
-                PowerfailGenSttnListFilterRowGroup rowGroup =
-                    (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                // 発生警報IDが一致した場合
-                if (alarmInfo.getGenId() ==  rowGroup.getAlarmInfo().getGenId()) {
-
-                    // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                    if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
-                        && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                        // 行グループより1行目の行を取得
-                        FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
-                                GenSttnRowGroupConstants.FIRST_TABLE_ROW);
-
-                        // 診断を設定
-                        firstRow.setCheck(alarmInfo.getTableGenShindanG());
-                        // マスク情報(警報)を設定
-                        firstRow.setMaskAlarm(alarmInfo.getTableNewestKeihoMskcFlg());
-                        // マスク情報(停電)未設定
-                        // マスク情報(多発)を設定
-                        firstRow.setMaskMany(alarmInfo.getTableNewestManyMaskFlg());
-                        // マスク情報(遠試)を設定
-                        firstRow.setMaskRemote(alarmInfo.getTableNewestEnsikenFlg());
-
-                        // 行グループ内の警報情報の最新診断グループ識別を設定
-                        rowGroup.getAlarmInfo().setGenShindanG(alarmInfo.getGenShindanG());
-                        // 行グループ内の警報情報の最新警報マスク中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestKeihoMskcFlg(alarmInfo.getNewestKeihoMskcFlg());
-                        // 行グループ内の警報情報の最新停電マスク中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestTidenmskcFlg(alarmInfo.getNewestTidenmskcFlg());
-                        // 行グループ内の警報情報の最新多発警報マスク中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
-                        // 行グループ内の警報情報の最新遠隔試験中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestEnsikenFlg(alarmInfo.getNewestEnsikenFlg());
-
-                        // CWK2-0188SI4 追加開始
-                        // 行グループ内の警報情報の最新RE試験中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestResikenFlg(alarmInfo.getNewestResikenFlg());
-                        // 行グループ内の警報情報の最新M系異常中フラグを設定
-                        rowGroup.getAlarmInfo().setNewestMTroublecFlg(alarmInfo.getNewestMTroublecFlg());
-                        // CWK2-0188SI4 追加終了
-                        // CWK2-0231PT2 追加開始
-                        // 最新装置試験中フラグ
-                        rowGroup.getAlarmInfo().setNewestSikenFlg(alarmInfo.getNewestSikenFlg());
-                        // 最新新設中試験モードフラグ
-                        rowGroup.getAlarmInfo().setNewestSinsetuFlg(alarmInfo.getNewestSinsetuFlg());
-                        // CWK2-0231PT2 追加終了
-
-                        // 行グループリストの指定位置の行グループを更新
-                        rowGroupList.set(j, rowGroup);
-                        // フィルタ条件表示・非表示設定
-                        filteringRowGroup(rowGroup);
-                        // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                        PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
-
-                    } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
-
-                        // 行グループリストより行グループを削除
-                        IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
-                        // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
-                        PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
-                        // テーブルより行グループを削除
-                        visibleTable.removeTableRowGroup(removeTarget);
-                    }
-                    break;
-                }
-
-                j++;
-            } while (j < rowGroupListCount + 1);
-        }
-
-        // 警報確認無しのステータスで電文受信した場合、警報キャッシュ側の情報は削除される
-        // 同様に、画面上の警報も削除を行う
-        // 警報ＩＤ重複チェックを行うためのHashSetを取得
-        HashSet genIdCheckSet = this.getGenIdCheckSet((List) manager.readCache(reader, null));
-        for (int i = rowGroupList.size() - 1; i >= 0; i--) {
-
-            // 行グループ削除判定フラグがtrueの場合
-            if (this.judgeDeleteRowGroup(genIdCheckSet,
-                    (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i), readHelper)) {
-
-                // 行グループリストより行グループを削除
-                IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(i);
-                // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
-                PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
-                // 表示されているテーブルより行グループを削除
-                visibleTable.removeTableRowGroup(removeTarget);
-            }
-        }
-
-        // CWK2-0304 SI4 修正開始
-        //// 表示されているテーブルより行グループリストを取得
-        //rowGroupList = visibleTable.getSnapShotGroupRowList();
-        ////同じビルの警報情報をすべて更新
-        //setTableBillInfo(rowGroupList, readHelper);
-
-        // 同じビルの警報情報をすべて更新
-        setTableBillInfo(visibleTable.getSnapShotGroupRowList(), readHelper);
-        // CWK2-0304 SI4 修正終了
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("状態変化受信イベント処理開始");
+        // }
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
+        // List alarmInfoList = null;
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルを取得
+        // //BaseTable visibleTable = getVisibleTable();
+        // final BaseTable visibleTable = getVisibleTable();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        // PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
+        // // 警報キャッシュマネージャを取得
+        // AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // // 状態変化受信警報キャッシュの参照処理を実行
+        // alarmInfoList = (List) manager.readCache(reader, readHelper);
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルより行グループリストを取得
+        // //List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // final List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo;
+        //
+        // // ソート用比較オブジェクトを設定
+        // visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
+        //
+        // int alarmInfoListCount = alarmInfoList.size();
+        // for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //     // 警報情報リストより警報情報を取得
+        //     alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //     int rowGroupListCount = rowGroupList.size();
+        //     int j = 0;
+        //     do {
+        //
+        //         if (j ==  rowGroupListCount) {
+        //
+        //             // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //             if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+        //                 && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 // 警報情報より行グループを生成
+        //                 //PowerfailGenSttnListFilterRowGroup rowGroup = new PowerfailGenSttnListFilterRowGroup(
+        //                 //        this, alarmInfo);
+        //                 final PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 // CWK2-0304 SI4 修正終了
+        //
+        //                 // 並べ替え条件が変更されていない場合
+        //                 if (priorityCode[0] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //                     && priorityCode[1] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //                     && priorityCode[2] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //                     && priorityCode[3] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]) {
+        //
+        //                     // CWK2-0304 SI4 修正開始
+        //                     // 追加するRowGroupの位置を取得
+        //                     //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //                     final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //                     // CWK2-0304 SI4 修正終了
+        //
+        //                     // 行グループリストの指定位置に行グループを追加
+        //                     rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                     // CWK2-0304 SI4 修正開始
+        //                     //// フィルタ条件表示・非表示設定
+        //                     //filteringRowGroup(rowGroup);
+        //                     //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                     //// 表示されているテーブルの指定位置に行グループを挿入
+        //                     //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                     try {
+        //                         // AWTイベントディスパッチスレッドで非同期的に実行
+        //                         SwingUtilities.invokeAndWait(new Runnable() {
+        //                             public void run() {
+        //                                 // 表示されているテーブルの指定位置に行グループを挿入
+        //                                 visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                                 // フィルタ条件表示・非表示設定
+        //                                 filteringRowGroup(rowGroup);
+        //                                 // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                                 PowerfailGenSttnListFilterCellOnOff
+        //                                     .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                             }
+        //                         });
+        //                     } catch (InterruptedException e) {
+        //                         // 対応する必要はありません
+        //                     } catch (InvocationTargetException e) {
+        //                         // 対応する必要はありません
+        //                     }
+        //                     // CWK2-0304 SI4 修正終了
+        //                 } else {
+        //
+        //                     // CWK2-0304 SI4 修正開始
+        //                     // 追加する行グループの位置を取得
+        //                     //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //                     final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //                     // CWK2-0304 SI4 修正終了
+        //
+        //                     // 行グループリストの指定位置に行グループを追加
+        //                     rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                     // CWK2-0304 SI4 修正開始
+        //                     //// フィルタ条件表示・非表示設定
+        //                     //filteringRowGroup(rowGroup);
+        //                     //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                     //// 表示されているテーブルの指定位置に行グループを挿入
+        //                     //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                     try {
+        //                         // AWTイベントディスパッチスレッドで非同期的に実行
+        //                         SwingUtilities.invokeAndWait(new Runnable() {
+        //                             public void run() {
+        //                                 // 表示されているテーブルの指定位置に行グループを挿入
+        //                                 visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                                 // フィルタ条件表示・非表示設定
+        //                                 filteringRowGroup(rowGroup);
+        //                                 // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                                 PowerfailGenSttnListFilterCellOnOff
+        //                                     .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                             }
+        //                         });
+        //                     } catch (InterruptedException e) {
+        //                         // 対応する必要はありません
+        //                     } catch (InvocationTargetException e) {
+        //                         // 対応する必要はありません
+        //                     }
+        //                     // CWK2-0304 SI4 修正終了
+        //                 }
+        //
+        //             }
+        //             break;
+        //         }
+        //
+        //         // 行グループリストより行グループを取得
+        //         PowerfailGenSttnListFilterRowGroup rowGroup =
+        //             (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //         // 発生警報IDが一致した場合
+        //         if (alarmInfo.getGenId() ==  rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //             // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //             if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+        //                 && alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //                 // 行グループより1行目の行を取得
+        //                 FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
+        //                         GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+        //
+        //                 // 診断を設定
+        //                 firstRow.setCheck(alarmInfo.getTableGenShindanG());
+        //                 // マスク情報(警報)を設定
+        //                 firstRow.setMaskAlarm(alarmInfo.getTableNewestKeihoMskcFlg());
+        //                 // マスク情報(停電)未設定
+        //                 // マスク情報(多発)を設定
+        //                 firstRow.setMaskMany(alarmInfo.getTableNewestManyMaskFlg());
+        //                 // マスク情報(遠試)を設定
+        //                 firstRow.setMaskRemote(alarmInfo.getTableNewestEnsikenFlg());
+        //
+        //                 // 行グループ内の警報情報の最新診断グループ識別を設定
+        //                 rowGroup.getAlarmInfo().setGenShindanG(alarmInfo.getGenShindanG());
+        //                 // 行グループ内の警報情報の最新警報マスク中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestKeihoMskcFlg(alarmInfo.getNewestKeihoMskcFlg());
+        //                 // 行グループ内の警報情報の最新停電マスク中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestTidenmskcFlg(alarmInfo.getNewestTidenmskcFlg());
+        //                 // 行グループ内の警報情報の最新多発警報マスク中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+        //                 // 行グループ内の警報情報の最新遠隔試験中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestEnsikenFlg(alarmInfo.getNewestEnsikenFlg());
+        //
+        //                 // CWK2-0188SI4 追加開始
+        //                 // 行グループ内の警報情報の最新RE試験中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestResikenFlg(alarmInfo.getNewestResikenFlg());
+        //                 // 行グループ内の警報情報の最新M系異常中フラグを設定
+        //                 rowGroup.getAlarmInfo().setNewestMTroublecFlg(alarmInfo.getNewestMTroublecFlg());
+        //                 // CWK2-0188SI4 追加終了
+        //                 // CWK2-0231PT2 追加開始
+        //                 // 最新装置試験中フラグ
+        //                 rowGroup.getAlarmInfo().setNewestSikenFlg(alarmInfo.getNewestSikenFlg());
+        //                 // 最新新設中試験モードフラグ
+        //                 rowGroup.getAlarmInfo().setNewestSinsetuFlg(alarmInfo.getNewestSinsetuFlg());
+        //                 // CWK2-0231PT2 追加終了
+        //
+        //                 // 行グループリストの指定位置の行グループを更新
+        //                 rowGroupList.set(j, rowGroup);
+        //                 // フィルタ条件表示・非表示設定
+        //                 filteringRowGroup(rowGroup);
+        //                 // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                 PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
+        //
+        //             } else if (alarmInfo.getGenRestDisting() == GenRestDistingConstants.GEN_AND_REST) {
+        //
+        //                 // 行グループリストより行グループを削除
+        //                 IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(j);
+        //                 // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
+        //                 PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, j);
+        //                 // テーブルより行グループを削除
+        //                 visibleTable.removeTableRowGroup(removeTarget);
+        //             }
+        //             break;
+        //         }
+        //
+        //         j++;
+        //     } while (j < rowGroupListCount + 1);
+        // }
+        //
+        // // 警報確認無しのステータスで電文受信した場合、警報キャッシュ側の情報は削除される
+        // // 同様に、画面上の警報も削除を行う
+        // // 警報ＩＤ重複チェックを行うためのHashSetを取得
+        // HashSet genIdCheckSet = this.getGenIdCheckSet((List) manager.readCache(reader, null));
+        // for (int i = rowGroupList.size() - 1; i >= 0; i--) {
+        //
+        //     // 行グループ削除判定フラグがtrueの場合
+        //     if (this.judgeDeleteRowGroup(genIdCheckSet,
+        //             (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i), readHelper)) {
+        //
+        //         // 行グループリストより行グループを削除
+        //         IBaseTableRowGroup removeTarget = (IBaseTableRowGroup) rowGroupList.remove(i);
+        //         // 行グループリストの指定位置の行を削除した場合の表示・非表示を設定
+        //         PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
+        //         // 表示されているテーブルより行グループを削除
+        //         visibleTable.removeTableRowGroup(removeTarget);
+        //     }
+        // }
+        //
+        // // CWK2-0304 SI4 修正開始
+        // //// 表示されているテーブルより行グループリストを取得
+        // //rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // ////同じビルの警報情報をすべて更新
+        // //setTableBillInfo(rowGroupList, readHelper);
+        //
+        // // 同じビルの警報情報をすべて更新
+        // setTableBillInfo(visibleTable.getSnapShotGroupRowList(), readHelper);
+        // // CWK2-0304 SI4 修正終了
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3116,254 +3279,255 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
      */
     private void evtMaskOn(Object readHelper) throws AlarmCacheException {
-
-        if (MHH.isDebug()) {
-            MHH.debug("多発マスク設定イベント処理開始");
-        }
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
-        List alarmInfoList = null;
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルを取得
-        //BaseTable visibleTable = getVisibleTable();
-        final BaseTable visibleTable = getVisibleTable();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
-        PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
-        // 警報キャッシュマネージャを取得
-        AlarmCacheManager manager = AlarmCacheManager.getInstance();
-        // 警報キャッシュの参照処理を実行
-        alarmInfoList = (List) manager.readCache(reader, readHelper);
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルより行グループリストを取得
-        //List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        final List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        // CWK2-0304 SI4 修正終了
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo;
-
-        // 並べ替え条件が変更されていない場合
-        if (priorityCode[0] == LIST_ITEM_VALUE[0][1]
-            && priorityCode[1] == LIST_ITEM_VALUE[0][1]
-            && priorityCode[2] == LIST_ITEM_VALUE[0][1]) {
-
-            int alarmInfoListCount = alarmInfoList.size();
-            for (int i = 0; i < alarmInfoListCount; i++) {
-
-                // 警報情報リストより警報情報を取得
-                alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-
-                // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                    // 警報ID一致フラグ
-                    boolean isFinder = false;
-
-                    int rowGroupListCount = rowGroupList.size();
-                    for (int j = 0; j < rowGroupListCount; j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup rowGroup
-                            = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
-
-                            // 警報情報に多発警報マスクフラグを設定
-                            rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
-                            // 行グループリストの指定位置の行グループを更新
-                            // CWK2-0091 MA 修正開始
-                            //rowGroupList.set(i, rowGroup);
-                            rowGroupList.set(j, rowGroup);
-                            // CWK2-0091 MA 修正終了
-                            // 行グループより1行目の行を取得
-                            FirstTableRow firstRow =
-                                (FirstTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.FIRST_TABLE_ROW);
-                            // マスク設定(多発)を設定
-                            firstRow.setMaskMany(rowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
-                            // CWK2-0091 MA 追加開始
-                            // 行グループより３行目の行を取得
-                            ThirdTableRow thirdRow =
-                                (ThirdTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.THIRD_TABLE_ROW);
-                            // ＲＥ状態を消去する
-                            thirdRow.setReStateErase();
-                            // 行グループより４行目の行を取得
-                            FourthTableRow fourthRow =
-                                (FourthTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.FORTH_TABLE_ROW);
-                            // 設備状態を消去する
-                            fourthRow.setEquipStateErase();
-                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
-                            // CWK2-0091 MA 追加終了
-                            isFinder = true;
-                            break;
-                        }
-                    }
-
-                    // 警報ID一致フラグが一致しなかった場合
-                    if (!isFinder) {
-
-                        // CWK2-0304 SI4 修正開始
-                        //// 警報情報より行グループを生成
-                        //PowerfailGenSttnListFilterRowGroup rowGroup =
-                        //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        //// 追加する行グループの位置を取得
-                        //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-
-                        // 警報情報より行グループを生成
-                        final PowerfailGenSttnListFilterRowGroup rowGroup
-                            = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        // 追加する行グループの位置を取得
-                        final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                        // CWK2-0304 SI4 修正終了
-
-                        // 行グループリストの指定位置に行グループを追加
-                        rowGroupList.add(rowIndex, rowGroup);
-
-                        // CWK2-0304 SI4 修正開始
-                        //// フィルタ条件表示・非表示設定
-                        //filteringRowGroup(rowGroup);
-                        //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                        //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        //// 表示されているテーブルの指定位置に行グループを挿入
-                        //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                        try {
-                            // AWTイベントディスパッチスレッドで非同期的に実行
-                            SwingUtilities.invokeAndWait(new Runnable() {
-                                public void run() {
-                                    // 表示されているテーブルの指定位置に行グループを挿入
-                                    visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                    // フィルタ条件表示・非表示設定
-                                    filteringRowGroup(rowGroup);
-                                    // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                    PowerfailGenSttnListFilterCellOnOff
-                                        .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                }
-                            });
-                        } catch (InterruptedException e) {
-                            // 対応する必要はありません
-                        } catch (InvocationTargetException e) {
-                            // 対応する必要はありません
-                        }
-                        // CWK2-0304 SI4 修正終了
-                    }
-                }
-            }
-
-        // 並べ替え条件が変更されている場合
-        } else {
-
-            // ソート用比較オブジェクトを設定
-            visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
-
-            int alarmInfoListCount = alarmInfoList.size();
-            for (int i = 0; i < alarmInfoListCount; i++) {
-
-                // 警報情報より行グループを生成
-                alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-
-                // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
-                if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
-
-                    // 警報ID一致フラグ
-                    boolean isFinder = false;
-
-                    int rowGroupListCount = rowGroupList.size();
-                    for (int j = 0; j < rowGroupListCount; j++) {
-
-                        // 行グループリストより行グループを取得
-                        PowerfailGenSttnListFilterRowGroup tableRowGroup
-                            = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-
-                        // 発生警報IDが一致した場合
-                        if (alarmInfo.getGenId() == tableRowGroup.getAlarmInfo().getGenId()) {
-
-                            // 警報情報に多発警報マスクフラグを設定
-                            tableRowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
-                            // 行グループリストの指定位置の行グループを更新
-                            // CWK2-0091 MA 修正開始
-                            //rowGroupList.set(i, tableRowGroup);
-                            rowGroupList.set(j, tableRowGroup);
-                            // CWK2-0091 MA 修正終了
-                            // 行グループより1行目の行を取得
-                            FirstTableRow firstRow =
-                                (FirstTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.FIRST_TABLE_ROW);
-                            // マスク設定(多発)を設定
-                            firstRow.setMaskMany(tableRowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
-                            // CWK2-0091 MA 追加開始
-                            // 行グループより３行目の行を取得
-                            ThirdTableRow thirdRow =
-                                (ThirdTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.THIRD_TABLE_ROW);
-                            // ＲＥ状態を消去する
-                            thirdRow.setReStateErase();
-                            // 行グループより４行目の行を取得
-                            FourthTableRow fourthRow =
-                                (FourthTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.FORTH_TABLE_ROW);
-                            // 設備状態を消去する
-                            fourthRow.setEquipStateErase();
-                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
-                            // CWK2-0091 MA 追加終了
-                            isFinder = true;
-                            break;
-                        }
-                    }
-
-                    // 警報ID一致フラグが一致しなかった場合
-                    if (!isFinder) {
-
-                        // CWK2-0304 SI4 修正開始
-                        //// 警報情報より行グループを生成
-                        //PowerfailGenSttnListFilterRowGroup rowGroup =
-                        //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        //// 追加する行グループの位置を取得
-                        //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-
-                        // 警報情報より行グループを生成
-                        final PowerfailGenSttnListFilterRowGroup rowGroup
-                            = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-                        // 追加する行グループの位置を取得
-                        final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                        // CWK2-0304 SI4 修正終了
-
-                        // 行グループリストの指定位置に行グループを追加
-                        rowGroupList.add(rowIndex, rowGroup);
-
-                        // CWK2-0304 SI4 修正開始
-                        //// フィルタ条件表示・非表示設定
-                        //filteringRowGroup(rowGroup);
-                        //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                        //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        //// 表示されているテーブルの指定位置に行グループを挿入
-                        //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                        try {
-                            // AWTイベントディスパッチスレッドで非同期的に実行
-                            SwingUtilities.invokeAndWait(new Runnable() {
-                                public void run() {
-                                    // 表示されているテーブルの指定位置に行グループを挿入
-                                    visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                                    // フィルタ条件表示・非表示設定
-                                    filteringRowGroup(rowGroup);
-                                    // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                                    PowerfailGenSttnListFilterCellOnOff
-                                        .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                                }
-                            });
-                        } catch (InterruptedException e) {
-                            // 対応する必要はありません
-                        } catch (InvocationTargetException e) {
-                            // 対応する必要はありません
-                        }
-                        // CWK2-0304 SI4 修正終了
-                    }
-                }
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("多発マスク設定イベント処理開始");
+        // }
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
+        // List alarmInfoList = null;
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルを取得
+        // //BaseTable visibleTable = getVisibleTable();
+        // // final BaseTable visibleTable = getVisibleTable();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報キャッシュの参照処理のオブジェクトを生成
+        // // PowerfailGenSttnListFilterCacheReader reader = new PowerfailGenSttnListFilterCacheReader();
+        // // 警報キャッシュマネージャを取得
+        // AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // // 警報キャッシュの参照処理を実行
+        // alarmInfoList = (List) manager.readCache(reader, readHelper);
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルより行グループリストを取得
+        // //List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // final List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo;
+        //
+        // // 並べ替え条件が変更されていない場合
+        // if (priorityCode[0] == LIST_ITEM_VALUE[0][1]
+        //     && priorityCode[1] == LIST_ITEM_VALUE[0][1]
+        //     && priorityCode[2] == LIST_ITEM_VALUE[0][1]) {
+        //
+        //     int alarmInfoListCount = alarmInfoList.size();
+        //     for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //         // 警報情報リストより警報情報を取得
+        //         alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //
+        //         // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //         if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //             // 警報ID一致フラグ
+        //             boolean isFinder = false;
+        //
+        //             int rowGroupListCount = rowGroupList.size();
+        //             for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                     // 警報情報に多発警報マスクフラグを設定
+        //                     rowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+        //                     // 行グループリストの指定位置の行グループを更新
+        //                     // CWK2-0091 MA 修正開始
+        //                     //rowGroupList.set(i, rowGroup);
+        //                     rowGroupList.set(j, rowGroup);
+        //                     // CWK2-0091 MA 修正終了
+        //                     // 行グループより1行目の行を取得
+        //                     FirstTableRow firstRow =
+        //                         (FirstTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+        //                     // マスク設定(多発)を設定
+        //                     firstRow.setMaskMany(rowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
+        //                     // CWK2-0091 MA 追加開始
+        //                     // 行グループより３行目の行を取得
+        //                     ThirdTableRow thirdRow =
+        //                         (ThirdTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.THIRD_TABLE_ROW);
+        //                     // ＲＥ状態を消去する
+        //                     thirdRow.setReStateErase();
+        //                     // 行グループより４行目の行を取得
+        //                     FourthTableRow fourthRow =
+        //                         (FourthTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.FORTH_TABLE_ROW);
+        //                     // 設備状態を消去する
+        //                     fourthRow.setEquipStateErase();
+        //                     // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
+        //                     // CWK2-0091 MA 追加終了
+        //                     isFinder = true;
+        //                     break;
+        //                 }
+        //             }
+        //
+        //             // 警報ID一致フラグが一致しなかった場合
+        //             if (!isFinder) {
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// 警報情報より行グループを生成
+        //                 //PowerfailGenSttnListFilterRowGroup rowGroup =
+        //                 //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 //// 追加する行グループの位置を取得
+        //                 //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //
+        //                 // 警報情報より行グループを生成
+        //                 final PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 // 追加する行グループの位置を取得
+        //                 final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //                 // CWK2-0304 SI4 修正終了
+        //
+        //                 // 行グループリストの指定位置に行グループを追加
+        //                 rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// フィルタ条件表示・非表示設定
+        //                 //filteringRowGroup(rowGroup);
+        //                 //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                 //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 //// 表示されているテーブルの指定位置に行グループを挿入
+        //                 //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                 try {
+        //                     // AWTイベントディスパッチスレッドで非同期的に実行
+        //                     SwingUtilities.invokeAndWait(new Runnable() {
+        //                         public void run() {
+        //                             // 表示されているテーブルの指定位置に行グループを挿入
+        //                             visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                             // フィルタ条件表示・非表示設定
+        //                             filteringRowGroup(rowGroup);
+        //                             // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                             PowerfailGenSttnListFilterCellOnOff
+        //                                 .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                         }
+        //                     });
+        //                 } catch (InterruptedException e) {
+        //                     // 対応する必要はありません
+        //                 } catch (InvocationTargetException e) {
+        //                     // 対応する必要はありません
+        //                 }
+        //                 // CWK2-0304 SI4 修正終了
+        //             }
+        //         }
+        //     }
+        //
+        // // 並べ替え条件が変更されている場合
+        // } else {
+        //
+        //     // ソート用比較オブジェクトを設定
+        //     visibleTable.setComparator(new GenSttnListComparator(priorityCode, priorityOrder));
+        //
+        //     int alarmInfoListCount = alarmInfoList.size();
+        //     for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //         // 警報情報より行グループを生成
+        //         alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //
+        //         // 発生・復旧識別が「発生」及び発生中画面表示フラグが「表示」の場合
+        //         if (alarmInfo.getUdgenScrDispFlg() == UdgenScrDispFlgConstants.DISP_YES) {
+        //
+        //             // 警報ID一致フラグ
+        //             boolean isFinder = false;
+        //
+        //             int rowGroupListCount = rowGroupList.size();
+        //             for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //                 // 行グループリストより行グループを取得
+        //                 PowerfailGenSttnListFilterRowGroup tableRowGroup
+        //                     = (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //
+        //                 // 発生警報IDが一致した場合
+        //                 if (alarmInfo.getGenId() == tableRowGroup.getAlarmInfo().getGenId()) {
+        //
+        //                     // 警報情報に多発警報マスクフラグを設定
+        //                     tableRowGroup.getAlarmInfo().setNewestManyMaskFlg(alarmInfo.getNewestManyMaskFlg());
+        //                     // 行グループリストの指定位置の行グループを更新
+        //                     // CWK2-0091 MA 修正開始
+        //                     //rowGroupList.set(i, tableRowGroup);
+        //                     rowGroupList.set(j, tableRowGroup);
+        //                     // CWK2-0091 MA 修正終了
+        //                     // 行グループより1行目の行を取得
+        //                     FirstTableRow firstRow =
+        //                         (FirstTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+        //                     // マスク設定(多発)を設定
+        //                     firstRow.setMaskMany(tableRowGroup.getAlarmInfo().getTableNewestManyMaskFlg());
+        //                     // CWK2-0091 MA 追加開始
+        //                     // 行グループより３行目の行を取得
+        //                     ThirdTableRow thirdRow =
+        //                         (ThirdTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.THIRD_TABLE_ROW);
+        //                     // ＲＥ状態を消去する
+        //                     thirdRow.setReStateErase();
+        //                     // 行グループより４行目の行を取得
+        //                     FourthTableRow fourthRow =
+        //                         (FourthTableRow) tableRowGroup.getTableRow(GenSttnRowGroupConstants.FORTH_TABLE_ROW);
+        //                     // 設備状態を消去する
+        //                     fourthRow.setEquipStateErase();
+        //                     // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, j);
+        //                     // CWK2-0091 MA 追加終了
+        //                     isFinder = true;
+        //                     break;
+        //                 }
+        //             }
+        //
+        //             // 警報ID一致フラグが一致しなかった場合
+        //             if (!isFinder) {
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// 警報情報より行グループを生成
+        //                 //PowerfailGenSttnListFilterRowGroup rowGroup =
+        //                 //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 //// 追加する行グループの位置を取得
+        //                 //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //
+        //                 // 警報情報より行グループを生成
+        //                 final PowerfailGenSttnListFilterRowGroup rowGroup
+        //                     = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //                 // 追加する行グループの位置を取得
+        //                 final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //                 // CWK2-0304 SI4 修正終了
+        //
+        //                 // 行グループリストの指定位置に行グループを追加
+        //                 rowGroupList.add(rowIndex, rowGroup);
+        //
+        //                 // CWK2-0304 SI4 修正開始
+        //                 //// フィルタ条件表示・非表示設定
+        //                 //filteringRowGroup(rowGroup);
+        //                 //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                 //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 //// 表示されているテーブルの指定位置に行グループを挿入
+        //                 //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //                 try {
+        //                     // AWTイベントディスパッチスレッドで非同期的に実行
+        //                     SwingUtilities.invokeAndWait(new Runnable() {
+        //                         public void run() {
+        //                             // 表示されているテーブルの指定位置に行グループを挿入
+        //                             visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                             // フィルタ条件表示・非表示設定
+        //                             filteringRowGroup(rowGroup);
+        //                             // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                             PowerfailGenSttnListFilterCellOnOff
+        //                                 .setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                         }
+        //                     });
+        //                 } catch (InterruptedException e) {
+        //                     // 対応する必要はありません
+        //                 } catch (InvocationTargetException e) {
+        //                     // 対応する必要はありません
+        //                 }
+        //                 // CWK2-0304 SI4 修正終了
+        //             }
+        //         }
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3374,192 +3538,193 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @throws AlarmCacheException 警報キャッシュの I/O に失敗した場合
      */
     private void evtMaskOff(Object readHelper) throws AlarmCacheException {
-
-        if (MHH.isDebug()) {
-            MHH.debug("多発マスク解除イベント処理開始");
-        }
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
-        List alarmInfoList = null;
-        // 表示されているテーブルを取得
-        final BaseTable visibleTable = getVisibleTable();
-        // 多発警報マスク解除
-        ManyAlrmMskUnLockCacheReader reader = new ManyAlrmMskUnLockCacheReader();
-        // 警報キャッシュマネージャを取得
-        AlarmCacheManager manager = AlarmCacheManager.getInstance();
-        // 警報キャッシュの参照処理を実行
-        alarmInfoList = (List) manager.readCache(reader, readHelper);
-        // 非同期警報受信通知イベントのパラメータ情報を取得
-        ManyAlrmMskUnLockEventParameters parameters = (ManyAlrmMskUnLockEventParameters) readHelper;
-
-        // CWK2-0304 SI4 修正開始
-        // 表示されているテーブルより行グループリストを取得
-        //List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        final List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        // CWK2-0304 SI4 修正終了
-
-        // 画面上に多発マスク解除の警報情報が存在するかを判定するフラグ
-        boolean isFinder = false;
-
-        // 発生警報ID
-        long genId = parameters.getGenIdList()[0];
-
-        int rowGroupListCount = rowGroupList.size();
-        for (int i = 0; i < rowGroupListCount; i++) {
-
-            // 行グループリストより行グループを取得
-            PowerfailGenSttnListFilterRowGroup rowGroup =
-                (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
-
-            //発生警報IDが一致した場合
-            if (genId == rowGroup.getAlarmInfo().getGenId()) {
-
-                // キャッシュから取得した項目が0件の場合
-                if (alarmInfoList.isEmpty()) {
-
-                    // 行グループリストより行グループを削除
-                    rowGroupList.remove(i);
-
-                    // 行の表示・非表示処理
-                    PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
-
-                    // テーブルより行グループを削除
-                    visibleTable.removeTableRowGroup(i);
-
-                } else {
-
-                    // 警報情報より行グループを生成
-                    final PowerfailGenSttnListFilterRowGroup newRowGroup = new PowerfailGenSttnListFilterRowGroup(
-                            this, (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(0));
-
-                    // 行グループリストの行グループを更新
-                    rowGroupList.set(i, newRowGroup);
-
-                    final int index = i;
-
-                    try {
-
-                        // AWTイベントディスパッチスレッドで非同期的に実行
-                        SwingUtilities.invokeAndWait(new Runnable() {
-                            public void run() {
-                                // テーブルより行グループを削除
-                                visibleTable.removeTableRowGroup(index);
-                                // テーブルより行グループを追加
-                                visibleTable.insertTableRowGroup(newRowGroup, index);
-                                // フィルタ条件表示・非表示設定
-                                filteringRowGroup(newRowGroup);
-                            }
-                        });
-                    } catch (InterruptedException e) {
-
-                        // 対応する必要はありません
-                    } catch (InvocationTargetException e) {
-
-                        // 対応する必要はありません
-                    }
-
-                    // 行の表示・非表示処理
-                    PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, i);
-                }
-                isFinder = true;
-                break;
-            }
-        }
-
-        // 画面上にマスク解除の警報情報が存在しない場合
-        if (!isFinder && !alarmInfoList.isEmpty()) {
-
-            // 警報情報リストより停電発生状況一覧機能で使用する警報情報を取得
-            PowerfailGenSttnListFilterAlarmInfo alarmInfo =
-                (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(0);
-
-            // CWK2-0304 SI4 修正開始
-            // 警報情報より行グループを作成
-            //PowerfailGenSttnListFilterRowGroup rowGroup =
-            //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-            final PowerfailGenSttnListFilterRowGroup rowGroup
-                = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
-            // CWK2-0304 SI4 修正終了
-
-            // 並べ替え条件が変更されていない場合
-            if (priorityCode[0] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                && priorityCode[1] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                && priorityCode[2] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
-                && priorityCode[3] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]) {
-
-                // CWK2-0304 SI4 修正開始
-                // 追加する行グループの位置を取得
-                //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
-                // CWK2-0304 SI4 修正終了
-
-                // 行グループリストの指定位置に行グループを追加
-                rowGroupList.add(rowIndex, rowGroup);
-
-                // CWK2-0304 SI4 修正開始
-                //// フィルタ条件表示・非表示設定
-                //filteringRowGroup(rowGroup);
-                //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                //// 表示されているテーブルの指定位置に行グループを挿入
-                //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                try {
-                    // AWTイベントディスパッチスレッドで非同期的に実行
-                    SwingUtilities.invokeAndWait(new Runnable() {
-                        public void run() {
-                            // 表示されているテーブルの指定位置に行グループを挿入
-                            visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                            // フィルタ条件表示・非表示設定
-                            filteringRowGroup(rowGroup);
-                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        }
-                    });
-                } catch (InterruptedException e) {
-                    // 対応する必要はありません
-                } catch (InvocationTargetException e) {
-                    // 対応する必要はありません
-                }
-                // CWK2-0304 SI4 修正終了
-            } else {
-
-                // CWK2-0304 SI4 修正開始
-                // 追加する行グループの位置を取得
-                //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
-                // CWK2-0304 SI4 修正終了
-
-                // 行グループリストの指定位置に行グループを追加
-                rowGroupList.add(rowIndex, rowGroup);
-
-                // CWK2-0304 SI4 修正開始
-                //// フィルタ条件表示・非表示設定
-                //filteringRowGroup(rowGroup);
-                //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                //// 表示されているテーブルの指定位置に行グループを挿入
-                //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-
-                try {
-                    // AWTイベントディスパッチスレッドで非同期的に実行
-                    SwingUtilities.invokeAndWait(new Runnable() {
-                        public void run() {
-                            // 表示されているテーブルの指定位置に行グループを挿入
-                            visibleTable.insertTableRowGroup(rowGroup, rowIndex);
-                            // フィルタ条件表示・非表示設定
-                            filteringRowGroup(rowGroup);
-                            // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
-                            PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
-                        }
-                    });
-                } catch (InterruptedException e) {
-                    // 対応する必要はありません
-                } catch (InvocationTargetException e) {
-                    // 対応する必要はありません
-                }
-                // CWK2-0304 SI4 修正終了
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("多発マスク解除イベント処理開始");
+        // }
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報リスト
+        // List alarmInfoList = null;
+        // // 表示されているテーブルを取得
+        // final BaseTable visibleTable = getVisibleTable();
+        // // 多発警報マスク解除
+        // ManyAlrmMskUnLockCacheReader reader = new ManyAlrmMskUnLockCacheReader();
+        // // 警報キャッシュマネージャを取得
+        // AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // // 警報キャッシュの参照処理を実行
+        // alarmInfoList = (List) manager.readCache(reader, readHelper);
+        // // 非同期警報受信通知イベントのパラメータ情報を取得
+        // ManyAlrmMskUnLockEventParameters parameters = (ManyAlrmMskUnLockEventParameters) readHelper;
+        //
+        // // CWK2-0304 SI4 修正開始
+        // // 表示されているテーブルより行グループリストを取得
+        // //List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // final List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // // CWK2-0304 SI4 修正終了
+        //
+        // // 画面上に多発マスク解除の警報情報が存在するかを判定するフラグ
+        // boolean isFinder = false;
+        //
+        // // 発生警報ID
+        // long genId = parameters.getGenIdList()[0];
+        //
+        // int rowGroupListCount = rowGroupList.size();
+        // for (int i = 0; i < rowGroupListCount; i++) {
+        //
+        //     // 行グループリストより行グループを取得
+        //     PowerfailGenSttnListFilterRowGroup rowGroup =
+        //         (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(i);
+        //
+        //     //発生警報IDが一致した場合
+        //     if (genId == rowGroup.getAlarmInfo().getGenId()) {
+        //
+        //         // キャッシュから取得した項目が0件の場合
+        //         if (alarmInfoList.isEmpty()) {
+        //
+        //             // 行グループリストより行グループを削除
+        //             rowGroupList.remove(i);
+        //
+        //             // 行の表示・非表示処理
+        //             PowerfailGenSttnListFilterCellOnOff.setDeleteRowGroupCellOnOff(rowGroupList, i);
+        //
+        //             // テーブルより行グループを削除
+        //             visibleTable.removeTableRowGroup(i);
+        //
+        //         } else {
+        //
+        //             // 警報情報より行グループを生成
+        //             final PowerfailGenSttnListFilterRowGroup newRowGroup = new PowerfailGenSttnListFilterRowGroup(
+        //                     this, (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(0));
+        //
+        //             // 行グループリストの行グループを更新
+        //             rowGroupList.set(i, newRowGroup);
+        //
+        //             final int index = i;
+        //
+        //             try {
+        //
+        //                 // AWTイベントディスパッチスレッドで非同期的に実行
+        //                 SwingUtilities.invokeAndWait(new Runnable() {
+        //                     public void run() {
+        //                         // テーブルより行グループを削除
+        //                         visibleTable.removeTableRowGroup(index);
+        //                         // テーブルより行グループを追加
+        //                         visibleTable.insertTableRowGroup(newRowGroup, index);
+        //                         // フィルタ条件表示・非表示設定
+        //                         filteringRowGroup(newRowGroup);
+        //                     }
+        //                 });
+        //             } catch (InterruptedException e) {
+        //
+        //                 // 対応する必要はありません
+        //             } catch (InvocationTargetException e) {
+        //
+        //                 // 対応する必要はありません
+        //             }
+        //
+        //             // 行の表示・非表示処理
+        //             PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, i);
+        //         }
+        //         isFinder = true;
+        //         break;
+        //     }
+        // }
+        //
+        // // 画面上にマスク解除の警報情報が存在しない場合
+        // if (!isFinder && !alarmInfoList.isEmpty()) {
+        //
+        //     // 警報情報リストより停電発生状況一覧機能で使用する警報情報を取得
+        //     PowerfailGenSttnListFilterAlarmInfo alarmInfo =
+        //         (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(0);
+        //
+        //     // CWK2-0304 SI4 修正開始
+        //     // 警報情報より行グループを作成
+        //     //PowerfailGenSttnListFilterRowGroup rowGroup =
+        //     //    new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //     final PowerfailGenSttnListFilterRowGroup rowGroup
+        //         = new PowerfailGenSttnListFilterRowGroup(this, alarmInfo);
+        //     // CWK2-0304 SI4 修正終了
+        //
+        //     // 並べ替え条件が変更されていない場合
+        //     if (priorityCode[0] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //         && priorityCode[1] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //         && priorityCode[2] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]
+        //         && priorityCode[3] == PowerfailGenSttnListFilterCL.LIST_ITEM_VALUE[0][1]) {
+        //
+        //         // CWK2-0304 SI4 修正開始
+        //         // 追加する行グループの位置を取得
+        //         //int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //         final int rowIndex = GenSttnListSystemDefaultSorter.getIndex(rowGroupList, alarmInfo) + 1;
+        //         // CWK2-0304 SI4 修正終了
+        //
+        //         // 行グループリストの指定位置に行グループを追加
+        //         rowGroupList.add(rowIndex, rowGroup);
+        //
+        //         // CWK2-0304 SI4 修正開始
+        //         //// フィルタ条件表示・非表示設定
+        //         //filteringRowGroup(rowGroup);
+        //         //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //         //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //         //// 表示されているテーブルの指定位置に行グループを挿入
+        //         //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //         try {
+        //             // AWTイベントディスパッチスレッドで非同期的に実行
+        //             SwingUtilities.invokeAndWait(new Runnable() {
+        //                 public void run() {
+        //                     // 表示されているテーブルの指定位置に行グループを挿入
+        //                     visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                     // フィルタ条件表示・非表示設定
+        //                     filteringRowGroup(rowGroup);
+        //                     // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 }
+        //             });
+        //         } catch (InterruptedException e) {
+        //             // 対応する必要はありません
+        //         } catch (InvocationTargetException e) {
+        //             // 対応する必要はありません
+        //         }
+        //         // CWK2-0304 SI4 修正終了
+        //     } else {
+        //
+        //         // CWK2-0304 SI4 修正開始
+        //         // 追加する行グループの位置を取得
+        //         //int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //         final int rowIndex = visibleTable.getComparedTableRowIndex(rowGroup);
+        //         // CWK2-0304 SI4 修正終了
+        //
+        //         // 行グループリストの指定位置に行グループを追加
+        //         rowGroupList.add(rowIndex, rowGroup);
+        //
+        //         // CWK2-0304 SI4 修正開始
+        //         //// フィルタ条件表示・非表示設定
+        //         //filteringRowGroup(rowGroup);
+        //         //// 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //         //PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //         //// 表示されているテーブルの指定位置に行グループを挿入
+        //         //visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //
+        //         try {
+        //             // AWTイベントディスパッチスレッドで非同期的に実行
+        //             SwingUtilities.invokeAndWait(new Runnable() {
+        //                 public void run() {
+        //                     // 表示されているテーブルの指定位置に行グループを挿入
+        //                     visibleTable.insertTableRowGroup(rowGroup, rowIndex);
+        //                     // フィルタ条件表示・非表示設定
+        //                     filteringRowGroup(rowGroup);
+        //                     // 行グループリストの指定位置に行を追加した場合の表示・非表示を設定
+        //                     PowerfailGenSttnListFilterCellOnOff.setInsertRowGroupCellOnOff(rowGroupList, rowIndex);
+        //                 }
+        //             });
+        //         } catch (InterruptedException e) {
+        //             // 対応する必要はありません
+        //         } catch (InvocationTargetException e) {
+        //             // 対応する必要はありません
+        //         }
+        //         // CWK2-0304 SI4 修正終了
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3569,67 +3734,68 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param parameters 特定作業中更新イベントのパラメータ情報
      */
     private void evtUpdTokutei(TokuteiFlgEventParameters parameters) {
-
-        if (MHH.isDebug()) {
-            MHH.debug("特定作業中イベント処理開始");
-        }
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-        // 表示されているテーブルより行グループリストを取得
-        List rowGroupList = visibleTable.getSnapShotGroupRowList();
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo;
-
-        int billIdListCount = parameters.getBillIdList().length;
-        for (int i = 0; i < billIdListCount; i++) {
-
-            int rowGroupListCount = rowGroupList.size();
-            for (int j = 0; j < rowGroupListCount; j++) {
-
-                // 行グループリストより行グループを取得
-                PowerfailGenSttnListFilterRowGroup rowGroup =
-                    (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
-                // この行グループに紐付く警報情報を取得
-                alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
-
-                // ビルIDが一致した場合
-                if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
-
-                    // 行グループより1行目の行を取得
-                    FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
-                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
-
-                    // 1行目の行よりセルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(
-                            PowerfailGenSttnListFilterRowGroup.CELL_BILL);
-
-                    // 特定作業中フラグが特定作業有りだった場合
-                    if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
-
-                        // 特定作業中フラグを特定作業無しに設定
-                        alarmInfo.setTokuteiOnFlg(TokuteiFlgConstants.FLAG_OFF);
-                        // 垂直位置設定(上)
-                        cellStyle.setVerticalAlignment(JLabel.TOP);
-                        // 特定作業用黒色に設定
-                        cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-                        // セル文字サイズ
-                        cellStyle.setFont(FontFactory.getDefaultPlainFont());
-
-                    // 特定作業中フラグが特定作業無しだった場合
-                    } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
-
-                        //特定作業中フラグを特定作業有りに設定
-                        alarmInfo.setTokuteiOnFlg(TokuteiFlgConstants.FLAG_ON);
-                        // 特定作業用赤色に設定
-                        cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
-                        // 垂直位置設定(中央)
-                        cellStyle.setVerticalAlignment(JLabel.CENTER);
-                        // セル文字サイズ
-                        cellStyle.setFont(FontFactory.getDefaultBoldFont());
-                    }
-                }
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("特定作業中イベント処理開始");
+        // }
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        // // 表示されているテーブルより行グループリストを取得
+        // List rowGroupList = visibleTable.getSnapShotGroupRowList();
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo;
+        //
+        // int billIdListCount = parameters.getBillIdList().length;
+        // for (int i = 0; i < billIdListCount; i++) {
+        //
+        //     int rowGroupListCount = rowGroupList.size();
+        //     for (int j = 0; j < rowGroupListCount; j++) {
+        //
+        //         // 行グループリストより行グループを取得
+        //         PowerfailGenSttnListFilterRowGroup rowGroup =
+        //             (PowerfailGenSttnListFilterRowGroup) rowGroupList.get(j);
+        //         // この行グループに紐付く警報情報を取得
+        //         alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
+        //
+        //         // ビルIDが一致した場合
+        //         if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
+        //
+        //             // 行グループより1行目の行を取得
+        //             FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
+        //                     GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+        //
+        //             // 1行目の行よりセルスタイルを取得
+        //             BaseCellStyle cellStyle = firstRow.getCellStyleAt(
+        //                     PowerfailGenSttnListFilterRowGroup.CELL_BILL);
+        //
+        //             // 特定作業中フラグが特定作業有りだった場合
+        //             if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
+        //
+        //                 // 特定作業中フラグを特定作業無しに設定
+        //                 alarmInfo.setTokuteiOnFlg(TokuteiFlgConstants.FLAG_OFF);
+        //                 // 垂直位置設定(上)
+        //                 cellStyle.setVerticalAlignment(JLabel.TOP);
+        //                 // 特定作業用黒色に設定
+        //                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
+        //                 // セル文字サイズ
+        //                 cellStyle.setFont(FontFactory.getDefaultPlainFont());
+        //
+        //             // 特定作業中フラグが特定作業無しだった場合
+        //             } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
+        //
+        //                 //特定作業中フラグを特定作業有りに設定
+        //                 alarmInfo.setTokuteiOnFlg(TokuteiFlgConstants.FLAG_ON);
+        //                 // 特定作業用赤色に設定
+        //                 cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
+        //                 // 垂直位置設定(中央)
+        //                 cellStyle.setVerticalAlignment(JLabel.CENTER);
+        //                 // セル文字サイズ
+        //                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
+        //             }
+        //         }
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3640,21 +3806,24 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @return 警報ＩＤ重複チェック用HashSet
      */
     private HashSet getGenIdCheckSet(List alarmInfoList) {
-
-        // 警報ＩＤ重複チェックを行うための変数
-        HashSet genIdCheckSet = new HashSet();
-
-        // 警報キャッシュ参照リスト件数分処理繰返し
-        int alarmInfoListCount = alarmInfoList.size();
-        for (int i = 0; i < alarmInfoListCount; i++) {
-
-            // 警報情報取得
-            PowerfailGenSttnListFilterAlarmInfo alarmInfo =
-                (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
-            // 警報ＩＤ重複チェック用の変数に設定
-            genIdCheckSet.add(new Long(alarmInfo.getGenId()));
-        }
-        return genIdCheckSet;
+        // IV-V1-2-1 削除開始
+        // // 警報ＩＤ重複チェックを行うための変数
+        // HashSet genIdCheckSet = new HashSet();
+        //
+        // // 警報キャッシュ参照リスト件数分処理繰返し
+        // int alarmInfoListCount = alarmInfoList.size();
+        // for (int i = 0; i < alarmInfoListCount; i++) {
+        //
+        //     // 警報情報取得
+        //     PowerfailGenSttnListFilterAlarmInfo alarmInfo =
+        //         (PowerfailGenSttnListFilterAlarmInfo) alarmInfoList.get(i);
+        //     // 警報ＩＤ重複チェック用の変数に設定
+        //     genIdCheckSet.add(new Long(alarmInfo.getGenId()));
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return genIdCheckSet;
+        return null;
     }
 
     /**
@@ -3670,23 +3839,24 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
     private boolean judgeDeleteRowGroup(HashSet genIdCheckSet,
             PowerfailGenSttnListFilterRowGroup rowGroup,
             Object readHelper) {
-
-        // 監視業務で使用するイベントのパラメータ情報を取得
-        IMonitoringEventParameters eventParameters = (IMonitoringEventParameters) readHelper;
-        // 非同期警報受信通知イベントのパラメータ情報が存在する場合
-        if (eventParameters != null) {
-
-            // イベントパラメータのビルＩＤが行グループのビルＩＤと等しい
-            // かつ、行グループに紐付く発生警報ＩＤが警報キャッシュに存在しない場合
-            if (eventParameters.getBillId() != null
-                    && eventParameters.getBillId().equals(rowGroup.getAlarmInfo().getBillId())
-                    && !genIdCheckSet.contains(new Long(rowGroup.getAlarmInfo().getGenId()))) {
-
-                // 対象の行グループ削除
-                return true;
-            }
-        }
-        // 条件に一致しない場合、削除処理を行わない
+        // IV-V1-2-1 削除開始
+        // // 監視業務で使用するイベントのパラメータ情報を取得
+        // IMonitoringEventParameters eventParameters = (IMonitoringEventParameters) readHelper;
+        // // 非同期警報受信通知イベントのパラメータ情報が存在する場合
+        // if (eventParameters != null) {
+        //
+        //     // イベントパラメータのビルＩＤが行グループのビルＩＤと等しい
+        //     // かつ、行グループに紐付く発生警報ＩＤが警報キャッシュに存在しない場合
+        //     if (eventParameters.getBillId() != null
+        //             && eventParameters.getBillId().equals(rowGroup.getAlarmInfo().getBillId())
+        //             && !genIdCheckSet.contains(new Long(rowGroup.getAlarmInfo().getGenId()))) {
+        //
+        //         // 対象の行グループ削除
+        //         return true;
+        //     }
+        // }
+        // // 条件に一致しない場合、削除処理を行わない
+        // IV-V1-2-1 削除終了
         return false;
     }
 
@@ -3698,134 +3868,135 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param readHelper 警報キャッシュを参照する際に使用するヘルパーオブジェクト
      */
     private void setTableBillInfo(List newRowGroupList, Object readHelper) {
-
-        // 最新状態保持・取得クラス生成
-        GenSttnListNewestStatCreator newestStatCreator = new GenSttnListNewestStatCreator(readHelper);
-
-        // 停電発生状況一覧（フィルタ）機能で使用する警報情報
-        PowerfailGenSttnListFilterAlarmInfo alarmInfo;
-        // 停電発生状況一覧（フィルタ）機能で使用する行グループ
-        PowerfailGenSttnListFilterRowGroup rowGroup;
-
-        // 1行目
-        FirstTableRow firstRow;
-
-        // CWK2-0188SI4 削除開始
-        //// 3行目
-        //ThirdTableRow thirdRow;
-        // CWK2-0188SI4 削除終了
-        // CWK2-0231PT2 削除開始
-        //// 4行目
-        //FourthTableRow fourthRow;
-        // CWK2-0231PT2 削除終了
-
-        // テーブルの行グループのサイズ
-        int rowGroupListCount = newRowGroupList.size();
-        for (int i = 0; i < rowGroupListCount; i++) {
-
-            // 行グループリストより行グループを取得
-            rowGroup = (PowerfailGenSttnListFilterRowGroup) newRowGroupList.get(i);
-            // この行グループに紐付く警報情報を取得
-            alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
-
-            // ビルＩＤに紐付く最新の警報情報取得
-            GenSttnListNewestAlarmInfo newestBillStatAlarmInfo
-                = newestStatCreator.getNewestBillStatAlarmInfo(alarmInfo.getBillId());
-
-            if (newestBillStatAlarmInfo != null) {
-
-                // 特定作業中フラグ
-                alarmInfo.setTokuteiOnFlg(newestBillStatAlarmInfo.getTokuteiOnFlg());
-                // エンジン有無
-                alarmInfo.setEngFlag(newestBillStatAlarmInfo.getEngFlag());
-
-                // 停電(M系)
-                alarmInfo.setPowerFailM(newestBillStatAlarmInfo.getPowerFailM());
-                // 停電(B系)
-                alarmInfo.setPowerFailB(newestBillStatAlarmInfo.getPowerFailB());
-
-                // セル状態の更新
-                if (rowGroup.getCellBillFlag()) {
-                    // ***1行目更新***
-                    firstRow = (FirstTableRow) rowGroup.getTableRow(
-                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
-
-                    // セルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(
-                            PowerfailGenSttnListFilterRowGroup.CELL_BILL);
-
-                    // 特定作業中フラグが特定作業有りだった場合
-                    if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
-
-                        // 垂直位置設定(中央)
-                        cellStyle.setVerticalAlignment(JLabel.CENTER);
-                        // 特定作業用赤色に設定
-                        cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
-                        // セル文字サイズ
-                        cellStyle.setFont(FontFactory.getDefaultBoldFont());
-
-                    // 特定作業中フラグが特定作業無しだった場合
-                    } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
-
-                        // 垂直位置設定(上)
-                        cellStyle.setVerticalAlignment(JLabel.TOP);
-                        // 特定作業用黒色に設定
-                        cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-                        // セル文字サイズ
-                        cellStyle.setFont(FontFactory.getDefaultPlainFont());
-                    }
-                }
-            }
-
-            // CWK2-0188SI4 削除開始
-            //// ビルＩＤ・フロアＣＤに紐付く最新の警報情報取得
-            //GenSttnListNewestAlarmInfo newestBillFloorStatAlarmInfo =
-            //    newestStatCreator.getNewestBillFloorStatAlarmInfo(alarmInfo.getBillId(), alarmInfo.getFloorCd());
-            //
-            //if (newestBillFloorStatAlarmInfo != null) {
-            //
-            //    // 最新RE試験中フラグ
-            //    alarmInfo.setNewestResikenFlg(newestBillFloorStatAlarmInfo.getNewestResikenFlg());
-            //    // 最新M系異常中フラグ
-            //    alarmInfo.setNewestMTroublecFlg(newestBillFloorStatAlarmInfo.getNewestMTroublecFlg());
-            //
-            //    // セル状態の更新
-            //    if (rowGroup.getCellBillFlag()) {
-            //        // ***3行目更新***
-            //        thirdRow = (ThirdTableRow) rowGroup.getTableRow(
-            //                GenSttnRowGroupConstants.THIRD_TABLE_ROW);
-            //        // RE試験中フラグ、M系異常設定
-            //        thirdRow.setReState(alarmInfo.getTableNewestResikenFlg()
-            //                          + alarmInfo.getTableNewestMTroublecFlg());
-            //    }
-            //}
-            // CWK2-0188SI4 削除終了
-            // CWK2-0231PT2 削除開始
-            //// 監視装置ＩＤに紐付く最新の警報情報取得
-            //GenSttnListNewestAlarmInfo newestSetsubiStatAlarmInfo
-            //  = newestStatCreator.getNewestSetsubiStatAlarmInfo(alarmInfo.getSotiId());
-            //
-            //if (newestSetsubiStatAlarmInfo != null) {
-            //
-            //  // 最新装置試験中フラグ
-            //  alarmInfo.setNewestSikenFlg(newestSetsubiStatAlarmInfo.getNewestSikenFlg());
-            //  // 最新新設中試験モードフラグ
-            //  alarmInfo.setNewestSinsetuFlg(newestSetsubiStatAlarmInfo.getNewestSinsetuFlg());
-            //
-            //  // セル状態の更新
-            //  if (rowGroup.getCellEquipFlag()) {
-            //      // ***4行目更新***
-            //      fourthRow = (FourthTableRow) rowGroup.getTableRow(
-            //              GenSttnRowGroupConstants.FORTH_TABLE_ROW);
-            //      // 設備状態設定
-            //      fourthRow.setEquipState(alarmInfo.getTableNewestSikenFlg()
-            //                            + alarmInfo.getTableNewestSinsetuFlg());
-            //  }
-            //}
-            // CWK2-0231PT2 削除終了
-        }
-        // 最新状態保持・取得クラス初期化処理
-        newestStatCreator.clear();
+        // IV-V1-2-1 削除開始
+        // // 最新状態保持・取得クラス生成
+        // GenSttnListNewestStatCreator newestStatCreator = new GenSttnListNewestStatCreator(readHelper);
+        //
+        // // 停電発生状況一覧（フィルタ）機能で使用する警報情報
+        // PowerfailGenSttnListFilterAlarmInfo alarmInfo;
+        // // 停電発生状況一覧（フィルタ）機能で使用する行グループ
+        // PowerfailGenSttnListFilterRowGroup rowGroup;
+        //
+        // // 1行目
+        // FirstTableRow firstRow;
+        //
+        // // CWK2-0188SI4 削除開始
+        // //// 3行目
+        // //ThirdTableRow thirdRow;
+        // // CWK2-0188SI4 削除終了
+        // // CWK2-0231PT2 削除開始
+        // //// 4行目
+        // //FourthTableRow fourthRow;
+        // // CWK2-0231PT2 削除終了
+        //
+        // // テーブルの行グループのサイズ
+        // int rowGroupListCount = newRowGroupList.size();
+        // for (int i = 0; i < rowGroupListCount; i++) {
+        //
+        //     // 行グループリストより行グループを取得
+        //     rowGroup = (PowerfailGenSttnListFilterRowGroup) newRowGroupList.get(i);
+        //     // この行グループに紐付く警報情報を取得
+        //     alarmInfo = (PowerfailGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo();
+        //
+        //     // ビルＩＤに紐付く最新の警報情報取得
+        //     GenSttnListNewestAlarmInfo newestBillStatAlarmInfo
+        //         = newestStatCreator.getNewestBillStatAlarmInfo(alarmInfo.getBillId());
+        //
+        //     if (newestBillStatAlarmInfo != null) {
+        //
+        //         // 特定作業中フラグ
+        //         alarmInfo.setTokuteiOnFlg(newestBillStatAlarmInfo.getTokuteiOnFlg());
+        //         // エンジン有無
+        //         alarmInfo.setEngFlag(newestBillStatAlarmInfo.getEngFlag());
+        //
+        //         // 停電(M系)
+        //         alarmInfo.setPowerFailM(newestBillStatAlarmInfo.getPowerFailM());
+        //         // 停電(B系)
+        //         alarmInfo.setPowerFailB(newestBillStatAlarmInfo.getPowerFailB());
+        //
+        //         // セル状態の更新
+        //         if (rowGroup.getCellBillFlag()) {
+        //             // ***1行目更新***
+        //             firstRow = (FirstTableRow) rowGroup.getTableRow(
+        //                     GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+        //
+        //             // セルスタイルを取得
+        //             BaseCellStyle cellStyle = firstRow.getCellStyleAt(
+        //                     PowerfailGenSttnListFilterRowGroup.CELL_BILL);
+        //
+        //             // 特定作業中フラグが特定作業有りだった場合
+        //             if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
+        //
+        //                 // 垂直位置設定(中央)
+        //                 cellStyle.setVerticalAlignment(JLabel.CENTER);
+        //                 // 特定作業用赤色に設定
+        //                 cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
+        //                 // セル文字サイズ
+        //                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
+        //
+        //             // 特定作業中フラグが特定作業無しだった場合
+        //             } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
+        //
+        //                 // 垂直位置設定(上)
+        //                 cellStyle.setVerticalAlignment(JLabel.TOP);
+        //                 // 特定作業用黒色に設定
+        //                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
+        //                 // セル文字サイズ
+        //                 cellStyle.setFont(FontFactory.getDefaultPlainFont());
+        //             }
+        //         }
+        //     }
+        //
+        //     // CWK2-0188SI4 削除開始
+        //     //// ビルＩＤ・フロアＣＤに紐付く最新の警報情報取得
+        //     //GenSttnListNewestAlarmInfo newestBillFloorStatAlarmInfo =
+        //     //    newestStatCreator.getNewestBillFloorStatAlarmInfo(alarmInfo.getBillId(), alarmInfo.getFloorCd());
+        //     //
+        //     //if (newestBillFloorStatAlarmInfo != null) {
+        //     //
+        //     //    // 最新RE試験中フラグ
+        //     //    alarmInfo.setNewestResikenFlg(newestBillFloorStatAlarmInfo.getNewestResikenFlg());
+        //     //    // 最新M系異常中フラグ
+        //     //    alarmInfo.setNewestMTroublecFlg(newestBillFloorStatAlarmInfo.getNewestMTroublecFlg());
+        //     //
+        //     //    // セル状態の更新
+        //     //    if (rowGroup.getCellBillFlag()) {
+        //     //        // ***3行目更新***
+        //     //        thirdRow = (ThirdTableRow) rowGroup.getTableRow(
+        //     //                GenSttnRowGroupConstants.THIRD_TABLE_ROW);
+        //     //        // RE試験中フラグ、M系異常設定
+        //     //        thirdRow.setReState(alarmInfo.getTableNewestResikenFlg()
+        //     //                          + alarmInfo.getTableNewestMTroublecFlg());
+        //     //    }
+        //     //}
+        //     // CWK2-0188SI4 削除終了
+        //     // CWK2-0231PT2 削除開始
+        //     //// 監視装置ＩＤに紐付く最新の警報情報取得
+        //     //GenSttnListNewestAlarmInfo newestSetsubiStatAlarmInfo
+        //     //  = newestStatCreator.getNewestSetsubiStatAlarmInfo(alarmInfo.getSotiId());
+        //     //
+        //     //if (newestSetsubiStatAlarmInfo != null) {
+        //     //
+        //     //  // 最新装置試験中フラグ
+        //     //  alarmInfo.setNewestSikenFlg(newestSetsubiStatAlarmInfo.getNewestSikenFlg());
+        //     //  // 最新新設中試験モードフラグ
+        //     //  alarmInfo.setNewestSinsetuFlg(newestSetsubiStatAlarmInfo.getNewestSinsetuFlg());
+        //     //
+        //     //  // セル状態の更新
+        //     //  if (rowGroup.getCellEquipFlag()) {
+        //     //      // ***4行目更新***
+        //     //      fourthRow = (FourthTableRow) rowGroup.getTableRow(
+        //     //              GenSttnRowGroupConstants.FORTH_TABLE_ROW);
+        //     //      // 設備状態設定
+        //     //      fourthRow.setEquipState(alarmInfo.getTableNewestSikenFlg()
+        //     //                            + alarmInfo.getTableNewestSinsetuFlg());
+        //     //  }
+        //     //}
+        //     // CWK2-0231PT2 削除終了
+        // }
+        // // 最新状態保持・取得クラス初期化処理
+        // newestStatCreator.clear();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3834,28 +4005,29 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void doEnabledButton() {
-
-        // 表示されているテーブルを取得
-        BaseTable visibleTable = getVisibleTable();
-
-        // 表示されているテーブルに該当データがない場合
-        if (0 < visibleTable.getSnapShotGroupRowList().size()) {
-
-            // 並べ替えボタンを活性化
-            buttonSort.setEnabled(true);
-            // 印刷ボタンを活性化
-            buttonPrint.setEnabled(true);
-            // ファイル出力ボタンを活性化
-            buttonOutPut.setEnabled(true);
-        } else {
-
-            // 並べ替えボタンを非活性化
-            buttonSort.setEnabled(false);
-            // 印刷ボタンを非活性化
-            buttonPrint.setEnabled(false);
-            // ファイル出力ボタンを非活性化
-            buttonOutPut.setEnabled(false);
-        }
+        // IV-V1-2-1 削除開始
+        // // 表示されているテーブルを取得
+        // BaseTable visibleTable = getVisibleTable();
+        //
+        // // 表示されているテーブルに該当データがない場合
+        // if (0 < visibleTable.getSnapShotGroupRowList().size()) {
+        //
+        //     // 並べ替えボタンを活性化
+        //     buttonSort.setEnabled(true);
+        //     // 印刷ボタンを活性化
+        //     buttonPrint.setEnabled(true);
+        //     // ファイル出力ボタンを活性化
+        //     buttonOutPut.setEnabled(true);
+        // } else {
+        //
+        //     // 並べ替えボタンを非活性化
+        //     buttonSort.setEnabled(false);
+        //     // 印刷ボタンを非活性化
+        //     buttonPrint.setEnabled(false);
+        //     // ファイル出力ボタンを非活性化
+        //     buttonOutPut.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3865,17 +4037,18 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param messageId メッセージ ID
      */
     private void showErrorDialog(String messageId) {
-
-        // エラーダイアログを表示
-        dialog = MonitoringDialog.createDialog(this,
-                                               FUNCTION_NAME,
-                                               null,
-                                               DialogConstants.BUTTON_KIND_OK,
-                                               DialogConstants.MESSAGE_KIND_ERROR,
-                                               messageId);
-
-        // エラーダイアログを表示
-        dialog.showDialog();
+        // IV-V1-2-1 削除開始
+        // // エラーダイアログを表示
+        // dialog = MonitoringDialog.createDialog(this,
+        //                                        FUNCTION_NAME,
+        //                                        null,
+        //                                        DialogConstants.BUTTON_KIND_OK,
+        //                                        DialogConstants.MESSAGE_KIND_ERROR,
+        //                                        messageId);
+        //
+        // // エラーダイアログを表示
+        // dialog.showDialog();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3886,14 +4059,15 @@ public class PowerfailGenSttnListFilterCL extends AbstractAsyncFrame
      * @param exception 例外
      */
     private void writeFatalErroLog(String messageId, Exception exception) {
-
-        // システム異常ログを出力
-        FatalErrorLogHelper logHelper = new FatalErrorLogHelper();
-        logHelper.setExecutorName(FUNCTION_NAME);
-        logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
-        logHelper.setMessageId(messageId);
-        logHelper.setException(exception);
-        logHelper.writeLog();
+        // IV-V1-2-1 削除開始
+        // // システム異常ログを出力
+        // FatalErrorLogHelper logHelper = new FatalErrorLogHelper();
+        // logHelper.setExecutorName(FUNCTION_NAME);
+        // logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+        // logHelper.setMessageId(messageId);
+        // logHelper.setException(exception);
+        // logHelper.writeLog();
+        // IV-V1-2-1 削除終了
     }
 }
 

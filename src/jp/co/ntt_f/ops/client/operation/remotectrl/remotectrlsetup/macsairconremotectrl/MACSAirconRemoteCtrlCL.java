@@ -1,5 +1,8 @@
+
 package jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.macsairconremotectrl;
 
+//IV-V1-2-1 追加行
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -31,10 +34,16 @@ import java.util.List;
 import java.util.Timer;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+//IV-V1-2-1 追加終了
 import javax.swing.SwingConstants;
 // v3_2-365 追加行
 import javax.swing.SwingUtilities;
 import javax.swing.border.BevelBorder;
+//IV-V1-2-1 追加行
+import javax.swing.border.LineBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.metal.MetalComboBoxUI;
@@ -45,23 +54,39 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // v3_2-365 追加行
@@ -69,8 +94,10 @@ import jp.co.ntt_f.ops.client.common.constants.ImageIconConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.IBilInfoCP;
@@ -88,7 +115,8 @@ import jp.co.ntt_f.ops.client.common.gui.menu.WorkPlanListDispCP;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 // v3_2-365 追加行
 import jp.co.ntt_f.ops.client.common.util.misc.SpecialtyInfoDispUtil;
-import jp.co.ntt_f.ops.client.common.util.misc.SsoBrowserLauncher;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.util.misc.SsoBrowserLauncher;
 import jp.co.ntt_f.ops.client.operation.base.AbstractOperationFrame;
 import jp.co.ntt_f.ops.client.operation.common.gui.widgets.OperationSpinner;
 import jp.co.ntt_f.ops.client.operation.common.gui.widgets.OperationSpinnerModel;
@@ -102,7 +130,8 @@ import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdi
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup.RemoteCtrlSetupCL;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -115,7 +144,8 @@ import jp.co.ntt_f.ops.common.constants.JotaiCdConstants;
 import jp.co.ntt_f.ops.common.constants.KeihoMskcFlgConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.ReSikenFlgConstants;
-import jp.co.ntt_f.ops.common.constants.RenrakuKbnCdConstants;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.common.constants.RenrakuKbnCdConstants;
 import jp.co.ntt_f.ops.common.constants.SuHuFlgConstants;
 // v3_2-365 追加行
 import jp.co.ntt_f.ops.common.constants.TokuiInfoUmConstants;
@@ -148,15 +178,16 @@ import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.macsairconremotectr
 import jp.co.ntt_f.ops.message.cs.remotectrl.remotectrlsetup.macsairconremotectrl.UnitSetupStatGroup;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.common.SSOConst;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
-
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 「ＭＡＣＳ空調遠隔制御」画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, JClass 6.5</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1 </p>
  * <p>[履 歴] 2006/03/27 CWK2-0417 PT 対応</p>
  * <p>[履 歴] 2006/04/10 CWK2-0011 SP 対応</p>
  * <p>[履 歴] 2006/04/14 CWK2-0008 FC 対応</p>
@@ -175,7 +206,8 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[履 歴] 2007/11/01 v3_2-365 変更</p>
  * <p>[履 歴] 2017/05/26 III-V1-5-10 変更</p>
  * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/06 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 中嶋 崇明
  * @author 2006/3/27 前田 淳子 CWK2-0417 PT 故障対応
@@ -196,6 +228,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/11/01 原口 雅則 v3_2-365 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+ * @author 2026/03/06 竹村 昇丸 IV-V1-2-1 変更
  */
 public final class MACSAirconRemoteCtrlCL
         extends AbstractOperationFrame
@@ -327,6 +360,13 @@ public final class MACSAirconRemoteCtrlCL
      * 「遠隔制御設定」テーブルです。
      */
     private BaseTable tableRemoteCtrlSetup = null;
+
+    //IV-V1-2-1 追加開始
+    /**
+     * 「遠隔制御設定」ヘッダーテーブルです。
+     */
+    private BaseTable tableRemoteCtrlHeader = null;
+    //IV-V1-2-1 追加終了
 
     /**
      * フッタパネルです。
@@ -703,12 +743,12 @@ public final class MACSAirconRemoteCtrlCL
      * 遠隔制御設定情報マップ(実行ボタン押下処理用)です。
      */
     private MACSAirconRemoteCtrlSetupInfoMap remoteCtrlSetupInfoActBtnPushMap = null;
-
-    /**
-     * スクロールバーの位置情報です。
-     */
-    private int scrollBarValue = 0;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * スクロールバーの位置情報です。
+    // */
+    //private int scrollBarValue = 0;
+    // IV-V1-2-1 削除終了
     //CWK2-0011SP 追加開始
     /**
      * 要求数制限有無フラグです。
@@ -734,12 +774,12 @@ public final class MACSAirconRemoteCtrlCL
      * 運転状態画面間パラメータです。
      */
     private OpeStatInfoCP opeStatInfoCP = null;
-
-    /**
-     * 連絡・配信画面間パラメータです。
-     */
-    private ContactListCP contactListCP = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 連絡・配信画面間パラメータです。
+    // */
+    //private ContactListCP contactListCP = null;
+    // IV-V1-2-1 削除終了
     /**
      * イベント履歴画面間パラメータです。
      */
@@ -759,12 +799,12 @@ public final class MACSAirconRemoteCtrlCL
      * 作業計画(他システム)画面間パラメータです。
      */
     private WorkPlanListDispCP workPlanListDispCP = null;
-
-    /**
-     * 周知連絡(他システム)画面間パラメータです。
-     */
-    private ComknowRgltInfoCP comknowRgltInfoCP = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 周知連絡(他システム)画面間パラメータです。
+    // */
+    //private ComknowRgltInfoCP comknowRgltInfoCP = null;
+    // IV-V1-2-1 削除終了
     /**
      * 運転状態画面表示フラグです。
      */
@@ -885,6 +925,18 @@ public final class MACSAirconRemoteCtrlCL
     private boolean executionBtnPushFlg = false;
     //CWK2-0174PT2 追加終了
 
+    //IV-V1-2-1 追加開始
+    /**
+     * 「遠隔制御設定」ヘッダーテーブルペインです。
+     */
+    private JScrollPane sPaneHeader = null;
+
+    /**
+     * 「遠隔制御設定」テーブルペインです。
+     */
+    private JScrollPane sPane = null;
+    //IV-V1-2-1 追加終了
+
     //--------------------------------------------------------------------------
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -893,9 +945,14 @@ public final class MACSAirconRemoteCtrlCL
      */
     public MACSAirconRemoteCtrlCL() {
 
-        super(true, true, VIEW_WIDTH);
+        //IV-V1-2-1 修正行
+        //super(true, true, VIEW_WIDTH);
+        super(true, true, VIEW_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         this.setFunctionId(FUNCTION_ID);
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH, VIEW_HEIGHT));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH, VIEW_HEIGHT));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, VIEW_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.gamenId = FUNCTION_ID + ClientUtil.getSequence();
 
         // 画目の初期処理
@@ -963,8 +1020,37 @@ public final class MACSAirconRemoteCtrlCL
             jContentPane.add(getPanelHeader(), null);
             // ボディパネル１
             jContentPane.add(getPanelBody1(), null);
+            //IV-V1-2-1 追加開始
+            
+            //テーブル用のスクロールペインを生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(10,338);
+            sPane.setSize(915,200);
+            sPane.setViewport(new JViewport());
+            sPane.setViewportView(getTableRemoteCtrlSetup());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK,0));
+            sPane.setVisible(true);
+            
+            tableRemoteCtrlHeader = getTableRemoteCtrlHeader();
+            tableRemoteCtrlHeader.setLocation(10,275);
+  
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(10,275);
+            sPaneHeader.setSize(915,63);
+            sPaneHeader.setViewportView(tableRemoteCtrlHeader);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            jContentPane.add(sPaneHeader,null);
+            getTableRemoteCtrlSetup();
+            jContentPane.add(sPane,null);
+            //IV-V1-2-1 追加終了
+
             // 「遠隔制御設定」テーブル
-            jContentPane.add(getTableRemoteCtrlSetup(), null);
+            //IV-V1-2-1 削除行
+            //jContentPane.add(getTableRemoteCtrlSetup(), null);
             // フッタパネル
             jContentPane.add(getPanelFooter(), null);
 
@@ -1043,6 +1129,177 @@ public final class MACSAirconRemoteCtrlCL
     }
 
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 「遠隔制御設定」ヘッダーテーブルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] リサイズ対象のコンポーネントです。</p>
+     * @return 「遠隔制御設定」テーブル
+     */
+    private BaseTable getTableRemoteCtrlHeader() {
+
+        if (tableRemoteCtrlHeader == null) {
+            // テーブルの作成
+            BaseTableDataModel model = new BaseTableDataModel();
+
+              int[] tableColumnWidth = {50, 145, 95, 120, 45, 90, 75, 90, 75, 85, 45};
+              
+              tableRemoteCtrlHeader = new BaseTable(model,tableColumnWidth);
+              tableRemoteCtrlHeader.setLocation(10, 275);
+              tableRemoteCtrlHeader.setSize(915, 63);
+            // 最適化サイズ
+              tableRemoteCtrlHeader.setPreferredSize(new Dimension(915, 63));
+
+            BaseCellStyle[] cellStyle = new BaseCellStyle[8];
+            
+            // スタイル
+            for(int styleNum = 0; styleNum <= 7; styleNum++) {
+                cellStyle[styleNum] = new BaseCellStyle();
+                MyBevelBorder cellBorder = null;
+                switch(styleNum) {
+                  case 0 : 
+                      //上左右
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          true, true, false, true);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.CENTER);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.BOTTOM);
+                      break;
+                  case 1 : 
+                      //左右
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          false, true, false, true);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.CENTER);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                      break;
+                  case 2 : 
+                      //左右下
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          false, true, true, true);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.CENTER);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.TOP);
+                      break;
+                  case 3 : 
+                      //上左下
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          true, true, true, false);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.RIGHT);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                      break;
+                  case 4 : 
+                      //上右下
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          true, false, true, true);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.LEFT);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                      break;
+                  case 5 : 
+                      //上下,左寄り
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          true, false, true, false);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.LEFT);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                      break;
+                  case 6 : 
+                      //上下,右寄り
+                      cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                          true, false, true, false);
+                      cellStyle[styleNum].setHorizontalAlignment(SwingConstants.RIGHT);
+                      cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                      break;
+                  case 7 : 
+                    //上下左右
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED,
+                        true, true, true, true);
+                    cellStyle[styleNum].setHorizontalAlignment(SwingConstants.CENTER);
+                    cellStyle[styleNum].setVerticalAlignment(SwingConstants.CENTER);
+                    break;
+                    
+                }
+                cellStyle[styleNum].setBorder(cellBorder);
+                
+            }
+
+            // ヘッダ
+            BaseTableRowGroup headerGroup = new BaseTableRowGroup(3);
+            // １列目
+            BaseTableRow row1 = new BaseTableRow(TABLE_COLUMN_SIZE);
+            row1.setCellStyleAt(cellStyle[0], 0);
+            row1.setCellStyleAt(cellStyle[0], 1);
+            row1.setCellStyleAt(cellStyle[3], 2);
+            row1.setValueAt("運転状態制御", 3);
+            row1.setCellStyleAt(cellStyle[5], 3);
+            row1.setCellStyleAt(cellStyle[4], 4);
+            row1.setCellStyleAt(cellStyle[3], 5);
+            row1.setCellStyleAt(cellStyle[6], 6);
+            row1.setValueAt("温度設定値制御", 7);
+            row1.setCellStyleAt(cellStyle[5], 7);
+            row1.setCellStyleAt(cellStyle[5], 8);
+            row1.setCellStyleAt(cellStyle[5], 9);
+            row1.setCellStyleAt(cellStyle[4], 10);
+            row1.setHeight(21);
+            headerGroup.addTableRow(row1);
+            // ２列目
+            BaseTableRow row2 = new BaseTableRow(TABLE_COLUMN_SIZE);
+            row2.setValueAt("ゾーン", 0);
+            row2.setValueAt("ユニット", 1);
+
+            row2.setCellStyleAt(cellStyle[1], 0);
+            row2.setCellStyleAt(cellStyle[1], 1);
+            row2.setValueAt("運転状態", 2);
+            row2.setCellStyleAt(cellStyle[0], 2);
+            row2.setValueAt("遠隔制御項目", 3);
+            row2.setCellStyleAt(cellStyle[0], 3);
+            row2.setValueAt("実行", 4);
+            row2.setCellStyleAt(cellStyle[0], 4);
+            row2.setValueAt("状態情報", 5);
+            row2.setCellStyleAt(cellStyle[0], 5);
+            row2.setValueAt("吸込", 6);
+            row2.setCellStyleAt(cellStyle[3], 6);
+            row2.setValueAt("温度", 7);
+            row2.setCellStyleAt(cellStyle[4], 7);
+            row2.setValueAt("吹出", 8);
+            row2.setCellStyleAt(cellStyle[3], 8);
+            row2.setValueAt("温度", 9);
+            row2.setCellStyleAt(cellStyle[4], 9);
+            row2.setValueAt("実行", 10);
+            row2.setCellStyleAt(cellStyle[0], 10);
+            row2.setHeight(21);
+            headerGroup.addTableRow(row2);
+            // ３列目
+            BaseTableRow row3 = new BaseTableRow(TABLE_COLUMN_SIZE);
+
+            row3.setCellStyleAt(cellStyle[2], 0);
+            row3.setCellStyleAt(cellStyle[2], 1);
+            row3.setCellStyleAt(cellStyle[2], 2);
+            row3.setCellStyleAt(cellStyle[2], 3);
+            row3.setValueAt("結果", 4);
+            row3.setCellStyleAt(cellStyle[2], 4);
+            row3.setCellStyleAt(cellStyle[2], 5);
+            row3.setValueAt("設定値", 6);
+            row3.setCellStyleAt(cellStyle[7], 6);
+            row3.setValueAt("設定", 7);
+            row3.setCellStyleAt(cellStyle[7], 7);
+            row3.setValueAt("設定値", 8);
+            row3.setCellStyleAt(cellStyle[7], 8);
+            row3.setValueAt("設定", 9);
+            row3.setCellStyleAt(cellStyle[7], 9);
+            row3.setValueAt("結果", 10);
+            row3.setCellStyleAt(cellStyle[2], 10);
+            row3.setHeight(21);
+            headerGroup.addTableRow(row3);
+
+            // 列の幅
+            tableRemoteCtrlHeader.setColumnHeader(headerGroup);
+
+
+            tableRemoteCtrlHeader.setBackground(Color.LIGHT_GRAY);
+
+        }
+
+        return tableRemoteCtrlHeader;
+    }
+    //IV-V1-2-1 追加終了
+
     /**
      * <p>[概 要] 「遠隔制御設定」テーブルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1053,79 +1310,89 @@ public final class MACSAirconRemoteCtrlCL
 
         // テーブルの列幅
         int[] tableColumnWidth = {50, 145, 95, 120, 45, 95, 75, 85, 75, 85, 45};
+        BaseTableDataModel model = new BaseTableDataModel();
 
         if (tableRemoteCtrlSetup == null) {
             // テーブル
-            tableRemoteCtrlSetup = new BaseTable();
-            tableRemoteCtrlSetup.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-            tableRemoteCtrlSetup.setFrameBorderWidth(1);
-            tableRemoteCtrlSetup.setLocation(10, 275);
-            tableRemoteCtrlSetup.setSize(935, 299);
+            tableRemoteCtrlSetup = new BaseTable(model, tableColumnWidth);
+            //IV-V1-2-1 削除開始
+            //tableRemoteCtrlSetup.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+            //tableRemoteCtrlSetup.setFrameBorderWidth(1);
+            //IV-V1-2-1 削除終了
+            //IV-V1-2-1 修正開始
+            //tableRemoteCtrlSetup.setLocation(10, 275);
+            tableRemoteCtrlSetup.setLocation(10, 338);
+            //tableRemoteCtrlSetup.setSize(935, 299);
+            tableRemoteCtrlSetup.setSize(915, 200);
             // 最適化サイズ
-            tableRemoteCtrlSetup.setPreferredSize(new Dimension(935, 299));
+            //tableRemoteCtrlSetup.setPreferredSize(new Dimension(935, 299));
+            tableRemoteCtrlSetup.setPreferredSize(new Dimension(915, 200));
+            //IV-V1-2-1 修正終了
 
             // スタイル
             BaseCellStyle cellStyle = new BaseCellStyle();
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             cellStyle.setEditable(false);
-
-            // ヘッダ
-            BaseTableRowGroup headerGroup = new BaseTableRowGroup(3);
-            // １列目
-            BaseTableRow row1 = new BaseTableRow(TABLE_COLUMN_SIZE);
-            row1.setValueAt("ゾーン", 0);
-            row1.setCellStyleAt(cellStyle, 0);
-            row1.setValueAt("ユニット", 1);
-            row1.setCellStyleAt(cellStyle, 1);
-            row1.setValueAt("運転状態制御", 2);
-            row1.setCellStyleAt(cellStyle, 2);
-            row1.setValueAt("温度設定値制御", 5);
-            row1.setCellStyleAt(cellStyle, 5);
-            row1.setHeight(21);
-            headerGroup.addTableRow(row1);
-            // ２列目
-            BaseTableRow row2 = new BaseTableRow(TABLE_COLUMN_SIZE);
-            row2.setValueAt("運転状態", 2);
-            row2.setCellStyleAt(cellStyle, 2);
-            row2.setValueAt("遠隔制御項目", 3);
-            row2.setCellStyleAt(cellStyle, 3);
-            row2.setValueAt("実行" + "\n" + "結果", 4);
-            row2.setCellStyleAt(cellStyle, 4);
-            row2.setValueAt("状態情報", 5);
-            row2.setCellStyleAt(cellStyle, 5);
-            row2.setValueAt("吸込温度", 6);
-            row2.setCellStyleAt(cellStyle, 6);
-            row2.setValueAt("吹出温度", 8);
-            row2.setCellStyleAt(cellStyle, 8);
-            row2.setValueAt("実行" + "\n" + "結果", 10);
-            row2.setCellStyleAt(cellStyle, 10);
-            row2.setHeight(21);
-            headerGroup.addTableRow(row2);
-            // ３列目
-            BaseTableRow row3 = new BaseTableRow(TABLE_COLUMN_SIZE);
-            row3.setValueAt("設定値", 6);
-            row3.setCellStyleAt(cellStyle, 6);
-            row3.setValueAt("設定", 7);
-            row3.setCellStyleAt(cellStyle, 7);
-            row3.setValueAt("設定値", 8);
-            row3.setCellStyleAt(cellStyle, 8);
-            row3.setValueAt("設定", 9);
-            row3.setCellStyleAt(cellStyle, 9);
-            row3.setHeight(21);
-            headerGroup.addTableRow(row3);
-
-            // 列の幅
-            tableRemoteCtrlSetup.setColumnHeader(headerGroup, tableColumnWidth);
-
-            // ヘッダ項目のスパン
-            spanndRemoteCtrlTableHeader();
+            //IV-V1-2-1 削除開始
+//            // ヘッダ
+//            BaseTableRowGroup headerGroup = new BaseTableRowGroup(3);
+//            // １列目
+//            BaseTableRow row1 = new BaseTableRow(TABLE_COLUMN_SIZE);
+//            row1.setValueAt("ゾーン", 0);
+//            row1.setCellStyleAt(cellStyle, 0);
+//            row1.setValueAt("ユニット", 1);
+//            row1.setCellStyleAt(cellStyle, 1);
+//            row1.setValueAt("運転状態制御", 2);
+//            row1.setCellStyleAt(cellStyle, 2);
+//            row1.setValueAt("温度設定値制御", 5);
+//            row1.setCellStyleAt(cellStyle, 5);
+//            row1.setHeight(21);
+//            headerGroup.addTableRow(row1);
+//            // ２列目
+//            BaseTableRow row2 = new BaseTableRow(TABLE_COLUMN_SIZE);
+//            row2.setValueAt("運転状態", 2);
+//            row2.setCellStyleAt(cellStyle, 2);
+//            row2.setValueAt("遠隔制御項目", 3);
+//            row2.setCellStyleAt(cellStyle, 3);
+//            row2.setValueAt("実行" + "\n" + "結果", 4);
+//            row2.setCellStyleAt(cellStyle, 4);
+//            row2.setValueAt("状態情報", 5);
+//            row2.setCellStyleAt(cellStyle, 5);
+//            row2.setValueAt("吸込温度", 6);
+//            row2.setCellStyleAt(cellStyle, 6);
+//            row2.setValueAt("吹出温度", 8);
+//            row2.setCellStyleAt(cellStyle, 8);
+//            row2.setValueAt("実行" + "\n" + "結果", 10);
+//            row2.setCellStyleAt(cellStyle, 10);
+//            row2.setHeight(21);
+//            headerGroup.addTableRow(row2);
+//            // ３列目
+//            BaseTableRow row3 = new BaseTableRow(TABLE_COLUMN_SIZE);
+//            row3.setValueAt("設定値", 6);
+//            row3.setCellStyleAt(cellStyle, 6);
+//            row3.setValueAt("設定", 7);
+//            row3.setCellStyleAt(cellStyle, 7);
+//            row3.setValueAt("設定値", 8);
+//            row3.setCellStyleAt(cellStyle, 8);
+//            row3.setValueAt("設定", 9);
+//            row3.setCellStyleAt(cellStyle, 9);
+//            row3.setHeight(21);
+//            headerGroup.addTableRow(row3);
+//
+//            // 列の幅
+//            tableRemoteCtrlSetup.setColumnHeader(headerGroup, tableColumnWidth);
+//
+//            // ヘッダ項目のスパン
+//            spanndRemoteCtrlTableHeader();
+              //IV-V1-2-1 削除終了
+              //IV-V1-2-1 追加行
+              tableRemoteCtrlSetup.setOpaque(false);
 
         }
 
         return tableRemoteCtrlSetup;
     }
-
 
     /**
      * <p>[概 要] 「遠隔制御設定」テーブルヘッダーのスパンを実行します。</p>
@@ -1134,28 +1401,30 @@ public final class MACSAirconRemoteCtrlCL
      */
     private void spanndRemoteCtrlTableHeader() {
 
+        //IV-V1-2-1 削除開始
         // 「ゾーン」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 0, 2, 0));
         // 「ユニット」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 1, 2, 1));
         // 「運転状態制御」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 2, 0, 4));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 2, 0, 4));
         // 「温度設定値制御」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 5, 0, 10));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(0, 5, 0, 10));
         // 「運転状態」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 2, 2, 2));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 2, 2, 2));
         // 「遠隔制御項目」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 3, 2, 3));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 3, 2, 3));
         // 「実行結果」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 4, 2, 4));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 4, 2, 4));
         // 「状態情報」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 5, 2, 5));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 5, 2, 5));
         // 「吸込温度」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 6, 1, 7));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 6, 1, 7));
         // 「吹出温度」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 8, 1, 9));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 8, 1, 9));
         // 「実行結果」
-        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 10, 2, 10));
+        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(1, 10, 2, 10));
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -2291,7 +2560,8 @@ public final class MACSAirconRemoteCtrlCL
         // 条件でソートを実行
         Arrays.sort(group, comparator);
         // テーブルのスパンマージをクリア
-        tableRemoteCtrlSetup.clearSpannedRanges();
+        //IV-V1-2-1 削除行
+        //tableRemoteCtrlSetup.clearSpannedRanges();
 
         // テーブルのデータを削除
         tableRemoteCtrlSetup.removeAllData();
@@ -2309,14 +2579,17 @@ public final class MACSAirconRemoteCtrlCL
         }
 
         // テーブルヘッダー部のスパンマージを設定
-        spanndRemoteCtrlTableHeader();
+        //IV-V1-2-1 削除行
+        //spanndRemoteCtrlTableHeader();
 
         // テーブルデータ部のスパンマージを設定
         final int untenJyotaiColumn = 2; // 運転状態表示カラム
         final int jyotaiColumn = 5; // 状態情報表示カラム
         for (int i = 0; i < length; i++) {
-            int tableDataFirstRow = i * 2 + 3;
-            int tableDataSecondRow = i * 2 + 4;
+            //IV-V1-2-1 削除開始
+            //int tableDataFirstRow = i * 2 + 3;
+            //int tableDataSecondRow = i * 2 + 4;
+            //IV-V1-2-1 削除終了
             MACSAirconRemoteCtrlTableRowGroup tableRowGroup = (MACSAirconRemoteCtrlTableRowGroup) group[i];
             IBaseTableRow tableRow = tableRowGroup.getTableRow(0);
             String errorMessage = MessageHandlerUtil.getMessage(MACSAirconRemoteCtrlDialog.NODATA_INFOMATION);
@@ -2337,14 +2610,18 @@ public final class MACSAirconRemoteCtrlCL
                     if (errorMessage.equals(untenJyotai) || opeMessage.equals(untenJyotai)
                             || requestLimitOverMessage.equals(untenJyotai)) {
                         // 運転状態表示カラムがエラーメッセージの場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, untenJyotaiColumn,
-                                        tableDataSecondRow, untenJyotaiColumn + 1));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, untenJyotaiColumn,
+                        //                tableDataSecondRow, untenJyotaiColumn + 1));
+                        //IV-V1-2-1 削除終了
                     } else {
                         // 運転状態表示カラムがエラーメッセージ以外の場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
@@ -2355,27 +2632,35 @@ public final class MACSAirconRemoteCtrlCL
                             && !requestLimitOverMessage.equals(untenJyotai)) {
 
                         // 運転状態表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
                 case jyotaiColumn:
                     if (errorMessage.equals(jyotai)) {
                         // 状態情報表示カラムがエラーメッセージの場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, jyotaiColumn,
-                                        tableDataSecondRow, jyotaiColumn + 4));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, jyotaiColumn,
+                        //                tableDataSecondRow, jyotaiColumn + 4));
+                        //IV-V1-2-1 削除終了
                     } else if (!dspJyotaiList.contains(jyotai)) {
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                tableDataFirstRow, column, tableDataSecondRow,
-                                column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //        tableDataFirstRow, column, tableDataSecondRow,
+                        //        column));
+                        //IV-V1-2-1 削除終了
                         // 吸込温度、吹出温度カラムにメッセージを設定
                         tableRow.setValueAt(errorMessage, jyotaiColumn + 1);
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, jyotaiColumn + 1,
-                                        tableDataSecondRow, jyotaiColumn + 4));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, jyotaiColumn + 1,
+                        //                tableDataSecondRow, jyotaiColumn + 4));
+                        //IV-V1-2-1 削除終了
                         // セルスタイルを作成
                         BaseCellStyle cellStyle = new BaseCellStyle();
                         // セルの水平位置を左側に設定
@@ -2386,36 +2671,44 @@ public final class MACSAirconRemoteCtrlCL
                         tableRow.setCellStyleAt(cellStyle, jyotaiColumn + 1);
                     } else {
                         // 状態情報表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
                 case jyotaiColumn + 1:
                     if (!errorMessage.equals(jyotai) && dspJyotaiList.contains(jyotai)) {
                         // 状態情報表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
                 case jyotaiColumn + 2:
                     if (!errorMessage.equals(jyotai) && dspJyotaiList.contains(jyotai)) {
                         // 状態情報表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
                 case jyotaiColumn + 3:
                     if (!errorMessage.equals(jyotai) && dspJyotaiList.contains(jyotai)) {
                         // 状態情報表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                         if ("－".equals(tableRow.getValueAt(8))) {
                             // セルスタイルを作成
                             BaseCellStyle cellStyle = new BaseCellStyle();
@@ -2432,15 +2725,19 @@ public final class MACSAirconRemoteCtrlCL
                 case jyotaiColumn + 4:
                     if (!errorMessage.equals(jyotai) && dspJyotaiList.contains(jyotai)) {
                         // 状態情報表示カラムがエラーメッセージでない場合
-                        tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                        tableDataFirstRow, column, tableDataSecondRow,
-                                        column));
+                        //IV-V1-2-1 削除開始
+                        //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                        //                tableDataFirstRow, column, tableDataSecondRow,
+                        //                column));
+                        //IV-V1-2-1 削除終了
                     }
                     break;
 
                 default:
-                    tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
-                                    tableDataFirstRow, column, tableDataSecondRow, column));
+                    //IV-V1-2-1 削除開始
+                    //tableRemoteCtrlSetup.addSpannedRange(new JCCellRange(
+                    //                tableDataFirstRow, column, tableDataSecondRow, column));
+                    //IV-V1-2-1 削除終了
                 }
             }
         }
@@ -2604,7 +2901,9 @@ public final class MACSAirconRemoteCtrlCL
             }
             outPutList.add(remoteCtrlSetupTalbeHeaderList);
             // データ
-            for (int i = 0; i < tableRemoteCtrlSetup.getNumRows(); i++) {
+            //IV-V1-2-1 修正行
+            //for (int i = 0; i < tableRemoteCtrlSetup.getNumRows(); i++) {
+            for (int i = 0; i < tableRemoteCtrlSetup.getRowCount(); i++) {
                 tableRowGroup = (MACSAirconRemoteCtrlTableRowGroup) tableRemoteCtrlSetup.getTableRowGroup(i);
                 if (tableRowGroup != null) {
                     outPutList.add(tableRowGroup.getTableRowGroupList());
@@ -3171,7 +3470,8 @@ public final class MACSAirconRemoteCtrlCL
         // 連絡・配信のアイテムを設定
         //CWK2-0308PT2 修正開始
         //contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
+        //IV-V1-2-1 削除行
+        //contextMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(this));
         //CWK2-0308PT2 修正終了
 
         // イベント履歴のアイテムを設定
@@ -3188,7 +3488,8 @@ public final class MACSAirconRemoteCtrlCL
         //contextMenu.addFilterPopupMenuItemCreator(new WorkPlanListDispFilterPopupMenuItemCreator());
 
         // 周知連絡(他システム)のアイテムを設定
-        contextMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //IV-V1-2-1 削除行
+        //contextMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
 
         // 定間隔計測画面間パラメータの設定
         regIntMeasDispCP = new RegIntMeasDispCP();
@@ -3238,21 +3539,23 @@ public final class MACSAirconRemoteCtrlCL
         }
 
         // 連絡・配信画面間パラメータの設定
-        contactListCP = new ContactListCP();
+        //IV-V1-2-1 削除開始
+        //contactListCP = new ContactListCP();
         // 起動元画面ID
-        contactListCP.setGamenId(FUNCTION_ID);
+        //contactListCP.setGamenId(FUNCTION_ID);
         // 東西OPC識別CD
-        contactListCP.setOpcSbtCd(raceCP.getOpssbtCd());
-        if (billEquipRelInfo != null) {
+        //contactListCP.setOpcSbtCd(raceCP.getOpssbtCd());
+        //if (billEquipRelInfo != null) {
             // ブロック支店CD
-            contactListCP.setSitenCd(billEquipRelInfo.getSitenCd());
+            //contactListCP.setSitenCd(billEquipRelInfo.getSitenCd());
             // 県域支店CD
-            contactListCP.setEigyoCd(billEquipRelInfo.getEigyoCd());
+            //contactListCP.setEigyoCd(billEquipRelInfo.getEigyoCd());
             // サ－ビスセンタCD
-            contactListCP.setScCd(billEquipRelInfo.getScCd());
+            //contactListCP.setScCd(billEquipRelInfo.getScCd());
             // ビルID
-            contactListCP.setBillId(billEquipRelInfo.getBillId());
-        }
+            //contactListCP.setBillId(billEquipRelInfo.getBillId());
+        //}
+        //IV-V1-2-1 削除終了
 
         // イベント履歴画面間パラメータの設定
         eventHistorySrchCP = new EventHistorySrchCP();
@@ -3314,17 +3617,19 @@ public final class MACSAirconRemoteCtrlCL
         }
 
         // 周知連絡(他システム)画面間パラメータの設定
-        comknowRgltInfoCP = new ComknowRgltInfoCP();
-        if (billEquipRelInfo != null) {
+        //IV-V1-2-1 削除開始
+        //comknowRgltInfoCP = new ComknowRgltInfoCP();
+        //if (billEquipRelInfo != null) {
             // 結果の呼び戻しを設定
-            comknowRgltInfoCP.setExternalSystemUrlCallBack(this);
+            //comknowRgltInfoCP.setExternalSystemUrlCallBack(this);
             // 県域ＣＤ
-            comknowRgltInfoCP.setEigyoCd(billEquipRelInfo.getEigyoCd());
+            //comknowRgltInfoCP.setEigyoCd(billEquipRelInfo.getEigyoCd());
             // ビルＩＤ
-            comknowRgltInfoCP.setBillId(billEquipRelInfo.getBillId());
+            //comknowRgltInfoCP.setBillId(billEquipRelInfo.getBillId());
             // 監視装置ＩＤ
-            comknowRgltInfoCP.setSotiId(billEquipRelInfo.getSotiId());
-        }
+            //comknowRgltInfoCP.setSotiId(billEquipRelInfo.getSotiId());
+        //}
+        //IV-V1-2-1 削除終了
 
         // コンテキストメニューを表示
         contextMenu.show(this, (Component) e.getSource(), e.getX(), e.getY());
@@ -3573,9 +3878,12 @@ public final class MACSAirconRemoteCtrlCL
             for (int column = 0; column < TABLE_COLUMN_SIZE; column++) {
                 // セルスタイルを作成
                 BaseCellStyle cellStyle = new BaseCellStyle();
+                //IV-V1-2-1 追加行
+                MyBevelBorder cellBorder = null;
 
+                // IV-V1-2-1 削除行
                 // セルボーダーサイド
-                int cellBorderSide = 0;
+                //int cellBorderSide = 0;
 
                 if (row == 0 && (column == 6 || column == 8)) {
                     // 吸込温度設定値と吹出温度設定値のみ水平位置中央に表示
@@ -3594,16 +3902,25 @@ public final class MACSAirconRemoteCtrlCL
                 if (row == 0) {
                     // １行目
                     // 上セルボーダーサイドの設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+                    //IV-V1-2-1 修正行
+                    //cellBorderSide = JCTableEnum.BORDERSIDE_TOP;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, false, false, false);
                 } else if (row == 1) {
                     // ２行目
                     // 下セルボーダーサイドの設定
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    //IV-V1-2-1 修正行
+                    //cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, true, false);
                 }
                 // 左右セルボーダーサイドの設定
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                                | JCTableEnum.BORDERSIDE_RIGHT;
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //IV-V1-2-1 修正開始
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //                | JCTableEnum.BORDERSIDE_RIGHT;
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, cellBorder.isTopDrawFlag(),
+                    false, cellBorder.isBottomDrawFlag(), false);
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                cellStyle.setBorder(cellBorder);
+                //IV-V1-2-1 修正終了
 
                 // セル編集を不可に設定
                 cellStyle.setEditable(false);
@@ -4675,7 +4992,8 @@ public final class MACSAirconRemoteCtrlCL
         // CWK2-0219PT2 追加終了
 
         // 表示データの削除
-        tableRemoteCtrlSetup.removeAllData();
+        //IV-V1-2-1 削除行
+        //tableRemoteCtrlSetup.removeAllData();
         // 保持データの削除
         tableData.clear();
 
@@ -4921,6 +5239,10 @@ public final class MACSAirconRemoteCtrlCL
                     tableRemoteCtrlSetup.compareAdditionTableRowGroup(tableRowGroup);
                     // 保持リストに行グループを追加
                     tableData.add(tableRowGroup);
+
+                    //IV-V1-2-1 追加行
+                    // スクロールペインを更新
+                    sPane.setViewportView(tableRemoteCtrlSetup);
                 }
             }
             //CWK2-0041MA 修正終了
@@ -4932,7 +5254,8 @@ public final class MACSAirconRemoteCtrlCL
         }
 
         // スクロールバーの現在値を設定
-        tableRemoteCtrlSetup.getVertSB().setValue(scrollBarValue);
+        //IV-V1-2-1 削除行
+        //tableRemoteCtrlSetup.getVertSB().setValue(scrollBarValue);
     }
 
 
@@ -5570,7 +5893,8 @@ public final class MACSAirconRemoteCtrlCL
             //CWK2-0008MA 追加開始
             } else if (checkNGFlg && answer == DialogConstants.OK_OPTION) {
                 // スクロールバーの移動
-                tableRemoteCtrlSetup.getVertSB().setValue(errorRowScrollVerValue);
+                //IV-V1-2-1 削除行
+                //tableRemoteCtrlSetup.getVertSB().setValue(errorRowScrollVerValue);
 
                 // タイマーの起動
                 startOpeStatGetTimer(opeStatGetTimeInt);
@@ -5607,7 +5931,8 @@ public final class MACSAirconRemoteCtrlCL
      */
     void setScrollBarValue() {
 
-        scrollBarValue = tableRemoteCtrlSetup.getVertSB().getValue();
+        //IV-V1-2-1 削除行
+        //scrollBarValue = tableRemoteCtrlSetup.getVertSB().getValue();
     }
 
     /**
@@ -6088,18 +6413,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public Object getCustomerEquipCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.CUSTOMER);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.CUSTOMER);
 
         // 設備情報を設定
-        contactListCP.setFloorCd(billEquipRelInfo.getFloorCd());
-        contactListCP.setSotiId(billEquipRelInfo.getSotiId());
-        contactListCP.setGoki(billEquipRelInfo.getGoki());
+        //contactListCP.setFloorCd(billEquipRelInfo.getFloorCd());
+        //contactListCP.setSotiId(billEquipRelInfo.getSotiId());
+        //contactListCP.setGoki(billEquipRelInfo.getGoki());
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「お客様連絡」→「設備」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「お客様連絡」→「設備」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6110,18 +6438,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public Object getCustomerBillCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.CUSTOMER);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.CUSTOMER);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「お客様連絡」→「ビル」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「お客様連絡」→「ビル」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6132,18 +6463,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public Object getNttFFeCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.NTTFFE_ORGANIZATION);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.NTTFFE_ORGANIZATION);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「F/FE連絡」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「F/FE連絡」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除開始
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6154,18 +6488,22 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public Object getEpcCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.EPC);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.EPC);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「電力会社連絡」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「電力会社連絡」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
+
     }
 
 
@@ -6176,18 +6514,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public Object getMakerCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.MAKER);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.MAKER);
 
         // 設備情報を設定
-        contactListCP.setFloorCd(billEquipRelInfo.getFloorCd());
-        contactListCP.setSotiId(billEquipRelInfo.getSotiId());
-        contactListCP.setGoki(billEquipRelInfo.getGoki());
+        //contactListCP.setFloorCd(billEquipRelInfo.getFloorCd());
+        //contactListCP.setSotiId(billEquipRelInfo.getSotiId());
+        //contactListCP.setGoki(billEquipRelInfo.getGoki());
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「メーカ連絡」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「メーカ連絡」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6198,18 +6539,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public ContactListCP getSupplierCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.SUPPLIER);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.SUPPLIER);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「調達先」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「調達先」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6220,18 +6564,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public ContactListCP getBillCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.BILL);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.BILL);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「ビル」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「ビル」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6242,18 +6589,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public ContactListCP getOtherCP() {
-
-        contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.OTHER);
+        //IV-V1-2-1 削除開始
+        //contactListCP.setRenrakuKbn(RenrakuKbnCdConstants.OTHER);
 
         // 設備情報を未設定へ変更
-        contactListCP.setFloorCd(NullValueConstants.INT_NULL);
-        contactListCP.setSotiId(null);
-        contactListCP.setGoki(NullValueConstants.INT_NULL);
+        //contactListCP.setFloorCd(NullValueConstants.INT_NULL);
+        //contactListCP.setSotiId(null);
+        //contactListCP.setGoki(NullValueConstants.INT_NULL);
         // ログ出力
-        if (MHH.isDebug()) {
-            MHH.debug("画面引渡しパラメータ(「連絡配信」→「その他」) [" + contactListCP.toString() + "]");
-        }
-        return contactListCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("画面引渡しパラメータ(「連絡配信」→「その他」) [" + contactListCP.toString() + "]");
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return contactListCP;
+        return null;
     }
 
 
@@ -6356,18 +6706,21 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public IComknowRgltInfoCP getComknowRgltInfoCPBil() {
-
+        //IV-V1-2-1 削除開始
         // 表示区分にビルを設定
-        comknowRgltInfoCP
-        .setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_BILL);
+        //comknowRgltInfoCP
+        //.setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_BILL);
 
         // 監視装置ＩＤを未設定へ変更
-        comknowRgltInfoCP.setSotiId(null);
+        //comknowRgltInfoCP.setSotiId(null);
 
-        if (MHH.isDebug()) {
-            MHH.debug("保守支援WebB・周知・規制情報受取パラメータ「ビル」：" + comknowRgltInfoCP);
-        }
-        return comknowRgltInfoCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("保守支援WebB・周知・規制情報受取パラメータ「ビル」：" + comknowRgltInfoCP);
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return comknowRgltInfoCP;
+        return null;
     }
 
 
@@ -6378,15 +6731,18 @@ public final class MACSAirconRemoteCtrlCL
      * @return 受け渡しパラメータ
      */
     public IComknowRgltInfoCP getComknowRgltInfoCPEquip() {
-
+        //IV-V1-2-1 削除開始
         // 表示区分に設備を設定
-        comknowRgltInfoCP
-        .setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_EQUIP);
+        //comknowRgltInfoCP
+        //.setType(SsoBrowserLauncher.TYPE_URL_COMKNOW_RGLT_INFO_EQUIP);
 
-        if (MHH.isDebug()) {
-            MHH.debug("保守支援WebB・周知・規制情報受取パラメータ「設備」：" + comknowRgltInfoCP);
-        }
-        return comknowRgltInfoCP;
+        //if (MHH.isDebug()) {
+            //MHH.debug("保守支援WebB・周知・規制情報受取パラメータ「設備」：" + comknowRgltInfoCP);
+        //}
+        //IV-V1-2-1 削除終了
+        //IV-V1-2-1 修正行
+        //return comknowRgltInfoCP;
+        return null;
     }
 
 

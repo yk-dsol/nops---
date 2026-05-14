@@ -5,15 +5,34 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+//IV-V1-2-1 追加開始
+import javax.swing.border.BevelBorder;
+//IV-V1-2-1 追加終了
+
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellItem;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellItem;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellItem;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.common.constants.EngBatSbtCdConstants;
 import jp.co.ntt_f.ops.common.constants.KeihoDtSbtFlgConstants;
@@ -29,23 +48,24 @@ import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.A
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.EquipInfoGetRsltBO;
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.MeasSnapInfoGetRsltBO;
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.OpeTimeSnapInfoGetRsltBO;
-
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
-
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備状態比較画面スプレッドシート（テーブル）の１行です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.4</p>
  * <p>[履 歴] 2006/04/03 CWK2-0025SI4 対応</p>
  * <p>[履 歴] 2006/05/15 伊藤正顕 CWK2-0121 FC 対応</p>
  * <p>[履 歴] 2006/07/05 伊藤正顕 CWK2-0070 PT2 対応</p>
  * <p>[履 歴] 2007/01/16 v2_2-6,15,28 変更</p>
  * <p>[履 歴] 2007/10/30 v3_1-99 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/10 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/04/03 伊藤正顕 CWK2-0025 SI4 故障改修
@@ -53,6 +73,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/07/05 伊藤正顕 CWK2-0070 PT2 故障改修
  * @author 2007/01/16 服部 俊平 v2_2-6,15,28 変更
  * @author 2007/10/30 原口 雅則 v3_1-99 変更
+ * @author 2026/02/10 竹村 昇丸 IV-V1-2-1 変更
  */
 final class EquipStatCompareTableRow extends BaseTableRowGroup {
 
@@ -186,11 +207,18 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
 
         BaseCellStyle cellStyle = new BaseCellStyle();
         cellStyle.setEditable(false);
-        int cellBorderSides = JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+        //IV-V1-2-1 修正開始
+        //int cellBorderSides = JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+        MyBevelBorder cellBorder = null;
+        cellBorder = new MyBevelBorder(BevelBorder.RAISED,false,true,false,true);
+        //IV-V1-2-1 修正終了
         if (columnIndex == 3 || columnIndex == 4) {
             cellStyle.setHorizontalAlignment(BaseLabel.RIGHT);
         }
-        cellStyle.setCellBorderSides(cellBorderSides);
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        //IV-V1-2-1 修正行
+        //cellStyle.setCellBorderSides(cellBorderSides);
+        cellStyle.setBorder(cellBorder);
         return cellStyle;
     }
 
@@ -202,22 +230,50 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
      * @param cp 設備状態比較画面受取パラメータ
      * @return 列ヘッダ
      */
-    static BaseTableRow createColumnHeader(EquipStatCompareCP cp) {
+    //IV-V1-2-1 修正行
+    //static BaseTableRow createColumnHeader(EquipStatCompareCP cp) {
+    static BaseTableRowGroup createColumnHeader(EquipStatCompareCP cp) {
 
         BaseTableRow columnHeader = new BaseTableRow(COLUMN_LENGTH);
 
         columnHeader.setValueAt("フロア", 0);
         columnHeader.setValueAt("設備・号器", 1);
         columnHeader.setValueAt("設備状態", 2);
-        columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt1()) + "\nの設備状態", 3);
-        columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt2()) + "\nの設備状態", 4);
-        columnHeader.setHeight(40);
-        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 0);
-        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 1);
-        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 2);
-        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 3);
-        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 4);
-        return columnHeader;
+        //IV-V1-2-1 修正開始
+        //columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt1()) + "\nの設備状態", 3);
+        //columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt2()) + "\nの設備状態", 4);
+        columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt1()), 3);
+        columnHeader.setValueAt(TextHelper.createKirokuMdtText(cp.getKirokuMdt2()), 4);
+        columnHeader.setHeight(20);
+        //columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 0);
+        //columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 1);
+        //columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 2);
+        //columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 3);
+        //columnHeader.setCellStyleAt(createColumnHeaderCellStyle(), 4);
+        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(0), 0);
+        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(0), 1);
+        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(0), 2);
+        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(0), 3);
+        columnHeader.setCellStyleAt(createColumnHeaderCellStyle(0), 4);
+        //IV-V1-2-1 修正終了
+        //IV-V1-2-1 追加開始
+        BaseTableRowGroup columnHeaderGroup = new BaseTableRowGroup(COLUMN_LENGTH,2,0);
+        columnHeaderGroup.addTableRow(columnHeader);
+
+        // テーブルヘッダー初期化
+        BaseTableRow columnHeaderBottom = null;
+        // テーブルヘッダー生成
+        columnHeaderBottom = new BaseTableRow(COLUMN_LENGTH);
+        columnHeaderBottom.setValueAt("の設備状態", 3);
+        columnHeaderBottom.setValueAt("の設備状態", 4);
+        columnHeaderBottom.setCellStyleAt(createColumnHeaderCellStyle(1), 0);
+        columnHeaderBottom.setCellStyleAt(createColumnHeaderCellStyle(1), 1);
+        columnHeaderBottom.setCellStyleAt(createColumnHeaderCellStyle(1), 2);
+        columnHeaderBottom.setCellStyleAt(createColumnHeaderCellStyle(1), 3);
+        columnHeaderBottom.setCellStyleAt(createColumnHeaderCellStyle(1), 4);
+        columnHeaderGroup.addTableRow(columnHeaderBottom);
+
+        return columnHeaderGroup;
     }
 
 
@@ -266,17 +322,32 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
      * <p>[備 考] 特にありません。</p>
      * @return セルスタイル
      */
-    private static BaseCellStyle createColumnHeaderCellStyle() {
+    //private static BaseCellStyle createColumnHeaderCellStyle() {
+    private static BaseCellStyle createColumnHeaderCellStyle(int rowNum) {
 
         BaseCellStyle cellStyle = new BaseCellStyle();
         // 水平方向はセンタリング
         cellStyle.setHorizontalAlignment(BaseLabel.CENTER);
         // 垂直方向はセンタリング
         cellStyle.setVerticalAlignment(BaseLabel.CENTER);
+        //IV-V1-2-1 追加行
+        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
         // 編集不可
         cellStyle.setEditable(false);
         // セルボーダーは内部のセル及びラベルが浮き出して表示されるボーダー
-        cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        //IV-V1-2-1 変更開始
+        //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        
+        MyBevelBorder cellBorder = null;
+        if (rowNum == 0) {
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,true,true,false,true);
+            cellStyle.setBorder(cellBorder);
+        } else if (rowNum == 1){
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED,false,true,true,true);
+            cellStyle.setBorder(cellBorder);
+        }
+        //IV-V1-2-1 変更終了
+        
         return cellStyle;
     }
 
@@ -301,14 +372,20 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
         row2.setValueAt(equipInfoBO.getSotiKnm(), 1);
 
         // ツールチップの作成
-        addToolTipText(new JCCellRange(0, 1, getGroupRowCount() - 1, 1),
-                TextHelper.createEquipToolTipText(equipInfoBO.getSisnkaiNm(),
-                        equipInfoBO.getSisnjgshNm()));
+        //IV-V1-2-1 修正開始
+        //addToolTipText(new JCCellRange(0, 1, getGroupRowCount() - 1, 1),
+        //        TextHelper.createEquipToolTipText(equipInfoBO.getSisnkaiNm(),
+        //                equipInfoBO.getSisnjgshNm()));
+        addToolTipText(new BaseTableCellRange(0, 1, getGroupRowCount() - 1, 1),
+            TextHelper.createEquipToolTipText(equipInfoBO.getSisnkaiNm(),
+                    equipInfoBO.getSisnjgshNm()));
+        //IV-V1-2-1 修正終了
 
         int maxRowCount = getGroupRowCount();
 
         BaseCellStyle cellStyle = null;
-        int cellBorderSide = 0;
+        // IV-V1-2-1 削除行
+        //int cellBorderSide = 0;
 
         Color backgroundColor = null;
 
@@ -319,30 +396,48 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             for (int col = 0; col < COLUMN_LENGTH; col++) {
 
                 cellStyle = tableRow.getCellStyleAt(col);
-                backgroundColor = cellStyle.getBackground();
-                cellBorderSide = cellStyle.getCellBorderSides();
+                //IV-V1-2-1 修正開始
+                //backgroundColor = cellStyle.getBackground();
+                //cellBorderSide = cellStyle.getCellBorderSides();
+                MyBevelBorder cellBorder = null;
+                //cellBorder = cellStyle.getBorder();
+                //IV-V1-2-1 修正終了
 
+                //IV-V1-2-1 修正開始
+                //boolean[] borderFlag = new boolean[4];
                 if (col == 3) {
                     // 比較元の設備がない場合
                     if (equipInfoBO.getMotoStbUm() == NO_EQUIP) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
+                        //borderFlag[0] = true;
+                        //borderFlag[4] = true;
+                        //cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
                         backgroundColor = ScreenColorConstants.BACK_NO_EQUIP;
                     }
-                } else if (col == 4) {
+                } //else if (col == 4) {
                     // 比較先の設備がない場合
-                    if (equipInfoBO.getSakiStbUm() == NO_EQUIP) {
-                        cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
-                        backgroundColor = ScreenColorConstants.BACK_NO_EQUIP;
-                    }
-                }
+                    //if (equipInfoBO.getSakiStbUm() == NO_EQUIP) {
+                        //cellBorderSide = JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT;
+                        //backgroundColor = ScreenColorConstants.BACK_NO_EQUIP;
+                    //}
+                //}
                 // 最下行の場合は下線を引く
+                //if (row == 0) {
+                //    cellBorderSide |= JCTableEnum.BORDERSIDE_TOP;
+                //} else if (row == maxRowCount - 1) {
+                //    cellBorderSide |= JCTableEnum.BORDERSIDE_BOTTOM;
+                //}
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                //cellStyle.setBackground(backgroundColor);
+                
                 if (row == 0) {
-                    cellBorderSide |= JCTableEnum.BORDERSIDE_TOP;
+                    cellBorder = new MyBevelBorder(BevelBorder.LOWERED,true,true,false,true);
                 } else if (row == maxRowCount - 1) {
-                    cellBorderSide |= JCTableEnum.BORDERSIDE_BOTTOM;
+                  cellBorder = new MyBevelBorder(BevelBorder.LOWERED,false,true,true,true);
+                } else {
+                  cellBorder = new MyBevelBorder(BevelBorder.LOWERED,false,true,false,true);
                 }
-                cellStyle.setCellBorderSides(cellBorderSide);
-                cellStyle.setBackground(backgroundColor);
+                cellStyle.setBorder(cellBorder);
+                //IV-V1-2-1 修正終了
                 tableRow.setCellStyleAt(cellStyle, col);
             }
         }
@@ -378,6 +473,8 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             BaseTableCellItem[][] cellItem = new BaseTableCellItem[3][3];
             StringBuffer[][] alarm = new StringBuffer[3][3];
             BaseCellStyle[] cellStyle = new BaseCellStyle[3];
+            //IV-V1-2-1 追加行
+            MyBevelBorder[] cellBorder = new MyBevelBorder[3];
 
             for (int j = 0; j < 3; j++) {
                 for (int k = 0; k < 3; k++) {
@@ -517,12 +614,20 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             cellStyle[2] = row.getCellStyleAt(4);
 
             // 最初に追加した行に対して上線を引く
-            cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
-            cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
-            cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
+            //IV-V1-2-1 修正開始
+            //cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_TOP);
+            //cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_TOP);
+            //cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_TOP);
+            for (int j = 0; j < 3; j++) {
+              cellBorder[j] = cellStyle[j].getBorder();
+              cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,true,cellBorder[j].isLeftDrawFlag(),
+                  cellBorder[j].isBottomDrawFlag(),cellBorder[j].isRightDrawFlag());
+              cellStyle[j].setBorder(cellBorder[j]);
+            }
+            //IV-V1-2-1 修正終了
 
             // 背景色の設定
             if (iOccrRecvr) {
@@ -629,12 +734,20 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             cellStyle[1] = row.getCellStyleAt(3);
             cellStyle[2] = row.getCellStyleAt(4);
 
-            cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_BOTTOM);
-            cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_BOTTOM);
-            cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_BOTTOM);
+            //IV-V1-2-1 修正開始
+            //cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_BOTTOM);
+            //cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_BOTTOM);
+            //cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
+            //        | JCTableEnum.BORDERSIDE_BOTTOM);
+            for (int j = 0; j < 3; j++) {
+              cellBorder[j] = cellStyle[j].getBorder();
+              cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,cellBorder[j].isTopDrawFlag(),
+                  cellBorder[j].isLeftDrawFlag(),true,cellBorder[j].isRightDrawFlag());
+              cellStyle[j].setBorder(cellBorder[j]);
+            }
+            //IV-V1-2-1 修正終了
 
             row.setCellStyleAt(cellStyle[0], 2);
             row.setCellStyleAt(cellStyle[1], 3);
@@ -664,6 +777,8 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             BaseTableCellItem[] cellItem = new BaseTableCellItem[3];
             StringBuffer[] alarm = new StringBuffer[3];
             BaseCellStyle[] cellStyle = new BaseCellStyle[3];
+            //IV-V1-2-1 追加行
+            MyBevelBorder[] cellBorder = new MyBevelBorder[3];
 
             for (int j = 0; j < 3; j++) {
                 cellItem[j] = new BaseTableCellItem();
@@ -740,32 +855,46 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
 
             // 枠線の設定
             if (i == 0) {
-                cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_TOP);
-                cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_TOP);
-                cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_TOP);
-            }
-            if (i == length - 1) {
-                cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
-                cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
-                cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
-            }
+            //IV-V1-2-1 修正開始
+                //cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_TOP);
+                //cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_TOP);
+                //cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_TOP);
+              for (int j = 0; j < 3; j++) {
+                cellBorder[j] = cellStyle[j].getBorder();
+                cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,true,cellBorder[j].isLeftDrawFlag(),
+                    cellBorder[j].isBottomDrawFlag(),cellBorder[j].isRightDrawFlag());
+                cellStyle[j].setBorder(cellBorder[j]);
+              }
+              }
+              if (i == length - 1) {
+                //cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_BOTTOM);
+                //cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_BOTTOM);
+                //cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
+                //        | JCTableEnum.BORDERSIDE_BOTTOM);
+              for (int j = 0; j < 3; j++) {
+                cellBorder[j] = cellStyle[j].getBorder();
+                cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,cellBorder[j].isTopDrawFlag(),
+                    cellBorder[j].isLeftDrawFlag(),true,cellBorder[j].isRightDrawFlag());
+                cellStyle[j].setBorder(cellBorder[j]);
+              }
+              }
 
-            cellItem[0].setCellStyle(cellStyle[0]);
-            cellItem[0].setValue(alarm[0].toString());
-            cellItem[1].setCellStyle(cellStyle[1]);
-            cellItem[1].setValue(alarm[1].toString());
-            cellItem[2].setCellStyle(cellStyle[2]);
-            cellItem[2].setValue(alarm[2].toString());
+              cellItem[0].setCellStyle(cellStyle[0]);
+              cellItem[0].setValue(alarm[0].toString());
+              cellItem[1].setCellStyle(cellStyle[1]);
+              cellItem[1].setValue(alarm[1].toString());
+              cellItem[2].setCellStyle(cellStyle[2]);
+              cellItem[2].setValue(alarm[2].toString());
 
-            row.setTableCellItemAt(cellItem[0], 2);
-            row.setTableCellItemAt(cellItem[1], 3);
-            row.setTableCellItemAt(cellItem[2], 4);
+              row.setTableCellItemAt(cellItem[0], 2);
+              row.setTableCellItemAt(cellItem[1], 3);
+              row.setTableCellItemAt(cellItem[2], 4);
+              //IV-V1-2-1 修正終了
         }
         // 最後に追加した行の次行に対して上線を引く
         setTopBorderLine();
@@ -791,6 +920,8 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
             StringBuffer[] alarm = new StringBuffer[3];
 
             BaseCellStyle[] cellStyle = new BaseCellStyle[3];
+            //IV-V1-2-1 追加行
+            MyBevelBorder[] cellBorder = new MyBevelBorder[3];
 
             for (int j = 0; j < 3; j++) {
                 cellItem[j] = new BaseTableCellItem();
@@ -884,9 +1015,16 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
 
             // 枠線の設定
             // エンジン運転時間情報は１行で１明細なので全て囲う
-            cellStyle[0].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
-            cellStyle[1].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
-            cellStyle[2].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            //IV-V1-2-1 修正開始
+            //cellStyle[0].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            //cellStyle[1].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            //cellStyle[2].setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            for (int j = 0; j < 3; j++) {
+              cellBorder[j] = cellStyle[j].getBorder();
+              cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,true,true,true,true);
+              cellStyle[j].setBorder(cellBorder[j]);
+            }
+            //IV-V1-2-1 修正終了
 
             cellItem[0].setCellStyle(cellStyle[0]);
             cellItem[0].setValue(alarm[0].toString());
@@ -1407,15 +1545,26 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
         BaseTableRow row = (BaseTableRow) getTableRow(rowCount);
         if (row != null) {
             BaseCellStyle[] cellStyle = new BaseCellStyle[3];
+            //IV-V1-2-1 修正行
+            MyBevelBorder[] cellBorder = new MyBevelBorder[3];
+            //MyBevelBorder cellBorder = null;
             cellStyle[0] = row.getCellStyleAt(2);
             cellStyle[1] = row.getCellStyleAt(3);
             cellStyle[2] = row.getCellStyleAt(4);
-            cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
-            cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
-            cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
-                    | JCTableEnum.BORDERSIDE_TOP);
+            //IV-V1-2-1 修正開始
+//            //cellStyle[0].setCellBorderSides(cellStyle[0].getCellBorderSides()
+//            //        | JCTableEnum.BORDERSIDE_TOP);
+//            //cellStyle[1].setCellBorderSides(cellStyle[1].getCellBorderSides()
+//            //        | JCTableEnum.BORDERSIDE_TOP);
+//            //cellStyle[2].setCellBorderSides(cellStyle[2].getCellBorderSides()
+//            //        | JCTableEnum.BORDERSIDE_TOP);
+            for (int j = 0; j < 3; j++) {
+              cellBorder[j] = cellStyle[j].getBorder();
+              cellBorder[j] = new MyBevelBorder(BevelBorder.RAISED,true,cellBorder[j].isLeftDrawFlag(),
+                  cellBorder[j].isBottomDrawFlag(),cellBorder[j].isRightDrawFlag());
+              cellStyle[j].setBorder(cellBorder[j]);
+            }
+            //IV-V1-2-1 修正終了
 
             row.setCellStyleAt(cellStyle[0], 2);
             row.setCellStyleAt(cellStyle[1], 3);
@@ -1462,17 +1611,40 @@ final class EquipStatCompareTableRow extends BaseTableRowGroup {
      */
     void setHidden(boolean hide) {
         BaseTable equipStatCompareTable = equipStatCompareCL.getVisibleTable();
-        BaseTableDataModel dataModel = (BaseTableDataModel)equipStatCompareTable.getDataSource();
-        int dataIndex = dataModel.getDataRowIndex(this);
+        // BaseTableDataModel dataModel = (BaseTableDataModel)equipStatCompareTable.getDataSource();
+        // int dataIndex = dataModel.getDataRowIndex(this);
 
+        // int row = this.getGroupRowCount();
+
+        // for (int i = 0; i < row; i++) {
+        //     IBaseTableRow rowTmp = this.getTableRow(i);
+        //     rowTmp.setHidden(hide);
+        //     if (-1 < dataIndex) {
+        //         equipStatCompareTable.setRowHidden(dataIndex, hide);
+        //         dataIndex++;
+        //     }
+        // }
         int row = this.getGroupRowCount();
+        if (hide) {
+            for (int i = 0; i < row; i++) {
 
-        for (int i = 0; i < row; i++) {
-            IBaseTableRow rowTmp = this.getTableRow(i);
-            rowTmp.setHidden(hide);
-            if (-1 < dataIndex) {
-                equipStatCompareTable.setRowHidden(dataIndex, hide);
-                dataIndex++;
+                int index = equipStatCompareTable.getRowIndexView(this);
+                IBaseTableRow tableRow = this.getTableRow(i);
+
+                if (!tableRow.isHidden()) {
+                    tableRow.setHidden(true);
+                    equipStatCompareTable.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                }
+            }
+        } else {
+            for(int i = 0; i < row; i ++) {
+                int index = equipStatCompareTable.getRowIndex(this) + i;
+                IBaseTableRow tableRow = this.getTableRow(i);
+          
+                if(tableRow.isHidden()) {
+                    tableRow.setHidden(false);
+                    equipStatCompareTable.setRowFilter(index, tableRow.isHidden(), this, tableRow);
+                }
             }
         }
     }

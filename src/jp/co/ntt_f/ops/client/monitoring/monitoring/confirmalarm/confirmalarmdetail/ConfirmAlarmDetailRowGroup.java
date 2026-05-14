@@ -5,21 +5,39 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.BorderFactory;
+// IV-V1-2-1 削除行
+//import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+// IV-V1-2-1 追加行
+import javax.swing.border.BevelBorder;
 
 // CWK2-0100 SI4 追加行
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+// IV-V1-2-1削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractMonitoringRowGroup;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractMonitoringRowGroup;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.base.jtable.AbstractMonitoringRowGroup;
 // CWK2-0100 SI4 追加行
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.CommonAlarmTermKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
@@ -30,27 +48,31 @@ import jp.co.ntt_f.ops.common.constants.KeihouSbtCdConstants;
 import javax.swing.ImageIcon;
 import jp.co.ntt_f.ops.common.constants.TokuiFlgConstants;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 // v3_2-365 追加終了
 //v2_2-22 追加行
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 // CWK2-0144 PT2 追加行
 import jp.co.ntt_f.ops.common.constants.ShindanStateFlgConstants;
-
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 警報確認詳細画面の行グループクラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/04/18 CWK2-0100 SI4 対応。
  *            2006/08/24 CWK2-0144 PT2 対応。
  *            2006/12/26 v2_2-22,25 変更。
  *            2007/02/02 v2_2-18 変更。
- *            2008/01/29 v3_2-365 変更。</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/01/29 v3_2-365 変更。
+ *            2026/02/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2006/04/18 橋本 浩一 CWK2-0100 SI4 バグ修正
@@ -58,6 +80,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/12/26 李 可 v2_2-22,25 変更
  * @author 2007/02/02 李 可 v2_2-18 変更
  * @author 2008/01/29 方 頴慧 v3_2-365 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
  */
 final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
@@ -84,6 +107,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
     /**
      * 警報種別、警報内容、対応分類項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_ALARM = 2;
     private static final int CELL_ALARM = 3;
 
@@ -95,42 +119,49 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
     /**
      * 詳細情報内容項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_DETAIL = 3;
     private static final int CELL_DETAIL = 5;
 
     /**
      * 詳細情報表示変更ボタン項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_CHANGESHOW_BTN = 4;
     private static final int CELL_CHANGESHOW_BTN = 6;
 
     /**
      * 発生情報項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_DETAILGEN = 5;
     private static final int CELL_DETAILGEN = 7;
 
     /**
      * 復旧情報項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_DETAILREST = 6;
     private static final int CELL_DETAILREST = 8;
 
     /**
      * 診断項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_CHECK = 7;
     private static final int CELL_CHECK = 9;
 
     /**
      * 解除情報項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_MASKALARM = 8;
     private static final int CELL_MASKALARM = 10;
 
     /**
      * 行確認ボタン項目の列番です。
      */
+    // IV-V1-2-1 変更行
     //private static final int CELL_CONFIRMBUTTON = 9;
     private static final int CELL_CONFIRMBUTTON = 11;
     // v3_2-365 変更終了
@@ -184,6 +215,14 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
                                 + ClientUtil.FILE_SEPARATOR
                                 + "tokui_mark_s.gif");
     // v3_2-365 追加終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 23;
+    // IV-V1-2-1 追加終了
+    
     /**
      * <p>[概 要] 警報種別、警報内容、対応分類列のセルの色設定処理を行います。</p>
      * <p>[詳 細] 警報種別CDによって、発生情報のセル色設定処理、復旧情報のセル色設定処理を呼び出します。</p>
@@ -508,7 +547,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
      * <p>[備 考] 特にありません。</p>
      */
     private void createRow() {
-
+        
         // 発生計測値情報リストを取得
         List gMeasInfoList = new ArrayList();
         if (this.alarmInfo.getGenMeasValInfoList() != null) {
@@ -538,7 +577,9 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         firstRow.setEquipAndGoki(this.alarmInfo.getTableSotNm1() + this.alarmInfo.getTableGoki());
         // v3_2-365 追加開始
         if (!clientInfo.isCustomerUser() && this.alarmInfo.getSotiTokuiFlg() == TokuiFlgConstants.FLG_ON) {
-            firstRow.setValueAt(IMAGE_ICON_UPDATE.getImage(), CELL_EQUIP_TOKUI);
+            // IV-V1-2-1 変更行
+            //firstRow.setValueAt(IMAGE_ICON_UPDATE.getImage(), CELL_EQUIP_TOKUI);
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, CELL_EQUIP_TOKUI);
         } else {
             firstRow.setValueAt("", CELL_EQUIP_TOKUI);
         }
@@ -547,7 +588,9 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         firstRow.setKeihousbt(this.alarmInfo.getTableKeihousbtNm());
         // v3_2-365 追加開始
         if (!clientInfo.isCustomerUser() && this.alarmInfo.getKeihoTokuiFlg() == TokuiFlgConstants.FLG_ON) {
-            firstRow.setValueAt(IMAGE_ICON_UPDATE.getImage(), CELL_ALARM_TOKUI);
+            // IV-V1-2-1 変更行
+            //firstRow.setValueAt(IMAGE_ICON_UPDATE.getImage(), CELL_ALARM_TOKUI);
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, CELL_ALARM_TOKUI);
         } else {
             firstRow.setValueAt("", CELL_ALARM_TOKUI);
         }
@@ -566,6 +609,19 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         firstRow.setCancellation(this.alarmInfo.getTableFirstYokukaiNm());
         // 確認ボタン設定
         firstRow.setConfirmBtn();
+        
+        // IV-V1-2-1 追加開始
+        // 背景色の設定
+        for (int i = 0; i <= CELL_CONFIRMBUTTON; i++) {
+
+            firstRow.getCellStyleAt(i).setBackground(BaseColorConstants.BACK_TABLE_CELL);
+
+        }
+
+        // 確認ボタンの背景色の設定
+        firstRow.getCellStyleAt(CELL_CONFIRMBUTTON)
+            .setBackground(ScreenColorConstants.CONFIRM_BUTTON);
+        // IV-V1-2-1 追加終了
 
         // 警報種別/警報内容/対応分類セルの色設定処理
         ConfirmAlarmDetailRowGroup.setCellColor(firstRow.getCellStyleAt(CELL_ALARM),
@@ -673,6 +729,15 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
         // 解除情報設定
         secondRow.setCancellation(this.alarmInfo.getTableSecondYokukaiNm());
+        
+        // IV-V1-2-1 追加開始
+        // 背景色の設定
+        for (int i = 0; i <= CELL_CONFIRMBUTTON; i++) {
+
+            secondRow.getCellStyleAt(i).setBackground(BaseColorConstants.BACK_TABLE_CELL);
+
+        }
+        // IV-V1-2-1 追加終了
 
         // 警報種別/警報内容/対応分類セルの色設定処理
         ConfirmAlarmDetailRowGroup.setCellColor(secondRow.getCellStyleAt(CELL_ALARM),
@@ -873,6 +938,15 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // 行クラスに格納した発生の計測値リストを削除
             rMeasInfoList.remove(0);
         }
+        
+        // IV-V1-2-1 追加開始
+        // 背景色の設定
+        for (int i = 0; i <= CELL_CONFIRMBUTTON; i++) {
+
+            thirdRow.getCellStyleAt(i).setBackground(BaseColorConstants.BACK_TABLE_CELL);
+
+        }
+        // IV-V1-2-1 追加終了
 
         // 警報種別/警報内容/対応分類セルの色設定処理
         ConfirmAlarmDetailRowGroup.setCellColor(thirdRow.getCellStyleAt(CELL_ALARM),
@@ -884,7 +958,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
                 alarmInfo.getKeihousbtCd(),
                 alarmInfo.getRestConfirmDispFlg());
         // v3_2-365 追加終了
-
+        
         // 行グループに3行目追加
         this.addTableRow(thirdRow);
 
@@ -1077,6 +1151,15 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // 行クラスに格納した発生の計測値リストを削除
             rMeasInfoList.remove(0);
         }
+        
+        // IV-V1-2-1 追加開始
+        // 背景色の設定
+        for (int i = 0; i <= CELL_CONFIRMBUTTON; i++) {
+
+            fourthRow.getCellStyleAt(i).setBackground(BaseColorConstants.BACK_TABLE_CELL);
+
+        }
+        // IV-V1-2-1 追加終了
 
         // 警報種別/警報内容/対応分類セルの色設定処理
         //v2_2-25 変更開始
@@ -1106,7 +1189,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加終了
 
         }
-
+        
         // 行グループに4行目追加
         this.addTableRow(fourthRow);
 
@@ -1298,6 +1381,15 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
                 // 行クラスに格納した発生の計測値リストを削除
                 rMeasInfoList.remove(0);
             }
+            
+            // IV-V1-2-1 追加開始
+            // 背景色の設定
+            for (int i = 0; i <= CELL_CONFIRMBUTTON; i++) {
+
+                afterRow.getCellStyleAt(i).setBackground(BaseColorConstants.BACK_TABLE_CELL);
+
+            }
+            // IV-V1-2-1 追加終了
 
             // 警報種別/警報内容/対応分類セルの色設定処理
             ConfirmAlarmDetailRowGroup.setCellColor(afterRow.getCellStyleAt(CELL_ALARM),
@@ -1309,7 +1401,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
                     alarmInfo.getKeihousbtCd(),
                     alarmInfo.getRestConfirmDispFlg());
             // v3_2-365 追加終了
-
+            
             // 行グループに4行目以降を追加
             this.addTableRow(afterRow);
         }
@@ -1321,20 +1413,30 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         afterRow = (FourthTableRow) this.getTableRow(rowCount - 1);
         // 最終行に下線追加
         afterRow.setLastLineUnder();
-
+        
         // ツールチップ設定処理
-        this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
-                TextHelper.createEquipToolTipText(alarmInfo.getUnitSu(), alarmInfo.getSisnjgshNm()));
+        // IV-V1-2-1 変更行
+        //this.addToolTipText(new JCCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
+        //        TextHelper.createEquipToolTipText(alarmInfo.getUnitSu(), alarmInfo.getSisnjgshNm()));
+        this.addToolTipText(new BaseTableCellRange(0, CELL_EQUIP, rowCount - 1, CELL_EQUIP),
+            TextHelper.createEquipToolTipText(alarmInfo.getUnitSu(), alarmInfo.getSisnjgshNm()));
+
         // v3_2-365 追加開始
         if (!clientInfo.isCustomerUser() && this.alarmInfo.getSotiTokuiFlg() == TokuiFlgConstants.FLG_ON) {
             // 装置特異情報セルにツールチップ設定処理
-            this.addToolTipText(new JCCellRange(0, CELL_EQUIP_TOKUI, 0, CELL_EQUIP_TOKUI),
-                    TextHelper.createTokuiInfoToolTipText());
+            // IV-V1-2-1 変更行
+            //this.addToolTipText(new JCCellRange(0, CELL_EQUIP_TOKUI, 0, CELL_EQUIP_TOKUI),
+            //        TextHelper.createTokuiInfoToolTipText());
+            this.addToolTipText(new BaseTableCellRange(0, CELL_EQUIP_TOKUI, 0, CELL_EQUIP_TOKUI),
+                  TextHelper.createTokuiInfoToolTipText());
         }
         if (!clientInfo.isCustomerUser() && this.alarmInfo.getKeihoTokuiFlg() == TokuiFlgConstants.FLG_ON) {
             // 警報特異情報セルにツールチップ設定処理
-            this.addToolTipText(new JCCellRange(0, CELL_ALARM_TOKUI, 0, CELL_ALARM_TOKUI),
-                    TextHelper.createTokuiInfoToolTipText());
+            // IV-V1-2-1 変更行
+            //this.addToolTipText(new JCCellRange(0, CELL_ALARM_TOKUI, 0, CELL_ALARM_TOKUI),
+            //        TextHelper.createTokuiInfoToolTipText());
+            this.addToolTipText(new BaseTableCellRange(0, CELL_ALARM_TOKUI, 0, CELL_ALARM_TOKUI),
+                  TextHelper.createTokuiInfoToolTipText());
         }
         // v3_2-365 追加終了
         // 表示変更ボタン表示判定処理
@@ -1371,31 +1473,127 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         int rowCount = this.getGroupRowCount();
         // 保持行数が表示変更対象以上の場合
         if (ConfirmAlarmDetailCL.DISP_ROW_BOUND < rowCount) {
-
-            // 表示テキスト変更処理
-            if (!hidden) {
-                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_HIDDEN);
-            } else {
-                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_SHOW);
-            }
-
+            
+            // IV-V1-2-1 追加行
             // 可視テーブル
             BaseTable viewTable = frame.getVisibleTable();
 
-            // データヴューを取得
-            BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
-            int viewRowIndex = view.getViewRowIndex(this);
-            if (0 <= viewRowIndex) {
-                for (int i = ConfirmAlarmDetailCL.DISP_ROW_BOUND; i < rowCount; i++) {
-
-                    int index = viewRowIndex + i;
-                    IBaseTableRow tablerow = this.getTableRow(i);
-                    tablerow.setHidden(hidden);
-                    viewTable.setRowHidden(index, tablerow.isHidden());
-                }
+            // 表示テキスト変更処理
+            // IV-V1-2-1 変更行
+            //if (!hidden) {
+            if (hidden) {
+                // 格納
+                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_HIDDEN);
+                
+                // IV-V1-2-1 追加行
+                // 行格納処理呼び出し
+                rowCloseAction(rowCount, hidden, viewTable);
+                
+            } else {
+                // 展開
+                buttonChangeShow.setText(ChngShowBtnConstants.TEXT_SHOW);
+                
+                // IV-V1-2-1 追加行
+                // 行展開処理呼び出し
+                rowOpenAction(rowCount, hidden, viewTable);
             }
+            
+            // IV-V1-2-1 削除開始
+            // 可視テーブル
+            //BaseTable viewTable = frame.getVisibleTable();
+
+            // データヴューを取得
+            //BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+            //int viewRowIndex = view.getViewRowIndex(this);
+            //if (0 <= viewRowIndex) {
+            //    for (int i = ConfirmAlarmDetailCL.DISP_ROW_BOUND; i < rowCount; i++) {
+
+            //        int index = viewRowIndex + i;
+            //        IBaseTableRow tablerow = this.getTableRow(i);
+            //        tablerow.setHidden(hidden);
+            //        viewTable.setRowHidden(index, tablerow.isHidden());
+            //    }
+            //}
+            // IV-V1-2-1 削除終了
+            
         }
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 行の表示行変更ボタン押下時の行格納処理です。</p>
+     * <p>[詳 細] 行の表示行変更ボタンが押下された場合に呼び出されます。
+     *            その時々の状態において、表示、非表示処理が切り替わります。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param rowCount 行数
+     * @param hidden 表示フラグ
+     * @param viewTable 画面に表示されているテーブル
+     */
+    public void rowCloseAction(int rowCount, boolean hidden, BaseTable viewTable) {
+
+        // グループの4行目が展開中か否かを確認
+        if (!this.getTableRow(ConfirmAlarmDetailCL.DISP_ROW_BOUND).isHidden()) {
+            // 展開中なら以下の処理を実行
+
+            // 4行目の下の枠線を追加
+            FourthTableRow forthTableRow = (FourthTableRow) this.getTableRow(3);
+            forthTableRow.setLastLineUnder();
+
+            for (int i = rowCount; i > ConfirmAlarmDetailCL.DISP_ROW_BOUND; i--) {
+
+                int index = viewTable.getRowIndexView(this) + i - 1;
+                IBaseTableRow tableRow = this.getTableRow(i - 1);
+                tableRow.setHidden(hidden);
+                viewTable.setRowHidden(index, tableRow.isHidden(), this, tableRow);
+            }
+        }
+        IBaseTableRow tableRow = this.getTableRow(0);
+        BaseButton button = (BaseButton)tableRow.getValueAt(ConfirmAlarmDetailRowGroup.CELL_CHANGESHOW_BTN);
+        button.setText("▼");
+        tableRow.setValueAt(button, ConfirmAlarmDetailRowGroup.CELL_CHANGESHOW_BTN);
+    }
+    
+    /**
+     * <p>[概 要] 行の表示行変更ボタン押下時の行展開処理です。</p>
+     * <p>[詳 細] 行の表示行変更ボタンが押下された場合に呼び出されます。
+     *            その時々の状態において、表示、非表示処理が切り替わります。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param e イベントオブジェクト
+     */
+    public void rowOpenAction(int rowCount, boolean hidden, BaseTable viewTable) {
+
+        // グループの4行目が展開中か否かを確認
+        if (this.getTableRow(ConfirmAlarmDetailCL.DISP_ROW_BOUND).isHidden()) {
+            // 格納中なら以下の処理を実行
+
+            // 4行目の下の枠線を削除
+            FourthTableRow forthTableRow = (FourthTableRow) this.getTableRow(3);
+
+            // 行が保持する列数取得
+            int maxColum = this.getColumnSize();
+
+            // 全てのセルに対し下線設定処理を行う
+            for (int i = 0; i < maxColum; i++) {
+
+                forthTableRow.getTableCellItemAt(i).getCellStyle().getBorder()
+                .setBottomDrawFlag(false);
+
+            }
+
+            for (int i = ConfirmAlarmDetailCL.DISP_ROW_BOUND; i < rowCount; i++) {
+
+                int index = viewTable.getRowIndexView(this) + i;
+                IBaseTableRow tableRow = this.getTableRow(i);
+                tableRow.setHidden(hidden);
+                viewTable.setRowHidden(index, tableRow.isHidden(), this, tableRow);
+            }
+        }
+        IBaseTableRow tableRow = this.getTableRow(0);
+        BaseButton button = (BaseButton)tableRow.getValueAt(ConfirmAlarmDetailRowGroup.CELL_CHANGESHOW_BTN);
+        button.setText("▲");
+        tableRow.setValueAt(button, ConfirmAlarmDetailRowGroup.CELL_CHANGESHOW_BTN);
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 行の確認ボタン押下処理を行います。</p>
@@ -1411,10 +1609,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の1行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/13 IV-V1-2-1 対応。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 久保 崇
+     * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
      */
     private final class FirstTableRow extends BaseTableRow {
 
@@ -1422,6 +1622,7 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
          * 履歴情報格納変数です。
          */
         private static final String rcsid = "$Id: ConfirmAlarmDetailRowGroup.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+        
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -1442,15 +1643,22 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         private void initCell() {
+            
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
+            
             // セルスタイル設定処理
             BaseCellStyle cellStyle;
 
             // 1列目(フロア/RE状態)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
 
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_FLOOR);
@@ -1462,18 +1670,22 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
             //        | JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //上、左、にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // v3_2-365 変更終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
             // v3_2-365 追加開始
             // 3列目(設備･号器/資産管理会社/設備状態)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
@@ -1486,9 +1698,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
             //        | JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //上、左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // v3_2-365 変更終了
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -1499,9 +1713,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加開始
             //5列目(警報種別/警報内容/対応分類)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //上、右にボーダ設定
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
             // 垂直位置を中央に設定
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セルスタイル設定
@@ -1510,26 +1726,32 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 6列目(詳細情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_DETAIL);
 
             // 7列目(▲/▼ボタン)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
 
             // 8列目(発生情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -1539,10 +1761,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 9列目(復旧情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -1552,10 +1776,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 10列目(診断)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // CWK2-0144 PT2 削除開始
@@ -1573,10 +1799,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 11列目(解除情報)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // セル文字色設定
@@ -1586,10 +1814,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 12列目(確認)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 上、左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
-                    | JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP
+            // | JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             // セルスタイル設定
@@ -1643,8 +1873,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         void setChangeShowBtn() {
             buttonChangeShow = new BaseButton();
             buttonChangeShow.setText(ChngShowBtnConstants.TEXT_HIDDEN);
-            buttonChangeShow.setBorder(BorderFactory.createEmptyBorder());
-            buttonChangeShow.setOpaque(false);
+            
+            // IV-V1-2-1 変更行
+            //buttonChangeShow.setBorder(BorderFactory.createEmptyBorder());
+            buttonChangeShow.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
+            // IV-V1-2-1 削除行
+            //buttonChangeShow.setOpaque(false);
             buttonChangeShow.setVisible(false);
             buttonChangeShow.addActionListener(
                 new ActionListener() {
@@ -1706,6 +1940,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         void setConfirmBtn() {
             buttonConfirm = new BaseButton();
             buttonConfirm.setBackground(ScreenColorConstants.CONFIRM_BUTTON);
+            // IV-V1-2-1 追加開始
+            buttonConfirm.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            buttonConfirm.setSize(15, 30);
+            // IV-V1-2-1 追加終了
             buttonConfirm.addActionListener(
                     new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
@@ -1723,10 +1961,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の2行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/13 IV-V1-2-1 対応。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 久保 崇
+     * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
      */
     private final class SecondTableRow extends BaseTableRow {
 
@@ -1755,36 +1995,46 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         private void initCell() {
+            
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
 
             // セルスタイル設定処理
             BaseCellStyle cellStyle;
 
             // 1列目(フロア/RE状態)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セル文字色設定
             cellStyle.setForeground(ScreenColorConstants.CHAR_TEST);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_FLOOR);
-
+            
             // 2列目(設備･号器/資産管理会社/設備状態)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
             // v3_2-365 変更開始
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // v3_2-365 変更終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
             // v3_2-365 追加開始
             // 3列目(設備･号器/資産管理会社/設備状態)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false,false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
             // v3_2-365 追加終了
@@ -1794,9 +2044,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
-            //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
             // v3_2-365 変更終了
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -1806,8 +2057,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加開始
             // 5列目(警報種別/警報内容/対応分類)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            //右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // 垂直位置を中央に設定
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セルスタイル設定
@@ -1816,23 +2069,29 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 6列目(詳細情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_DETAIL);
 
             // 7列目(▲/▼ボタン)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
 
             // 8列目(発生情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -1842,9 +2101,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 9列目(復旧情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -1854,9 +2115,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 10列目(診断)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHECK);
             // CWK2-0100 SI4 追加開始
@@ -1868,18 +2131,22 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             //11列目(解除情報)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
             cellStyle.setForeground(ScreenColorConstants.CHAR_CLEARINFO_SPRE);
             this.setCellStyleAt(cellStyle, CELL_MASKALARM);
 
             // 12列目(確認)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CONFIRMBUTTON);
 
@@ -1960,10 +2227,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の3行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/13 IV-V1-2-1 対応。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 久保 崇
+     * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
      */
     private final class ThirdTableRow extends BaseTableRow {
 
@@ -1991,15 +2260,21 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         private void initCell() {
+            
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
 
             // セルスタイル設定処理
             BaseCellStyle cellStyle;
 
             // 1列目(フロア/RE状態)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_FLOOR);
 
@@ -2009,16 +2284,20 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // v3_2-365 変更終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP);
             // v3_2-365 追加開始
             // 3列目(設備･号器/資産管理会社/設備状態)装置特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // 右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_EQUIP_TOKUI);
             // v3_2-365 追加終了
@@ -2029,8 +2308,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // v3_2-365 変更終了
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -2041,8 +2322,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加開始
             // 5列目(警報種別/警報内容/対応分類)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // 右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // 垂直位置を中央に設定
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セルスタイル設定
@@ -2051,23 +2334,29 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 6列目(詳細情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_DETAIL);
 
             // 7列目(▲/▼ボタン)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
 
             // 8列目(発生情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -2077,9 +2366,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 9列目(復旧情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -2089,9 +2380,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 10列目(診断)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHECK);
             // CWK2-0100 SI4 追加開始
@@ -2103,17 +2396,21 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 11列目(解除情報)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_MASKALARM);
 
             // 12列目(確認)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CONFIRMBUTTON);
 
@@ -2174,10 +2471,12 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の4行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 対応。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 久保 崇
+     * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
      */
     private final class FourthTableRow extends BaseTableRow {
 
@@ -2205,15 +2504,21 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
          * <p>[備 考] 特にありません。</p>
          */
         private void initCell() {
+            
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            this.setHeight(TABLE_ROW_HEIGHT);
 
             // セルスタイル設定処理
             BaseCellStyle cellStyle;
 
             // 1列目(フロア/RE状態)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_FLOOR);
 
@@ -2223,8 +2528,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // v3_2-365 変更終了
             // セル文字色設定(項目は3つ存在するが、1つのセルなので試験中の文字色のみで設定しておく)
             cellStyle.setForeground(ScreenColorConstants.CHAR_SUPPORT);
@@ -2237,8 +2544,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加開始
             // 3列目(設備･号器/資産管理会社/設備状態)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // 右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // セル文字色設定(項目は3つ存在するが、1つのセルなので試験中の文字色のみで設定しておく)
             cellStyle.setForeground(ScreenColorConstants.CHAR_SUPPORT);
             // 太字に設定
@@ -2255,8 +2564,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             //左、右にボーダ設定
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
             //        | JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
             //左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // v3_2-365 変更終了
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
@@ -2268,8 +2579,10 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
             // v3_2-365 追加開始
             // 5列目(警報種別/警報内容/対応分類)特異情報セルスタイル設定処理
             cellStyle = new BaseCellStyle();
-            //左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            // IV-V1-2-1 変更行
+            // 右にボーダ設定
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // 垂直位置を中央に設定
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セルスタイル設定
@@ -2278,23 +2591,29 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 6列目(詳細情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, false));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_DETAIL);
 
             // 7列目(▲/▼ボタン)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHANGESHOW_BTN);
 
             // 8列目(発生情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -2304,9 +2623,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 9列目(復旧情報)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // 太字に設定
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
             // 垂直位置を下端に設定
@@ -2316,9 +2637,11 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 10列目(診断)セルスタイル設定処理
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CHECK);
             // CWK2-0100 SI4 追加開始
@@ -2330,20 +2653,24 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
 
             // 11列目(解除情報)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_MASKALARM);
-
+            
             // 12列目(確認)セルスタイルの設定
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // 左、右にボーダ設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-                    | JCTableEnum.BORDERSIDE_RIGHT);
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+            // | JCTableEnum.BORDERSIDE_RIGHT);
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, CELL_CONFIRMBUTTON);
-
+            
         }
 
         /**
@@ -2405,15 +2732,24 @@ final class ConfirmAlarmDetailRowGroup extends AbstractMonitoringRowGroup {
         void setLastLineUnder() {
             // 行が保持する列数取得
             int maxColum = this.getColumnSize();
+
+            // IV-V1-2-1 削除行
             // 全てのセルに対し下線設定処理を行う
-            BaseCellStyle cellStyle = null;
+            // BaseCellStyle cellStyle = null;
             for (int i = 0; i < maxColum; i++) {
 
+                // IV-V1-2-1 削除開始
                 // セルスタイル取得
-                cellStyle = this.getCellStyleAt(i);
+                //cellStyle = this.getCellStyleAt(i);
                 // 既存のボーダサイドにさらに下線ボーダサイドを設定する
-                cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
-                        | JCTableEnum.BORDERSIDE_BOTTOM);
+                //cellStyle.setCellBorderSides(cellStyle.getCellBorderSides()
+                //   | JCTableEnum.BORDERSIDE_BOTTOM);
+                // IV-V1-2-1 削除終了
+
+                // IV-V1-2-1 追加行
+                this.getTableCellItemAt(i).getCellStyle().getBorder()
+                .setBottomDrawFlag(true);
+
             }
         }
     }

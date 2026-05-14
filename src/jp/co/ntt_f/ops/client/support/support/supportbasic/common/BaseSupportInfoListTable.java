@@ -6,30 +6,53 @@ import java.awt.event.ActionEvent;
 // CWK2-0053FC 追加行
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Collection;
+// IV-V1-2-1 削除行
+//import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
+// IV-V1-2-1 削除行
+//import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.BorderFactory;
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 追加開始
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+// IV-V1-2-1 追加終了
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
 // CWK2-0053FC 追加行
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
 // CWK2-0053FC 追加行
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 // CWK2-0016PT3 追加行
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 // CWK2-0053FC 追加行
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.ChngShowBtnConstants;
@@ -51,15 +74,18 @@ import jp.co.ntt_f.ops.common.constants.TaiouYusenCdConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
 import jp.co.ntt_f.ops.common.constants.ZerohouCdConstants;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportBasicOutputBO;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 対応情報一覧テーブルのベースクラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2005/11/15 CWK2-0050PT 対応。
  *            2006/04/27 CWK2-0052 FC,CWK2-0053 FC 対応。
  *            2006/05/19 CWK2-0009FC 対応。
@@ -67,7 +93,8 @@ import com.klg.jclass.table.JCTableEnum;
  *            2006/08/16 CWK2-0103MA 対応。
  *            2006/12/20 v2_2-15 変更。
  *            2007/01/15 v2_2-32 変更。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2026/02/24 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 馬場 宝伯 初版
  * @author 2006/04/27 山中 泉 CWK2-0052 FC,CWK2-0053 FC 対応
@@ -76,6 +103,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/08/16 内海 淳 CWK2-0103MA 対応
  * @author 2006/12/20 田中 正晃 v2_2-15 変更
  * @author 2007/01/15 田中 正晃 v2-2-32 変更
+ * @author 2026/02/24 久保田 萌実 IV-V1-2-1 変更
  */
 public class BaseSupportInfoListTable extends BaseTable {
 
@@ -90,22 +118,33 @@ public class BaseSupportInfoListTable extends BaseTable {
      */
     private static final String[][] COLUMN_HEADER =
         {
-            {"対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
-                + ClientUtil.LINE_SEPARATOR + "ＳＣ引継", "優先度", "エリア", "フロア"
-                + ClientUtil.LINE_SEPARATOR + "設備" + ClientUtil.LINE_SEPARATOR + "号器",
-                "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR
-                + "対応分類", "", "対応進捗状況", "", "", "", "", "",
-                "", "", "記事", "", "停電原因", "集計区分", "ＦＤＣ", "メーカ公開", "",
-                "対応発行者", "", "対応完了者"},
-            {"", "情報区分", "県域", "", "", "発生日時", "０報" + ClientUtil.LINE_SEPARATOR
-                    + "連絡", "電力", "駆付" + ClientUtil.LINE_SEPARATOR + "要請", "", "修理"
-                    + ClientUtil.LINE_SEPARATOR + "措置", "終報"
-                    + ClientUtil.LINE_SEPARATOR + "連絡", "最終"
-                    + ClientUtil.LINE_SEPARATOR + "検査", "資産管理会社", "", "", "", "",
-                "", "", "対応発行", "", "対応完了", ""},
-            {"", "監視設備", "サービスセンタ", "", "", "復旧日時", "",
-                "会社", "", "駆付", "", "", "", "資産管理事業所", "", "", "", "", "",
-                "", "日時", "", "日時", ""},
+            // IV-V1-2-1 修正開始
+            //{"対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
+            //    + ClientUtil.LINE_SEPARATOR + "ＳＣ引継", "優先度", "エリア", "フロア"
+            //    + ClientUtil.LINE_SEPARATOR + "設備" + ClientUtil.LINE_SEPARATOR + "号器",
+            //    "警報種別" + ClientUtil.LINE_SEPARATOR + "警報内容" + ClientUtil.LINE_SEPARATOR
+            //    + "対応分類", "", "対応進捗状況", "", "", "", "", "",
+            //    "", "", "記事", "", "停電原因", "集計区分", "ＦＤＣ", "メーカ公開", "",
+            //    "対応発行者", "", "対応完了者"},
+            {"対応番号", "優先度", "エリア", "フロア", "警報種別", "", "", "", "対応", "進捗", "状況", "",
+                "", "", "", "", "", "", "", "", "",
+                "", "", ""},
+            //{"", "情報区分", "県域", "", "", "発生日時", "０報" + ClientUtil.LINE_SEPARATOR
+            //        + "連絡", "電力", "駆付" + ClientUtil.LINE_SEPARATOR + "要請", "", "修理"
+            //        + ClientUtil.LINE_SEPARATOR + "措置", "終報"
+            //        + ClientUtil.LINE_SEPARATOR + "連絡", "最終"
+            //        + ClientUtil.LINE_SEPARATOR + "検査", "資産管理会社", "", "", "", "",
+            //    "", "", "対応発行", "", "対応完了", ""},
+            {"対応状態", "情報区分", "県域", "設備", "警報内容", "発生日時", "０報", "電力", "駆付", "", 
+                "修理", "終報", "最終", "資産管理会社", "記事", "", "停電原因", "集計区分", "ＦＤＣ",
+                "メーカ公開", "対応発行", "対応発行者", "対応完了", "対応完了者"},
+            //{"", "監視設備", "サービスセンタ", "", "", "復旧日時", "",
+            //    "会社", "", "駆付", "", "", "", "資産管理事業所", "", "", "", "", "",
+            //    "", "日時", "", "日時", ""},
+            {"ＳＣ引継", "監視設備", "サービスセンタ", "号器", "対応分類", "復旧日時", "連絡",
+                  "会社", "要請", "駆付", "措置", "連絡", "検査", "資産管理事業所", "", "", "", "", "",
+                  "", "日時", "", "日時", ""},
+            // IV-V1-2-1 修正終了
             {"", "情報種別", "ビル", "", "", "", "", "連絡", "", "", "", "", "", "",
                 "", "", "", "", "", "", "", "", "", ""}
         };
@@ -113,8 +152,10 @@ public class BaseSupportInfoListTable extends BaseTable {
     /**
      * カラムの幅です。
      */
-    private static final int[] COLUMN_WIDTH =
-        {78, 66, 264, 258, 186, 90, 42, 42, 42, 42, 42, 42, 42, 198, 248, 26, 126, 126, 66, 66, 90, 372, 90, 372};
+    // IV-V1-2-1 削除開始
+    //private static final int[] COLUMN_WIDTH =
+    //    {78, 66, 264, 258, 186, 90, 42, 42, 42, 42, 42, 42, 42, 198, 248, 26, 126, 126, 66, 66, 90, 372, 90, 372};
+    // IV-V1-2-1 削除終了
 
     /**
      * カラム数です。
@@ -257,11 +298,13 @@ public class BaseSupportInfoListTable extends BaseTable {
      */
     private static final String TAIOU_JOHO_KENSAKU_ICHIRAN_ID = "F010200";
     // v2_2-32 追加終了
+    // IV-V1-2-1 削除開始
     /**
      * メッセージ出力変数です。
      */
-    private static final MessageHandlingHelper MHH =
-        MessageHandlerUtil.getMessageHandlingHelper(BaseSupportInfoListTable.class);
+    //private static final MessageHandlingHelper MHH =
+    //    MessageHandlerUtil.getMessageHandlingHelper(BaseSupportInfoListTable.class);
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -269,19 +312,28 @@ public class BaseSupportInfoListTable extends BaseTable {
      * <p>[備 考] 特にありません。</p>
      * @param inputCl 呼び出し元のフレーム
      */
-    public BaseSupportInfoListTable(AbstractSupportFrame inputCl) {
-        super();
+    // IV-V1-2-1 修正開始
+    //public BaseSupportInfoListTable(AbstractSupportFrame inputCl) {
+    public BaseSupportInfoListTable(AbstractSupportFrame inputCl, BaseTableDataModel model, int[] columnWidth) {
+        //super();
+        super(model, columnWidth);
+        setRowHeight(21);
 
         // 呼び出し元フレームに引数で指定されたインスタンスを設定します。
         cl = inputCl;
 
         // テーブルを選択不可にします。
-        setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        //setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        //setRowSelectionAllowed(false);
+        //setColumnSelectionAllowed(false);
+        // IV-V1-2-1 修正終了
 
         // ヘッダ情報を取得
         // v2_2-32 変更開始
         //createTableHeader();
-        createTableHeader(cl.getFunctionId());
+        // IV-V1-2-1 削除行
+        //createTableHeader(cl.getFunctionId());
         // v2_2-32 変更終了
     }
 
@@ -293,14 +345,17 @@ public class BaseSupportInfoListTable extends BaseTable {
      */
     // v2_2-32 変更開始
     //private void createTableHeader() {
-    private void createTableHeader(String functionId) {
-
-        getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+    // IV-V1-2-1 修正行
+    //private void createTableHeader(String functionId) {
+    public void createTableHeader(String functionId) {
+        // IV-V1-2-1 削除行
+        //getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // CWK2-0052 FC 修正開始
         // 固定表示するカラム
 //        setFrozenColumns(3);
-        setFrozenColumns(2);
+        // IV-V1-2-1 削除行
+        //setFrozenColumns(2);
         // CWK2-0052 FC 修正終了
 
         // ヘッダ行(複数行のヘッダをグループ化するためにBaseTableRowGroupを用いる)
@@ -308,7 +363,9 @@ public class BaseSupportInfoListTable extends BaseTable {
                 COLUMN_COUNT);
 
         // ボーダーサイド。
-        int cellBorderSide;
+        // IV-V1-2-1 修正行
+        //int cellBorderSide;
+        MyBevelBorder cellBorder = null;
 
         // セルスタイル
         BaseCellStyle cellStyle;
@@ -319,12 +376,21 @@ public class BaseSupportInfoListTable extends BaseTable {
         // v2_2-32 変更開始
         // ヘッダ部を対応情報検索一覧画面の場合にＯＰＣ表示を追加する。
         if (TAIOU_JOHO_KENSAKU_ICHIRAN_ID.equals(functionId)) {
-            COLUMN_HEADER[0][0] = "対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
-            + ClientUtil.LINE_SEPARATOR + "ＳＣ引継" + ClientUtil.LINE_SEPARATOR + "ＯＰＣ表示";
+            // IV-V1-2-1 修正開始
+            //COLUMN_HEADER[0][0] = "対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
+            //+ ClientUtil.LINE_SEPARATOR + "ＳＣ引継" + ClientUtil.LINE_SEPARATOR + "ＯＰＣ表示";
+            COLUMN_HEADER[0][0] = "対応番号";
+            COLUMN_HEADER[1][0] = "対応状態";
+            COLUMN_HEADER[2][0] = "ＳＣ引継";
+            COLUMN_HEADER[3][0] = "ＯＰＣ表示";
         } else {
-            COLUMN_HEADER[0][0] = "対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
-            + ClientUtil.LINE_SEPARATOR + "ＳＣ引継";
+            //COLUMN_HEADER[0][0] = "対応番号" + ClientUtil.LINE_SEPARATOR + "対応状態"
+            //+ ClientUtil.LINE_SEPARATOR + "ＳＣ引継";
+            COLUMN_HEADER[0][0] = "対応番号";
+            COLUMN_HEADER[1][0] = "対応状態";
+            COLUMN_HEADER[2][0] = "ＳＣ引継";
         }
+        // IV-V1-2-1 修正終了
         // v2_2-32 変更終了
 
         for (int i = 0; i < HEADER_ROWS; i++) {
@@ -386,58 +452,76 @@ public class BaseSupportInfoListTable extends BaseTable {
                 // CWK2-0053 FC追加終了
 
                 // カラムのボーダー設定変数
-                cellBorderSide = 0;
+                // IV-V1-2-1 削除行
+                //cellBorderSide = 0;
 
                 // CWK2-0053FC 修正開始
 //                cellBorderSide = cellBorderSide
 //                        | JCTableEnum.BORDERSIDE_LEFT
 //                        | JCTableEnum.BORDERSIDE_RIGHT;
-                // 14列目の場合("▲")
-                if (j == 14) {
+                // IV-V1-2-1 修正開始
+                //if (j == 14) {
+                if ((j == 6 && i == 0) || j == 14) {
 
-                    // 14列目のセルの左側にのみボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
-                // 15列目の場合("▼")
-                } else if (j == 15) {
-
-                    // 15列目のセルの右側にのみボーダーを設定
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    // 6列目の1行目、14列目のセルの左側にのみボーダーを設定
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
+                //} else if (j == 15) {
+                } else if ((j == 12 && i == 0) || j == 15) {
+                    // 6列目の1行目、もしくは15列目のセルの右側にのみボーダーを設定
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
+                } else if (j >= 7 && j <= 11 && i == 0){
+                    //7~11列目の1行目のみセルの左右のボーダーを非表示
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, false);
                 } else {
-
                     // 左右のボーダーを設定
-                    cellBorderSide = cellBorderSide
-                            | JCTableEnum.BORDERSIDE_LEFT
-                            | JCTableEnum.BORDERSIDE_RIGHT;
+                    //cellBorderSide = cellBorderSide
+                    //        | JCTableEnum.BORDERSIDE_LEFT
+                    //        | JCTableEnum.BORDERSIDE_RIGHT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
                 }
                 // CWK2-0053FC 修正終了
 
                 // 上下のボーダー有り。
                 if (i == 0) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                        cellBorder.isLeftDrawFlag(), false, cellBorder.isRightDrawFlag());
                     //結合セルのボーダー設定です。
-                    if (j == 0 || j == 3 || j == 4 || j == 6 || j == 7 || j == 8 || j == 9 || j == 10 || j == 11
-                        || j == 12 || j == 14 || j == 16 || j == 17 || j == 18 || j == 19 || j == 21 || j == 23) {
-                        cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    //if (j == 0 || j == 3 || j == 4 || j == 6 || j == 7 || j == 8 || j == 9 || j == 10 || j == 11
+                    //    || j == 12 || j == 14 || j == 16 || j == 17 || j == 18 || j == 19 || j == 21 || j == 23) {
+                    if (j == 6 || j == 7 || j == 8 || j == 9 || j == 10 || j == 11 || j == 12) {
+                        //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                            cellBorder.isLeftDrawFlag(), true, cellBorder.isRightDrawFlag());
                     }
 
                 } else if (i == 1) {
 
-                    if (j == 6 || j == 8 || j == 10 || j == 11 || j == 12) {
-                        cellBorderSide = cellBorderSide
-                                        | JCTableEnum.BORDERSIDE_BOTTOM
-                                        | JCTableEnum.BORDERSIDE_TOP;
-                    } else if (j == 7 || j == 9) {
-                        cellBorderSide = cellBorderSide
-                                        | JCTableEnum.BORDERSIDE_TOP;
+                    //if (j == 6 || j == 8 || j == 10 || j == 11 || j == 12) {
+                    if (j == 6 || j == 7 || j == 8 || j == 9 || j == 10 || j == 11 || j == 12) {
+                        //cellBorderSide = cellBorderSide
+                        //                | JCTableEnum.BORDERSIDE_BOTTOM
+                        //                | JCTableEnum.BORDERSIDE_TOP;
+                        cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                            cellBorder.isLeftDrawFlag(), false, cellBorder.isRightDrawFlag());
+                    //} else if (j == 7 || j == 9) {
+                        //cellBorderSide = cellBorderSide
+                        //                | JCTableEnum.BORDERSIDE_TOP;
                     }
 
                 } else if (i == 3) {
 
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                        cellBorder.isLeftDrawFlag(), true, cellBorder.isRightDrawFlag());
                 }
 
                 // カラムヘッダセルのボーダーサイド設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                cellStyle.setBorder(cellBorder);
+                // IV-V1-2-1 修正終了
 
                 // セルの編集不可に設定。
                 cellStyle.setEditable(false);
@@ -455,9 +539,19 @@ public class BaseSupportInfoListTable extends BaseTable {
                 // フレームボーダーを表示しない（デフォルト）。 JCTableEnum.BORDER_NONE
 
                 // タイトルの位置を中央に設定。
-                cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-                cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
+                // IV-V1-2-1 修正開始
+                //cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+                //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 修正終了
+                // IV-V1-2-1 追加開始
+                if (j == 8 && i == 0) {
+                    cellStyle.setHorizontalAlignment(SwingConstants.RIGHT);
+                } else if (j == 10 && i == 0) {
+                    cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
+                }
+                // IV-V1-2-1 追加終了
                 // スタイルをセット
                 tablerow.setCellStyleAt(cellStyle, j);
             }
@@ -466,28 +560,32 @@ public class BaseSupportInfoListTable extends BaseTable {
             columnHeader.addTableRow(tablerow);
         }
         // テーブルにヘッダを追加します。
-        setColumnHeader(columnHeader, COLUMN_WIDTH);
+        // IV-V1-2-1 修正行
+        //setColumnHeader(columnHeader, COLUMN_WIDTH);
+        setColumnHeader(columnHeader);
 
         // ヘッダー部のセルの結合です。
-        addSpannedRange(new JCCellRange(0, 0, 3, 0));
-        addSpannedRange(new JCCellRange(0, 3, 3, 3));
-        addSpannedRange(new JCCellRange(0, 4, 3, 4));
-        addSpannedRange(new JCCellRange(0, 6, 0, 12));
-        addSpannedRange(new JCCellRange(1, 6, 3, 6));
-        addSpannedRange(new JCCellRange(1, 8, 3, 8));
-        addSpannedRange(new JCCellRange(1, 10, 3, 10));
-        addSpannedRange(new JCCellRange(1, 11, 3, 11));
-        addSpannedRange(new JCCellRange(1, 12, 3, 12));
+        // IV-V1-2-1 削除開始
+        //addSpannedRange(new JCCellRange(0, 0, 3, 0));
+        //addSpannedRange(new JCCellRange(0, 3, 3, 3));
+        //addSpannedRange(new JCCellRange(0, 4, 3, 4));
+        //addSpannedRange(new JCCellRange(0, 6, 0, 12));
+        //addSpannedRange(new JCCellRange(1, 6, 3, 6));
+        //addSpannedRange(new JCCellRange(1, 8, 3, 8));
+        //addSpannedRange(new JCCellRange(1, 10, 3, 10));
+        //addSpannedRange(new JCCellRange(1, 11, 3, 11));
+        //addSpannedRange(new JCCellRange(1, 12, 3, 12));
         // CWK2-0053FC 修正開始
 //        addSpannedRange(new JCCellRange(0, 14, 3, 15));
-        addSpannedRange(new JCCellRange(0, 14, 3, 14));
+        //addSpannedRange(new JCCellRange(0, 14, 3, 14));
         // CWK2-0053FC 修正終了
-        addSpannedRange(new JCCellRange(0, 16, 3, 16));
-        addSpannedRange(new JCCellRange(0, 17, 3, 17));
-        addSpannedRange(new JCCellRange(0, 18, 3, 18));
-        addSpannedRange(new JCCellRange(0, 19, 3, 19));
-        addSpannedRange(new JCCellRange(0, 21, 3, 21));
-        addSpannedRange(new JCCellRange(0, 23, 3, 23));
+        //addSpannedRange(new JCCellRange(0, 16, 3, 16));
+        //addSpannedRange(new JCCellRange(0, 17, 3, 17));
+        //addSpannedRange(new JCCellRange(0, 18, 3, 18));
+        //addSpannedRange(new JCCellRange(0, 19, 3, 19));
+        //addSpannedRange(new JCCellRange(0, 21, 3, 21));
+        //addSpannedRange(new JCCellRange(0, 23, 3, 23));
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -510,15 +608,17 @@ public class BaseSupportInfoListTable extends BaseTable {
          * テーブル情報の削除
          */
         // スパンレンジ（セルの結合情報）を全て削除します。
-        Collection con = this.getSpannedRanges();
+        // IV-V1-2-1 削除開始
+        //Collection con = this.getSpannedRanges();
 
-        if (con != null) {
-            Iterator itr = con.iterator();
-            while (itr.hasNext()) {
-                JCCellRange range = ( JCCellRange )itr.next();
-                this.removeSpannedRange(range);
-            }
-        }
+        //if (con != null) {
+        //    Iterator itr = con.iterator();
+        //    while (itr.hasNext()) {
+        //        JCCellRange range = ( JCCellRange )itr.next();
+        //        this.removeSpannedRange(range);
+        //    }
+        //}
+        // IV-V1-2-1 削除終了
         // すべてのデータを削除します。
         removeAllData();
         // チェックボックス格納リストを初期化します。
@@ -533,11 +633,13 @@ public class BaseSupportInfoListTable extends BaseTable {
         // 検索結果のリストを表示データのＢＯリストに設定します。
         dataBoList = (ArrayList)resultList;
 
-        getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除行
+        //getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // CWK2-0053 FC 修正開始
 //        setFrozenColumns(3);
-        setFrozenColumns(2);
+        // IV-V1-2-1 削除行
+        //setFrozenColumns(2);
         // CWK2-0053 FC 修正終了
 
         // 行グループＢＯです。
@@ -561,25 +663,27 @@ public class BaseSupportInfoListTable extends BaseTable {
 
         // セルの結合を行います。
         // ヘッダー部のセルの結合です。
-        addSpannedRange(new JCCellRange(0, 0, 3, 0));
-        addSpannedRange(new JCCellRange(0, 3, 3, 3));
-        addSpannedRange(new JCCellRange(0, 4, 3, 4));
-        addSpannedRange(new JCCellRange(0, 6, 0, 12));
-        addSpannedRange(new JCCellRange(1, 6, 3, 6));
-        addSpannedRange(new JCCellRange(1, 8, 3, 8));
-        addSpannedRange(new JCCellRange(1, 10, 3, 10));
-        addSpannedRange(new JCCellRange(1, 11, 3, 11));
-        addSpannedRange(new JCCellRange(1, 12, 3, 12));
+        // IV-V1-2-1 削除開始
+        //addSpannedRange(new JCCellRange(0, 0, 3, 0));
+        //addSpannedRange(new JCCellRange(0, 3, 3, 3));
+        //addSpannedRange(new JCCellRange(0, 4, 3, 4));
+        //addSpannedRange(new JCCellRange(0, 6, 0, 12));
+        //addSpannedRange(new JCCellRange(1, 6, 3, 6));
+        //addSpannedRange(new JCCellRange(1, 8, 3, 8));
+        //addSpannedRange(new JCCellRange(1, 10, 3, 10));
+        //addSpannedRange(new JCCellRange(1, 11, 3, 11));
+        //addSpannedRange(new JCCellRange(1, 12, 3, 12));
         // CWK2-0053 FC 修正開始
 //        addSpannedRange(new JCCellRange(0, 14, 3, 15));
-        addSpannedRange(new JCCellRange(0, 14, 3, 14));
+        //addSpannedRange(new JCCellRange(0, 14, 3, 14));
         // CWK2-0053 FC 修正終了
-        addSpannedRange(new JCCellRange(0, 16, 3, 16));
-        addSpannedRange(new JCCellRange(0, 17, 3, 17));
-        addSpannedRange(new JCCellRange(0, 18, 3, 18));
-        addSpannedRange(new JCCellRange(0, 19, 3, 19));
-        addSpannedRange(new JCCellRange(0, 21, 3, 21));
-        addSpannedRange(new JCCellRange(0, 23, 3, 23));
+        //addSpannedRange(new JCCellRange(0, 16, 3, 16));
+        //addSpannedRange(new JCCellRange(0, 17, 3, 17));
+        //addSpannedRange(new JCCellRange(0, 18, 3, 18));
+        //addSpannedRange(new JCCellRange(0, 19, 3, 19));
+        //addSpannedRange(new JCCellRange(0, 21, 3, 21));
+        //addSpannedRange(new JCCellRange(0, 23, 3, 23));
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -587,8 +691,10 @@ public class BaseSupportInfoListTable extends BaseTable {
      * <p>[詳 細] 引数なしのインスタンス化を防止します。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private BaseSupportInfoListTable() {
-    }
+    // IV-V1-2-1 削除開始
+    //private BaseSupportInfoListTable() {
+    //}
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] テーブルに行グループを追加します。</p>
@@ -610,7 +716,9 @@ public class BaseSupportInfoListTable extends BaseTable {
         // 対応基本ＩＤ。
         long taiouId = NullValueConstants.LONG_NULL;
         // ボーダーサイド。
-        int cellBorderSide = NullValueConstants.INT_NULL;
+        // IV-V1-2-1 修正行
+        //int cellBorderSide = NullValueConstants.INT_NULL;
+        MyBevelBorder cellBorder = null;
         // 行グループの行数です。
         int rowSize = NullValueConstants.INT_NULL;
         // 記事（４００）の表示用配列です。
@@ -1113,27 +1221,38 @@ public class BaseSupportInfoListTable extends BaseTable {
                 // セルスタイルを作成し以下設定します。
                 cellStyle = new BaseCellStyle();
                 // カラムのボーダー設定
-                cellBorderSide = 0;
+                // IV-V1-2-1 削除行
+                //cellBorderSide = 0;
 
                 // ボーダーの設定を行います。
                 // 左右のボーダーです。
                 if (j == 14) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                    // IV-V1-2-1 修正開始
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, false);
                 } else if (j == 15) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_RIGHT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, false, false, true);
                 } else {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT | JCTableEnum.BORDERSIDE_RIGHT;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
                 }
 
                 // 上下のボーダーです。
                 if (i == 0) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, 
+                        cellBorder.isLeftDrawFlag(), false, cellBorder.isRightDrawFlag());
                 } else if (i == rowSize - 1) {
-                    cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_BOTTOM;
+                    cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, 
+                        cellBorder.isLeftDrawFlag(), true, cellBorder.isRightDrawFlag());
                 }
 
                 // ボーダーサイド設定です。
-                cellStyle.setCellBorderSides(cellBorderSide);
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                cellStyle.setBorder(cellBorder);
+                // IV-V1-2-1 修正終了
 
                 // 背景色の設定を行います。
                 // 警報種別のセルです。
@@ -1176,19 +1295,37 @@ public class BaseSupportInfoListTable extends BaseTable {
                         cellStyle.setBackground(Color.ORANGE);
                     } else if (zerohouCd == ZerohouCdConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 電力会社連絡のセルです。
                 } else if (j == 7) {
                     // 電力会社連絡状態ＣＤにより判定します。
                     if (renDenCd == RenDenCdConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 駆付要請のセルです。
                 } else if (j == 8) {
                     // 駆付要請状態ＣＤにより判定します。
                     if (kaketukeReCd == KaketukeReCdConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 駆付のセルです。
                 } else if (j == 9) {
                     // 駆付状態ＣＤにより判定します。
@@ -1196,7 +1333,13 @@ public class BaseSupportInfoListTable extends BaseTable {
                         cellStyle.setBackground(Color.ORANGE);
                     } else if (kaketukeCd == KaketukeCdConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 修理措置のセルです。
                 } else if (j == 10) {
                     // 修理措置状態ＣＤにより判定します。
@@ -1205,7 +1348,13 @@ public class BaseSupportInfoListTable extends BaseTable {
                         cellStyle.setBackground(Color.ORANGE);
                     } else if (syuuriCd == SyuuriCdConstants.RECOVERY) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 終報連絡のセルです。
                 } else if (j == 11) {
                     // 終報連絡状態ＣＤにより判定します。
@@ -1213,14 +1362,32 @@ public class BaseSupportInfoListTable extends BaseTable {
                         cellStyle.setBackground(Color.ORANGE);
                     } else if (renEndCd == RenEndCdConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
                 // 最終検査のセルです。
                 } else if (j == 12) {
                     // 最終検査状態ＣＤにより判定します。
                     if (eknsaCd == EKnsaConstants.FIN) {
                         cellStyle.setBackground(Color.MAGENTA);
+                    // IV-V1-2-1 削除行
+                    //}
+                    // IV-V1-2-1 追加開始
+                    } else {
+                        cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                     }
+                    // IV-V1-2-1 追加終了
+                // IV-V1-2-1 削除行
+                //}
+                // IV-V1-2-1 追加開始
+                } else {
+                    cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1 追加終了
 
                 // 前景色(文字色)の設定を行います。
                 // 優先度の表示文字列です。
@@ -1301,12 +1468,17 @@ public class BaseSupportInfoListTable extends BaseTable {
                 if (j == 5 || j == 6 || j == 7 || j == 8 || j == 9 || j == 10
                     || j == 11 || j == 12 || j == 18 || j == 19 || j == 20 || j == 22) {
                     // セルの水平方向（左・中・右）
-                    cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+                    // IV-V1-2-1 修正開始
+                    //cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+                    cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
                 } else {
-                    cellStyle.setHorizontalAlignment(JCTableEnum.LEFT);
+                    //cellStyle.setHorizontalAlignment(JCTableEnum.LEFT);
+                    cellStyle.setHorizontalAlignment(SwingConstants.LEFT);
                 }
                 // セルの垂直方向（上・中・下）
-                cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 修正終了
 
                 // スタイルをセットします。
                 tablerow.setCellStyleAt(cellStyle, j);
@@ -1333,7 +1505,9 @@ public class BaseSupportInfoListTable extends BaseTable {
         if (StringUtil.toNull(boRowGroup.getBillKnm()) != null
                 || StringUtil.toNull(strSisnkaiNm) != null) {
             // エリア・県域・サービスセンタ・ビルにツールチップを設定
-            rowGroup.addToolTipText(new JCCellRange(0, 2, rowSize - 1, 2),
+            // IV-V1-2-1 修正行
+            //rowGroup.addToolTipText(new JCCellRange(0, 2, rowSize - 1, 2),
+            rowGroup.addToolTipText(new BaseTableCellRange(0, 2, rowSize - 1, 2),
                     ClientUtil.TOOL_TIP_HEAD_TEXT
                     + "<p>ビル読み仮名　　："
                     + StringUtil.toEmptyString(boRowGroup.getBillKnm())
@@ -1346,7 +1520,9 @@ public class BaseSupportInfoListTable extends BaseTable {
         // ユニット台数がNULLだったときはツールチップを表示しない
         if (boRowGroup.getUnitSu() != NullValueConstants.INT_NULL) {
             // フロア・設備・号器にツールチップ設定
-            rowGroup.addToolTipText(new JCCellRange(0, 3, rowSize - 1, 3),
+            // IV-V1-2-1 修正行
+            //rowGroup.addToolTipText(new JCCellRange(0, 3, rowSize - 1, 3),
+            rowGroup.addToolTipText(new BaseTableCellRange(0, 3, rowSize - 1, 3),
                     ClientUtil.TOOL_TIP_HEAD_TEXT
                     + "<p>ユニット台数："
                     + boRowGroup.getUnitSu()
@@ -1380,17 +1556,28 @@ public class BaseSupportInfoListTable extends BaseTable {
      */
     public List getCheckBoList() {
         // 選択されている行グループのリスト
-        List selection = getSelectedTableRowGroup();
+        // IV-V1-2-1 修正開始
+        //List selection = getSelectedTableRowGroup();
+        int[] selectedNum = getSelectedRows();
         // 選択行グループを初期化
         checkBoList.clear();
-        for (int i = 0; i < selection.size(); i++) {
-            IBaseTableRowGroup rowGroup = (IBaseTableRowGroup)selection.get(i);
+        //for (int i = 0; i < selection.size(); i++) {
+        for (int i = 0; i < selectedNum.length; i++) {
+            //データモデルを取得
+            BaseTableDataModel tableDataModel = (BaseTableDataModel) getBaseTableDataModel();
+            //選択されたテーブル行のインスタンスを取得
+            IBaseTableRow tableRow = tableDataModel.getTableRow(selectedNum[i]);
+            //IBaseTableRowGroup rowGroup = (IBaseTableRowGroup)selection.get(i);
+            IBaseTableRowGroup rowGroup = tableRow.getTableRowGroup();
+            // IV-V1-2-1 修正終了
             // CWK2-0009FC 修正開始
 //            // チェックされていた場合：チェックされた行のＢＯをリストに格納します。
 //            checkBoList.add(dataBoList.get(getRowIndex(rowGroup)));
             // 先頭行の表示フラグが表示の場合
             if (!rowGroup.getTableRow(0).isHidden()) {
                 // チェックされていた場合：チェックされた行のＢＯをリストに格納します。
+                // IV-V1-2-1 修正行
+                //checkBoList.add(dataBoList.get(getRowIndex(rowGroup)));
                 checkBoList.add(dataBoList.get(getRowIndex(rowGroup)));
             }
             // CWK2-0009FC 修正終了
@@ -1561,8 +1748,12 @@ public class BaseSupportInfoListTable extends BaseTable {
      * @param rsltOkList 操作結果ＯＫリスト
      */
     public void setChkAndBtnStatus(List rsltOkList) {
-        List rowGroupList = getSelectedTableRowGroup();
-        if (rowGroupList.size() < 1) {
+        // IV-V1-2-1 修正開始
+        //List rowGroupList = getSelectedTableRowGroup();
+        int[] selectedNum = getSelectedRows();
+        //if (rowGroupList.size() < 1) {
+        if (selectedNum.length < 1) {
+        // IV-V1-2-1 修正終了
             // CWK2-0009 PT3 追加開始
             // 選択状態をクリアします
             if (chkBoxStatusSet != null) {
@@ -1580,9 +1771,13 @@ public class BaseSupportInfoListTable extends BaseTable {
         }
         chkBoxStatusSet.clear();
         hiddenBtnStatusSet.clear();
-        for (int i = 0; i < rowGroupList.size(); i++) {
+        // IV-V1-2-1 修正開始
+        //for (int i = 0; i < rowGroupList.size(); i++) {
+        for (int i = 0; i < selectedNum.length; i++) {
             // チェックボックスの状態
-            IBaseTableRowGroup rowGroup = (IBaseTableRowGroup) rowGroupList.get(i);
+            //IBaseTableRowGroup rowGroup = (IBaseTableRowGroup) rowGroupList.get(i);
+            IBaseTableRowGroup rowGroup = getSelectedTableRowGroup(selectedNum[i]);
+            // IV-V1-2-1 修正終了
             chkBoxStatusSet.add(taiouIdList.get(getRowIndex(rowGroup)));
         }
         for (int i = 0; i < taiouIdList.size(); i++) {
@@ -1696,6 +1891,18 @@ public class BaseSupportInfoListTable extends BaseTable {
     public void setTaiouJyoutaiFlg(int newTaiouJyoutaiFlg) {
         taiouJyoutaiFlg = newTaiouJyoutaiFlg;
     }
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 呼び出し元フレーム を戻します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return cl を戻します。
+     */
+    public AbstractSupportFrame getCl() {
+        return cl;
+    }
+    // IV-V1-2-1 追加終了
 
     // CWK2-0053 FC 追加開始
     /**
@@ -1742,8 +1949,11 @@ public class BaseSupportInfoListTable extends BaseTable {
                 // CWK2-0009FC 修正開始
 //                BaseTableDataView dataView = (BaseTableDataView) this.getDataView();
 //                int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
-                BaseTableDataView tableDataView = (BaseTableDataView) this.getDataView();
-                int viewRowIndex = tableDataView.getViewRowIndex(tableRowGroup);
+                // IV-V1-2-1 修正開始
+                //BaseTableDataView tableDataView = (BaseTableDataView) this.getDataView();
+                //int viewRowIndex = tableDataView.getViewRowIndex(tableRowGroup);
+                int viewRowIndex = this.getRowIndexView(tableRowGroup);
+                // IV-V1-2-1 修正終了
                 // CWK2-0009FC 修正終了
                 if (0 <= viewRowIndex) {
 
@@ -1755,7 +1965,9 @@ public class BaseSupportInfoListTable extends BaseTable {
                         // 行の表示フラグを設定
                         tablerow.setHidden(hiddenFlag);
                         // 行グループの表示フラグを設定
-                        this.setRowHidden(index, tablerow.isHidden());
+                        // IV-V1-2-1 修正行
+                        //this.setRowHidden(index, tablerow.isHidden());
+                        this.setRowHidden(index, tablerow.isHidden(), tableRowGroup, tablerow);
                     }
                 }
             }

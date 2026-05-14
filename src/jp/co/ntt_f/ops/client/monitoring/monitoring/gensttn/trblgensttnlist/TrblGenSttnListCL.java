@@ -2,6 +2,12 @@ package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlist;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+// IV-V1-2-3 追加開始
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionListener;
+// IV-V1-2-3 追加終了
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -12,6 +18,12 @@ import java.util.HashSet;
 import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+// IV-V1-2-3 追加行
+import javax.swing.ImageIcon;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+// IV-V1-2-1 追加終了
 //v2_2-14 追加行
 import javax.swing.border.LineBorder;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
@@ -20,15 +32,27 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
@@ -41,13 +65,17 @@ import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IFilterParentFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskUnLockEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.TokuteiFlgEventParameters;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.DoubleBufferingJuge;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.UdgenScrDispFlgConstants;
@@ -81,8 +109,12 @@ import jp.co.ntt_f.ops.common.constants.ShindanStateFlgConstants;
 //v2_2-22 追加終了
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 
 /**
  * <p>[概 要] 設備監視システム 故障発生状況一覧機能の画面です。</p>
@@ -90,7 +122,7 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/02/15 CWK2-0089 SI3 対応。
  *            2006/04/20 CWK2-0185 SI4 対応。
  *            2006/06/21 CWK2-0101 PT2 対応。
@@ -100,8 +132,10 @@ import com.klg.jclass.table.JCTableEnum;
  *            2007/01/11 v2_2-14,22 変更
  *            2007/09/19 v3_1-20 変更
  *            2008/03/10 CW31-0324SI 修正
- *            2012/02/06 II-V1-5(Mantis620) 変更</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/02/06 II-V1-5(Mantis620) 変更
+ *            2026/04/08 IV-V1-2-1 変更
+ * 　　　　　　2026/04/13 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 西村 正英
  * @author 2006/02/15 橋本 浩一 CWK2-0089 SI3 バグ修正
@@ -114,6 +148,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
  * @author 2008/03/10 方 頴慧 CW31-0324SI 修正
  * @author 2012/02/06 轟 鉄也 II-V1-5(Mantis620) 変更
+ * @author 2026/04/08 松山 勝彦 IV-V1-2-1 変更
+ * @author 2026/04/13 金 スヒョン IV-V1-2-3 変更
  */
 public class TrblGenSttnListCL extends AbstractAsyncFrame
     implements IDoubleBufferedTableOwner, IFilterParentFrame, ISortCondInputCallBack {
@@ -160,6 +196,18 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
      */
     private static final String ID_SYSTEM_ERROR_LOG = "LZ00104";
     // CWK2-0087 FC2 追加終了
+
+    // IV-V1-2-1 追加開始
+    /**
+     * スクロールペインです。
+     */
+    private JScrollPane sPane;
+
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 並べ替え条件入力画面に設定する優先されるキーのリスト項目の値です。
@@ -274,7 +322,9 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
     public TrblGenSttnListCL() {
         //v3_1-20 変更行
         //super(1024);
-        super(1088);
+        //IV-V1-2-1 変更行
+        //super(1088);
+        super(1163 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT);
         initialize();
     }
 
@@ -292,7 +342,11 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
         // 位置とサイズを設定
         //v3_1-20 変更行
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1088, 700));
+        //IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1088, 700));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 
+            1163 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 
+            700 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
         // フィルタボタンを活性化または非活性化に設定
@@ -327,8 +381,52 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
             panelMain = new BasePanel();
             panelMain.setLayout(null);
             panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTableTrblGenSttnList(), null);
-            panelMain.add(getBufferTableTrblGenSttnList(), null);
+            // IV-V1-2-1 削除開始
+            //panelMain.add(getTableTrblGenSttnList(), null);
+            //panelMain.add(getBufferTableTrblGenSttnList(), null);
+            //panelMain.add(getPanelFooter(), null);
+            // IV-V1-2-1 削除終了
+
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            sPane.setLocation(8, 109);
+            sPane.setSize(1137, 516);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+            
+            // ヘッダーテーブル作成
+            headerTable = createTable();
+            
+            // カラムヘッダーを生成
+            IBaseTableRowGroup columnHeader = TrblGenSttnListRowGroup.createColumnHeader(this);
+            
+            // ヘッダーテーブルにカラムヘッダーを設定
+            headerTable.setColumnHeader(columnHeader);
+            headerTable.setLocation(8, 40);
+            headerTable.setSize(1120, 69);
+            
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 40);
+            sPaneHeader.setSize(1120, 69);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            panelMain.add(sPaneHeader,null);
+            
+            // テーブル作成
+            getTableTrblGenSttnList();
+           
+            // バッファーテーブル作成
+            getBufferTableTrblGenSttnList();
+           
+            panelMain.add(sPane,null);
+            // IV-V1-2-1 追加終了
             panelMain.add(getPanelFooter(), null);
 
             // コンテントペインコンポーネントリスナーを生成
@@ -336,14 +434,22 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
             // 描画する領域の高さを設定
             cpca.setViewHeight(665);
             // ヘッダ区画の高さを設定
-            cpca.setHeaderHeight(40);
+            // IV-V1-2-1 変更開始
+            //cpca.setHeaderHeight(40);
+            cpca.setHeaderHeight(109);
             // リサイズコンポネント区画の最低描画の高さを設定
-            cpca.setMinimumResizeHeight(161);
+            //cpca.setMinimumResizeHeight(161);
+            cpca.setMinimumResizeHeight(80);
+            // IV-V1-2-1 変更終了
             // フッタ区画の高さを設定
             cpca.setFooterHeight(40);
             // リサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(getTableTrblGenSttnList());
-            cpca.addResizeComponent(getBufferTableTrblGenSttnList());
+            // IV-V1-2-1 削除開始
+            //cpca.addResizeComponent(getTableTrblGenSttnList());
+            //cpca.addResizeComponent(getBufferTableTrblGenSttnList());
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加行
+            cpca.addResizeComponent(sPane);
             // 再配置するコンポーネントを登録(再配置のみでリサイズしない)
             cpca.addRelocationComponent(getPanelFooter());
 
@@ -392,7 +498,9 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
             panelFooter.setLocation(8, 635);
             //v3_1-20 修正行
             //panelFooter.setSize(1002, 50);
-            panelFooter.setSize(1062, 50);
+            // IV-V1-2-1変更行
+            //panelFooter.setSize(1062, 50);
+            panelFooter.setSize(1137, 50);
             //v2_2-14 追加開始
             panelFooter.add(getFootLabel1(), null);
             panelFooter.add(getFootLabel2(), null);
@@ -610,10 +718,13 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
 
             tableTrblGenSttnList = createTable();
             // テーブルのサイズと位置を設定
-            tableTrblGenSttnList.setLocation(8, 40);
+            // IV-V1-2-1 変更行
+            //tableTrblGenSttnList.setLocation(8, 40);
+            tableTrblGenSttnList.setLocation(0, 0);
             //v3_1-20 変更行
             //tableTrblGenSttnList.setSize(1002, 585);
-            tableTrblGenSttnList.setSize(1062, 585);
+            // IV-V1-2-1 削除行
+            //tableTrblGenSttnList.setSize(1062, 585);
             // テーブルを表示に設定
             tableTrblGenSttnList.setVisible(true);
         }
@@ -633,9 +744,12 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
             bufferTableTrblGenSttnList = createTable();
             // バッファテーブルのサイズと位置を設定
             //v3_1-20 変更行
-            bufferTableTrblGenSttnList.setLocation(8, 40);
+            // IV-V1-2-1 変更行
+            //bufferTableTrblGenSttnList.setLocation(8, 40);
+            bufferTableTrblGenSttnList.setLocation(0, 0);
             //bufferTableTrblGenSttnList.setSize(1002, 585);
-            bufferTableTrblGenSttnList.setSize(1062, 585);
+            // IV-V1-2-1 削除行
+            //bufferTableTrblGenSttnList.setSize(1062, 585);
             // バッファテーブルを非表示に設定
             bufferTableTrblGenSttnList.setVisible(false);
         }
@@ -650,20 +764,21 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
+        // IV-V1-2-1 削除開始
         // テーブルを生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
 
         // テーブルの行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 23);
+        //table.setPixelHeight(JCTableEnum.ALL, 23);
 
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = TrblGenSttnListRowGroup.createColumnHeader(this);
+        //IBaseTableRowGroup columnHeader = TrblGenSttnListRowGroup.createColumnHeader(this);
 
         // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, TrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH);
+        //table.setColumnHeader(columnHeader, TrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH);
         //v3_1-20 変更開始
         // テーブルのカラムヘッダーのスパン(マージ)を設定
         //table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
@@ -678,29 +793,115 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
         //table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
         //table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
         // テーブルのカラムヘッダーのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 2, 6));
-        table.addSpannedRange(new JCCellRange(0, 7, 0, 8));
-        table.addSpannedRange(new JCCellRange(0, 9, 0, 12));
-        table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
-        table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
-        table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
-        table.addSpannedRange(new JCCellRange(1, 10, 2, 10));
-        table.addSpannedRange(new JCCellRange(1, 11, 2, 11));
-        table.addSpannedRange(new JCCellRange(1, 12, 2, 12));
+        //table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        //table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        //table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+        //table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        //table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+        //table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+        //table.addSpannedRange(new JCCellRange(0, 6, 2, 6));
+        //table.addSpannedRange(new JCCellRange(0, 7, 0, 8));
+        //table.addSpannedRange(new JCCellRange(0, 9, 0, 12));
+        //table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
+        //table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
+        //table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        //table.addSpannedRange(new JCCellRange(1, 10, 2, 10));
+        //table.addSpannedRange(new JCCellRange(1, 11, 2, 11));
+        //table.addSpannedRange(new JCCellRange(1, 12, 2, 12));
         //v3_1-20 変更終了
+        // IV-V1-2-1 削除終了
 
+        // IV-V1-2-3 追加開始
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TrblGenSttnListRowGroup.TABLE_COLUMN_WIDTH) {
+            // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+      
+                Object value = getValueAt(row,col);
+          
+                // 特異情報有りマークが表示されている場合
+                if(value instanceof ImageIcon) {
+                    return TextHelper.createTokuiInfoToolTipText();
+                }
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
+        // IV-V1-2-3 追加終了
         // テーブルにマウスリスナを登録
         // CWK2-0050 PT3 削除行
 //        TrblGenSttnListMouseAdapter mouseAdapter = new TrblGenSttnListMouseAdapter(this);
         table.addMouseListener(mouseAdapter);
         // CWK2-0050 PT3 削除行
 //        table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
+
+        // IV-V1-2-3 追加開始
+        table.addMouseMotionListener(new MouseMotionListener() {
+
+            public void mouseDragged(MouseEvent event) {
+            }
+
+            public void mouseMoved(MouseEvent event) {
+
+                // テーブルからデータソースを取得
+                BaseTable table = (BaseTable) event.getComponent();
+
+                // マウスのポイントされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                int cpRow = table.rowAtPoint(event.getPoint());
+                int cpColumn = table.columnAtPoint(event.getPoint());
+
+                if (cpRow == -1) {
+                    return;
+                }
+
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(cpRow);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+            
+                // デフォルトのカーソルタイプを設定
+                int cursorType = Cursor.getDefaultCursor().getType();
+
+                // テーブルのヘッダ行の場合は除外
+                if (group instanceof TrblGenSttnListRowGroup) {
+
+                    // ビル特異情報
+                    if (cpColumn == TrblGenSttnListRowGroup.CELL_BILL_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(TrblGenSttnListRowGroup.CELL_BILL_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    // 監視装置特異情報
+                    } else if (cpColumn == TrblGenSttnListRowGroup.CELL_EQUIP_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(TrblGenSttnListRowGroup.CELL_EQUIP_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    // 警報特異情報
+                    } else if (cpColumn == TrblGenSttnListRowGroup.CELL_ALARM_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(TrblGenSttnListRowGroup.CELL_ALARM_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    }
+                }
+                // マウスカーソルを設定
+                table.setCursor(new Cursor(cursorType));
+            }
+        });
+        // IV-V1-2-3 追加終了
 
         return table;
     }
@@ -718,7 +919,9 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
             buttonClose = new BaseButton("閉じる");
             //v3_1-20 修正行
             //buttonClose.setLocation(892, 0);
-            buttonClose.setLocation(935, 0);
+            // IV-V1-2-1 変更行
+            //buttonClose.setLocation(935, 0);
+            buttonClose.setLocation(1010, 0);
             // 閉じるボタン専用のアクションリスナーを登録
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
         }
@@ -910,13 +1113,18 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
         BaseTable visibleTable = getVisibleTable();
 
         // スナップショットを取得
-        List snapshot = visibleTable.getSnapShotGroupRowList();
+        // IV-V1-2-1 削除行
+        //List snapshot = visibleTable.getSnapShotGroupRowList();
 
-        int maxSize = snapshot.size();
+        // IV-V1-2-1 変更行
+        //int maxSize = snapshot.size();
+        int maxSize = visibleTable.getBaseTableDataModel().getNumRows();
         for (int i = 0; i < maxSize; i++) {
 
             // 行グループを取得
-            IBaseTableRowGroup tableRowGroup = (IBaseTableRowGroup) snapshot.get(i);
+            // IV-V1-2-1 変更行
+            //IBaseTableRowGroup tableRowGroup = (IBaseTableRowGroup) snapshot.get(i);
+            IBaseTableRowGroup tableRowGroup = visibleTable.getTableRowGroup(i);
             // 行グループの行数を取得
             int rowCount = tableRowGroup.getGroupRowCount();
             // 行グループの行数を判定(3行以上の場合は、詳細行有り)
@@ -925,37 +1133,54 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
                 // 行グループより1番目の行を取得
                 IBaseTableRow tablerow = tableRowGroup.getTableRow(0);
                 // 1番目の行に詳細行表示ボタン又は詳細行非表示ボタンがある場合
-                if (!tablerow.getValueAt(4).equals("")) {
+                // IV-V1-2-1 変更開始
+                //if (!tablerow.getValueAt(4).equals("")) {
+                if (!tablerow.getValueAt(7).equals("")) {
 
                     // 1番目の行より詳細行表示ボタン又は詳細行非表示ボタンを取得
-                    BaseButton button = (BaseButton) tablerow.getValueAt(4);
+                    //BaseButton button = (BaseButton) tablerow.getValueAt(4);
+                    BaseButton button = (BaseButton) tablerow.getValueAt(7);
+                    // IV-V1-2-1 変更終了
 
                     // 詳細行表示の場合
                     if (!hiddenFlag) {
 
                         button.setText("▲");
+                        // IV-V1-2-1 追加開始
+                        ((TrblGenSttnListRowGroup)tableRowGroup).rowOpenAction(rowCount, hiddenFlag, visibleTable);
+                        
+                        i += (rowCount - 1);
+                        // IV-V1-2-1 追加終了
                     } else {
 
                         button.setText("▼");
+                        // IV-V1-2-1 追加開始
+                        // 行展開処理呼び出し
+                        ((TrblGenSttnListRowGroup)tableRowGroup).rowCloseAction(rowCount, hiddenFlag, visibleTable);
+                        
+                        i += (rowCount - 1);
+                        // IV-V1-2-1 追加終了
                     }
                 }
 
+                // IV-V1-2-1 削除開始
                 // データヴューを取得
-                BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
-                int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
-                if (0 <= viewRowIndex) {
+                //BaseTableDataView dataView = (BaseTableDataView) visibleTable.getDataView();
+                //int viewRowIndex = dataView.getViewRowIndex(tableRowGroup);
+                //if (0 <= viewRowIndex) {
 
-                    for (int j = TrblGenSttnListRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
+                    //for (int j = TrblGenSttnListRowGroup.DISP_ROW_BOUND; j < rowCount; j++) {
 
-                        int index = viewRowIndex + j;
+                        //int index = viewRowIndex + j;
                         // 行グループより行を取得
-                        tablerow = tableRowGroup.getTableRow(j);
+                        //tablerow = tableRowGroup.getTableRow(j);
                         // 行の表示フラグを設定
-                        tablerow.setHidden(hiddenFlag);
+                        //tablerow.setHidden(hiddenFlag);
                         // 行グループの表示フラグを設定
-                        visibleTable.setRowHidden(index, tablerow.isHidden());
-                    }
-                }
+                        //visibleTable.setRowHidden(index, tablerow.isHidden());
+                    //}
+                //}
+                // IV-V1-2-1 削除終了
             }
         }
     }
@@ -1055,6 +1280,8 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -1362,7 +1589,10 @@ public class TrblGenSttnListCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
-                    bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {

@@ -26,13 +26,14 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] TBSE-B情報ファイルの読込を行う為のスレッドです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.3</p>
  * <p>[履 歴] 2007/11/08 v3_1-56 新規</p>
  * <p>[履 歴] 2008/02/13 CW31-0171 SI 修正</p>
- * <p>Copyright(c) 2007,2008 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/26 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2007,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2007/11/08 原口 雅則 初版
- * @author 2008/02/13 原口 雅則 CW31-0171 SI 修正
+ * @author 2026/02/26 竹村 昇丸 IV-V1-2-1 削除
  */
 final class SystemAlarmTestFileReadEventThread extends AbstractEventThread {
 
@@ -77,154 +78,156 @@ final class SystemAlarmTestFileReadEventThread extends AbstractEventThread {
      */
     protected void action() {
 
-        if (MHH.isDebug()) {
-            MHH.debug("ファイル読込開始");
-        }
-
-        String fileLine = null;
-        Map map = new HashMap();
-
-        try {
-
-            SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd");
-            SystemAlarmTestCL frame = (SystemAlarmTestCL) getParentFrame();
-
-            // チェック用の日付を生成
-            Calendar cal = Calendar.getInstance();
-            Date sysdate = cal.getTime();
-
-            // 文字列を日付に変換
-            Date bottomDate = null;
-            try {
-
-                bottomDate = df.parse(frame.getCalendar().getDate());
-            } catch (ParseException e) {
-
-                // 変換に失敗することはありえないはず
-            }
-
-            if (MHH.isDebug()) {
-                MHH.debug("有効範囲：" + bottomDate + "～" + sysdate);
-            }
-
-            // カンマ区切りで分割
-            while ((fileLine = br.readLine()) != null) {
-
-                // 指定された文字列を "," で分割
-                String[] strArray = fileLine.split(",", -1);
-
-                // 分割した要素数チェック
-                if (strArray.length < 8) {
-                    if (MHH.isDebug()) {
-                        MHH.debug("フォーマット不正 - 要素数=" + strArray.length);
-                    }
-                    continue;
-                }
-
-                // 各行のフォーマットは正しいものとして処理する
-
-                // 対象判定
-                if (!judgeTarget(strArray)) {
-                    continue;
-                }
-
-                String billNm = StringUtil.rtrim(
-                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_BILL]);
-
-                // ビル名称をキーにMapへ格納
-                SystemAlarmTestTbseBInfo info = (SystemAlarmTestTbseBInfo) map.get(billNm);
-                if (info == null) {
-                    info = new SystemAlarmTestTbseBInfo();
-                    map.put(billNm, info);
-                    info.setBillNm(billNm);
-                    info.setReceiveDateMj(new ArrayList());
-                    info.setReceiveDateMn(new ArrayList());
-                }
-
-                String receiveDateMj = createReceiveDate(
-                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_RECEIVE_MJ],
-                        sysdate,
-                        bottomDate);
-                String receiveDateMn = createReceiveDate(
-                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_RECEIVE_MN],
-                        sysdate,
-                        bottomDate);
-
-                info.getReceiveDateMj().add(receiveDateMj);
-                info.getReceiveDateMn().add(receiveDateMn);
-            }
-
-            if (MHH.isDebug()) {
-                MHH.debug("TBSE-B情報:" + map.toString());
-            }
-
-            // 画面表示されているデータとの突合処理
-            List tableRowList = frame.getVisibleTable().getSnapShotGroupRowList();
-            int size = tableRowList.size();
-
-            for (int i = 0; i < size; i++) {
-
-                SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) tableRowList.get(i);
-
-                // CW31-0171 SI 削除開始
-                //row.setTbseBInfo(new SystemAlarmTestTbseBInfo());
-                // CW31-0171 SI 削除終了
-
-                // 旧Ｂ系接続有り以外の場合、処理しない
-                if (row.getInfoTransEquipInfoBO().getObLineFlg() != OBLineFlgConstants.FLAG_ON) {
-                    continue;
-                }
-
-                String billNm = StringUtil.rtrim(row.getInfoTransEquipInfoBO().getBillNm());
-
-                // 突合情報が存在しない場合、処理しない
-                SystemAlarmTestTbseBInfo info = (SystemAlarmTestTbseBInfo) map.get(billNm);
-                if (info == null) {
-                    continue;
-                }
-
-                // 行グループのTBSE-B情報をクリア
-                row.clearTbseB();
-
-                // 行グループにTBSE-B情報を設定
-                row.setTbseBInfo(info);
-
-                if (info.isAlarmNoticeUm()) {
-                    // 警報通知有りの場合、画面に「警報通知有り」を設定
-                    row.setAlarmNoticeBKei();
-                } else {
-                    // 警報通知有り以外の場合、画面の「警報通知有り」を消去
-                    row.clearAlarmNoticeBKei();
-                }
-            }
-
-            // 画面更新
-            frame.getVisibleTable().repaint();
-
-        } catch (IOException e) {
-
-            // ダイアログ表示
-            dialog = BaseDialog.createDialog(
-                    this.getParentFrame(), SystemAlarmTestCL.FUNCTION_NAME,
-                    (String) null,
-                    DialogConstants.BUTTON_KIND_OK,
-                    DialogConstants.MESSAGE_KIND_WARNING,
-                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND);
-
-        } finally {
-
-            if (br != null) {
-                try {
-                    br.close();
-                } catch (IOException ioe) {
-                    // closeに失敗した場合は何もできないので処理しない
-                }
-            }
-        }
-
-        if (MHH.isDebug()) {
-            MHH.debug("ファイル読込終了");
-        }
+      //IV-V1-2-1 削除開始
+//        if (MHH.isDebug()) {
+//            MHH.debug("ファイル読込開始");
+//        }
+//
+//        String fileLine = null;
+//        Map map = new HashMap();
+//
+//        try {
+//
+//            SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd");
+//            SystemAlarmTestCL frame = (SystemAlarmTestCL) getParentFrame();
+//
+//            // チェック用の日付を生成
+//            Calendar cal = Calendar.getInstance();
+//            Date sysdate = cal.getTime();
+//
+//            // 文字列を日付に変換
+//            Date bottomDate = null;
+//            try {
+//
+//                bottomDate = df.parse(frame.getCalendar().getDate());
+//            } catch (ParseException e) {
+//
+//                // 変換に失敗することはありえないはず
+//            }
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("有効範囲：" + bottomDate + "～" + sysdate);
+//            }
+//
+//            // カンマ区切りで分割
+//            while ((fileLine = br.readLine()) != null) {
+//
+//                // 指定された文字列を "," で分割
+//                String[] strArray = fileLine.split(",", -1);
+//
+//                // 分割した要素数チェック
+//                if (strArray.length < 8) {
+//                    if (MHH.isDebug()) {
+//                        MHH.debug("フォーマット不正 - 要素数=" + strArray.length);
+//                    }
+//                    continue;
+//                }
+//
+//                // 各行のフォーマットは正しいものとして処理する
+//
+//                // 対象判定
+//                if (!judgeTarget(strArray)) {
+//                    continue;
+//                }
+//
+//                String billNm = StringUtil.rtrim(
+//                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_BILL]);
+//
+//                // ビル名称をキーにMapへ格納
+//                SystemAlarmTestTbseBInfo info = (SystemAlarmTestTbseBInfo) map.get(billNm);
+//                if (info == null) {
+//                    info = new SystemAlarmTestTbseBInfo();
+//                    map.put(billNm, info);
+//                    info.setBillNm(billNm);
+//                    info.setReceiveDateMj(new ArrayList());
+//                    info.setReceiveDateMn(new ArrayList());
+//                }
+//
+//                String receiveDateMj = createReceiveDate(
+//                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_RECEIVE_MJ],
+//                        sysdate,
+//                        bottomDate);
+//                String receiveDateMn = createReceiveDate(
+//                        strArray[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_RECEIVE_MN],
+//                        sysdate,
+//                        bottomDate);
+//
+//                info.getReceiveDateMj().add(receiveDateMj);
+//                info.getReceiveDateMn().add(receiveDateMn);
+//            }
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("TBSE-B情報:" + map.toString());
+//            }
+//
+//            // 画面表示されているデータとの突合処理
+//            List tableRowList = frame.getVisibleTable().getSnapShotGroupRowList();
+//            int size = tableRowList.size();
+//
+//            for (int i = 0; i < size; i++) {
+//
+//                SystemAlarmTestTableRow row = (SystemAlarmTestTableRow) tableRowList.get(i);
+//
+//                // CW31-0171 SI 削除開始
+//                //row.setTbseBInfo(new SystemAlarmTestTbseBInfo());
+//                // CW31-0171 SI 削除終了
+//
+//                // 旧Ｂ系接続有り以外の場合、処理しない
+//                if (row.getInfoTransEquipInfoBO().getObLineFlg() != OBLineFlgConstants.FLAG_ON) {
+//                    continue;
+//                }
+//
+//                String billNm = StringUtil.rtrim(row.getInfoTransEquipInfoBO().getBillNm());
+//
+//                // 突合情報が存在しない場合、処理しない
+//                SystemAlarmTestTbseBInfo info = (SystemAlarmTestTbseBInfo) map.get(billNm);
+//                if (info == null) {
+//                    continue;
+//                }
+//
+//                // 行グループのTBSE-B情報をクリア
+//                row.clearTbseB();
+//
+//                // 行グループにTBSE-B情報を設定
+//                row.setTbseBInfo(info);
+//
+//                if (info.isAlarmNoticeUm()) {
+//                    // 警報通知有りの場合、画面に「警報通知有り」を設定
+//                    row.setAlarmNoticeBKei();
+//                } else {
+//                    // 警報通知有り以外の場合、画面の「警報通知有り」を消去
+//                    row.clearAlarmNoticeBKei();
+//                }
+//            }
+//
+//            // 画面更新
+//            frame.getVisibleTable().repaint();
+//
+//        } catch (IOException e) {
+//
+//            // ダイアログ表示
+//            dialog = BaseDialog.createDialog(
+//                    this.getParentFrame(), SystemAlarmTestCL.FUNCTION_NAME,
+//                    (String) null,
+//                    DialogConstants.BUTTON_KIND_OK,
+//                    DialogConstants.MESSAGE_KIND_WARNING,
+//                    SystemAlarmTestConstants.MESSAGE_ID_FILE_NOT_FOUND);
+//
+//        } finally {
+//
+//            if (br != null) {
+//                try {
+//                    br.close();
+//                } catch (IOException ioe) {
+//                    // closeに失敗した場合は何もできないので処理しない
+//                }
+//            }
+//        }
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("ファイル読込終了");
+//        }
+      //IV-V1-2-1 削除終了
     }
 
     /**
@@ -234,16 +237,18 @@ final class SystemAlarmTestFileReadEventThread extends AbstractEventThread {
      */
     protected void terminate() {
 
-        if (this.dialog != null) {
-            // ダイアログが存在するとき
-            // AWTイベントディスパッチスレッドで非同期的に実行
-            SwingUtilities.invokeLater(new Runnable() {
-                public void run() {
-                    // ダイアログを表示
-                    dialog.showDialog();
-                }
-            });
-        }
+      //IV-V1-2-1 削除開始
+//        if (this.dialog != null) {
+//            // ダイアログが存在するとき
+//            // AWTイベントディスパッチスレッドで非同期的に実行
+//            SwingUtilities.invokeLater(new Runnable() {
+//                public void run() {
+//                    // ダイアログを表示
+//                    dialog.showDialog();
+//                }
+//            });
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -255,47 +260,50 @@ final class SystemAlarmTestFileReadEventThread extends AbstractEventThread {
      */
     private boolean judgeTarget(String[] csvList) {
 
-        String siten = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_SITEN]);
-        String eigyo = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_EIGYO]);
-        String sc = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_SC]);
-        String billNm = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_BILL]);
-
-        SystemAlarmTestCL frame = (SystemAlarmTestCL) getParentFrame();
-        BilInfoBO checkBo = frame.getBilInfoBO();
-
-        boolean checker = false;
-
-        do {
-
-            // エリアのチェック
-            if ("".equals(siten)) {
-                break;
-            }
-            if (!StringUtil.rtrim(checkBo.getSitenNm()).equals(siten)) {
-                break;
-            }
-
-            // 県域支店のチェック
-            if (!StringUtil.rtrim(checkBo.getEigyoNm()).equals(eigyo)) {
-                break;
-            }
-
-            // サービスセンタのチェック
-            if (!StringUtil.rtrim(checkBo.getScNm()).equals(sc)) {
-                break;
-            }
-
-            // ビルのチェック（ビル選択時のみ）
-            if (checkBo.getBillId() != null
-                && !StringUtil.rtrim(checkBo.getBillNm()).equals(billNm)) {
-                break;
-            }
-
-            checker = true;
-
-        } while (false);
-
-        return checker;
+      //IV-V1-2-1 変更開始
+//        String siten = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_SITEN]);
+//        String eigyo = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_EIGYO]);
+//        String sc = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_SC]);
+//        String billNm = StringUtil.rtrim(csvList[SystemAlarmTestConstants.TBSE_B_FILE_INDEX_BILL]);
+//
+//        SystemAlarmTestCL frame = (SystemAlarmTestCL) getParentFrame();
+//        BilInfoBO checkBo = frame.getBilInfoBO();
+//
+//        boolean checker = false;
+//
+//        do {
+//
+//            // エリアのチェック
+//            if ("".equals(siten)) {
+//                break;
+//            }
+//            if (!StringUtil.rtrim(checkBo.getSitenNm()).equals(siten)) {
+//                break;
+//            }
+//
+//            // 県域支店のチェック
+//            if (!StringUtil.rtrim(checkBo.getEigyoNm()).equals(eigyo)) {
+//                break;
+//            }
+//
+//            // サービスセンタのチェック
+//            if (!StringUtil.rtrim(checkBo.getScNm()).equals(sc)) {
+//                break;
+//            }
+//
+//            // ビルのチェック（ビル選択時のみ）
+//            if (checkBo.getBillId() != null
+//                && !StringUtil.rtrim(checkBo.getBillNm()).equals(billNm)) {
+//                break;
+//            }
+//
+//            checker = true;
+//
+//        } while (false);
+//
+//        return checker;
+      return false;
+      //IV-V1-2-1 変更終了
     }
 
     /**
@@ -309,37 +317,40 @@ final class SystemAlarmTestFileReadEventThread extends AbstractEventThread {
      */
     private String createReceiveDate(String dateString, Date sysdate, Date bottomDate) {
 
-        if ("".equals(dateString)) {
-            // 空文字の場合はnullを返却
-            return null;
-        }
-
-        if ("－".equals(dateString)) {
-            // "－" の場合はnullを返却
-            return null;
-        }
-
-        // 受信日時を日付型へ変換
-        SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd HH:mm");
-        df.setLenient(true);
-        Date inputDate = null;
-        try {
-            inputDate = df.parse(dateString);
-        } catch (ParseException e) {
-            // 変換に失敗した場合、nullを返却
-            return null;
-        }
-
-        // 日付が有効範囲外の場合
-        if (bottomDate.compareTo(inputDate) > 0
-                || sysdate.compareTo(inputDate) < 0) {
-
-            // nullを返却
-            return null;
-        }
-
-        // チェックＯＫの場合、そのまま返却
-        return dateString;
+      //IV-V1-2-1 変更開始
+//        if ("".equals(dateString)) {
+//            // 空文字の場合はnullを返却
+//            return null;
+//        }
+//
+//        if ("－".equals(dateString)) {
+//            // "－" の場合はnullを返却
+//            return null;
+//        }
+//
+//        // 受信日時を日付型へ変換
+//        SimpleDateFormat df = new SimpleDateFormat("yyyy/MM/dd HH:mm");
+//        df.setLenient(true);
+//        Date inputDate = null;
+//        try {
+//            inputDate = df.parse(dateString);
+//        } catch (ParseException e) {
+//            // 変換に失敗した場合、nullを返却
+//            return null;
+//        }
+//
+//        // 日付が有効範囲外の場合
+//        if (bottomDate.compareTo(inputDate) > 0
+//                || sysdate.compareTo(inputDate) < 0) {
+//
+//            // nullを返却
+//            return null;
+//        }
+//
+//        // チェックＯＫの場合、そのまま返却
+//        return dateString;
+      return null;
+      //IV-V1-2-1 変更終了
     }
 }
 

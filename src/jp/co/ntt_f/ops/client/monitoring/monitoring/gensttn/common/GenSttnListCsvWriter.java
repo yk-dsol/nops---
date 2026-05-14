@@ -12,6 +12,8 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlist.
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.commtrblgensttnlistfilter.CommTrblGenSttnListFilterCL;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlist.TrblGenSttnListCL;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlistfilter.TrblGenSttnListFilterCL;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 
 
 /**
@@ -19,11 +21,12 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlistfilte
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - なし。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/12/22 v2_2-14 変更
  *            2007/02/06 CW23-7004SI バグ修正
  *            2007/02/07 CW23-7012SI バグ修正
- *            2007/09/19 v3_1-20 変更</p>
+ *            2007/09/19 v3_1-20 変更
+ *            2026/02/20 IV-V1-2-1 変更。</p>
  * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
@@ -31,6 +34,7 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.trblgensttnlistfilte
  * @author 2007/02/06 李 可 CW23-7004SI バグ修正
  * @author 2007/02/07 中嶋　善夫 CW23-7012SI バグ修正
  * @author 2007/09/19 方 頴慧 v3_1-20 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
  */
 public final class GenSttnListCsvWriter {
 

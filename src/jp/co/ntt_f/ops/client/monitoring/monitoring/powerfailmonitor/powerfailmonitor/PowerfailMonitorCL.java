@@ -7,32 +7,59 @@ import java.awt.Toolkit;
 // CW22-0230SI 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+// IV-V1-2-3 追加行
+import java.awt.event.MouseEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+// IV-V1-2-1 追加行
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-
+// IV-V1-2-1 追加開始
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+// IV-V1-2-1 追加終了
 import javax.swing.BorderFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
-
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JViewport;
+import javax.swing.border.LineBorder;
+import javax.swing.table.TableColumnModel;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
-import jp.co.ntt_f.ops.client.base.util.ComUtilException;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.util.ComUtilException;
 import jp.co.ntt_f.ops.client.base.util.ExcelHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
@@ -41,7 +68,9 @@ import jp.co.ntt_f.ops.client.common.transitioncontrol.FrameFactory;
 import jp.co.ntt_f.ops.client.common.transitioncontrol.TransitionException;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AsyncPowerfailEventParameters;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
@@ -55,6 +84,13 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.common.FunctionNumCheck;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheException;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheManager;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmInfo;
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.BillInfo;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.EquipOpeStatInfo;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.IAlarmInfoFinder;
+import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.UdgenAlarmInfo;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.MonitoringScreenManager;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.powerfailmonitor.powerfailmonitor.PowerfailMonitorRowGroup.FirstTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.powerfailmonitor.powerfailmonitorupdbillist.PowerfailMonitorUpdBilListCL;
@@ -66,17 +102,22 @@ import jp.co.ntt_f.ops.common.constants.EngineFlgConstants;
 import jp.co.ntt_f.ops.common.constants.MainDuringTrblFlagConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.TokuteiFlgConstants;
+// IV-V1-2-3 追加開始
+import jp.co.ntt_f.ops.common.constants.EngBatSbtCdConstants;
+import jp.co.ntt_f.ops.common.constants.TikiTansiSbtCdConstants;
+// IV-V1-2-3 追加終了
 import jp.co.ntt_f.ops.message.cs.monitoring.powerfailmonitor.powerfailerase.PowerfailEraseDetailBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備監視システム 停電監視機能の画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6 1.6.0, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/01/16 v2_2-18 新規</p>
  * <p>[履 歴] 2007/03/08 CW22-0095SI 対応。</p>
  * <p>[履 歴] 2007/03/08 CW22-0129SI 修正。</p>
@@ -86,8 +127,10 @@ import com.klg.jclass.table.JCTableEnum;
  *            2007/09/18 v3_1-99 変更
  *            2007/11/30 v3_2-365 変更
  *            2008/03/17 CW32-0361SI 変更
- *            2013/02/21 CWII-1831 修正。</p>
- * <p>Copyright(c) 2007,2013 NTT FACILITIES. All rights reserved.</p>
+ *            2013/02/21 CWII-1831 修正。
+ *            2026/02/25 IV-V1-2-1 変更
+ *            2026/03/23 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2007,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2007/01/16 原口 雅則 初版
  * @author 2007/03/08 重井 真 CW22-0095SI 故障対応
@@ -99,6 +142,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/11/30 方 頴慧 v3_2-365 変更
  * @author 2008/03/17 方 頴慧 CW32-0361SI 修正
  * @author 2013/02/21 水野 陽一 CWII-1831 修正
+ * @author 2026/02/25 石井 大樹 IV-V1-2-1 変更
+ * @author 2026/03/23 石井 大樹 IV-V1-2-3 変更
  */
 public final class PowerfailMonitorCL extends AbstractAsyncFrame
     implements ICallBackFramelessSort, IDoubleBufferedTableOwner {
@@ -172,6 +217,23 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
         // 蓄電池放電残時間
         60
     };
+
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダーテーブルです
+     */
+    private BaseTable headerTable = null;
+
+    /**
+     * スクロールペインです
+     */
+    private JScrollPane sPane = null;
+
+    /**
+     * ヘッダースクロールペインです
+     */
+    private JScrollPane sPaneHeader = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * コマンドボタンのＸ座標です。
@@ -339,7 +401,9 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
      */
     private PowerfailMonitorCL(int width) {
 
-        super(123, 102, width);
+        // IV-V1-2-1 変更行
+        //super(123, 102, width);
+        super(123, 102, width + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -505,9 +569,52 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
             panelMain = new BasePanel();
             panelMain.setLayout(null);
             panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTablePowerfailMonitor(), null);
-            panelMain.add(getBufferTablePowerfailMonitor(), null);
+            // IV-V1-2-1 削除開始
+            // panelMain.add(getTablePowerfailMonitor(), null);
+            // panelMain.add(getBufferTablePowerfailMonitor(), null);
+            // IV-V1-2-1 削除終了
             panelMain.add(getPanelFooter(), null);
+
+            // IV-V1-2-1 追加開始
+            // ヘッダーテーブル用のスクロールペインを生成
+            if (sPaneHeader == null) {
+                sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+                sPaneHeader.setLocation(5, 35);
+                sPaneHeader.setSize(1033, 60);
+                sPaneHeader.setViewport(new JViewport());
+                sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+                sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+                sPaneHeader.setVisible(true);
+
+                headerTable = createTable();
+                // ヘッダテーブルにはデータ行は入れない
+                IBaseTableRowGroup columnHeader = PowerfailMonitorRowGroup.createColumnHeader();
+                headerTable.setColumnHeader(columnHeader);
+
+                sPaneHeader.setViewportView(headerTable);
+                panelMain.add(sPaneHeader, null);
+            }
+
+            // 本体テーブル用のスクロールペインを生成
+            if (sPane == null) {
+                sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+                sPane.setLocation(5, 94);
+                sPane.setSize(1038, 388);
+                sPane.setViewport(new JViewport());
+                sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+                sPane.setBorder(new LineBorder(Color.BLACK, 0));
+                sPane.setVisible(true);
+                panelMain.add(sPane, null);
+            }
+
+            // テーブル作成
+            getTablePowerfailMonitor();
+            // バッファテーブル作成
+            getBufferTablePowerfailMonitor();
+
+            // 初期は表示用テーブルをviewportへ
+            sPane.setViewportView(tablePowerfailMonitor);
+            // IV-V1-2-1 追加終了
 
             // コンテントペインコンポーネントリスナーを生成
             PowerfailMonitorComponentAdapter cpca = new PowerfailMonitorComponentAdapter(this);
@@ -519,10 +626,12 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
             cpca.setMinimumResizeHeight(102);
             // フッタ区画の高さを設定
             cpca.setFooterHeight(35);
-            // 停電監視テーブルのリサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(tablePowerfailMonitor);
-            // 停電監視バッファーテーブルのリサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(bufferTablePowerfailMonitor);
+            // IV-V1-2-1 削除開始
+            // //停電監視テーブルのリサイズと再配置するコンポーネントを登録
+            // cpca.addResizeComponent(tablePowerfailMonitor);
+            // //停電監視バッファーテーブルのリサイズと再配置するコンポーネントを登録
+            // cpca.addResizeComponent(bufferTablePowerfailMonitor);
+            // IV-V1-2-1 削除終了
             // 再配置するコンポーネントを登録(再配置のみでリサイズしない)
             cpca.addRelocationComponent(getPanelFooter());
 
@@ -646,7 +755,10 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
             // 画面位置と画面サイズを復元する
             //v3_2-365 変更行
             //setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 586));
-            setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1058, 586));
+            // IV-V1-2-1 変更行
+            //setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1058, 586));
+            setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1058 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT,
+             586 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
             //CW22-0095SI 追加終了
 
             // 画面可視化
@@ -1018,7 +1130,9 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
 
             tablePowerfailMonitor = createTable();
             // テーブルのサイズと位置を設定
-            tablePowerfailMonitor.setLocation(5, 35);
+			// IV-V1-2-1 変更行
+            // tablePowerfailMonitor.setLocation(5, 35);
+            tablePowerfailMonitor.setLocation(0, 0);
             // テーブルを表示に設定
             tablePowerfailMonitor.setVisible(true);
         }
@@ -1037,7 +1151,9 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
 
             bufferTablePowerfailMonitor = createTable();
             // バッファテーブルのサイズと位置を設定
-            bufferTablePowerfailMonitor.setLocation(5, 35);
+            // IV-V1-2-1 変更行
+            // bufferTablePowerfailMonitor.setLocation(5, 35);
+            bufferTablePowerfailMonitor.setLocation(0, 0);
             // バッファテーブルを非表示に設定
             bufferTablePowerfailMonitor.setVisible(false);
         }
@@ -1052,65 +1168,128 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
-        BaseTable table = new BaseTable();
+        // IV-V1-2-1 削除行
+        // BaseTable table = new BaseTable();
 
-        // 垂直方向のスクロールバーは常に表示
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
-        // テーブルの行の高さを42ピクセルで設定
-        table.setPixelHeight(JCTableEnum.ALL, 42);
-        // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-        // 枠線
-        table.setBorder(BorderFactory.createEtchedBorder());
-        // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = PowerfailMonitorRowGroup.createColumnHeader();
+		// IV-V1-2-1 追加開始
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, TABLE_COLUMN_WIDTH) {
+        // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+        
+                Object value = getValueAt(row,col);
+                
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(row);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+                
+                // 蓄電池最短保持時間の詳細情報表示
+                if (col == PowerfailMonitorRowGroup.DISCHARTIM_COL) {
+                    // ツールチップ表示
+                    String detail;
+                    
+                    // 最短保持時間表示有無判断
+                    boolean isRowNotBlank = value != null && !value.toString().trim().isEmpty();
+                    
+                    try {
+                        // 最短保持時間が表示されている場合
+                        if(isRowNotBlank) {
+                            detail = buildToolTipTable(group);
+                            return detail;
+                        }
+                      
+                    } catch (AlarmCacheException event) {
+                        // 例外が存在しない場合及びインスタンスが InterruptedException 以外の場合
+                        if (!(event.getCause() != null && event.getCause() instanceof InterruptedException)) {
 
-        // カラムヘッダのサイズを取得
-        int[] columnWidth = getTableWidth();
+                            // システム異常ログを出力
+                            writeFatalErroLog(ID_SYSTEM_ERROR_LOG, event);
 
-        // 非表示のカラムがある場合があるので、テーブルサイズをリサイズ
-        int tableWidth = 0;
-        for (int i = 0; i < columnWidth.length; i++) {
-            tableWidth += columnWidth[i];
-        }
-        table.setSize(tableWidth + WIDTH_SCROLL_BAR, 479);
-        tableMaximumWidth = tableWidth;
+                            // 画面終了フラグを終了に設定
+                            setFrameEndFlag(true);
 
-        // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, columnWidth);
-        //v3_2-365 変更開始
-        // テーブルのカラムヘッダーのスパン(マージ)を設定
-        //table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-        //table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-        //table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-        //table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-        //table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
-        //table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
-        //table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
-        //table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
-        //table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
-        //table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
-        //table.addSpannedRange(new JCCellRange(0, 10, 1, 10));
-        //table.addSpannedRange(new JCCellRange(0, 11, 1, 11));
-        //table.addSpannedRange(new JCCellRange(0, 12, 0, 15));
-        //table.addSpannedRange(new JCCellRange(0, 16, 1, 16));
+                            // エラーダイアログを表示
+                            showErrorDialog(ID_SYSTEM_ERROR);
+                        }
+                    }
+                } else {
+                    // ツールチップ非表示
+                    setToolTipText(null);
+                }
+                
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
+        // IV-V1-2-1 追加終了
 
-        table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
-        table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
-        table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
-        table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
-        table.addSpannedRange(new JCCellRange(0, 10, 1, 10));
-        table.addSpannedRange(new JCCellRange(0, 11, 1, 11));
-        table.addSpannedRange(new JCCellRange(0, 12, 1, 12));
-        table.addSpannedRange(new JCCellRange(0, 13, 0, 16));
-        table.addSpannedRange(new JCCellRange(0, 17, 1, 17));
+
+        // IV-V1-2-1 削除開始
+        // // 垂直方向のスクロールバーは常に表示
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
+        // // テーブルの行の高さを42ピクセルで設定
+        // table.setPixelHeight(JCTableEnum.ALL, 42);
+        // // セルタイプを設定
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // // 枠線
+        // table.setBorder(BorderFactory.createEtchedBorder());
+        // // カラムヘッダーを生成
+        // IBaseTableRowGroup columnHeader = PowerfailMonitorRowGroup.createColumnHeader();
+
+        // // カラムヘッダのサイズを取得
+        // int[] columnWidth = getTableWidth();
+
+        // // 非表示のカラムがある場合があるので、テーブルサイズをリサイズ
+        // int tableWidth = 0;
+        // for (int i = 0; i < columnWidth.length; i++) {
+        //     tableWidth += columnWidth[i];
+        // }
+        // table.setSize(tableWidth + WIDTH_SCROLL_BAR, 479);
+        // tableMaximumWidth = tableWidth;
+
+        // // テーブルにカラムヘッダーを設定
+        // table.setColumnHeader(columnHeader, columnWidth);
+        // //v3_2-365 変更開始
+        // // テーブルのカラムヘッダーのスパン(マージ)を設定
+        // //table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+        // //table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+        // //table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+        // //table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+        // //table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+        // //table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
+        // //table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
+        // //table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
+        // //table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
+        // //table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
+        // //table.addSpannedRange(new JCCellRange(0, 10, 1, 10));
+        // //table.addSpannedRange(new JCCellRange(0, 11, 1, 11));
+        // //table.addSpannedRange(new JCCellRange(0, 12, 0, 15));
+        // //table.addSpannedRange(new JCCellRange(0, 16, 1, 16));
+
+        // table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+        // table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+        // table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+        // table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+        // table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+        // table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
+        // table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
+        // table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
+        // table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
+        // table.addSpannedRange(new JCCellRange(0, 9, 1, 9));
+        // table.addSpannedRange(new JCCellRange(0, 10, 1, 10));
+        // table.addSpannedRange(new JCCellRange(0, 11, 1, 11));
+        // table.addSpannedRange(new JCCellRange(0, 12, 1, 12));
+        // table.addSpannedRange(new JCCellRange(0, 13, 0, 16));
+        // table.addSpannedRange(new JCCellRange(0, 17, 1, 17));
         //v3_2-365 変更終了
+        // IV-V1-2-1 削除終了
         // マウスアダプタを登録
         table.addMouseListener(mouseAdapter);
         // マウスモーションアダプタを登録
@@ -1118,6 +1297,171 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
 
         return table;
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 蓄電池最短保持時間の詳細情報表示用HTMLテーブル文字列を返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param group ビル状況一覧フィルタ機能で使用する行グループ
+     * @return 詳細情報表示用HTMLテーブル文字列
+     * @throws AlarmCacheException 
+     */
+    private String buildToolTipTable(IBaseTableRowGroup group) throws AlarmCacheException {
+      
+        // 詳細情報表示用HTMLテーブル文字列
+        StringBuilder tooltip = new StringBuilder();
+        
+        PowerfailMonitorRowGroup rowGroup = (PowerfailMonitorRowGroup) group;
+        PowerfailMonitorAlarmInfo alarmInfo = rowGroup.getAlarmInfo();
+
+        // ビルＩＤ取得
+        String bilId = alarmInfo.getBillId();
+
+        // ビル情報を格納するリスト
+        List billInfoList = new ArrayList();
+
+        // 蓄電池最短保持時間の詳細情報表示処理で使用するビル情報取得処理のオブジェクトを生成
+        PowerfailMonitorBillInfoCacheReader reader = new PowerfailMonitorBillInfoCacheReader();
+        // ビル情報取得マネージャを取得
+        AlarmCacheManager manager = AlarmCacheManager.getInstance();
+        // ビル情報の取得処理を実行
+        billInfoList = (List) manager.readCache(reader, bilId);
+        BillInfo billInfo = (BillInfo) billInfoList.get(0);
+
+        // ビル情報から設備運転状態情報を取得
+        List equipOpeStatInfoList = new ArrayList();
+        equipOpeStatInfoList = billInfo.getEquipOpeStatInfoList();
+
+        // ビル情報から発生中警報情報を取得
+        UdgenAlarmInfo udgenAlarmInfo = billInfo.getUdgenAlarmInfo();
+
+        // 詳細情報表示用ＭＡＰを作成
+        Map<Integer, PowerfailMonitorDetailInfo> detailInfomap = new HashMap<Integer, PowerfailMonitorDetailInfo>();
+
+        // 詳細情報表示パラメータを作成
+        PowerfailMonitorDetailInfo detailInfo = new PowerfailMonitorDetailInfo();
+
+        int equipOpeStatInfoListCount = equipOpeStatInfoList.size();
+      
+        // 設備運転状態情報の数分ループを開始
+        for (int i = 0; i < equipOpeStatInfoListCount; i++) {
+
+            // 発生中警報情報の蓄電池放電中件数が0件以下の場合、以降の処理をスキップし、次のループ処理に移る
+            if (udgenAlarmInfo.getAccumuDischgCnt() < 0) {
+                continue;
+            }
+
+            // ビル情報から発生・復旧識別が発生かつ、地気端子種別が「蓄電池放電」の警報情報を取得
+            List alarmInfoList = billInfo.findAlarmInfoList(new PowerfailMonitorTargetFinder());
+
+            // 取得した警報情報の数分ループ処理を開始
+            int alarmInfoListCount = alarmInfoList.size();
+        
+            for (int j = 0; j < alarmInfoListCount; j++) {
+
+                // 警報情報
+                AlarmInfo cacheAlarmInfo = (AlarmInfo) alarmInfoList.get(j);
+          
+                // 設備運転状態情報
+                EquipOpeStatInfo equipOpeStatInfo = (EquipOpeStatInfo) equipOpeStatInfoList.get(i);
+
+                // 警報情報の監視装置ＩＤと/設備運転状態情報の監視装置ＩＤが同じ場合
+                if (cacheAlarmInfo.getSotiId().equals(equipOpeStatInfo.getSotiId())) {
+
+                    // 設備運転状態情報のエンジン・蓄電池ＣＤが蓄電池（－４８Ｖ系）だった場合
+                    if (equipOpeStatInfo.getEngbatsbtCd().equals(EngBatSbtCdConstants.BAT_48V)) {
+
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
+
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
+
+                            // 詳細情報表示パラメータの最短保持時間(-48V)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTime48() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(-48V)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                            }
+                        } else {
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTime48(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                        }
+                    } else {
+                        // 設備運転状態情報の資産管理会社ＣＤが存在する場合
+                        if (detailInfomap.containsKey(equipOpeStatInfo.getSSisnkaiCd())) {
+
+                            // 設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを取得
+                            detailInfo = detailInfomap.get(equipOpeStatInfo.getSSisnkaiCd());
+
+                            // 詳細情報表示パラメータの最短保持時間(その他)と設備運転状態情報の運転可能初期時間を比較し、運転可能初期時間の方が短かった場合
+                            if (detailInfo.getMinHoldingTimeOth() > equipOpeStatInfo.getUntenImTm()) {
+
+                                // 最短保持時間(その他)を運転可能初期時間に上書きし、設備運転状態情報の資産管理会社ＣＤをキーとして詳細情報表示パラメータを上書きする。
+                                detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                                detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(),detailInfo);
+                            }
+                        } else {
+                            // 詳細情報表示パラメータに現ループで処理している設備運転状態情報を設定
+                            detailInfo.setSSisnkaiNm(equipOpeStatInfo.getsSisnkaiNm());
+                            detailInfo.setMinHoldingTimeOth(equipOpeStatInfo.getUntenImTm());
+                            detailInfomap.put(equipOpeStatInfo.getSSisnkaiCd(), detailInfo);
+                        }
+                    }
+                }
+            }
+            
+            if(detailInfomap.isEmpty()) {
+                continue;
+            }
+
+            // 詳細情報表示用ＭＡＰをキー（資産管理会社ＣＤ）の昇順にソート
+            Map<Integer, PowerfailMonitorDetailInfo> sortedDetailInfomap = new TreeMap(detailInfomap);
+
+            // 詳細情報表示用の表作成
+            tooltip.append("<html>");
+            tooltip.append("<table border='1' cellpadding='3' cellspacing='0'>");
+
+            // 詳細情報表示用ＭＡＰの要素数分ループを開始
+            for(PowerfailMonitorDetailInfo sortedDetailInfo : sortedDetailInfomap.values()) {
+        
+                 // 詳細情報表示パラメータの最短保持時間(-48V)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「-48V」、3列目に詳細情報表示パラメータの最短保持時間(-48V)を設定する。
+                if (sortedDetailInfo.getMinHoldingTime48() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>-48V</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTime48())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+                // 詳細情報表示パラメータの最短保持時間(その他)の値が初期値以外の場合
+                // 詳細情報表示用の表に行を追加し、1列目に詳細情報表示パラメータの資産管理会社名、2列目に「その他」、3列目に詳細情報表示パラメータの最短保持時間(その他)を設定する。
+                if (sortedDetailInfo.getMinHoldingTimeOth() != NullValueConstants.INT_NULL) {
+                    tooltip.append("<tr>");
+                    tooltip.append("<td>").append(sortedDetailInfo.getSSisnkaiNm()).append("</td>");
+                    tooltip.append("<td>その他</td>");
+                    // 運転可能初期時間がnullの場合は、"未設定"を表示する
+                    tooltip.append("<td>").append(sortedDetailInfo.chgHhMmTime(sortedDetailInfo.getMinHoldingTimeOth())).append("</td>");
+                    tooltip.append("<tr>");
+                }
+            }
+            tooltip.append("</table>");
+            tooltip.append("</html>");
+        }
+        
+        // 詳細情報表示用の表をツールチップに設定
+        if(!tooltip.isEmpty()) {
+            return tooltip.toString();
+        } else {
+            return null;
+        }
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] テーブルカラムヘッダのサイズを設定します。</p>
@@ -1256,10 +1600,53 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
 
         // カラムヘッダーを生成
         IBaseTableRowGroup columnHeader = PowerfailMonitorRowGroup.createColumnHeader();
+		// IV-V1-2-1 変更開始
+		// visibleTable.setColumnHeader(columnHeader, columnWidth);
+        // hiddenTable.setColumnHeader(columnHeader, columnWidth);
+        visibleTable.setColumnHeader(columnHeader);
+        hiddenTable.setColumnHeader(columnHeader);
 
-        visibleTable.setColumnHeader(columnHeader, columnWidth);
-        hiddenTable.setColumnHeader(columnHeader, columnWidth);
+        // IV-V1-2-1 追加開始
+        if (headerTable != null) {
+            headerTable.setColumnHeader(columnHeader);
+        }
+
+        forceFixColumnWidths(visibleTable, columnWidth);
+        forceFixColumnWidths(hiddenTable, columnWidth);
+        forceFixColumnWidths(headerTable, columnWidth);
+        // IV-V1-2-1 追加終了
     }
+	
+	// IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 列幅を固定化します
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     */
+    private static void forceFixColumnWidths(BaseTable table, int[] widths) {
+        if (table == null || widths == null) return;
+
+        TableColumnModel cm = table.getColumnModel();
+        int n = Math.min(cm.getColumnCount(), widths.length);
+
+        // AutoResize による縮みも抑止
+        if (table instanceof JTable jTable) {
+            jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        }
+
+        for (int i = 0; i < n; i++) {
+            int w = Math.max(0, widths[i]);
+            if (w == 0) {
+                // 非表示列想定
+                cm.getColumn(i).setPreferredWidth(0);
+                continue;
+            }
+            cm.getColumn(i).setPreferredWidth(w);
+            cm.getColumn(i).setMinWidth(w);
+            cm.getColumn(i).setMaxWidth(w);
+        }
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 印刷ボタンを押下すると呼び出されます。</p>
@@ -1529,8 +1916,10 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     hiddenTable.setVisible(true);
-                    hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
-                    hiddenTable.getHorizSB().setValue(visibleTable.getHorizSB().getValue());
+                    // IV-V1-2-1 削除開始
+                    // hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // hiddenTable.getHorizSB().setValue(visibleTable.getHorizSB().getValue());
+                    // IV-V1-2-1 削除終了
                 }
             });
         } catch (InterruptedException e) {
@@ -1818,7 +2207,10 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
 
                             // 監視装置IDが一致した場合
                             if (sotiId.equals(rowGroup.getAlarmInfo().getSotiId())) {
-
+								// IV-V1-2-1 追加開始
+                                Calendar cal = Calendar.getInstance();
+                                alarmInfo.setBatOtherAlarmGenDt(cal.getTime());
+                                // IV-V1-2-1 追加終了
                                 // 行グループリストの指定位置の行グループを更新
                                 rowGroupList.set(j, new PowerfailMonitorRowGroup(alarmInfo));
                                 billExistsFlg = true;
@@ -2020,8 +2412,10 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     hiddenTable.setVisible(true);
-                    hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
-                    hiddenTable.getHorizSB().setValue(visibleTable.getHorizSB().getValue());
+                    // IV-V1-2-1 削除開始
+                    // hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // hiddenTable.getHorizSB().setValue(visibleTable.getHorizSB().getValue());
+                    // IV-V1-2-1 削除終了
                 }
             });
         } catch (InterruptedException e) {
@@ -3185,6 +3579,45 @@ public final class PowerfailMonitorCL extends AbstractAsyncFrame
         logHelper.setException(exception);
         logHelper.writeLog();
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 停電監視機能で使用する警報情報抽出条件です。</p>
+     * <p>[詳 細] 蓄電池最短保持時間の詳細情報表示処理の際に使用されます。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * @author 石井 大樹
+     */
+    private static final class PowerfailMonitorTargetFinder implements IAlarmInfoFinder {
+
+        /**
+         * <p>[概 要] コンストラクタです。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         */
+        private PowerfailMonitorTargetFinder() {
+        }
+
+        /**
+         * <p>[概 要] 指定された警報情報が抽出条件に一致するかどうかを返します。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * @param alarmInfo 警報情報
+         * @return 抽出条件に一致する場合は true、そうでなければ false
+         */
+        public boolean isTargetAlarmInfo(AlarmInfo alarmInfo) {
+
+            // 発生・復旧識別が発生かつ、地気端子種別が蓄電池放電の場合
+            if (alarmInfo != null
+                    && alarmInfo.getGenRestDisting() == GenRestDistingConstants.GENERATING
+                    && alarmInfo.getTikitansisbtCd() == TikiTansiSbtCdConstants.BATTERY_DISCHARGE) {
+                return true;
+            }
+            return false;
+        }
+    }
+    // IV-V1-2-3 追加終了
 }
 
 /*

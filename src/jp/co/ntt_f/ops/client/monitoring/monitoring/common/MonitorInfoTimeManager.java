@@ -11,7 +11,8 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
-import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.InformationLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
@@ -34,6 +35,8 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitorm
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.FireEventTask;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.ManyAlarmMaskInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.MonitoringScreenManager;
+// IV-V1-2-3 追加行
+import jp.co.ntt_f.ops.common.constants.KeihouSbtCdConstants;
 import jp.co.ntt_f.ops.common.constants.MonitoringProcessResultConstants;
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.message.cs.monitoring.commonitormanage.commonitormanage.SpecifyWorkFlgGetReqBO;
@@ -51,16 +54,18 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/3/13  CWK2-0259 PT 対応。
  *            2006/8/23  CWK2-0083 FC2 対応。
- *            2007/5/18  CW22-0180 バグ修正。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/5/18  CW22-0180 バグ修正。
+ *            2026/02/13 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 大畑 康一
  * @author 2006/3/13 橋本 浩一 CWK2-0259 PT バグ修正
  * @author 2006/08/23 鈴木 加奈 CWK2-0083 FC2 メッセージ変更
  * @author 2007/05/18 山田 直樹 CW22-0180 バグ修正。
+ * @author 2026/02/13 金 スヒョン IV-V1-2-3 変更
  */
 public final class MonitorInfoTimeManager {
 
@@ -745,10 +750,12 @@ public final class MonitorInfoTimeManager {
      * <p>[備 考] 特にありません。</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/13 IV-V1-2-3 変更。</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $</p>
      * @author 梶村 健太
+     * @author 2026/02/13 金 スヒョン IV-V1-2-3 変更
      */
     private class ManyAlarmMaskUnLockCacheWriter extends AbstractManyAlarmMaskUnLockCacheWriter {
 
@@ -794,16 +801,43 @@ public final class MonitorInfoTimeManager {
 
                 // 多発警報マスク情報取得
                 ManyAlarmMaskInfo manyAlarmMaskInfo = (ManyAlarmMaskInfo) manyAlarmMaskInfoList.get(i);
-                // 多発警報マスク情報．設定日時に指定時間分加算し取得
-                Date maskDate
-                    = new Date(manyAlarmMaskInfo.getChattSetMdt().getTime() + manyMskUnlockInterval);
-
-                // 多発警報マスク情報．設定日時が現在の時刻よりも指定時間以上前かどうかの判定
-                if (!maskDate.before(toDate)) {
-                    // 指定時間以上前でなければ、次へ
+                
+                // IV-V1-2-3 変更開始
+                // 多発マスク情報の警報情報が通信異常以外の場合
+                if(!(manyAlarmMaskInfo.getKeihousbtCd() == KeihouSbtCdConstants.COMM_TROUBLE)) {
+                  
+                  // 多発警報マスク情報．設定日時に指定時間分加算し取得
+                  Date maskDate
+                      = new Date(manyAlarmMaskInfo.getChattSetMdt().getTime() + manyMskUnlockInterval);
+                  
+                  // 多発警報マスク情報．設定日時が現在の時刻よりも指定時間以上前かどうかの判定
+                  if (!maskDate.before(toDate)) {
+                      // 指定時間以上前でなければ、次へ
+                      continue;
+                  }
+                  
+                  // 多発マスク情報の警報情報が通信異常の場合
+                }else if(manyAlarmMaskInfo.getKeihousbtCd() == KeihouSbtCdConstants.COMM_TROUBLE) {
+                  // 多発警報マスク情報．設定日時の23：59よりも前かどうかの判定
+                  Date maskDate
+                      = new Date(manyAlarmMaskInfo.getChattSetMdt().getTime());
+                  
+                  Calendar cal = Calendar.getInstance();
+                  cal.setTime(maskDate);
+                  cal.set(Calendar.HOUR_OF_DAY, 23);
+                  cal.set(Calendar.MINUTE, 59);
+                  cal.set(Calendar.SECOND, 0);
+                  cal.set(Calendar.MILLISECOND, 0);
+                  
+                  Date maskEndDate = cal.getTime();
+                  
+                  if(maskDate.before(maskEndDate)) {
+                    // 23：59より前の場合、次へ
                     continue;
+                  }
                 }
-
+                // IV-V1-2-3 変更終了
+                
                 // -------------------
                 // サーバ更新処理
                 // -------------------

@@ -28,9 +28,11 @@ import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -38,20 +40,33 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setupmonitorareacustterm.SetupMonitorAreaCustTermBO;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
@@ -73,14 +88,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/29 CWK2-0045SI4 対応。
  *            2006/04/27 CWK2-0136FC 対応。
  *            2006/05/17 CWK2-0284SI4 対応。
  *            2006/08/23 CWK2-0127MA 対応。
  *            2012/03/29 II-V1-4 変更。
- *            2012/08/31 CWII-1562 SIバグ修正。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2012/08/31 CWII-1562 SIバグ修正。
+ *            2026/03/23 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $  </p>
  * @author 木下 章子
  * @author 2006/03/29 瀧宮 善正 CWK2-0045SI4 バグ修正
@@ -89,6 +105,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/08/23 西村 正英 CWK2-0127MA 二重押下防止対応
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
  * @author 2012/08/31 林 範そく CWII-1562 SIバグ修正
+ * @author 2026/03/23 彭 淮靖 IV-V1-2-1 削除
  */
 public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
                                                 implements IBilSrchCallBack {
@@ -549,15 +566,17 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void initialize() {
-        //機能IDを設定する
-        this.setFunctionId(FUNCTION_ID);
-        this.setTitle("監視区域設定(お客様端末)");
-        this.setContentPane(getMainPanel());
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 964, 549));
-        //フォーカスを設定する。
-        this.setFocusTraversalPolicy(addFocus());
-        //ポップアップメニューを設定する。
-        this.getPopupMenu();
+        // IV-V1-2-1 削除開始
+        // //機能IDを設定する
+        // this.setFunctionId(FUNCTION_ID);
+        // this.setTitle("監視区域設定(お客様端末)");
+        // this.setContentPane(getMainPanel());
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 964, 549));
+        // //フォーカスを設定する。
+        // this.setFocusTraversalPolicy(addFocus());
+        // //ポップアップメニューを設定する。
+        // this.getPopupMenu();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -567,65 +586,69 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return フォーカストラヴァーサルポリシー
      */
     private BaseFocusTraversalPolicy addFocus() {
-        // フォーカストラヴァーサルポリシーを生成
-        BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
-        // 「端末名テキストフィールド」をフォーカスオーダー次に設定
-        order.addOrderComponent(termNameTextField);
-        // 「エリアコンボボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(areaComboBox);
-        // 「県域コンボボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(prefectureComboBox);
-        // 「サービスセンタコンボボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(scComboBox);
-        // 「ビルコンボボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(bilComboBox);
-        // 「追加ボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(addButton);
-        // 「ビル検索ボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(bilSeachButton);
-        // 「全ビルラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(allBillRadioButton);
-        // 「ビル資産ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(billsisanRadioButton);
-        // 「業拡設備ありビルラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(gyokakuRadioButton);
-        // 「全設備ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(allequipRadioButton);
-        // 「設備資産ラジオボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(setubisisanRadioButton);
-        // 「SMJチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(smjCheckBox);
-        // 「MJチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(mjCheckBox);
-        // 「MNチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(mnCheckBox);
-        // 「STチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(stCheckBox);
-        // 「USチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(usCheckBox);
-        // 「DIチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(diCheckBox);
-        // 「DTチェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(dtCheckBox);
-        // 「停電チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(powerfailCheckBox);
-        // 「通信異常チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(commTrblCheckBox);
-        // 「RE試験中チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(reTestCheckBox);
-        // 「蓄電池放電チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(storageDischargeCheckBox);
-        // 「蓄電池充電チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(storageChargeCheckBox);
-        // 「エンジン故障チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(engTrblCheckBox);
-        // 「エンジン運転チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(engOpeCheckBox);
-        // 「劣化判定中チェックボックス」をフォーカスオーダー次に設定
-        order.addOrderComponent(lostJudgeCheckBox);
-        // 「閉じるボタン」をフォーカスオーダー次に設定
-        order.addOrderComponent(closeButton);
-        return order;
+        // IV-V1-2-1 削除開始
+        // // フォーカストラヴァーサルポリシーを生成
+        // BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
+        // // 「端末名テキストフィールド」をフォーカスオーダー次に設定
+        // order.addOrderComponent(termNameTextField);
+        // // 「エリアコンボボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(areaComboBox);
+        // // 「県域コンボボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(prefectureComboBox);
+        // // 「サービスセンタコンボボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(scComboBox);
+        // // 「ビルコンボボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(bilComboBox);
+        // // 「追加ボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(addButton);
+        // // 「ビル検索ボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(bilSeachButton);
+        // // 「全ビルラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(allBillRadioButton);
+        // // 「ビル資産ラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(billsisanRadioButton);
+        // // 「業拡設備ありビルラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(gyokakuRadioButton);
+        // // 「全設備ラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(allequipRadioButton);
+        // // 「設備資産ラジオボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(setubisisanRadioButton);
+        // // 「SMJチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(smjCheckBox);
+        // // 「MJチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(mjCheckBox);
+        // // 「MNチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(mnCheckBox);
+        // // 「STチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(stCheckBox);
+        // // 「USチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(usCheckBox);
+        // // 「DIチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(diCheckBox);
+        // // 「DTチェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(dtCheckBox);
+        // // 「停電チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(powerfailCheckBox);
+        // // 「通信異常チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(commTrblCheckBox);
+        // // 「RE試験中チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(reTestCheckBox);
+        // // 「蓄電池放電チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(storageDischargeCheckBox);
+        // // 「蓄電池充電チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(storageChargeCheckBox);
+        // // 「エンジン故障チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(engTrblCheckBox);
+        // // 「エンジン運転チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(engOpeCheckBox);
+        // // 「劣化判定中チェックボックス」をフォーカスオーダー次に設定
+        // order.addOrderComponent(lostJudgeCheckBox);
+        // // 「閉じるボタン」をフォーカスオーダー次に設定
+        // order.addOrderComponent(closeButton);
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return order;
+        return null;
     }
 
     /**
@@ -635,21 +658,25 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   パネル
      */
     private BasePanel getMainPanel() {
-        if (mainPanel == null) {
-            mainPanel = new BasePanel();
-            mainPanel.setLayout(null);
-            mainPanel.add(getTermNameLabel(), null);
-            mainPanel.add(getTermNameTextField(), null);
-            mainPanel.add(getAreaSetupPanel(), null);          // エリア設定パネルを設定します
-            mainPanel.add(getEquipSetupPanel(), null);         // ビル設定パネルを設定します
-            mainPanel.add(getAlarmKindSetupPanel(), null);     // 警報種別設定パネルを設定します
-            mainPanel.add(getTerminalKindSetupPanel(), null);  // 端子種別設定パネルを設定します
-            mainPanel.add(getEntryButton(), null);
-            mainPanel.add(getCloseButton(), null);
-            mainPanel.add(getBilSetupPanel(), null);
-
-        }
-        return mainPanel;
+        // IV-V1-2-1 削除開始
+        // if (mainPanel == null) {
+        //     mainPanel = new BasePanel();
+        //     mainPanel.setLayout(null);
+        //     mainPanel.add(getTermNameLabel(), null);
+        //     mainPanel.add(getTermNameTextField(), null);
+        //     mainPanel.add(getAreaSetupPanel(), null);          // エリア設定パネルを設定します
+        //     mainPanel.add(getEquipSetupPanel(), null);         // ビル設定パネルを設定します
+        //     mainPanel.add(getAlarmKindSetupPanel(), null);     // 警報種別設定パネルを設定します
+        //     mainPanel.add(getTerminalKindSetupPanel(), null);  // 端子種別設定パネルを設定します
+        //     mainPanel.add(getEntryButton(), null);
+        //     mainPanel.add(getCloseButton(), null);
+        //     mainPanel.add(getBilSetupPanel(), null);
+        //
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return mainPanel;
+        return null;
     }
 
     /**
@@ -659,27 +686,31 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    エリア設定パネル
      */
     private BasePanel getAreaSetupPanel() {
-        if (areaSetupPanel == null) {
-            areaSetupPanel = new BasePanel();
-            areaSetupPanel.setLayout(null);
-            areaSetupPanel.setLocation(10, 34);
-            areaSetupPanel.setSize(940, 197);
-            // タイトルボーダー設定
-            areaSetupPanel.setBorder(getAreaSetupTitleBorder());
-            areaSetupPanel.add(getAreaComboBox(), null);
-            areaSetupPanel.add(getAreaLabel(), null);
-            areaSetupPanel.add(getPrefectureLabel(), null);
-            areaSetupPanel.add(getScLabel(), null);
-            areaSetupPanel.add(getBilLabel(), null);
-            areaSetupPanel.add(getAddButton(), null);
-            areaSetupPanel.add(getBilSeachButton(), null);
-            areaSetupPanel.add(getPrefectureComboBox(), null);
-            areaSetupPanel.add(getScComboBox(), null);
-            areaSetupPanel.add(getBilComboBox(), null);
-            areaSetupPanel.add(getAreaSetupTable(), null);
-            areaSetupPanel.add(getBufferAreaTable(), null);
-        }
-        return areaSetupPanel;
+        // IV-V1-2-1 削除開始
+        // if (areaSetupPanel == null) {
+        //     areaSetupPanel = new BasePanel();
+        //     areaSetupPanel.setLayout(null);
+        //     areaSetupPanel.setLocation(10, 34);
+        //     areaSetupPanel.setSize(940, 197);
+        //     // タイトルボーダー設定
+        //     areaSetupPanel.setBorder(getAreaSetupTitleBorder());
+        //     areaSetupPanel.add(getAreaComboBox(), null);
+        //     areaSetupPanel.add(getAreaLabel(), null);
+        //     areaSetupPanel.add(getPrefectureLabel(), null);
+        //     areaSetupPanel.add(getScLabel(), null);
+        //     areaSetupPanel.add(getBilLabel(), null);
+        //     areaSetupPanel.add(getAddButton(), null);
+        //     areaSetupPanel.add(getBilSeachButton(), null);
+        //     areaSetupPanel.add(getPrefectureComboBox(), null);
+        //     areaSetupPanel.add(getScComboBox(), null);
+        //     areaSetupPanel.add(getBilComboBox(), null);
+        //     areaSetupPanel.add(getAreaSetupTable(), null);
+        //     areaSetupPanel.add(getBufferAreaTable(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return areaSetupPanel;
+        return null;
     }
 
     /**
@@ -689,21 +720,25 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    ビル設定パネル
      */
     private BasePanel getBilSetupPanel() {
-        if (bilSetupPanel == null) {
-            bilSetupPanel = new BasePanel();
-            bilSetupPanel.setLayout(null);
-            bilSetupPanel.setBorder(getBilSetupTitleBorder());
-            bilSetupPanel.setLocation(10, 232);
-            bilSetupPanel.setSize(503, 155);
-            bilSetupPanel.add(getBilSetupTable(), null);
-            bilSetupPanel.add(getBufferBilTable(), null);
-            bilGroup = new ButtonGroup();
-            bilSetupPanel.add(getAllBillRadioButton(), null);
-            bilSetupPanel.add(getBillsisanRadioButton(), null);
-            bilSetupPanel.add(getGyokakuRadioButton(), null);
-            bilSetupPanel.add(getGyokakuLabel(), null);
-        }
-        return bilSetupPanel;
+        // IV-V1-2-1 削除開始
+        // if (bilSetupPanel == null) {
+        //     bilSetupPanel = new BasePanel();
+        //     bilSetupPanel.setLayout(null);
+        //     bilSetupPanel.setBorder(getBilSetupTitleBorder());
+        //     bilSetupPanel.setLocation(10, 232);
+        //     bilSetupPanel.setSize(503, 155);
+        //     bilSetupPanel.add(getBilSetupTable(), null);
+        //     bilSetupPanel.add(getBufferBilTable(), null);
+        //     bilGroup = new ButtonGroup();
+        //     bilSetupPanel.add(getAllBillRadioButton(), null);
+        //     bilSetupPanel.add(getBillsisanRadioButton(), null);
+        //     bilSetupPanel.add(getGyokakuRadioButton(), null);
+        //     bilSetupPanel.add(getGyokakuLabel(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilSetupPanel;
+        return null;
     }
 
     /**
@@ -713,19 +748,23 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    設備設定パネル
      */
     private BasePanel getEquipSetupPanel() {
-        if (equipSetupPanel == null) {
-            equipSetupPanel = new BasePanel();
-            equipSetupPanel.setLayout(null);
-            equipSetupPanel.setBorder(getEquipSetupTitleBorder());
-            equipSetupPanel.setLocation(520, 232);
-            equipSetupPanel.setSize(430, 155);
-            equipSetupPanel.add(getEquipSetupTable(), null);
-            equipSetupPanel.add(getBufferEquipTable(), null);
-            equipGroup = new ButtonGroup();
-            equipSetupPanel.add(getAllequipRadioButton(), null);
-            equipSetupPanel.add(getSetubisisanRadioButton(), null);
-        }
-        return equipSetupPanel;
+        // IV-V1-2-1 削除開始
+        // if (equipSetupPanel == null) {
+        //     equipSetupPanel = new BasePanel();
+        //     equipSetupPanel.setLayout(null);
+        //     equipSetupPanel.setBorder(getEquipSetupTitleBorder());
+        //     equipSetupPanel.setLocation(520, 232);
+        //     equipSetupPanel.setSize(430, 155);
+        //     equipSetupPanel.add(getEquipSetupTable(), null);
+        //     equipSetupPanel.add(getBufferEquipTable(), null);
+        //     equipGroup = new ButtonGroup();
+        //     equipSetupPanel.add(getAllequipRadioButton(), null);
+        //     equipSetupPanel.add(getSetubisisanRadioButton(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return equipSetupPanel;
+        return null;
     }
 
     /**
@@ -735,24 +774,28 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    警報種別設定パネル
      */
     private BasePanel getAlarmKindSetupPanel() {
-        if (alarmKindSetupPanel == null) {
-            alarmKindSetupPanel = new BasePanel();
-            alarmKindSetupPanel.setLayout(null);
-            alarmKindSetupPanel.setBorder(getAlarmKindSetupTitleBorder());
-            alarmKindSetupPanel.setLocation(10, 387);
-            alarmKindSetupPanel.setSize(622, 48);
-            alarmKindSetupPanel.add(getSmjCheckBox(), null);
-            alarmKindSetupPanel.add(getMjCheckBox(), null);
-            alarmKindSetupPanel.add(getMnCheckBox(), null);
-            alarmKindSetupPanel.add(getStCheckBox(), null);
-            alarmKindSetupPanel.add(getUsCheckBox(), null);
-            alarmKindSetupPanel.add(getDiCheckBox(), null);
-            alarmKindSetupPanel.add(getPowerfailCheckBox(), null);
-            alarmKindSetupPanel.add(getCommtrblCheckBox(), null);
-            alarmKindSetupPanel.add(getReTestCheckBox(), null);
-            alarmKindSetupPanel.add(getDtCheckBox(), null);
-        }
-        return alarmKindSetupPanel;
+        // IV-V1-2-1 削除開始
+        // if (alarmKindSetupPanel == null) {
+        //     alarmKindSetupPanel = new BasePanel();
+        //     alarmKindSetupPanel.setLayout(null);
+        //     alarmKindSetupPanel.setBorder(getAlarmKindSetupTitleBorder());
+        //     alarmKindSetupPanel.setLocation(10, 387);
+        //     alarmKindSetupPanel.setSize(622, 48);
+        //     alarmKindSetupPanel.add(getSmjCheckBox(), null);
+        //     alarmKindSetupPanel.add(getMjCheckBox(), null);
+        //     alarmKindSetupPanel.add(getMnCheckBox(), null);
+        //     alarmKindSetupPanel.add(getStCheckBox(), null);
+        //     alarmKindSetupPanel.add(getUsCheckBox(), null);
+        //     alarmKindSetupPanel.add(getDiCheckBox(), null);
+        //     alarmKindSetupPanel.add(getPowerfailCheckBox(), null);
+        //     alarmKindSetupPanel.add(getCommtrblCheckBox(), null);
+        //     alarmKindSetupPanel.add(getReTestCheckBox(), null);
+        //     alarmKindSetupPanel.add(getDtCheckBox(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return alarmKindSetupPanel;
+        return null;
     }
 
     /**
@@ -762,19 +805,23 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    端子種別設定パネル
      */
     private BasePanel getTerminalKindSetupPanel() {
-        if (terminalKindSetupPanel == null) {
-            terminalKindSetupPanel = new BasePanel();
-            terminalKindSetupPanel.setLayout(null);
-            terminalKindSetupPanel.setBorder(getTerminalKindSetupTitleBorder());
-            terminalKindSetupPanel.setLocation(10, 435);
-            terminalKindSetupPanel.setSize(494, 49);
-            terminalKindSetupPanel.add(getStorageElectricDischargeCheckBox(), null);
-            terminalKindSetupPanel.add(getStorageChargeCheckBox(), null);
-            terminalKindSetupPanel.add(getEngTrblCheckBox(), null);
-            terminalKindSetupPanel.add(getEngOpeCheckBox(), null);
-            terminalKindSetupPanel.add(getLostJudgeCheckBox(), null);
-        }
-        return terminalKindSetupPanel;
+        // IV-V1-2-1 削除開始
+        // if (terminalKindSetupPanel == null) {
+        //     terminalKindSetupPanel = new BasePanel();
+        //     terminalKindSetupPanel.setLayout(null);
+        //     terminalKindSetupPanel.setBorder(getTerminalKindSetupTitleBorder());
+        //     terminalKindSetupPanel.setLocation(10, 435);
+        //     terminalKindSetupPanel.setSize(494, 49);
+        //     terminalKindSetupPanel.add(getStorageElectricDischargeCheckBox(), null);
+        //     terminalKindSetupPanel.add(getStorageChargeCheckBox(), null);
+        //     terminalKindSetupPanel.add(getEngTrblCheckBox(), null);
+        //     terminalKindSetupPanel.add(getEngOpeCheckBox(), null);
+        //     terminalKindSetupPanel.add(getLostJudgeCheckBox(), null);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return terminalKindSetupPanel;
+        return null;
     }
 
     /**
@@ -784,11 +831,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    エリア設定タイトルボーダー
      */
     private BaseTitledBorder getAreaSetupTitleBorder() {
-        if (areaSetupTitleBorder == null) {
-            areaSetupTitleBorder = new BaseTitledBorder("エリア～ビル設定");
-            areaSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
-        }
-        return areaSetupTitleBorder;
+        // IV-V1-2-1 削除開始
+        // if (areaSetupTitleBorder == null) {
+        //     areaSetupTitleBorder = new BaseTitledBorder("エリア～ビル設定");
+        //     areaSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return areaSetupTitleBorder;
+        return null;
     }
 
     /**
@@ -798,11 +849,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    ビル設定タイトルボーダー
      */
     private BaseTitledBorder getBilSetupTitleBorder() {
-        if (bilSetupTitleBorder == null) {
-            bilSetupTitleBorder = new BaseTitledBorder("ビル(資産管理会社指定)設定");
-            bilSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
-        }
-        return bilSetupTitleBorder;
+        // IV-V1-2-1 削除開始
+        // if (bilSetupTitleBorder == null) {
+        //     bilSetupTitleBorder = new BaseTitledBorder("ビル(資産管理会社指定)設定");
+        //     bilSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilSetupTitleBorder;
+        return null;        
     }
 
     /**
@@ -812,11 +867,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    設備設定タイトルボーダー
      */
     private BaseTitledBorder getEquipSetupTitleBorder() {
-        if (equipSetupTitleBorder == null) {
-            equipSetupTitleBorder = new BaseTitledBorder("設備(資産管理会社指定)設定");
-            equipSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
-        }
-        return equipSetupTitleBorder;
+        // IV-V1-2-1 削除開始
+        // if (equipSetupTitleBorder == null) {
+        //     equipSetupTitleBorder = new BaseTitledBorder("設備(資産管理会社指定)設定");
+        //     equipSetupTitleBorder.setTitleFont(FontFactory.getDefaultBoldFont());
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return equipSetupTitleBorder;
+        return null;
     }
 
     /**
@@ -826,10 +885,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    警報種別設定タイトルボーダー
      */
     private BaseTitledBorder getAlarmKindSetupTitleBorder() {
-        if (alarmKindSetupTitleBorder == null) {
-            alarmKindSetupTitleBorder = new BaseTitledBorder("警報種別設定");
-        }
-        return alarmKindSetupTitleBorder;
+        // IV-V1-2-1 削除開始
+        // if (alarmKindSetupTitleBorder == null) {
+        //     alarmKindSetupTitleBorder = new BaseTitledBorder("警報種別設定");
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return alarmKindSetupTitleBorder;
+        return null;
     }
 
     /**
@@ -839,10 +902,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    端子種別設定タイトルボーダー
      */
     private BaseTitledBorder getTerminalKindSetupTitleBorder() {
-        if (terminalKindSetupTitleBorder == null) {
-            terminalKindSetupTitleBorder = new BaseTitledBorder("端子種別設定");
-        }
-        return terminalKindSetupTitleBorder;
+        // IV-V1-2-1 削除開始
+        // if (terminalKindSetupTitleBorder == null) {
+        //     terminalKindSetupTitleBorder = new BaseTitledBorder("端子種別設定");
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return terminalKindSetupTitleBorder;
+        return null;
     }
 
     /**
@@ -852,12 +919,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    エリアラベル
      */
     private BaseLabel getAreaLabel() {
-        if (areaLabel == null) {
-            areaLabel = new BaseLabel("エリア        :");
-            areaLabel.setLocation(20, 20);
-            areaLabel.setSize(95, 25);
-        }
-        return areaLabel;
+        // IV-V1-2-1 削除開始
+        // if (areaLabel == null) {
+        //     areaLabel = new BaseLabel("エリア        :");
+        //     areaLabel.setLocation(20, 20);
+        //     areaLabel.setSize(95, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return areaLabel;
+        return null;        
     }
 
     /**
@@ -867,12 +938,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    県域ラベル
      */
     private BaseLabel getPrefectureLabel() {
-        if (prefectureLabel == null) {
-            prefectureLabel = new BaseLabel("県域          :");
-            prefectureLabel.setLocation(20, 55);
-            prefectureLabel.setSize(95, 25);
-        }
-        return prefectureLabel;
+        // IV-V1-2-1 削除開始
+        // if (prefectureLabel == null) {
+        //     prefectureLabel = new BaseLabel("県域          :");
+        //     prefectureLabel.setLocation(20, 55);
+        //     prefectureLabel.setSize(95, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return prefectureLabel;
+        return null;
     }
 
     /**
@@ -882,12 +957,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    サービスセンターラベル
      */
     private BaseLabel getScLabel() {
-        if (scLabel == null) {
-            scLabel = new BaseLabel("サービスセンタ:");
-            scLabel.setLocation(20, 90);
-            scLabel.setSize(95, 25);
-        }
-        return scLabel;
+        // IV-V1-2-1 削除開始
+        // if (scLabel == null) {
+        //     scLabel = new BaseLabel("サービスセンタ:");
+        //     scLabel.setLocation(20, 90);
+        //     scLabel.setSize(95, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return scLabel;
+        return null;
     }
 
     /**
@@ -897,12 +976,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return    ビルラベル
      */
     private BaseLabel getBilLabel() {
-        if (bilLabel == null) {
-            bilLabel = new BaseLabel("ビル          :");
-            bilLabel.setLocation(20, 125);
-            bilLabel.setSize(95, 25);
-        }
-        return bilLabel;
+        // IV-V1-2-1 削除開始
+        // if (bilLabel == null) {
+        //     bilLabel = new BaseLabel("ビル          :");
+        //     bilLabel.setLocation(20, 125);
+        //     bilLabel.setSize(95, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilLabel;
+        return null;
     }
 
     /**
@@ -912,25 +995,29 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   全ビルラジオボタン
      */
     private BaseRadioButton getAllBillRadioButton() {
-        if (allBillRadioButton == null) {
-            allBillRadioButton = new BaseRadioButton("全ビル");
-            allBillRadioButton.setBounds(10, 15, 74, 21);
-            allBillRadioButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (allBillRadioButton.isSelected()) {
-                        //ビルテーブルを非活性にする
-                        //CWK2-0284SI4 修正開始
-//                        bilSetupTable.setEnabled(false);
-                        getVisibleBilTable().setEnabled(false);
-//                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, true);
-                        //CWK2-0284SI4 修正修了
-                    }
-                }
-            });
-            bilGroup.add(allBillRadioButton);
-        }
-        return allBillRadioButton;
+        // IV-V1-2-1 削除開始
+        // if (allBillRadioButton == null) {
+        //     allBillRadioButton = new BaseRadioButton("全ビル");
+        //     allBillRadioButton.setBounds(10, 15, 74, 21);
+        //     allBillRadioButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             if (allBillRadioButton.isSelected()) {
+        //                 //ビルテーブルを非活性にする
+        //                 //CWK2-0284SI4 修正開始
+//      //                   bilSetupTable.setEnabled(false);
+        //                 getVisibleBilTable().setEnabled(false);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+        //                 setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, true);
+        //                 //CWK2-0284SI4 修正修了
+        //             }
+        //         }
+        //     });
+        //     bilGroup.add(allBillRadioButton);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return allBillRadioButton;
+        return null;
     }
 
     /**
@@ -940,26 +1027,30 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビル資産ラジオボタン
      */
     private BaseRadioButton getBillsisanRadioButton() {
-        if (billsisanRadioButton == null) {
-            billsisanRadioButton = new BaseRadioButton("ビル資産");
-            billsisanRadioButton.setBounds(10, 35, 97, 21);
-            billsisanRadioButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (billsisanRadioButton.isSelected()) {
-                        //CWK2-0284SI4 修正開始
-//                        //ビルテーブルを非活性にする
-//                        bilSetupTable.setEnabled(false);
-                        //ビルテーブルを活性にする
-                        getVisibleBilTable().setEnabled(true);
-//                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, true);
-                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, true, true);
-                        //CWK2-0284SI4 修正修了
-                    }
-                }
-            });
-            bilGroup.add(billsisanRadioButton);
-        }
-        return billsisanRadioButton;
+        // IV-V1-2-1 削除開始
+        // if (billsisanRadioButton == null) {
+        //     billsisanRadioButton = new BaseRadioButton("ビル資産");
+        //     billsisanRadioButton.setBounds(10, 35, 97, 21);
+        //     billsisanRadioButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             if (billsisanRadioButton.isSelected()) {
+        //                 //CWK2-0284SI4 修正開始
+//      //                   //ビルテーブルを非活性にする
+//      //                   bilSetupTable.setEnabled(false);
+        //                 //ビルテーブルを活性にする
+        //                 getVisibleBilTable().setEnabled(true);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.BUILDING, true);
+        //                 setCheckBoxEnabled(SetteiCdConstants.BUILDING, true, true);
+        //                 //CWK2-0284SI4 修正修了
+        //             }
+        //         }
+        //     });
+        //     bilGroup.add(billsisanRadioButton);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return billsisanRadioButton;
+        return null;
     }
 
     /**
@@ -969,26 +1060,30 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   業拡設備有りビルラジオボタン
      */
     private BaseRadioButton getGyokakuRadioButton() {
-        if (gyokakuRadioButton == null) {
-            gyokakuRadioButton = new BaseRadioButton("業拡設備有りビル");
-            gyokakuRadioButton.setBounds(10, 55, 127, 21);
-            gyokakuRadioButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (gyokakuRadioButton.isSelected()) {
-                        //ビルテーブルを非活性にする
-                        //CWK2-0284SI4 修正開始
-//                        bilSetupTable.setEnabled(false);
-                        getVisibleBilTable().setEnabled(false);
-//                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-                        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, true);
-                        //CWK2-0284SI4 修正修了
-                    }
-                }
-            });
-
-            bilGroup.add(gyokakuRadioButton);
-        }
-        return gyokakuRadioButton;
+        // IV-V1-2-1 削除開始
+        // if (gyokakuRadioButton == null) {
+        //     gyokakuRadioButton = new BaseRadioButton("業拡設備有りビル");
+        //     gyokakuRadioButton.setBounds(10, 55, 127, 21);
+        //     gyokakuRadioButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             if (gyokakuRadioButton.isSelected()) {
+        //                 //ビルテーブルを非活性にする
+        //                 //CWK2-0284SI4 修正開始
+//      //                   bilSetupTable.setEnabled(false);
+        //                 getVisibleBilTable().setEnabled(false);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+        //                 setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, true);
+        //                 //CWK2-0284SI4 修正修了
+        //             }
+        //         }
+        //     });
+        //
+        //     bilGroup.add(gyokakuRadioButton);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return gyokakuRadioButton;
+        return null;
     }
 
     /**
@@ -998,29 +1093,33 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   全設備ラジオボタン
      */
     private BaseRadioButton getAllequipRadioButton() {
-        if (allequipRadioButton == null) {
-            allequipRadioButton = new BaseRadioButton("全設備");
-            allequipRadioButton.setBounds(10, 15, 76, 21);
-            allequipRadioButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (allequipRadioButton.isSelected()) {
-                        //設備テーブルを非活性にする
-                        //CWK2-0284SI4 修正開始
-//                        bilSetupTable.setEnabled(false);
-                        getVisibleEquipTable().setEnabled(false);
-//                        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
-                        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, true);
-//                    } else {
-//                        //設備テーブルを活性にする
-//                        bilSetupTable.setEnabled(true);
-//                        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true);
-                        //CWK2-0284SI4 修正修了
-                    }
-                }
-            });
-            equipGroup.add(allequipRadioButton);
-        }
-        return allequipRadioButton;
+        // IV-V1-2-1 削除開始
+        // if (allequipRadioButton == null) {
+        //     allequipRadioButton = new BaseRadioButton("全設備");
+        //     allequipRadioButton.setBounds(10, 15, 76, 21);
+        //     allequipRadioButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             if (allequipRadioButton.isSelected()) {
+        //                 //設備テーブルを非活性にする
+        //                 //CWK2-0284SI4 修正開始
+//      //                   bilSetupTable.setEnabled(false);
+        //                 getVisibleEquipTable().setEnabled(false);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
+        //                 setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, true);
+//      //               } else {
+//      //                   //設備テーブルを活性にする
+//      //                   bilSetupTable.setEnabled(true);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true);
+        //                 //CWK2-0284SI4 修正修了
+        //             }
+        //         }
+        //     });
+        //     equipGroup.add(allequipRadioButton);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return allequipRadioButton;
+        return null;
     }
 
     /**
@@ -1030,26 +1129,30 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   設備資産ラジオボタン
      */
     private BaseRadioButton getSetubisisanRadioButton() {
-        if (setubisisanRadioButton == null) {
-            setubisisanRadioButton = new BaseRadioButton("設備資産");
-            setubisisanRadioButton.setBounds(10, 35, 76, 21);
-            setubisisanRadioButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (setubisisanRadioButton.isSelected()) {
-                        //CWK2-0284SI4 修正開始
-//                        //設備テーブルを非活性にする
-//                        bilSetupTable.setEnabled(false);
-                        //設備設定を活性にする
-                        getVisibleEquipTable().setEnabled(true);
-//                        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true);
-                        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true, true);
-                        //CWK2-0284SI4 修正修了
-                    }
-                }
-            });
-            equipGroup.add(setubisisanRadioButton);
-        }
-        return setubisisanRadioButton;
+        // IV-V1-2-1 削除開始
+        // if (setubisisanRadioButton == null) {
+        //     setubisisanRadioButton = new BaseRadioButton("設備資産");
+        //     setubisisanRadioButton.setBounds(10, 35, 76, 21);
+        //     setubisisanRadioButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             if (setubisisanRadioButton.isSelected()) {
+        //                 //CWK2-0284SI4 修正開始
+//      //                   //設備テーブルを非活性にする
+//      //                   bilSetupTable.setEnabled(false);
+        //                 //設備設定を活性にする
+        //                 getVisibleEquipTable().setEnabled(true);
+//      //                   setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true);
+        //                 setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, true, true);
+        //                 //CWK2-0284SI4 修正修了
+        //             }
+        //         }
+        //     });
+        //     equipGroup.add(setubisisanRadioButton);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return setubisisanRadioButton;
+        return null;
     }
 
     /**
@@ -1059,12 +1162,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   監視対象外設備含むラベル
      */
     private BaseLabel getGyokakuLabel() {
-        if (gyokakuLabel == null) {
-            gyokakuLabel = new BaseLabel();
-            gyokakuLabel.setBounds(35, 75, 125, 17);
-            gyokakuLabel.setText("(監視対象外設備含む)");
-        }
-        return gyokakuLabel;
+        // IV-V1-2-1 削除開始
+        // if (gyokakuLabel == null) {
+        //     gyokakuLabel = new BaseLabel();
+        //     gyokakuLabel.setBounds(35, 75, 125, 17);
+        //     gyokakuLabel.setText("(監視対象外設備含む)");
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return gyokakuLabel;
+        return null;
     }
 
     /**
@@ -1074,12 +1181,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   端末名ラベル
      */
     private BaseLabel getTermNameLabel() {
-        if (termNameLabel == null) {
-            termNameLabel = new BaseLabel("端末名：");
-            termNameLabel.setLocation(10, 5);
-            termNameLabel.setSize(54, 25);
-        }
-        return termNameLabel;
+        // IV-V1-2-1 削除開始
+        // if (termNameLabel == null) {
+        //     termNameLabel = new BaseLabel("端末名：");
+        //     termNameLabel.setLocation(10, 5);
+        //     termNameLabel.setSize(54, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return termNameLabel;
+        return null;
     }
 
     /**
@@ -1089,13 +1200,17 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   端末名テキストフィールド
      */
     private BaseTextField getTermNameTextField() {
-        if (termNameTextField == null) {
-            termNameTextField = new BaseTextField();
-            termNameTextField.setEditable(false);
-            termNameTextField.setLimitLen(30, false);
-            termNameTextField.setLocation(60, 5);
-        }
-        return termNameTextField;
+        // IV-V1-2-1 削除開始
+        // if (termNameTextField == null) {
+        //     termNameTextField = new BaseTextField();
+        //     termNameTextField.setEditable(false);
+        //     termNameTextField.setLimitLen(30, false);
+        //     termNameTextField.setLocation(60, 5);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return termNameTextField;
+        return null;
     }
 
     /**
@@ -1105,12 +1220,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   SMJチェックボックス
      */
     private BaseCheckBox getSmjCheckBox() {
-        if (smjCheckBox == null) {
-            smjCheckBox = new BaseCheckBox("ＳＭＪ");
-            smjCheckBox.setLocation(10, 18);
-            smjCheckBox.setSize(66, 25);
-        }
-        return smjCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (smjCheckBox == null) {
+        //     smjCheckBox = new BaseCheckBox("ＳＭＪ");
+        //     smjCheckBox.setLocation(10, 18);
+        //     smjCheckBox.setSize(66, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return smjCheckBox;
+        return null;
     }
 
     /**
@@ -1120,12 +1239,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   MJチェックボックス
      */
     private BaseCheckBox getMjCheckBox() {
-        if (mjCheckBox == null) {
-            mjCheckBox = new BaseCheckBox("ＭＪ");
-            mjCheckBox.setLocation(75, 18);
-            mjCheckBox.setSize(50, 25);
-        }
-        return mjCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (mjCheckBox == null) {
+        //     mjCheckBox = new BaseCheckBox("ＭＪ");
+        //     mjCheckBox.setLocation(75, 18);
+        //     mjCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return mjCheckBox;
+        return null;
     }
 
     /**
@@ -1135,12 +1258,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   MNチェックボックス
      */
     private BaseCheckBox getMnCheckBox() {
-        if (mnCheckBox == null) {
-            mnCheckBox = new BaseCheckBox("ＭＮ");
-            mnCheckBox.setLocation(130, 18);
-            mnCheckBox.setSize(50, 25);
-        }
-        return mnCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (mnCheckBox == null) {
+        //     mnCheckBox = new BaseCheckBox("ＭＮ");
+        //     mnCheckBox.setLocation(130, 18);
+        //     mnCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return mnCheckBox;
+        return null;
     }
 
     /**
@@ -1150,12 +1277,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   STチェックボックス
      */
     private BaseCheckBox getStCheckBox() {
-        if (stCheckBox == null) {
-            stCheckBox = new BaseCheckBox("ＳＴ");
-            stCheckBox.setLocation(185, 18);
-            stCheckBox.setSize(50, 25);
-        }
-        return stCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (stCheckBox == null) {
+        //     stCheckBox = new BaseCheckBox("ＳＴ");
+        //     stCheckBox.setLocation(185, 18);
+        //     stCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return stCheckBox;
+        return null;
     }
 
     /**
@@ -1165,12 +1296,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   USチェックボックス
      */
     private BaseCheckBox getUsCheckBox() {
-        if (usCheckBox == null) {
-            usCheckBox = new BaseCheckBox("ＵＳ");
-            usCheckBox.setLocation(240, 18);
-            usCheckBox.setSize(50, 25);
-        }
-        return usCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (usCheckBox == null) {
+        //     usCheckBox = new BaseCheckBox("ＵＳ");
+        //     usCheckBox.setLocation(240, 18);
+        //     usCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return usCheckBox;
+        return null;
     }
 
     /**
@@ -1180,12 +1315,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   DIチェックボックス
      */
     private BaseCheckBox getDiCheckBox() {
-        if (diCheckBox == null) {
-            diCheckBox = new BaseCheckBox("ＤＩ");
-            diCheckBox.setLocation(295, 18);
-            diCheckBox.setSize(50, 25);
-        }
-        return diCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (diCheckBox == null) {
+        //     diCheckBox = new BaseCheckBox("ＤＩ");
+        //     diCheckBox.setLocation(295, 18);
+        //     diCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return diCheckBox;
+        return null;
     }
 
     /**
@@ -1195,12 +1334,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   停電チェックボックス
      */
     private BaseCheckBox getPowerfailCheckBox() {
-        if (powerfailCheckBox == null) {
-            powerfailCheckBox = new BaseCheckBox("停電");
-            powerfailCheckBox.setLocation(405, 18);
-            powerfailCheckBox.setSize(50, 25);
-        }
-        return powerfailCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (powerfailCheckBox == null) {
+        //     powerfailCheckBox = new BaseCheckBox("停電");
+        //     powerfailCheckBox.setLocation(405, 18);
+        //     powerfailCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return powerfailCheckBox;
+        return null;
     }
 
     /**
@@ -1210,12 +1353,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   通信異常チェックボックス
      */
     private BaseCheckBox getCommtrblCheckBox() {
-        if (commTrblCheckBox == null) {
-            commTrblCheckBox = new BaseCheckBox("通信異常");
-            commTrblCheckBox.setLocation(460, 18);
-            commTrblCheckBox.setSize(79, 25);
-        }
-        return commTrblCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (commTrblCheckBox == null) {
+        //     commTrblCheckBox = new BaseCheckBox("通信異常");
+        //     commTrblCheckBox.setLocation(460, 18);
+        //     commTrblCheckBox.setSize(79, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return commTrblCheckBox;
+        return null;
     }
 
     /**
@@ -1225,12 +1372,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   RE試験中チェックボックス
      */
     private BaseCheckBox getReTestCheckBox() {
-        if (reTestCheckBox == null) {
-            reTestCheckBox = new BaseCheckBox("RE試験中");
-            reTestCheckBox.setLocation(540, 18);
-            reTestCheckBox.setSize(75, 25);
-        }
-        return reTestCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (reTestCheckBox == null) {
+        //     reTestCheckBox = new BaseCheckBox("RE試験中");
+        //     reTestCheckBox.setLocation(540, 18);
+        //     reTestCheckBox.setSize(75, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return reTestCheckBox;
+        return null;
     }
 
     /**
@@ -1240,12 +1391,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   蓄電池放電チェックボックス
      */
     private BaseCheckBox getStorageElectricDischargeCheckBox() {
-        if (storageDischargeCheckBox == null) {
-            storageDischargeCheckBox = new BaseCheckBox("蓄電池放電");
-            storageDischargeCheckBox.setLocation(7, 18);
-            storageDischargeCheckBox.setSize(90, 25);
-        }
-        return storageDischargeCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (storageDischargeCheckBox == null) {
+        //     storageDischargeCheckBox = new BaseCheckBox("蓄電池放電");
+        //     storageDischargeCheckBox.setLocation(7, 18);
+        //     storageDischargeCheckBox.setSize(90, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return storageDischargeCheckBox;
+        return null;
     }
 
     /**
@@ -1255,12 +1410,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   蓄電池充電チェックボックス
      */
     private BaseCheckBox getStorageChargeCheckBox() {
-        if (storageChargeCheckBox == null) {
-            storageChargeCheckBox = new BaseCheckBox("蓄電池充電");
-            storageChargeCheckBox.setLocation(100, 18);
-            storageChargeCheckBox.setSize(88, 25);
-        }
-        return storageChargeCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (storageChargeCheckBox == null) {
+        //     storageChargeCheckBox = new BaseCheckBox("蓄電池充電");
+        //     storageChargeCheckBox.setLocation(100, 18);
+        //     storageChargeCheckBox.setSize(88, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行      
+        // return storageChargeCheckBox;
+        return null;
     }
 
     /**
@@ -1270,12 +1429,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エンジン故障チェックボックス
      */
     private BaseCheckBox getEngTrblCheckBox() {
-        if (engTrblCheckBox == null) {
-            engTrblCheckBox = new BaseCheckBox("エンジン故障");
-            engTrblCheckBox.setLocation(192, 18);
-            engTrblCheckBox.setSize(103, 25);
-        }
-        return engTrblCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (engTrblCheckBox == null) {
+        //     engTrblCheckBox = new BaseCheckBox("エンジン故障");
+        //     engTrblCheckBox.setLocation(192, 18);
+        //     engTrblCheckBox.setSize(103, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return engTrblCheckBox;
+        return null;
     }
 
     /**
@@ -1285,12 +1448,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エンジン運転チェックボックス
      */
     private BaseCheckBox getEngOpeCheckBox() {
-        if (engOpeCheckBox == null) {
-            engOpeCheckBox = new BaseCheckBox("エンジン運転");
-            engOpeCheckBox.setLocation(295, 18);
-            engOpeCheckBox.setSize(103, 25);
-        }
-        return engOpeCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (engOpeCheckBox == null) {
+        //     engOpeCheckBox = new BaseCheckBox("エンジン運転");
+        //     engOpeCheckBox.setLocation(295, 18);
+        //     engOpeCheckBox.setSize(103, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return engOpeCheckBox;
+        return null;
     }
 
     /**
@@ -1300,12 +1467,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   劣化判定中チェックボックス
      */
     private BaseCheckBox getLostJudgeCheckBox() {
-        if (lostJudgeCheckBox == null) {
-            lostJudgeCheckBox = new BaseCheckBox("劣化判定中");
-            lostJudgeCheckBox.setLocation(400, 18);
-            lostJudgeCheckBox.setSize(85, 25);
-        }
-        return lostJudgeCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (lostJudgeCheckBox == null) {
+        //     lostJudgeCheckBox = new BaseCheckBox("劣化判定中");
+        //     lostJudgeCheckBox.setLocation(400, 18);
+        //     lostJudgeCheckBox.setSize(85, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return lostJudgeCheckBox;
+        return null;
     }
 
     /**
@@ -1315,12 +1486,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   DTチェックボックス
      */
     private BaseCheckBox getDtCheckBox() {
-        if (dtCheckBox == null) {
-            dtCheckBox = new BaseCheckBox("ＤＴ");
-            dtCheckBox.setLocation(350, 18);
-            dtCheckBox.setSize(50, 25);
-        }
-        return dtCheckBox;
+        // IV-V1-2-1 削除開始
+        // if (dtCheckBox == null) {
+        //     dtCheckBox = new BaseCheckBox("ＤＴ");
+        //     dtCheckBox.setLocation(350, 18);
+        //     dtCheckBox.setSize(50, 25);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return dtCheckBox;
+        return null;
     }
 
     /**
@@ -1330,22 +1505,26 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   追加ボタン
      */
     private BaseButton getAddButton() {
-        if (addButton == null) {
-            addButton = new BaseButton("追加");
-            addButton.setLocation(325, 55);
-            //追加ボタンを非活性にする。
-            addButton.setEnabled(false);
-            addButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    //重複チェックを実行
-                    if (checkRepeatAreaSetupTable(editComboForRepeatAreaSetupTable())) {
-                        //重複なしの場合、テーブルに追加処理を実行
-                        addAreaSetupTable();
-                    }
-                }
-            });
-        }
-        return addButton;
+        // IV-V1-2-1 削除開始
+        // if (addButton == null) {
+        //     addButton = new BaseButton("追加");
+        //     addButton.setLocation(325, 55);
+        //     //追加ボタンを非活性にする。
+        //     addButton.setEnabled(false);
+        //     addButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             //重複チェックを実行
+        //             if (checkRepeatAreaSetupTable(editComboForRepeatAreaSetupTable())) {
+        //                 //重複なしの場合、テーブルに追加処理を実行
+        //                 addAreaSetupTable();
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return addButton;
+        return null;
     }
 
     /**
@@ -1355,17 +1534,21 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビル検索ボタン
      */
     private BaseButton getBilSeachButton() {
-        if (bilSeachButton == null) {
-            bilSeachButton = new BaseButton("ビル検索");
-            bilSeachButton.setLocation(325, 90);
-            bilSeachButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // ビル検索情報取得処理を呼び出す。
-                    openBillSearchScreen();
-                }
-            });
-        }
-        return bilSeachButton;
+        // IV-V1-2-1 削除開始
+        // if (bilSeachButton == null) {
+        //     bilSeachButton = new BaseButton("ビル検索");
+        //     bilSeachButton.setLocation(325, 90);
+        //     bilSeachButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             // ビル検索情報取得処理を呼び出す。
+        //             openBillSearchScreen();
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilSeachButton;
+        return null;
     }
 
     /**
@@ -1375,37 +1558,41 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エリアコンボボックス
      */
     private BaseComboBox getAreaComboBox() {
-        if (areaComboBox == null) {
-            areaComboBox = new BaseComboBox();
-            areaComboBox.setLocation(120, 20);
-            areaComboBox.setSize(90, 25);
-            // CWK2-0284SI4 追加開始
-            //エリアコンボボックスにアクションリスナを設定する
-            areaComboBox.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // 県域コンボボックスに表示する値を取得する。
-                    if (areaComboBox.getSelectedCode() != null) {
-                        //追加ボタンを活性にする。
-                        addButton.setEnabled(true);
-                        getComboboxInfomation(SetteiCdConstants.REGION);
-                    } else {
-                        //追加ボタンを非活性にする。
-                        addButton.setEnabled(false);
-                        //県域,サービスセンタ,ビルを非活性にする
-                        prefectureComboBox.setEnabled(false);
-                        scComboBox.setEnabled(false);
-                        bilComboBox.setEnabled(false);
-                        //サービスセンタ,ビルの選択を０番目に設定
-                        prefectureComboBox.setSelectedIndex(0);
-                        scComboBox.setSelectedIndex(0);
-                        bilComboBox.setSelectedIndex(0);
-
-                    }
-                }
-            });
-            // CWK2-0284SI4 追加終了
-        }
-        return areaComboBox;
+        // IV-V1-2-1 削除開始      
+        // if (areaComboBox == null) {
+        //     areaComboBox = new BaseComboBox();
+        //     areaComboBox.setLocation(120, 20);
+        //     areaComboBox.setSize(90, 25);
+        //     // CWK2-0284SI4 追加開始
+        //     //エリアコンボボックスにアクションリスナを設定する
+        //     areaComboBox.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             // 県域コンボボックスに表示する値を取得する。
+        //             if (areaComboBox.getSelectedCode() != null) {
+        //                 //追加ボタンを活性にする。
+        //                 addButton.setEnabled(true);
+        //                 getComboboxInfomation(SetteiCdConstants.REGION);
+        //             } else {
+        //                 //追加ボタンを非活性にする。
+        //                 addButton.setEnabled(false);
+        //                 //県域,サービスセンタ,ビルを非活性にする
+        //                 prefectureComboBox.setEnabled(false);
+        //                 scComboBox.setEnabled(false);
+        //                 bilComboBox.setEnabled(false);
+        //                 //サービスセンタ,ビルの選択を０番目に設定
+        //                 prefectureComboBox.setSelectedIndex(0);
+        //                 scComboBox.setSelectedIndex(0);
+        //                 bilComboBox.setSelectedIndex(0);
+        //
+        //             }
+        //         }
+        //     });
+        //     // CWK2-0284SI4 追加終了
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return areaComboBox;
+        return null;
     }
 
     /**
@@ -1415,33 +1602,37 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   県域コンボボックス
      */
     private BaseComboBox getPrefectureComboBox() {
-        if (prefectureComboBox == null) {
-            prefectureComboBox = new BaseComboBox();
-            prefectureComboBox.setLocation(120, 55);
-            prefectureComboBox.setSize(90, 25);
-            //1行目に表示する空行を設定
-            BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-            prefectureComboBox.addBaseComboBoxItem(comboItem1);
-            // CWK2-0284SI4 追加開始
-            //県域コンボボックスにアクションリスナを設定する
-            prefectureComboBox.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // サービスセンターコンボボックスに表示する値を取得する。
-                    if (prefectureComboBox.getSelectedCode() != null) {
-                        getComboboxInfomation(SetteiCdConstants.SC);
-                    } else {
-                        //サービスセンタ,ビルを非活性にする
-                        scComboBox.setEnabled(false);
-                        bilComboBox.setEnabled(false);
-                        //サービスセンタ,ビルの選択を０番目に設定
-                        scComboBox.setSelectedIndex(0);
-                        bilComboBox.setSelectedIndex(0);
-                    }
-                }
-            });
-            // CWK2-0284SI4 追加終了
-        }
-        return prefectureComboBox;
+        // IV-V1-2-1 削除開始
+        // if (prefectureComboBox == null) {
+        //     prefectureComboBox = new BaseComboBox();
+        //     prefectureComboBox.setLocation(120, 55);
+        //     prefectureComboBox.setSize(90, 25);
+        //     //1行目に表示する空行を設定
+        //     BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        //     prefectureComboBox.addBaseComboBoxItem(comboItem1);
+        //     // CWK2-0284SI4 追加開始
+        //     //県域コンボボックスにアクションリスナを設定する
+        //     prefectureComboBox.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             // サービスセンターコンボボックスに表示する値を取得する。
+        //             if (prefectureComboBox.getSelectedCode() != null) {
+        //                 getComboboxInfomation(SetteiCdConstants.SC);
+        //             } else {
+        //                 //サービスセンタ,ビルを非活性にする
+        //                 scComboBox.setEnabled(false);
+        //                 bilComboBox.setEnabled(false);
+        //                 //サービスセンタ,ビルの選択を０番目に設定
+        //                 scComboBox.setSelectedIndex(0);
+        //                 bilComboBox.setSelectedIndex(0);
+        //             }
+        //         }
+        //     });
+        //     // CWK2-0284SI4 追加終了
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return prefectureComboBox;
+        return null;
     }
 
     /**
@@ -1451,30 +1642,34 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   サービスセンターコンボボックス
      */
     private BaseComboBox getScComboBox() {
-        if (scComboBox == null) {
-            scComboBox = new BaseComboBox();
-            scComboBox.setLocation(120, 90);
-            scComboBox.setSize(150, 25);
-            //1行目に表示する空行を設定
-            BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-            scComboBox.addBaseComboBoxItem(comboItem1);
-            // CWK2-0284SI4 追加開始
-            //サービスセンタコンボボックスにアクションリスナを設定する
-            scComboBox.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    //ビルコンボボックスに表示する値を取得する。
-                    if (scComboBox.getSelectedCode() != null) {
-                        getComboboxInfomation(SetteiCdConstants.BUILDING);
-                    } else {
-                        //ビルを非活性にする
-                        bilComboBox.setEnabled(false);
-                        bilComboBox.setSelectedIndex(0);
-                    }
-                }
-            });
-            // CWK2-0284SI4 追加終了
-        }
-        return scComboBox;
+        // IV-V1-2-1 削除開始
+        // if (scComboBox == null) {
+        //     scComboBox = new BaseComboBox();
+        //     scComboBox.setLocation(120, 90);
+        //     scComboBox.setSize(150, 25);
+        //     //1行目に表示する空行を設定
+        //     BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        //     scComboBox.addBaseComboBoxItem(comboItem1);
+        //     // CWK2-0284SI4 追加開始
+        //     //サービスセンタコンボボックスにアクションリスナを設定する
+        //     scComboBox.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             //ビルコンボボックスに表示する値を取得する。
+        //             if (scComboBox.getSelectedCode() != null) {
+        //                 getComboboxInfomation(SetteiCdConstants.BUILDING);
+        //             } else {
+        //                 //ビルを非活性にする
+        //                 bilComboBox.setEnabled(false);
+        //                 bilComboBox.setSelectedIndex(0);
+        //             }
+        //         }
+        //     });
+        //     // CWK2-0284SI4 追加終了
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return scComboBox;
+        return null;
     }
 
     /**
@@ -1484,17 +1679,21 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビルコンボボックス
      */
     private BaseComboBox getBilComboBox() {
-        if (bilComboBox == null) {
-            bilComboBox = new BaseComboBox();
-            bilComboBox.setLocation(120, 125);
-            // CWII-1562 SI 修正行
-            //bilComboBox.setSize(172, 25);
-            bilComboBox.setSize(180, 25);
-            //はじめに表示する空行を設定
-            BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-            bilComboBox.addBaseComboBoxItem(comboItem1);
-        }
-        return bilComboBox;
+        // IV-V1-2-1 削除開始
+        // if (bilComboBox == null) {
+        //     bilComboBox = new BaseComboBox();
+        //     bilComboBox.setLocation(120, 125);
+        //     // CWII-1562 SI 修正行
+        //     //bilComboBox.setSize(172, 25);
+        //     bilComboBox.setSize(180, 25);
+        //     //はじめに表示する空行を設定
+        //     BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        //     bilComboBox.addBaseComboBoxItem(comboItem1);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilComboBox;
+        return null;
     }
 
     /**
@@ -1504,22 +1703,26 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   登録ボタン
      */
     private BaseButton getEntryButton() {
-        if (entryButton == null) {
-            entryButton = new BaseButton("登録");
-            entryButton.setLocation(10, 487);
-            entryButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    //重複チェックを行い、登録用配列にセット
-                    checkAreaRepeat();
-                    //その他のチェックを行い、チェックOKの場合登録処理を行う
-                    if (checkEntrySetupMonitorArea()) {
-                        //設定情報登録チェックを行う
-                        checkEntryTasSys();
-                    }
-                }
-            });
-        }
-        return entryButton;
+        // IV-V1-2-1 削除開始
+        // if (entryButton == null) {
+        //     entryButton = new BaseButton("登録");
+        //     entryButton.setLocation(10, 487);
+        //     entryButton.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             //重複チェックを行い、登録用配列にセット
+        //             checkAreaRepeat();
+        //             //その他のチェックを行い、チェックOKの場合登録処理を行う
+        //             if (checkEntrySetupMonitorArea()) {
+        //                 //設定情報登録チェックを行う
+        //                 checkEntryTasSys();
+        //             }
+        //         }
+        //     });
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return entryButton;
+        return null;
     }
 
     /**
@@ -1529,12 +1732,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エリア設定一覧テーブル
      */
     private BaseTable getAreaSetupTable() {
-
-        if (areaSetupTable == null) {
-            areaSetupTable = createAreaTable();
-            areaSetupTable.setVisible(false);
-        }
-        return areaSetupTable;
+        // IV-V1-2-1 削除開始
+        // if (areaSetupTable == null) {
+        //     areaSetupTable = createAreaTable();
+        //     areaSetupTable.setVisible(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return areaSetupTable;
+        return null;
     }
 
     /**
@@ -1544,11 +1750,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エリア設定バッファテーブル
      */
     private BaseTable getBufferAreaTable() {
-
-        if (bufferAreaTable == null) {
-            bufferAreaTable = createAreaTable();
-        }
-        return bufferAreaTable;
+        // IV-V1-2-1 削除開始
+        // if (bufferAreaTable == null) {
+        //     bufferAreaTable = createAreaTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bufferAreaTable;
+        return null;
     }
 
     /**
@@ -1558,44 +1767,48 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   エリア設定テーブル
      */
     private BaseTable createAreaTable() {
-        // テーブルの生成
-        BaseTable table = new BaseTable();
-        // 選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
-        // カラムヘッダ行グループの生成
-        BaseTableRowGroup columnHeader = new BaseTableRowGroup(AREA_TABLE_COLUMN_SIZE);
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-
-        // カラムヘッダ行の生成
-        BaseTableRow colRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
-        for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
-            // カラムヘッダセルの値を設定
-            colRow.setValueAt(AREA_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
-        }
-
-        // カラムヘッダ行グループに追加する
-        columnHeader.addTableRow(colRow);
-        // 列幅
-        int[] columnWidth = {70, 70, 130, 165, 0 };
-        // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-
-        // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(472, 20);
-        table.setSize(460, 168);
-
-        // CWK2-0284SI4 修正開始
-        //マウスリスナーを登録する
-        AreaSetupTableMouseListener mouseListener = new AreaSetupTableMouseListener();
-        table.addMouseListener(mouseListener);
-        // CWK2-0284SI4 修正終了
-
-        table.repaint();
-        return table;
+        // IV-V1-2-1 削除開始
+        // // テーブルの生成
+        // BaseTable table = new BaseTable();
+        // // 選択状態を暗くする
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //
+        // // カラムヘッダ行グループの生成
+        // BaseTableRowGroup columnHeader = new BaseTableRowGroup(AREA_TABLE_COLUMN_SIZE);
+        // //垂直スクロールバーを必要なときに設定
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        //
+        // // カラムヘッダ行の生成
+        // BaseTableRow colRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
+        // for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
+        //     // カラムヘッダセルの値を設定
+        //     colRow.setValueAt(AREA_TABLE_COLUMN_HEDAER[rowloop], rowloop);
+        //     colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
+        // }
+        //
+        // // カラムヘッダ行グループに追加する
+        // columnHeader.addTableRow(colRow);
+        // // 列幅
+        // int[] columnWidth = {70, 70, 130, 165, 0 };
+        // // テーブルへヘッダ行の設定
+        // table.setColumnHeader(columnHeader, columnWidth);
+        //
+        // // テーブルの設定
+        // table.setEnabled(true);
+        // table.setLocation(472, 20);
+        // table.setSize(460, 168);
+        //
+        // // CWK2-0284SI4 修正開始
+        // //マウスリスナーを登録する
+        // AreaSetupTableMouseListener mouseListener = new AreaSetupTableMouseListener();
+        // table.addMouseListener(mouseListener);
+        // // CWK2-0284SI4 修正終了
+        //
+        // table.repaint();
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return table;
+        return null;
     }
 
     /**
@@ -1607,32 +1820,34 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   行グループオブジェクト
      */
     private BaseTableRowGroup makeGroup(SetupMonitorAreaCustTermBO row, int colorStyle) {
-
-        PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(AREA_TABLE_COLUMN_SIZE);
-        BaseTableRow detailRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
-        int columnCount = 0;
-        detailRow.setValueAt(row.getSitenNm(), columnCount++);                     //エリア名称を設定
-        detailRow.setValueAt(row.getEigyoNm(), columnCount++);                     //県域名称を設定
-        detailRow.setValueAt(row.getScNm(), columnCount++);                        //サービスセンタ名称を設定
-        if (row.getBillNm() == null) {
-            detailRow.setValueAt(null, columnCount++);    //ビル名称を設定
-        } else {
-            detailRow.setValueAt(row.getBlRank() + row.getBillNm(), columnCount++);    //ビル名称を設定
-        }
-        detailRow.setValueAt(Integer.toString(row.getSitenCd()), columnCount++);   //エリアCDを設定(隠し項目)
-        detailRow.setValueAt(Integer.toString(row.getEigyoCd()), columnCount++);   //県域CDを設定(隠し項目)
-        detailRow.setValueAt(Integer.toString(row.getScCd()), columnCount++);      //サービスセンタCDを設定(隠し項目)
-        detailRow.setValueAt(row.getBillId(), columnCount++);                      //ビルIDを設定(隠し項目)
-
-        //列ループ
-        for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
-            //行にスタイルを設定
-            detailRow.setCellStyleAt(getCellStyle(JLabel.LEFT, 1, colorStyle), rowloop);
-        }
-        //行グループに行を設定
-        detailRowGroup.addTableRow(detailRow);
-
-        return detailRowGroup;
+        // IV-V1-2-1 削除開始
+        // PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(AREA_TABLE_COLUMN_SIZE);
+        // BaseTableRow detailRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
+        // int columnCount = 0;
+        // detailRow.setValueAt(row.getSitenNm(), columnCount++);                     //エリア名称を設定
+        // detailRow.setValueAt(row.getEigyoNm(), columnCount++);                     //県域名称を設定
+        // detailRow.setValueAt(row.getScNm(), columnCount++);                        //サービスセンタ名称を設定
+        // if (row.getBillNm() == null) {
+        //     detailRow.setValueAt(null, columnCount++);    //ビル名称を設定
+        // } else {
+        //     detailRow.setValueAt(row.getBlRank() + row.getBillNm(), columnCount++);    //ビル名称を設定
+        // }
+        // detailRow.setValueAt(Integer.toString(row.getSitenCd()), columnCount++);   //エリアCDを設定(隠し項目)
+        // detailRow.setValueAt(Integer.toString(row.getEigyoCd()), columnCount++);   //県域CDを設定(隠し項目)
+        // detailRow.setValueAt(Integer.toString(row.getScCd()), columnCount++);      //サービスセンタCDを設定(隠し項目)
+        // detailRow.setValueAt(row.getBillId(), columnCount++);                      //ビルIDを設定(隠し項目)
+        //
+        // //列ループ
+        // for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
+        //     //行にスタイルを設定
+        //     detailRow.setCellStyleAt(getCellStyle(JLabel.LEFT, 1, colorStyle), rowloop);
+        // }
+        // //行グループに行を設定
+        // detailRowGroup.addTableRow(detailRow);
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return detailRowGroup;
+        return null;
     }
 
     /**
@@ -1642,12 +1857,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビル設定一覧テーブル
      */
     private BaseTable getBilSetupTable() {
-
-        if (bilSetupTable == null) {
-            bilSetupTable = createBilTable();
-            bilSetupTable.setVisible(false);
-        }
-        return bilSetupTable;
+        // IV-V1-2-1 削除開始
+        // if (bilSetupTable == null) {
+        //     bilSetupTable = createBilTable();
+        //     bilSetupTable.setVisible(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bilSetupTable;
+        return null;
     }
 
     /**
@@ -1657,11 +1875,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビル設定バッファテーブル
      */
     private BaseTable getBufferBilTable() {
-
-        if (bufferBilTable == null) {
-            bufferBilTable = createBilTable();
-        }
-        return bufferBilTable;
+        // IV-V1-2-1 削除開始
+        // if (bufferBilTable == null) {
+        //     bufferBilTable = createBilTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bufferBilTable;
+        return null;
     }
 
     /**
@@ -1671,38 +1892,41 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビル設定テーブル
      */
     private BaseTable createBilTable() {
-
-        // テーブルの生成
-        BaseTable table = new BaseTable();
-        // カラムヘッダ行グループの生成
-        BaseTableRowGroup columnHeader = new BaseTableRowGroup(BIL_TABLE_COLUMN_SIZE);
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-        //選択できない状態にする
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-
-        // カラムヘッダ行の生成
-        BaseTableRow colRow = new BaseTableRow(BIL_TABLE_COLUMN_SIZE);
-        for (int rowloop = 0; rowloop < BIL_TABLE_COLUMN_SIZE; rowloop++) {
-            // カラムヘッダセルの値を設定
-            colRow.setValueAt(BIL_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
-        }
-        // カラムヘッダ行グループに追加する
-        columnHeader.addTableRow(colRow);
-        // 列幅
-        int[] columnWidth = {30, 248, 30, 0 };
-        // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-        //テーブルヘッダの高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-
-        // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(163, 20);
-        table.setSize(331, 126);
-        table.repaint();
-        return table;
+        // IV-V1-2-1 削除開始
+        // // テーブルの生成
+        // BaseTable table = new BaseTable();
+        // // カラムヘッダ行グループの生成
+        // BaseTableRowGroup columnHeader = new BaseTableRowGroup(BIL_TABLE_COLUMN_SIZE);
+        // //垂直スクロールバーを必要なときに設定
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // //選択できない状態にする
+        // table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        //
+        // // カラムヘッダ行の生成
+        // BaseTableRow colRow = new BaseTableRow(BIL_TABLE_COLUMN_SIZE);
+        // for (int rowloop = 0; rowloop < BIL_TABLE_COLUMN_SIZE; rowloop++) {
+        //     // カラムヘッダセルの値を設定
+        //     colRow.setValueAt(BIL_TABLE_COLUMN_HEDAER[rowloop], rowloop);
+        //     colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);    //セルスタイルの設定
+        // }
+        // // カラムヘッダ行グループに追加する
+        // columnHeader.addTableRow(colRow);
+        // // 列幅
+        // int[] columnWidth = {30, 248, 30, 0 };
+        // // テーブルへヘッダ行の設定
+        // table.setColumnHeader(columnHeader, columnWidth);
+        // //テーブルヘッダの高さを設定
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
+        //
+        // // テーブルの設定
+        // table.setEnabled(true);
+        // table.setLocation(163, 20);
+        // table.setSize(331, 126);
+        // table.repaint();
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return table;
+        return null;
     }
 
     /**
@@ -1713,55 +1937,58 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   行グループオブジェクト
      */
     private BaseTableRowGroup makeBilGroup(SetupMonitorAreaCustTermBO row) {
-
-        //CWK2-0284SI4 修正開始
-//        BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(AREA_TABLE_COLUMN_SIZE);
-//        BaseTableRow detailRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
-        BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(BIL_TABLE_COLUMN_SIZE);
-        BaseTableRow detailRow = new BaseTableRow(BIL_TABLE_COLUMN_SIZE);
-        //CWK2-0284SI4 修正終了
-
-        //詳細行設定
-        int columnCount = 0;
-        //選択チェックボックスを設定
-        BaseCheckBox bilChkBox = new BaseCheckBox();
-        if (row.getSetteiCd() == SetteiCdConstants.INDIVIDUAL) {
-            bilChkBox.setSelected(true);
-            //選択チェックボックスに1つでもチェックがついていた場合、trueにセット
-            selectedCheckBoxdFlag = true;
-        }
-
-        //背景を透明にする
-        bilChkBox.setOpaque(false);
-        //ラジオボタンをセンタリングする
-        bilChkBox.setHorizontalAlignment(JLabel.CENTER);
-
-        detailRow.setValueAt(bilChkBox, columnCount++);            //選択チェックボックス
-        detailRow.setValueAt(row.getSisnkaiNm(), columnCount++);   //資産管理会社名称
-
-        if (row.getGykFlg() == 1) {
-            detailRow.setValueAt("○", columnCount++);             //業拡
-        } else {
-            detailRow.setValueAt(null, columnCount++);            //業拡
-        }
-
-        detailRow.setValueAt(Integer.toString(row.getSisnkaiCd()), columnCount++);   //資産管理会社CD
-
-        //列ループ
-        //CWK2-0284SI4 修正開始
-//        for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
-        for (int rowloop = 0; rowloop < BIL_TABLE_COLUMN_SIZE; rowloop++) {
-        //CWK2-0284SI4 修正終了
-            //行にスタイルを設定
-            if (rowloop == 1) {
-                detailRow.setCellStyleAt(getCellStyle(JLabel.LEFT, 1, 1), rowloop);
-            } else {
-                detailRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 1, 1), rowloop);
-            }
-        }
-        //行グループに行を設定
-        detailRowGroup.addTableRow(detailRow);
-        return detailRowGroup;
+        // IV-V1-2-1 削除開始
+        // //CWK2-0284SI4 修正開始
+//      //   BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(AREA_TABLE_COLUMN_SIZE);
+//      //   BaseTableRow detailRow = new BaseTableRow(AREA_TABLE_COLUMN_SIZE);
+        // BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(BIL_TABLE_COLUMN_SIZE);
+        // BaseTableRow detailRow = new BaseTableRow(BIL_TABLE_COLUMN_SIZE);
+        // //CWK2-0284SI4 修正終了
+        //
+        // //詳細行設定
+        // int columnCount = 0;
+        // //選択チェックボックスを設定
+        // BaseCheckBox bilChkBox = new BaseCheckBox();
+        // if (row.getSetteiCd() == SetteiCdConstants.INDIVIDUAL) {
+        //     bilChkBox.setSelected(true);
+        //     //選択チェックボックスに1つでもチェックがついていた場合、trueにセット
+        //     selectedCheckBoxdFlag = true;
+        // }
+        //
+        // //背景を透明にする
+        // bilChkBox.setOpaque(false);
+        // //ラジオボタンをセンタリングする
+        // bilChkBox.setHorizontalAlignment(JLabel.CENTER);
+        //
+        // detailRow.setValueAt(bilChkBox, columnCount++);            //選択チェックボックス
+        // detailRow.setValueAt(row.getSisnkaiNm(), columnCount++);   //資産管理会社名称
+        //
+        // if (row.getGykFlg() == 1) {
+        //     detailRow.setValueAt("○", columnCount++);             //業拡
+        // } else {
+        //     detailRow.setValueAt(null, columnCount++);            //業拡
+        // }
+        //
+        // detailRow.setValueAt(Integer.toString(row.getSisnkaiCd()), columnCount++);   //資産管理会社CD
+        //
+        // //列ループ
+        // //CWK2-0284SI4 修正開始
+//      //   for (int rowloop = 0; rowloop < AREA_TABLE_COLUMN_SIZE; rowloop++) {
+        // for (int rowloop = 0; rowloop < BIL_TABLE_COLUMN_SIZE; rowloop++) {
+        // //CWK2-0284SI4 修正終了
+        //     //行にスタイルを設定
+        //     if (rowloop == 1) {
+        //         detailRow.setCellStyleAt(getCellStyle(JLabel.LEFT, 1, 1), rowloop);
+        //     } else {
+        //         detailRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 1, 1), rowloop);
+        //     }
+        // }
+        // //行グループに行を設定
+        // detailRowGroup.addTableRow(detailRow);
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return detailRowGroup;
+        return null;
     }
 
     /**
@@ -1771,12 +1998,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   設備設定一覧テーブル
      */
     private BaseTable getEquipSetupTable() {
-
-        if (equipSetupTable == null) {
-            equipSetupTable = createEquipTable();
-            equipSetupTable.setVisible(false);
-        }
-        return equipSetupTable;
+        // IV-V1-2-1 削除開始
+        // if (equipSetupTable == null) {
+        //     equipSetupTable = createEquipTable();
+        //     equipSetupTable.setVisible(false);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return equipSetupTable;
+        return null;
     }
 
     /**
@@ -1786,11 +2016,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   設備設定バッファテーブル
      */
     private BaseTable getBufferEquipTable() {
-
-        if (bufferEquipTable == null) {
-            bufferEquipTable = createEquipTable();
-        }
-        return bufferEquipTable;
+        // IV-V1-2-1 削除開始      
+        // if (bufferEquipTable == null) {
+        //     bufferEquipTable = createEquipTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bufferEquipTable;
+        return null;
     }
 
     /**
@@ -1800,38 +2033,43 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   設備設定テーブル
      */
     private BaseTable createEquipTable() {
-        // テーブルの生成
-        BaseTable table = new BaseTable();
-        // カラムヘッダ行グループの生成
-        BaseTableRowGroup columnHeader = new BaseTableRowGroup(EQUIP_TABLE_COLUMN_SIZE);
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-        //選択できない状態にする
-        table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-
-        // カラムヘッダ行の生成
-        BaseTableRow colRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
-        for (int rowloop = 0; rowloop < EQUIP_TABLE_COLUMN_SIZE; rowloop++) {
-            // カラムヘッダセルの値を設定
-            colRow.setValueAt(EQUIP_TABLE_COLUMN_HEDAER[rowloop], rowloop);
-            colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);  //セルスタイルの設定
-        }
-        // カラムヘッダ行グループに追加する
-        columnHeader.addTableRow(colRow);
-        // 列幅
-        int[] columnWidth = {30, 248, 30, 0 };
-        //  テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-        //テーブルヘッダの高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-
-        // テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(90, 20);
-        table.setSize(327, 126);
-
-        table.repaint();
-        return table;
+        // IV-V1-2-1 削除開始
+        // // テーブルの生成
+        // BaseTable table = new BaseTable();
+        // // カラムヘッダ行グループの生成
+        // BaseTableRowGroup columnHeader = new BaseTableRowGroup(EQUIP_TABLE_COLUMN_SIZE);
+        // //垂直スクロールバーを必要なときに設定
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // //選択できない状態にする
+        // table.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        //
+        // // カラムヘッダ行の生成
+        // BaseTableRow colRow = new BaseTableRow(EQUIP_TABLE_COLUMN_SIZE);
+        // for (int rowloop = 0; rowloop < EQUIP_TABLE_COLUMN_SIZE; rowloop++) {
+        //     // カラムヘッダセルの値を設定
+        //     colRow.setValueAt(EQUIP_TABLE_COLUMN_HEDAER[rowloop], rowloop);
+        //     colRow.setCellStyleAt(getCellStyle(JLabel.CENTER, 0, 1), rowloop);  //セルスタイルの設定
+        // }
+        // // カラムヘッダ行グループに追加する
+        // columnHeader.addTableRow(colRow);
+        // // 列幅
+        // int[] columnWidth = {30, 248, 30, 0 };
+        // //  テーブルへヘッダ行の設定
+        // table.setColumnHeader(columnHeader, columnWidth);
+        // //テーブルヘッダの高さを設定
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
+        //
+        // // テーブルの設定
+        // table.setEnabled(true);
+        // table.setLocation(90, 20);
+        // table.setSize(327, 126);
+        //
+        // table.repaint();
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return table;
+        return null;
+        
     }
 
     /**
@@ -1844,29 +2082,33 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   セルスタイル
      */
     private BaseCellStyle getCellStyle(int horiznAlignment, int groundSetFlg, int colorStyle) {
-        //セルスタイルの設定
-        BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成
-        cellStyle.setEditable(false);                                        //セル編集可否設定
-        if (horiznAlignment == JLabel.LEFT) {
-            cellStyle.setHorizontalAlignment(JLabel.LEFT);                    //水平位置設定(左詰)
-        } else if (horiznAlignment == JLabel.RIGHT) {
-            cellStyle.setHorizontalAlignment(JLabel.RIGHT);                   //水平位置設定(右詰)
-        } else if (horiznAlignment == JLabel.CENTER) {
-            cellStyle.setHorizontalAlignment(JLabel.CENTER);                  //水平位置設定(中央)
-        }
-        cellStyle.setVerticalAlignment(JLabel.CENTER);                        //垂直位置設定(中央)
-        if (groundSetFlg == 1) {
-
-            if (colorStyle == 1) {
-                cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);          //セル文字色設定
-            } else {
-                cellStyle.setForeground(ScreenColorConstants.FORE_TEMPORARY_UPD);  //セル文字色設定
-            }
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
-        } else {
-            cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-        }
-        return cellStyle;
+        // IV-V1-2-1 削除開始
+        // //セルスタイルの設定
+        // BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成
+        // cellStyle.setEditable(false);                                        //セル編集可否設定
+        // if (horiznAlignment == JLabel.LEFT) {
+        //     cellStyle.setHorizontalAlignment(JLabel.LEFT);                    //水平位置設定(左詰)
+        // } else if (horiznAlignment == JLabel.RIGHT) {
+        //     cellStyle.setHorizontalAlignment(JLabel.RIGHT);                   //水平位置設定(右詰)
+        // } else if (horiznAlignment == JLabel.CENTER) {
+        //     cellStyle.setHorizontalAlignment(JLabel.CENTER);                  //水平位置設定(中央)
+        // }
+        // cellStyle.setVerticalAlignment(JLabel.CENTER);                        //垂直位置設定(中央)
+        // if (groundSetFlg == 1) {
+        // 
+        //     if (colorStyle == 1) {
+        //         cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);          //セル文字色設定
+        //     } else {
+        //         cellStyle.setForeground(ScreenColorConstants.FORE_TEMPORARY_UPD);  //セル文字色設定
+        //     }
+        //     cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+        // } else {
+        //     cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return cellStyle;
+        return null;
     }
 
     /**
@@ -1876,12 +2118,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   閉じるボタン
      */
     private BaseButton getCloseButton() {
-        if (closeButton == null) {
-            closeButton = new BaseButton("閉じる");
-            closeButton.setLocation(838, 487);
-            closeButton.addActionListener(new CloseButtonActionAdapter(this));
-        }
-        return closeButton;
+        // IV-V1-2-1 削除開始
+        // if (closeButton == null) {
+        //     closeButton = new BaseButton("閉じる");
+        //     closeButton.setLocation(838, 487);
+        //     closeButton.addActionListener(new CloseButtonActionAdapter(this));
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return closeButton;
+        return null;
     }
 
     /**
@@ -1890,12 +2136,14 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     public void closeActionPerformed() {
-        DispMonitorSetupSttnCustTermCL cl = (DispMonitorSetupSttnCustTermCL)param.getFrame();
-        cl.getInitInfomation();
-
-        parentFrame.setEnabled(true);
-        PublishingConnect.getInstance().removeDispMonitorSetupSttnCustTermChildCL();
-        dispose();
+        // IV-V1-2-1 削除開始
+        // DispMonitorSetupSttnCustTermCL cl = (DispMonitorSetupSttnCustTermCL)param.getFrame();
+        // cl.getInitInfomation();
+        //
+        // parentFrame.setEnabled(true);
+        // PublishingConnect.getInstance().removeDispMonitorSetupSttnCustTermChildCL();
+        // dispose();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1907,16 +2155,18 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return 監視区域設定(お客様端末)機能の画面に表示されていエリアるテーブル
      */
     private BaseTable getVisibleAreaTable() {
-
-        // エリアテーブルが表示されている場合
-        if (getAreaSetupTable().isVisible()) {
-            // エリアテーブルを返す。
-            return getAreaSetupTable();
-        } else {
-            // エリアバッファテーブルを返す。
-            return getBufferAreaTable();
-        }
-
+        // IV-V1-2-1 削除開始
+        // // エリアテーブルが表示されている場合
+        // if (getAreaSetupTable().isVisible()) {
+        //     // エリアテーブルを返す。
+        //     return getAreaSetupTable();
+        // } else {
+        //     // エリアバッファテーブルを返す。
+        //     return getBufferAreaTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 追加行
+        return null;
     }
 
     /**
@@ -1928,16 +2178,18 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return 監視区域設定(お客様端末)機能の画面に表示されているビルテーブル
      */
     private BaseTable getVisibleBilTable() {
-
+        // IV-V1-2-1 削除開始
         // ビルテーブルが表示されている場合
-        if (getBilSetupTable().isVisible()) {
-            // ビルテーブルを返す。
-            return getBilSetupTable();
-        } else {
-            // ビルバッファテーブルを返す。
-            return getBufferBilTable();
-        }
-
+        // if (getBilSetupTable().isVisible()) {
+        //     // ビルテーブルを返す。
+        //    return getBilSetupTable();
+        // } else {
+        //     // ビルバッファテーブルを返す。
+        //     return getBufferBilTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 追加行
+        return null;
     }
 
     /**
@@ -1949,14 +2201,18 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return 監視区域設定(お客様端末)機能の画面に表示されている設備設定テーブル
      */
     private BaseTable getVisibleEquipTable() {
-        // 設備設定テーブルが表示されている場合
-        if (getEquipSetupTable().isVisible()) {
-            // 設備設定テーブルを返す。
-            return getEquipSetupTable();
-        } else {
-            // 設備設定バッファテーブルを返す。
-            return getBufferEquipTable();
-        }
+        // IV-V1-2-1 削除開始
+        // // 設備設定テーブルが表示されている場合
+        // if (getEquipSetupTable().isVisible()) {
+        //     // 設備設定テーブルを返す。
+        //     return getEquipSetupTable();
+        // } else {
+        //     // 設備設定バッファテーブルを返す。
+        //     return getBufferEquipTable();
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 追加行
+        return null;
     }
 
     /**
@@ -1967,13 +2223,17 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return 子画面を表示できる場合は true、そうでなければ false
      */
     private boolean isShowChildFrame() {
-        // ビル検索画面が表示中又は表示処理中／終了処理中の場合
-        if (blSrchCL != null && blSrchCL.isDisplayable()) {
-            return false;
-        }
-
-        // 全ての子画面が非表示又は表示処理／終了処理が完了している場合
-        return true;
+        // IV-V1-2-1 削除開始
+        // // ビル検索画面が表示中又は表示処理中／終了処理中の場合
+        // if (blSrchCL != null && blSrchCL.isDisplayable()) {
+        //     return false;
+        // }
+        //
+        // // 全ての子画面が非表示又は表示処理／終了処理が完了している場合
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return true;
+        return false;
     }
 
     /**
@@ -1982,17 +2242,18 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     public void getInitInfomation() {
-
-        // メッセージを生成
-        reqMessage = new SetupMonitorAreaCustTermBO();
-        //処理Idの設定
-        reqMessage.setProcessId("init");
-        //端末管理IDの設定
-        reqMessage.setTermManageId(param.getTermManageId());
-
-        // 初期情報取得のイベント処理を非同期で行うスレッド
-        SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // メッセージを生成
+        // reqMessage = new SetupMonitorAreaCustTermBO();
+        // //処理Idの設定
+        // reqMessage.setProcessId("init");
+        // //端末管理IDの設定
+        // reqMessage.setTermManageId(param.getTermManageId());
+        //
+        // // 初期情報取得のイベント処理を非同期で行うスレッド
+        // SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2001,35 +2262,36 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void entrySetupMonitorArea() {
-
-        // 他社資産設定削除フラグを取得
-        boolean delFlg = reqMessage.isTasSysFlg();
-        // メッセージを生成
-        reqMessage = new SetupMonitorAreaCustTermBO();
-        // 処理Idの設定
-        reqMessage.setProcessId("ent");
-        // 端末管理IDの設定
-        reqMessage.setTermManageId(param.getTermManageId());
-        // 端末管理名称の設定
-        reqMessage.setTermManageName(param.getTermManageName());
-        // 他社資産設定削除フラグを設定
-        reqMessage.setTasSysFlg(delFlg);
-
-        // 登録情報編集処理
-        editEntryInfomation();
-        // 登録情報をセット
-        reqMessage.setDetail(entryCustList);
-        reqMessage.setBildetail(bilColList);
-        reqMessage.setEquipdetail(equipColList);
-        reqMessage.setKeihousbtDetail(ararmSbtList);
-        reqMessage.setTikitaisisbtDetail(tikiSbtList);
-
-        // 運用状態フラグの設定
-        reqMessage.setOperationFlg(operationFlg);
-
-        // 監視区域設定登録のイベント処理を非同期で行うスレッド
-        SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // 他社資産設定削除フラグを取得
+        // boolean delFlg = reqMessage.isTasSysFlg();
+        // // メッセージを生成
+        // reqMessage = new SetupMonitorAreaCustTermBO();
+        // // 処理Idの設定
+        // reqMessage.setProcessId("ent");
+        // // 端末管理IDの設定
+        // reqMessage.setTermManageId(param.getTermManageId());
+        // // 端末管理名称の設定
+        // reqMessage.setTermManageName(param.getTermManageName());
+        // // 他社資産設定削除フラグを設定
+        // reqMessage.setTasSysFlg(delFlg);
+        // 
+        // // 登録情報編集処理
+        // editEntryInfomation();
+        // // 登録情報をセット
+        // reqMessage.setDetail(entryCustList);
+        // reqMessage.setBildetail(bilColList);
+        // reqMessage.setEquipdetail(equipColList);
+        // reqMessage.setKeihousbtDetail(ararmSbtList);
+        // reqMessage.setTikitaisisbtDetail(tikiSbtList);
+        //
+        // // 運用状態フラグの設定
+        // reqMessage.setOperationFlg(operationFlg);
+        //
+        // // 監視区域設定登録のイベント処理を非同期で行うスレッド
+        // SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2038,26 +2300,27 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void checkEntryTasSys() {
-
-        // メッセージを生成
-        reqMessage = new SetupMonitorAreaCustTermBO();
-        //処理Idの設定
-        reqMessage.setProcessId("chkEnt");
-        //端末管理IDの設定
-        reqMessage.setTermManageId(param.getTermManageId());
-
-        // 登録情報編集処理
-        editEntryInfomation();
-        // 登録情報をセット
-        reqMessage.setDetail(entryCustList);
-        reqMessage.setBildetail(bilColList);
-        reqMessage.setEquipdetail(equipColList);
-        reqMessage.setKeihousbtDetail(ararmSbtList);
-        reqMessage.setTikitaisisbtDetail(tikiSbtList);
-
-        // 他社資産情報設定登録チェックのイベント処理を非同期で行うスレッド
-        SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
-        thread.start();
+        // IV-V1-2-1 削除開始
+        // // メッセージを生成
+        // reqMessage = new SetupMonitorAreaCustTermBO();
+        // //処理Idの設定
+        // reqMessage.setProcessId("chkEnt");
+        // //端末管理IDの設定
+        // reqMessage.setTermManageId(param.getTermManageId());
+        //
+        // // 登録情報編集処理
+        // editEntryInfomation();
+        // // 登録情報をセット
+        // reqMessage.setDetail(entryCustList);
+        // reqMessage.setBildetail(bilColList);
+        // reqMessage.setEquipdetail(equipColList);
+        // reqMessage.setKeihousbtDetail(ararmSbtList);
+        // reqMessage.setTikitaisisbtDetail(tikiSbtList);
+        //
+        // // 他社資産情報設定登録チェックのイベント処理を非同期で行うスレッド
+        // SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2067,28 +2330,29 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param cmbFlg コンボボックス種別フラグ
      */
     private void getComboboxInfomation(int cmbFlg) {
-
-        // メッセージを生成
-        reqMessage = new SetupMonitorAreaCustTermBO();
-        //処理Idの設定
-        reqMessage.setProcessId("tke");
-        //コンボボックスフラグの設定
-        reqMessage.setCmbFlg(cmbFlg);
+        // IV-V1-2-1 削除開始
+        // // メッセージを生成
+        // reqMessage = new SetupMonitorAreaCustTermBO();
+        // //処理Idの設定
+        // reqMessage.setProcessId("tke");
+        // //コンボボックスフラグの設定
+        // reqMessage.setCmbFlg(cmbFlg);
+        // //
+        // if (cmbFlg == SetteiCdConstants.REGION) {
+        //     //エリアコンボボックスのブロック支店CDをセットする
+        //     reqMessage.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode()));
+        // } else if (cmbFlg == SetteiCdConstants.SC) {
+        //     //県域コンボボックスの県域支店CDをセットする
+        //     reqMessage.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode()));
+        // } else if (cmbFlg == SetteiCdConstants.BUILDING) {
+        //     //サービスセンタコンボボックスのサービスセンタ支店CDをセットする
+        //     reqMessage.setScCd(Integer.parseInt(scComboBox.getSelectedCode()));
+        // }
         //
-        if (cmbFlg == SetteiCdConstants.REGION) {
-            //エリアコンボボックスのブロック支店CDをセットする
-            reqMessage.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode()));
-        } else if (cmbFlg == SetteiCdConstants.SC) {
-            //県域コンボボックスの県域支店CDをセットする
-            reqMessage.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode()));
-        } else if (cmbFlg == SetteiCdConstants.BUILDING) {
-            //サービスセンタコンボボックスのサービスセンタ支店CDをセットする
-            reqMessage.setScCd(Integer.parseInt(scComboBox.getSelectedCode()));
-        }
-
-        // コンボボックス情報取得のイベント処理を非同期で行うスレッド
-        SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
-        thread.start();
+        // // コンボボックス情報取得のイベント処理を非同期で行うスレッド
+        // SetupMonitorAreaCustTermEventThread thread = new SetupMonitorAreaCustTermEventThread(this, reqMessage);
+        // thread.start();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2098,218 +2362,220 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param resMessage 結果電文
      */
     protected void executeInfoDisp(SetupMonitorAreaCustTermBO resMessage) {
-        //CWK2-0136FC 修正開始
-        //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
-        if (nowFirstOpen) {
-            nowFirstOpen = false;
-        }
-        //CWK2-0136FC 修正終了
-
-        dialog = null;
-        //初期情報反映
-        if (resMessage.getProcessId().equals("init")) {
-            //CWK2-0284SI4 修正開始
-//            //ビルのクリア
-//            areaSetupTable.removeAllData();
-//            bilSetupTable.removeAllData();
-//            equipSetupTable.removeAllData();
-//            areaColList = resMessage.getDetail();
-//
-//            SwingUtilities.invokeLater(new Runnable() {
-//                public void run() {
-//                    getBufferAreaTable().setVisible(true);
-//                    getAreaSetupTable().setVisible(false);
-//                    getBufferBilTable().setVisible(true);
-//                    getBilSetupTable().setVisible(false);
-//                    getBufferEquipTable().setVisible(true);
-//                    getEquipSetupTable().setVisible(false);
-//                }
-//            });
-//
-//            BaseTableRowGroup[] tableRow = new BaseTableRowGroup[areaColList.size()];
-//
-//            if (areaColList != null) {
-//                if (areaColList.size() == 0) {
-//                    entryButton.setEnabled(false);
-//                } else {
-//                    entryButton.setEnabled(true);
-//                }
-//                for (int i = 0; i < areaColList.size(); i++) {
-//                    tableRow[i] = makeGroup((SetupMonitorAreaCustTermBO)(areaColList.get(i)), 1);
-//                }
-//            } else {
-//                entryButton.setEnabled(false);
-//            }
-//
-//            // テーブルに追加
-//            getAreaSetupTable().addTableRowGroups(tableRow);
-//
-//            //マウスリスナーを登録する
-//            AreaSetupTableMouseListener mouseListener = new AreaSetupTableMouseListener();
-//            getAreaSetupTable().addMouseListener(mouseListener);
-//
-//            bilColList = resMessage.getBildetail();
-//            //選択チェックボックスフラグ初期化
-//            selectedCheckBoxdFlag = false;
-//
-//            tableRow = new BaseTableRowGroup[bilColList.size()];
-//
-//            if (bilColList != null) {
-//                for (int i = 0; i < bilColList.size(); i++) {
-//                    tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(bilColList.get(i)));
-//                }
-//            }
-//            // テーブルに追加
-//            getBilSetupTable().addTableRowGroups(tableRow);
-//
-//            //選択チェックボックスにひとつもチェックがついていない場合
-//            if (resMessage.getSetteiCd() == SetteiCdConstants.EXBIZ_EQUIP_ON) {
-//                gyokakuRadioButton.setSelected(true);
-//                bilSetupTable.setEnabled(false);
-//                setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-//            } else if (!selectedCheckBoxdFlag) {
-//                if (!gyokakuRadioButton.isSelected()) {
-//                    allBillRadioButton.setSelected(true);
-//                }
-//                //ビルテーブルを非活性にする
-//                bilSetupTable.setEnabled(false);
-//                setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-//            } else {
-//                billsisanRadioButton.setSelected(true);
-//            }
-//
-//            equipColList = resMessage.getEquipdetail();
-//            //選択チェックボックスフラグ初期化
-//            selectedCheckBoxdFlag = false;
-//
-//            tableRow = new BaseTableRowGroup[equipColList.size()];
-//
-//            if (equipColList != null) {
-//                for (int i = 0; i < equipColList.size(); i++) {
-//                    tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(equipColList.get(i)));
-//                }
-//            }
-//            // テーブルに追加
-//            getEquipSetupTable().addTableRowGroups(tableRow);
-//
-//            //選択チェックボックスにひとつもチェックがついていない場合
-//            if (!selectedCheckBoxdFlag) {
-//                allequipRadioButton.setSelected(true);
-//                //設備テーブルを非活性にする
-//                equipSetupTable.setEnabled(false);
-//                setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
-//            } else {
-//                setubisisanRadioButton.setSelected(true);
-//            }
-//
-//            SwingUtilities.invokeLater(new Runnable() {
-//                public void run() {
-//                    getAreaSetupTable().setVisible(true);
-//                    getBufferAreaTable().setVisible(false);
-//                    getBilSetupTable().setVisible(true);
-//                    getBufferBilTable().setVisible(false);
-//                    getEquipSetupTable().setVisible(true);
-//                    getBufferEquipTable().setVisible(false);
-//                    //端末名テキストフィールドに名称をセット
-//                    termNameTextField.setText(param.getTermManageName());
-//                }
-//            });
-//
-//            //警報種別設定の詳細行を設定
-//            setAlarmSbtInfomation(resMessage.getKeihousbtDetail());
-//
-//            //端子種別設定の詳細行を設定
-//            setTikiSbtInfomation(resMessage.getTikitaisisbtDetail());
-//
-//            // エリアコンボボックスに表示する値を取得する。
-//            setAreaComboBoxItem(resMessage.getAreaComboboxDetail());
-//
-//            //県域、サービスセンタ、ビルのコンボボックスを非活性にする
-//            setDisableCombobox();
-//
-//            //エリアコンボボックスにアクションリスナを設定する
-//            areaComboBox.addActionListener(new ActionListener() {
-//                public void actionPerformed(ActionEvent e) {
-//                    // 県域コンボボックスに表示する値を取得する。
-//                    if (areaComboBox.getSelectedCode() != null) {
-//                        //追加ボタンを活性にする。
-//                        addButton.setEnabled(true);
-//                        getComboboxInfomation(SetteiCdConstants.REGION);
-//                    } else {
-//                        //追加ボタンを非活性にする。
-//                        addButton.setEnabled(false);
-//                        //県域,サービスセンタ,ビルを非活性にする
-//                        prefectureComboBox.setEnabled(false);
-//                        scComboBox.setEnabled(false);
-//                        bilComboBox.setEnabled(false);
-//                        //サービスセンタ,ビルの選択を０番目に設定
-//                        prefectureComboBox.setSelectedIndex(0);
-//                        scComboBox.setSelectedIndex(0);
-//                        bilComboBox.setSelectedIndex(0);
-//                    }
-//                }
-//            });
-//
-//            //県域コンボボックスにアクションリスナを設定する
-//            prefectureComboBox.addActionListener(new ActionListener() {
-//                public void actionPerformed(ActionEvent e) {
-//                    // サービスセンターコンボボックスに表示する値を取得する。
-//                    if (prefectureComboBox.getSelectedCode() != null) {
-//                        getComboboxInfomation(SetteiCdConstants.SC);
-//                    } else {
-//                        //サービスセンタ,ビルを非活性にする
-//                        scComboBox.setEnabled(false);
-//                        bilComboBox.setEnabled(false);
-//                        //サービスセンタ,ビルの選択を０番目に設定
-//                        scComboBox.setSelectedIndex(0);
-//                        bilComboBox.setSelectedIndex(0);
-//                    }
-//                }
-//            });
-//
-//            //サービスセンタコンボボックスにアクションリスナを設定する
-//            scComboBox.addActionListener(new ActionListener() {
-//                public void actionPerformed(ActionEvent e) {
-//                    //ビルコンボボックスに表示する値を取得する。
-//                    if (scComboBox.getSelectedCode() != null) {
-//                        getComboboxInfomation(SetteiCdConstants.BUILDING);
-//                    } else {
-//                        //ビルを非活性にする
-//                        bilComboBox.setEnabled(false);
-//                        bilComboBox.setSelectedIndex(0);
-//                    }
-//                }
-//            });
-            //初期情報編集処理
-            executeInfoDispInit(resMessage);
-            //CWK2-0284SI4 修正終了
-
-        //コンボボックス情報取得処理
-        } else if (resMessage.getProcessId().equals("tke")) {
-
-            //県域コンボボックスの取得処理の場合
-            if (resMessage.getCmbFlg() == SetteiCdConstants.REGION) {
-                // 県域コンボボックスに表示する値を取得する。
-                setPrefectureComboBoxItem(resMessage.getEigyoComboboxDetail());
-
-            //サービスセンタコンボボックスの取得処理の場合
-            } else if (resMessage.getCmbFlg() == SetteiCdConstants.SC) {
-                // コンボボックスに表示する値を取得する。
-                setScComboboxItem(resMessage.getScComboboxDetail());
-
-            } else if (resMessage.getCmbFlg() == SetteiCdConstants.BUILDING) {
-                // コンボボックスに表示する値を取得する。
-                setBilComboboxItem(resMessage.getBilComboboxDetail());
-            }
-        } else if (resMessage.getProcessId().equals("ent")) {
-
-            //初期情報編集処理
-            executeInfoDispInit(resMessage);
-
-        //他社資産情報設定チェック処理反映
-        } else if (resMessage.getProcessId().equals("chkEnt")) {
-            reqMessage = resMessage;
-        }
+        // IV-V1-2-1 削除開始
+        // //CWK2-0136FC 修正開始
+        // //ウィンドウが初期表示の場合のみフラグにfalseを設定する。
+        // if (nowFirstOpen) {
+        //     nowFirstOpen = false;
+        // }
+        // //CWK2-0136FC 修正終了
+        //
+        // dialog = null;
+        // //初期情報反映
+        // if (resMessage.getProcessId().equals("init")) {
+        //     //CWK2-0284SI4 修正開始
+//      //       //ビルのクリア
+//      //       areaSetupTable.removeAllData();
+//      //       bilSetupTable.removeAllData();
+//      //       equipSetupTable.removeAllData();
+//      //       areaColList = resMessage.getDetail();
+//      //
+//      //       SwingUtilities.invokeLater(new Runnable() {
+//      //           public void run() {
+//      //               getBufferAreaTable().setVisible(true);
+//      //               getAreaSetupTable().setVisible(false);
+//      //               getBufferBilTable().setVisible(true);
+//      //               getBilSetupTable().setVisible(false);
+//      //               getBufferEquipTable().setVisible(true);
+//      //               getEquipSetupTable().setVisible(false);
+//      //           }
+//      //       });
+//      //
+//      //       BaseTableRowGroup[] tableRow = new BaseTableRowGroup[areaColList.size()];
+//      //
+//      //       if (areaColList != null) {
+//      //           if (areaColList.size() == 0) {
+//      //               entryButton.setEnabled(false);
+//      //           } else {
+//      //               entryButton.setEnabled(true);
+//      //           }
+//      //           for (int i = 0; i < areaColList.size(); i++) {
+//      //               tableRow[i] = makeGroup((SetupMonitorAreaCustTermBO)(areaColList.get(i)), 1);
+//      //           }
+//      //       } else {
+//      //           entryButton.setEnabled(false);
+//      //       }
+//      //
+//      //       // テーブルに追加
+//      //       getAreaSetupTable().addTableRowGroups(tableRow);
+//      //
+//      //       //マウスリスナーを登録する
+//      //       AreaSetupTableMouseListener mouseListener = new AreaSetupTableMouseListener();
+//      //       getAreaSetupTable().addMouseListener(mouseListener);
+//      //
+//      //       bilColList = resMessage.getBildetail();
+//      //       //選択チェックボックスフラグ初期化
+//      //       selectedCheckBoxdFlag = false;
+//      //
+//      //       tableRow = new BaseTableRowGroup[bilColList.size()];
+//      //
+//      //       if (bilColList != null) {
+//      //           for (int i = 0; i < bilColList.size(); i++) {
+//      //               tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(bilColList.get(i)));
+//      //           }
+//      //       }
+//      //       // テーブルに追加
+//      //       getBilSetupTable().addTableRowGroups(tableRow);
+//      //
+//      //       //選択チェックボックスにひとつもチェックがついていない場合
+//      //       if (resMessage.getSetteiCd() == SetteiCdConstants.EXBIZ_EQUIP_ON) {
+//      //           gyokakuRadioButton.setSelected(true);
+//      //           bilSetupTable.setEnabled(false);
+//      //           setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+//      //       } else if (!selectedCheckBoxdFlag) {
+//      //           if (!gyokakuRadioButton.isSelected()) {
+//      //               allBillRadioButton.setSelected(true);
+//      //           }
+//      //           //ビルテーブルを非活性にする
+//      //           bilSetupTable.setEnabled(false);
+//      //           setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+//      //       } else {
+//      //           billsisanRadioButton.setSelected(true);
+//      //       }
+//      //
+//      //       equipColList = resMessage.getEquipdetail();
+//      //       //選択チェックボックスフラグ初期化
+//      //       selectedCheckBoxdFlag = false;
+//      //
+//      //       tableRow = new BaseTableRowGroup[equipColList.size()];
+//      //
+//      //       if (equipColList != null) {
+//      //           for (int i = 0; i < equipColList.size(); i++) {
+//      //               tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(equipColList.get(i)));
+//      //           }
+//      //       }
+//      //       // テーブルに追加
+//      //       getEquipSetupTable().addTableRowGroups(tableRow);
+//      //
+//      //       //選択チェックボックスにひとつもチェックがついていない場合
+//      //       if (!selectedCheckBoxdFlag) {
+//      //           allequipRadioButton.setSelected(true);
+//      //           //設備テーブルを非活性にする
+//      //           equipSetupTable.setEnabled(false);
+//      //           setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
+//      //       } else {
+//      //           setubisisanRadioButton.setSelected(true);
+//      //       }
+//      //
+//      //       SwingUtilities.invokeLater(new Runnable() {
+//      //           public void run() {
+//      //               getAreaSetupTable().setVisible(true);
+//      //               getBufferAreaTable().setVisible(false);
+//      //               getBilSetupTable().setVisible(true);
+//      //               getBufferBilTable().setVisible(false);
+//      //               getEquipSetupTable().setVisible(true);
+//      //               getBufferEquipTable().setVisible(false);
+//      //               //端末名テキストフィールドに名称をセット
+//      //               termNameTextField.setText(param.getTermManageName());
+//      //           }
+//      //       });
+//      //
+//      //       //警報種別設定の詳細行を設定
+//      //       setAlarmSbtInfomation(resMessage.getKeihousbtDetail());
+//      //
+//      //       //端子種別設定の詳細行を設定
+//      //       setTikiSbtInfomation(resMessage.getTikitaisisbtDetail());
+//      //
+//      //       // エリアコンボボックスに表示する値を取得する。
+//      //       setAreaComboBoxItem(resMessage.getAreaComboboxDetail());
+//      //
+//      //       //県域、サービスセンタ、ビルのコンボボックスを非活性にする
+//      //       setDisableCombobox();
+//      //
+//      //      //エリアコンボボックスにアクションリスナを設定する
+//      //      areaComboBox.addActionListener(new ActionListener() {
+//      //           public void actionPerformed(ActionEvent e) {
+//      //               // 県域コンボボックスに表示する値を取得する。
+//      //               if (areaComboBox.getSelectedCode() != null) {
+//      //                   //追加ボタンを活性にする。
+//      //                   addButton.setEnabled(true);
+//      //                   getComboboxInfomation(SetteiCdConstants.REGION);
+//      //               } else {
+//      //                   //追加ボタンを非活性にする。
+//      //                   addButton.setEnabled(false);
+//      //                   //県域,サービスセンタ,ビルを非活性にする
+//      //                   prefectureComboBox.setEnabled(false);
+//      //                   scComboBox.setEnabled(false);
+//      //                   bilComboBox.setEnabled(false);
+//      //                   //サービスセンタ,ビルの選択を０番目に設定
+//      //                   prefectureComboBox.setSelectedIndex(0);
+//      //                   scComboBox.setSelectedIndex(0);
+//      //                   bilComboBox.setSelectedIndex(0);
+//      //               }
+//      //           }
+//      //       });
+//      //
+//      //       //県域コンボボックスにアクションリスナを設定する
+//      //       prefectureComboBox.addActionListener(new ActionListener() {
+//      //           public void actionPerformed(ActionEvent e) {
+//      //               // サービスセンターコンボボックスに表示する値を取得する。
+//      //               if (prefectureComboBox.getSelectedCode() != null) {
+//      //                   getComboboxInfomation(SetteiCdConstants.SC);
+//      //               } else {
+//      //                   //サービスセンタ,ビルを非活性にする
+//      //                   scComboBox.setEnabled(false);
+//      //                   bilComboBox.setEnabled(false);
+//      //                   //サービスセンタ,ビルの選択を０番目に設定
+//      //                   scComboBox.setSelectedIndex(0);
+//      //                   bilComboBox.setSelectedIndex(0);
+//      //               }
+//      //           }
+//      //     });
+//      //
+//      //       //サービスセンタコンボボックスにアクションリスナを設定する
+//      //       scComboBox.addActionListener(new ActionListener() {
+//      //           public void actionPerformed(ActionEvent e) {
+//      //               //ビルコンボボックスに表示する値を取得する。
+//      //               if (scComboBox.getSelectedCode() != null) {
+//      //                   getComboboxInfomation(SetteiCdConstants.BUILDING);
+//      //               } else {
+//      //                   //ビルを非活性にする
+//      //                   bilComboBox.setEnabled(false);
+//      //                   bilComboBox.setSelectedIndex(0);
+//      //               }
+//      //           }
+//      //       });
+        //     //初期情報編集処理
+        //     executeInfoDispInit(resMessage);
+        //     //CWK2-0284SI4 修正終了
+        //
+        // //コンボボックス情報取得処理
+        // } else if (resMessage.getProcessId().equals("tke")) {
+        //
+        //     //県域コンボボックスの取得処理の場合
+        //     if (resMessage.getCmbFlg() == SetteiCdConstants.REGION) {
+        //         // 県域コンボボックスに表示する値を取得する。
+        //         setPrefectureComboBoxItem(resMessage.getEigyoComboboxDetail());
+        //
+        //     //サービスセンタコンボボックスの取得処理の場合
+        //     } else if (resMessage.getCmbFlg() == SetteiCdConstants.SC) {
+        //        // コンボボックスに表示する値を取得する。
+        //         setScComboboxItem(resMessage.getScComboboxDetail());
+        //
+        //     } else if (resMessage.getCmbFlg() == SetteiCdConstants.BUILDING) {
+        //         // コンボボックスに表示する値を取得する。
+        //         setBilComboboxItem(resMessage.getBilComboboxDetail());
+        //     }
+        // } else if (resMessage.getProcessId().equals("ent")) {
+        //
+        //     //初期情報編集処理
+        //     executeInfoDispInit(resMessage);
+        //
+        // //他社資産情報設定チェック処理反映
+        // } else if (resMessage.getProcessId().equals("chkEnt")) {
+        //     reqMessage = resMessage;
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2319,291 +2585,293 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param resMessage 結果電文
      */
     private void executeInfoDispInit(SetupMonitorAreaCustTermBO resMessage) {
-        //CWK2-0284SI4 修正開始
-//        //ビルのクリア
-//        areaSetupTable.removeAllData();
-//        bilSetupTable.removeAllData();
-//        equipSetupTable.removeAllData();
-        areaColList = resMessage.getDetail();
-
-//        getBufferAreaTable().setVisible(true);
-//        getAreaSetupTable().setVisible(false);
-//        getBufferBilTable().setVisible(true);
-//        getBilSetupTable().setVisible(false);
-//        getBufferEquipTable().setVisible(true);
-//        getEquipSetupTable().setVisible(false);
-
-        // 表示されているエリアテーブル
-        final BaseTable visibleAreaTable;
-        // 表示されていないエリアテーブル
-        final BaseTable notVisibleAreaTable;
-        // 表示されているビルテーブル
-        final BaseTable visibleBilTable;
-        // 表示されていないビルテーブル
-        final BaseTable notVisibleBilTable;
-        // 表示されている設備設定テーブル
-        final BaseTable visibleEquipTable;
-        // 表示されていない設備設定テーブル
-        final BaseTable notVisibleEquipTable;
-
-        // エリアテーブルが表示されている場合
-        if (getAreaSetupTable().isVisible()) {
-
-            visibleAreaTable = getAreaSetupTable();
-            notVisibleAreaTable = getBufferAreaTable();
-        } else {
-
-            visibleAreaTable = getBufferAreaTable();
-            notVisibleAreaTable = getAreaSetupTable();
-        }
-
-        // ビルテーブルが表示されている場合
-        if (getBilSetupTable().isVisible()) {
-
-            visibleBilTable = getBilSetupTable();
-            notVisibleBilTable = getBufferBilTable();
-        } else {
-
-            visibleBilTable = getBufferBilTable();
-            notVisibleBilTable = getBilSetupTable();
-        }
-
-        // 設備設定テーブルが表示されている場合
-        if (getEquipSetupTable().isVisible()) {
-
-            visibleEquipTable = getEquipSetupTable();
-            notVisibleEquipTable = getBufferEquipTable();
-        } else {
-
-            visibleEquipTable = getBufferEquipTable();
-            notVisibleEquipTable = getEquipSetupTable();
-        }
-        //CWK2-0284SI4 修正終了
-
-        BaseTableRowGroup[] tableRow = new BaseTableRowGroup[areaColList.size()];
-
-        if (areaColList != null) {
-            if (areaColList.size() == 0) {
-                entryButton.setEnabled(false);
-            } else {
-                entryButton.setEnabled(true);
-            }
-            for (int i = 0; i < areaColList.size(); i++) {
-                tableRow[i] = makeGroup((SetupMonitorAreaCustTermBO)(areaColList.get(i)), 1);
-            }
-        } else {
-            entryButton.setEnabled(false);
-        }
-        // テーブルに追加
-        //CWK2-0284SI4 修正開始
-//        getAreaSetupTable().addTableRowGroups(tableRow);
-        notVisibleAreaTable.addTableRowGroups(tableRow);
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    visibleAreaTable.setVisible(false);
-                    notVisibleAreaTable.setVisible(true);
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-        visibleAreaTable.removeAllData();
-        //CWK2-0284SI4 修正終了
-
-        bilColList = resMessage.getBildetail();
-        //選択チェックボックスフラグ初期化
-        selectedCheckBoxdFlag = false;
-
-        tableRow = new BaseTableRowGroup[bilColList.size()];
-
-        if (bilColList != null) {
-            for (int i = 0; i < bilColList.size(); i++) {
-                tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(bilColList.get(i)));
-            }
-        }
-        // テーブルに追加
-        //CWK2-0284SI4 修正開始
-//        getBilSetupTable().addTableRowGroups(tableRow);
-        notVisibleBilTable.addTableRowGroups(tableRow);
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    visibleBilTable.setVisible(false);
-                    notVisibleBilTable.setVisible(true);
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-        visibleBilTable.removeAllData();
-        //CWK2-0284SI4 修正終了
-
-        //選択チェックボックスにひとつもチェックがついていない場合
-        if (resMessage.getSetteiCd() == SetteiCdConstants.EXBIZ_EQUIP_ON) {
-            gyokakuRadioButton.setSelected(true);
-            //CWK2-0284SI4 修正開始
-//            bilSetupTable.setEnabled(false);
-            getVisibleBilTable().setEnabled(false);
-//            setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-            setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);
-            //CWK2-0284SI4 修正終了
-        } else if (!selectedCheckBoxdFlag) {
-            if (!gyokakuRadioButton.isSelected()) {
-                allBillRadioButton.setSelected(true);
-            }
-            //ビルテーブルを非活性にする
-            //CWK2-0284SI4 修正開始
-//            bilSetupTable.setEnabled(false);
-            getVisibleBilTable().setEnabled(false);
-//            setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
-            setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);
-            //CWK2-0284SI4 修正終了
-        } else {
-            billsisanRadioButton.setSelected(true);
-        }
-
-        equipColList = resMessage.getEquipdetail();
-        //選択チェックボックスフラグ初期化
-        selectedCheckBoxdFlag = false;
-
-        tableRow = new BaseTableRowGroup[equipColList.size()];
-
-        if (equipColList != null) {
-            for (int i = 0; i < equipColList.size(); i++) {
-                tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(equipColList.get(i)));
-            }
-        }
-        // テーブルに追加
-        //CWK2-0284SI4 修正開始
-//        getEquipSetupTable().addTableRowGroups(tableRow);
-        notVisibleEquipTable.addTableRowGroups(tableRow);
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    visibleEquipTable.setVisible(false);
-                    notVisibleEquipTable.setVisible(true);
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-        visibleEquipTable.removeAllData();
-        //CWK2-0284SI4 修正終了
-
-        //選択チェックボックスにひとつもチェックがついていない場合
-        if (!selectedCheckBoxdFlag) {
-            allequipRadioButton.setSelected(true);
-            //設備テーブルを非活性にする
-            //CWK2-0284SI4 修正開始
-//            equipSetupTable.setEnabled(false);
-            getVisibleEquipTable().setEnabled(false);
-//            setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
-            setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, false);
-            //CWK2-0284SI4 修正終了
-        } else {
-            setubisisanRadioButton.setSelected(true);
-        }
-
-        //CWK2-0284SI4 修正開始
-//        getAreaSetupTable().setVisible(true);
-//        getBufferAreaTable().setVisible(false);
-//        getBilSetupTable().setVisible(true);
-//        getBufferBilTable().setVisible(false);
-//        getEquipSetupTable().setVisible(true);
-//        getBufferEquipTable().setVisible(false);
-        // CWK2-0284SI4 修正終了
-
-        //警報種別設定の詳細行を設定
-        setAlarmSbtInfomation(resMessage.getKeihousbtDetail());
-
-        //端子種別設定の詳細行を設定
-        setTikiSbtInfomation(resMessage.getTikitaisisbtDetail());
-
-        //端末名テキストフィールドに名称をセット
-        //CWK2-0284SI4 修正開始
-//        termNameTextField.setValue(param.getTermManageName());
-        try {
-            SwingUtilities.invokeAndWait(new Runnable() {
-                public void run() {
-                    termNameTextField.setText(param.getTermManageName());
-                }
-            });
-        } catch (InterruptedException e) {
-            // 対応する必要はありません
-        } catch (InvocationTargetException e) {
-            // 対応する必要はありません
-        }
-        // CWK2-0284SI4 修正終了
-
-        // エリアコンボボックスに表示する値を取得する。
-        setAreaComboBoxItem(resMessage.getAreaComboboxDetail());
-
-        //県域、サービスセンタ、ビルのコンボボックスを非活性にする
-        setDisableCombobox();
-
-          // CWK2-0284SI4 削除開始
-//        //エリアコンボボックスにアクションリスナを設定する
-//        areaComboBox.addActionListener(new ActionListener() {
-//            public void actionPerformed(ActionEvent e) {
-//                // 県域コンボボックスに表示する値を取得する。
-//                if (areaComboBox.getSelectedCode() != null) {
-//                    //追加ボタンを活性にする。
-//                    addButton.setEnabled(true);
-//                    getComboboxInfomation(SetteiCdConstants.REGION);
-//                } else {
-//                    //追加ボタンを非活性にする。
-//                    addButton.setEnabled(false);
-//                    //県域,サービスセンタ,ビルを非活性にする
-//                    prefectureComboBox.setEnabled(false);
-//                    scComboBox.setEnabled(false);
-//                    bilComboBox.setEnabled(false);
-//                    //サービスセンタ,ビルの選択を０番目に設定
-//                    prefectureComboBox.setSelectedIndex(0);
-//                    scComboBox.setSelectedIndex(0);
-//                    bilComboBox.setSelectedIndex(0);
-//
-//                }
-//            }
-//        });
-//
-//        //県域コンボボックスにアクションリスナを設定する
-//        prefectureComboBox.addActionListener(new ActionListener() {
-//            public void actionPerformed(ActionEvent e) {
-//                // サービスセンターコンボボックスに表示する値を取得する。
-//                if (prefectureComboBox.getSelectedCode() != null) {
-//                    getComboboxInfomation(SetteiCdConstants.SC);
-//                } else {
-//                    //サービスセンタ,ビルを非活性にする
-//                    scComboBox.setEnabled(false);
-//                    bilComboBox.setEnabled(false);
-//                    //サービスセンタ,ビルの選択を０番目に設定
-//                    scComboBox.setSelectedIndex(0);
-//                    bilComboBox.setSelectedIndex(0);
-//                }
-//            }
-//        });
-//
-//        //サービスセンタコンボボックスにアクションリスナを設定する
-//        scComboBox.addActionListener(new ActionListener() {
-//            public void actionPerformed(ActionEvent e) {
-//                //ビルコンボボックスに表示する値を取得する。
-//                if (scComboBox.getSelectedCode() != null) {
-//                    getComboboxInfomation(SetteiCdConstants.BUILDING);
-//                } else {
-//                    //ビルを非活性にする
-//                    bilComboBox.setEnabled(false);
-//                    bilComboBox.setSelectedIndex(0);
-//                }
-//            }
-//        });
-          // CWK2-0284SI4 削除終了
+        // IV-V1-2-1 削除開始
+        // //CWK2-0284SI4 修正開始
+//      //   //ビルのクリア
+//      //   areaSetupTable.removeAllData();
+//      //   bilSetupTable.removeAllData();
+//      //   equipSetupTable.removeAllData();
+        // areaColList = resMessage.getDetail();
+        //
+//      //   getBufferAreaTable().setVisible(true);
+//      //   getAreaSetupTable().setVisible(false);
+//      //   getBufferBilTable().setVisible(true);
+//      //   getBilSetupTable().setVisible(false);
+//      //   getBufferEquipTable().setVisible(true);
+//      //   getEquipSetupTable().setVisible(false);
+        //
+        // // 表示されているエリアテーブル
+        // final BaseTable visibleAreaTable;
+        // // 表示されていないエリアテーブル
+        // final BaseTable notVisibleAreaTable;
+        // // 表示されているビルテーブル
+        // final BaseTable visibleBilTable;
+        // // 表示されていないビルテーブル
+        // final BaseTable notVisibleBilTable;
+        // // 表示されている設備設定テーブル
+        // final BaseTable visibleEquipTable;
+        // // 表示されていない設備設定テーブル
+        // final BaseTable notVisibleEquipTable;
+        // 
+        // // エリアテーブルが表示されている場合
+        // if (getAreaSetupTable().isVisible()) {
+        //
+        //     visibleAreaTable = getAreaSetupTable();
+        //     notVisibleAreaTable = getBufferAreaTable();
+        // } else {
+        //
+        //     visibleAreaTable = getBufferAreaTable();
+        //     notVisibleAreaTable = getAreaSetupTable();
+        // }
+        //
+        // // ビルテーブルが表示されている場合
+        // if (getBilSetupTable().isVisible()) {
+        //
+        //     visibleBilTable = getBilSetupTable();
+        //     notVisibleBilTable = getBufferBilTable();
+        // } else {
+        //
+        //     visibleBilTable = getBufferBilTable();
+        //     notVisibleBilTable = getBilSetupTable();
+        // }
+        //
+        // // 設備設定テーブルが表示されている場合
+        // if (getEquipSetupTable().isVisible()) {
+        //
+        //     visibleEquipTable = getEquipSetupTable();
+        //     notVisibleEquipTable = getBufferEquipTable();
+        // } else {
+        //
+        //     visibleEquipTable = getBufferEquipTable();
+        //     notVisibleEquipTable = getEquipSetupTable();
+        // }
+        // //CWK2-0284SI4 修正終了
+        //
+        // BaseTableRowGroup[] tableRow = new BaseTableRowGroup[areaColList.size()];
+        //
+        // if (areaColList != null) {
+        //     if (areaColList.size() == 0) {
+        //         entryButton.setEnabled(false);
+        //     } else {
+        //         entryButton.setEnabled(true);
+        //     }
+        //     for (int i = 0; i < areaColList.size(); i++) {
+        //         tableRow[i] = makeGroup((SetupMonitorAreaCustTermBO)(areaColList.get(i)), 1);
+        //     }
+        // } else {
+        //     entryButton.setEnabled(false);
+        // }
+        // // テーブルに追加
+        // //CWK2-0284SI4 修正開始
+//      //   getAreaSetupTable().addTableRowGroups(tableRow);
+        // notVisibleAreaTable.addTableRowGroups(tableRow);
+        // try {
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             visibleAreaTable.setVisible(false);
+        //             notVisibleAreaTable.setVisible(true);
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        // visibleAreaTable.removeAllData();
+        // //CWK2-0284SI4 修正終了
+        //
+        // bilColList = resMessage.getBildetail();
+        // //選択チェックボックスフラグ初期化
+        // selectedCheckBoxdFlag = false;
+        //
+        // tableRow = new BaseTableRowGroup[bilColList.size()];
+        //
+        // if (bilColList != null) {
+        //     for (int i = 0; i < bilColList.size(); i++) {
+        //         tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(bilColList.get(i)));
+        //     }
+        // }
+        // // テーブルに追加
+        // //CWK2-0284SI4 修正開始
+//      //   getBilSetupTable().addTableRowGroups(tableRow);
+        // notVisibleBilTable.addTableRowGroups(tableRow);
+        // try {
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             visibleBilTable.setVisible(false);
+        //             notVisibleBilTable.setVisible(true);
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        // visibleBilTable.removeAllData();
+        // //CWK2-0284SI4 修正終了
+        //
+        // //選択チェックボックスにひとつもチェックがついていない場合
+        // if (resMessage.getSetteiCd() == SetteiCdConstants.EXBIZ_EQUIP_ON) {
+        //     gyokakuRadioButton.setSelected(true);
+        //     //CWK2-0284SI4 修正開始
+//      //       bilSetupTable.setEnabled(false);
+        //     getVisibleBilTable().setEnabled(false);
+//      //       setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+        //     setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);
+        //     //CWK2-0284SI4 修正終了
+        // } else if (!selectedCheckBoxdFlag) {
+        //     if (!gyokakuRadioButton.isSelected()) {
+        //         allBillRadioButton.setSelected(true);
+        //     }
+        //     //ビルテーブルを非活性にする
+        //     //CWK2-0284SI4 修正開始
+//      //       bilSetupTable.setEnabled(false);
+        //     getVisibleBilTable().setEnabled(false);
+//      //       setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);
+        //     setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);
+        //     //CWK2-0284SI4 修正終了
+        // } else {
+        //     billsisanRadioButton.setSelected(true);
+        // }
+        //
+        // equipColList = resMessage.getEquipdetail();
+        // //選択チェックボックスフラグ初期化
+        // selectedCheckBoxdFlag = false;
+        //
+        // tableRow = new BaseTableRowGroup[equipColList.size()];
+        //
+        // if (equipColList != null) {
+        //     for (int i = 0; i < equipColList.size(); i++) {
+        //         tableRow[i] = makeBilGroup((SetupMonitorAreaCustTermBO)(equipColList.get(i)));
+        //     }
+        // }
+        // // テーブルに追加
+        // //CWK2-0284SI4 修正開始
+//      //   getEquipSetupTable().addTableRowGroups(tableRow);
+        // notVisibleEquipTable.addTableRowGroups(tableRow);
+        // try {
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             visibleEquipTable.setVisible(false);
+        //             notVisibleEquipTable.setVisible(true);
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        // visibleEquipTable.removeAllData();
+        // //CWK2-0284SI4 修正終了
+        // 
+        // //選択チェックボックスにひとつもチェックがついていない場合
+        // if (!selectedCheckBoxdFlag) {
+        //     allequipRadioButton.setSelected(true);
+        //     //設備テーブルを非活性にする
+        //     //CWK2-0284SI4 修正開始
+//      //       equipSetupTable.setEnabled(false);
+        //     getVisibleEquipTable().setEnabled(false);
+//      //       setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false);
+        //     setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, false);
+        //     //CWK2-0284SI4 修正終了
+        // } else {
+        //     setubisisanRadioButton.setSelected(true);
+        // }
+        //
+        // //CWK2-0284SI4 修正開始
+//      //   getAreaSetupTable().setVisible(true);
+//      //   getBufferAreaTable().setVisible(false);
+//      //   getBilSetupTable().setVisible(true);
+//      //   getBufferBilTable().setVisible(false);
+//      //   getEquipSetupTable().setVisible(true);
+//      //   getBufferEquipTable().setVisible(false);
+        // // CWK2-0284SI4 修正終了
+        //
+        // //警報種別設定の詳細行を設定
+        // setAlarmSbtInfomation(resMessage.getKeihousbtDetail());
+        //
+        // //端子種別設定の詳細行を設定
+        // setTikiSbtInfomation(resMessage.getTikitaisisbtDetail());
+        //
+        // //端末名テキストフィールドに名称をセット
+        // //CWK2-0284SI4 修正開始
+//      //   termNameTextField.setValue(param.getTermManageName());
+        // try {
+        //     SwingUtilities.invokeAndWait(new Runnable() {
+        //         public void run() {
+        //             termNameTextField.setText(param.getTermManageName());
+        //         }
+        //     });
+        // } catch (InterruptedException e) {
+        //     // 対応する必要はありません
+        // } catch (InvocationTargetException e) {
+        //     // 対応する必要はありません
+        // }
+        // // CWK2-0284SI4 修正終了
+        //
+        // // エリアコンボボックスに表示する値を取得する。
+        // setAreaComboBoxItem(resMessage.getAreaComboboxDetail());
+        //
+        // //県域、サービスセンタ、ビルのコンボボックスを非活性にする
+        // setDisableCombobox();
+        //
+        //   // CWK2-0284SI4 削除開始
+//      //   //エリアコンボボックスにアクションリスナを設定する
+//      //   areaComboBox.addActionListener(new ActionListener() {
+//      //       public void actionPerformed(ActionEvent e) {
+//      //           // 県域コンボボックスに表示する値を取得する。
+//      //           if (areaComboBox.getSelectedCode() != null) {
+//      //               //追加ボタンを活性にする。
+//      //               addButton.setEnabled(true);
+//      //               getComboboxInfomation(SetteiCdConstants.REGION);
+//      //           } else {
+//      //               //追加ボタンを非活性にする。
+//      //               addButton.setEnabled(false);
+//      //               //県域,サービスセンタ,ビルを非活性にする
+//      //               prefectureComboBox.setEnabled(false);
+//      //               scComboBox.setEnabled(false);
+//      //               bilComboBox.setEnabled(false);
+//      //               //サービスセンタ,ビルの選択を０番目に設定
+//      //               prefectureComboBox.setSelectedIndex(0);
+//      //               scComboBox.setSelectedIndex(0);
+//      //               bilComboBox.setSelectedIndex(0);
+//      //
+//      //           }
+//      //       }
+//      //   });
+//      //
+//      //   //県域コンボボックスにアクションリスナを設定する
+//      //   prefectureComboBox.addActionListener(new ActionListener() {
+//      //       public void actionPerformed(ActionEvent e) {
+//      //           // サービスセンターコンボボックスに表示する値を取得する。
+//      //           if (prefectureComboBox.getSelectedCode() != null) {
+//      //               getComboboxInfomation(SetteiCdConstants.SC);
+//      //           } else {
+//      //               //サービスセンタ,ビルを非活性にする
+//      //               scComboBox.setEnabled(false);
+//      //               bilComboBox.setEnabled(false);
+//      //               //サービスセンタ,ビルの選択を０番目に設定
+//      //               scComboBox.setSelectedIndex(0);
+//      //               bilComboBox.setSelectedIndex(0);
+//      //           }
+//      //       }
+//      //   });
+//      //
+//      //   //サービスセンタコンボボックスにアクションリスナを設定する
+//      //   scComboBox.addActionListener(new ActionListener() {
+//      //       public void actionPerformed(ActionEvent e) {
+//      //           //ビルコンボボックスに表示する値を取得する。
+//      //           if (scComboBox.getSelectedCode() != null) {
+//      //               getComboboxInfomation(SetteiCdConstants.BUILDING);
+//      //           } else {
+//      //               //ビルを非活性にする
+//      //               bilComboBox.setEnabled(false);
+//      //               bilComboBox.setSelectedIndex(0);
+//      //           }
+//      //       }
+//      //   });
+        //   // CWK2-0284SI4 削除終了
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2612,50 +2880,52 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     protected void setErrorEnabled() {
-        //CWK2-0136FC 修正開始
-        isWindowClose = true;  //ウィンドウクローズ判定フラグに閉じる設定する。
-        //CWK2-0136FC 修正終了
-
-        areaComboBox.setEnabled(false);             //エリアコンボボックスを非活性
-        prefectureComboBox.setEnabled(false);       //県域コンボボックスを非活性
-        scComboBox.setEnabled(false);               //サービスセンタコンボボックスを非活性
-        bilComboBox.setEnabled(false);              //ビルコンボボックスを非活性
-        addButton.setEnabled(false);                //追加ボタンを非活性
-        bilSeachButton.setEnabled(false);           //ビル検索ボタンを非活性
-        entryButton.setEnabled(false);              //登録ボタンを非活性
-        allBillRadioButton.setEnabled(false);       //全ビルラジオボタンを非活性
-        billsisanRadioButton.setEnabled(false);     //ビル資産ラジオボタンを非活性
-        gyokakuRadioButton.setEnabled(false);       //業拡有りビルラジオボタンを非活性
-        allequipRadioButton.setEnabled(false);      //全設備ラジオボタンを非活性
-        gyokakuLabel.setEnabled(false);             //監視対象外設備含むラベル
-        setubisisanRadioButton.setEnabled(false);   //設備資産（設備テーブル）ラジオボタンを非活性
-        //CWK2-0284SI4 修正開始
-//        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);  //ビルテーブルのチェックボックスを非活性
-//        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false); //設備テーブルのチェックボックスを非活性
-        setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);  //ビルテーブルのチェックボックスを非活性
-        setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, false); //設備テーブルのチェックボックスを非活性
-//        bilSetupTable.setEnabled(false);            //ビルテーブルを非活性
-//        equipSetupTable.setEnabled(false);          //設備テーブルを非活性
-        getVisibleBilTable().setEnabled(false);     //ビルテーブルを非活性
-        getVisibleEquipTable().setEnabled(false);   //設備テーブルを非活性
-        //CWK2-0284SI4 修正終了
-        smjCheckBox.setEnabled(false);              //SMJチェックボックスを非活性
-        mjCheckBox.setEnabled(false);               //MJチェックボックスを非活性
-        mnCheckBox.setEnabled(false);               //MNチェックボックスを非活性
-        stCheckBox.setEnabled(false);               //STチェックボックスを非活性
-        usCheckBox.setEnabled(false);               //USチェックボックスを非活性
-        diCheckBox.setEnabled(false);               //DIチェックボックスを非活性
-        dtCheckBox.setEnabled(false);               //DTチェックボックスを非活性
-        powerfailCheckBox.setEnabled(false);        //停電チェックボックスを非活性
-        commTrblCheckBox.setEnabled(false);         //通信異常チェックボックスを非活性
-        reTestCheckBox.setEnabled(false);           //RE試験中チェックボックスを非活性
-        storageDischargeCheckBox.setEnabled(false); //蓄電池放電チェックボックスを非活性
-        storageChargeCheckBox.setEnabled(false);    //蓄電池充電を非活性
-        engTrblCheckBox.setEnabled(false);          //エンジン故障を非活性
-        engOpeCheckBox.setEnabled(false);           //エンジン運転チェックボックス
-        lostJudgeCheckBox.setEnabled(false);        //劣化判定中チェックボックスを非活性
-        // 閉じるボタンにフォーカスを移す。
-        closeButton.requestFocus();
+        // IV-V1-2-1 削除開始
+        // //CWK2-0136FC 修正開始
+        // isWindowClose = true;  //ウィンドウクローズ判定フラグに閉じる設定する。
+        // //CWK2-0136FC 修正終了
+        //
+        // areaComboBox.setEnabled(false);             //エリアコンボボックスを非活性
+        // prefectureComboBox.setEnabled(false);       //県域コンボボックスを非活性
+        // scComboBox.setEnabled(false);               //サービスセンタコンボボックスを非活性
+        // bilComboBox.setEnabled(false);              //ビルコンボボックスを非活性
+        // addButton.setEnabled(false);                //追加ボタンを非活性
+        // bilSeachButton.setEnabled(false);           //ビル検索ボタンを非活性
+        // entryButton.setEnabled(false);              //登録ボタンを非活性
+        // allBillRadioButton.setEnabled(false);       //全ビルラジオボタンを非活性
+        // billsisanRadioButton.setEnabled(false);     //ビル資産ラジオボタンを非活性
+        // gyokakuRadioButton.setEnabled(false);       //業拡有りビルラジオボタンを非活性
+        // allequipRadioButton.setEnabled(false);      //全設備ラジオボタンを非活性
+        // gyokakuLabel.setEnabled(false);             //監視対象外設備含むラベル
+        // setubisisanRadioButton.setEnabled(false);   //設備資産（設備テーブル）ラジオボタンを非活性
+        // //CWK2-0284SI4 修正開始
+//      //   setCheckBoxEnabled(SetteiCdConstants.BUILDING, false);  //ビルテーブルのチェックボックスを非活性
+//      //   setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false); //設備テーブルのチェックボックスを非活性
+        // setCheckBoxEnabled(SetteiCdConstants.BUILDING, false, false);  //ビルテーブルのチェックボックスを非活性
+        // setCheckBoxEnabled(SetteiCdConstants.EQUIPMENT, false, false); //設備テーブルのチェックボックスを非活性
+//      //   bilSetupTable.setEnabled(false);            //ビルテーブルを非活性
+//      //   equipSetupTable.setEnabled(false);          //設備テーブルを非活性
+        // getVisibleBilTable().setEnabled(false);     //ビルテーブルを非活性
+        // getVisibleEquipTable().setEnabled(false);   //設備テーブルを非活性
+        // //CWK2-0284SI4 修正終了
+        // smjCheckBox.setEnabled(false);              //SMJチェックボックスを非活性
+        // mjCheckBox.setEnabled(false);               //MJチェックボックスを非活性
+        // mnCheckBox.setEnabled(false);               //MNチェックボックスを非活性
+        // stCheckBox.setEnabled(false);               //STチェックボックスを非活性
+        // usCheckBox.setEnabled(false);               //USチェックボックスを非活性
+        // diCheckBox.setEnabled(false);               //DIチェックボックスを非活性
+        // dtCheckBox.setEnabled(false);               //DTチェックボックスを非活性
+        // powerfailCheckBox.setEnabled(false);        //停電チェックボックスを非活性
+        // commTrblCheckBox.setEnabled(false);         //通信異常チェックボックスを非活性
+        // reTestCheckBox.setEnabled(false);           //RE試験中チェックボックスを非活性
+        // storageDischargeCheckBox.setEnabled(false); //蓄電池放電チェックボックスを非活性
+        // storageChargeCheckBox.setEnabled(false);    //蓄電池充電を非活性
+        // engTrblCheckBox.setEnabled(false);          //エンジン故障を非活性
+        // engOpeCheckBox.setEnabled(false);           //エンジン運転チェックボックス
+        // lostJudgeCheckBox.setEnabled(false);        //劣化判定中チェックボックスを非活性
+        // // 閉じるボタンにフォーカスを移す。
+        // closeButton.requestFocus();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2664,34 +2934,35 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     protected void frameClear() {
-
-        areaComboBox.removeAllItems();
-        prefectureComboBox.removeAllItems();
-        scComboBox.removeAllItems();
-        bilComboBox.removeAllItems();
-        //CWK2-0284SI4 修正開始
-//        areaSetupTable.removeAllData();
-//        bilSetupTable.removeAllData();
-//        equipSetupTable.removeAllData();
-        getVisibleAreaTable().removeAllData();      //エリアテーブル情報を削除
-        getVisibleBilTable().removeAllData();       //ビルテーブル情報を削除
-        getVisibleEquipTable().removeAllData();     //設備設定テーブル情報を削除
-        //CWK2-0284SI4 修正終了
-        smjCheckBox.removeAll();
-        mjCheckBox.removeAll();
-        mnCheckBox.removeAll();
-        stCheckBox.removeAll();
-        usCheckBox.removeAll();
-        diCheckBox.removeAll();
-        dtCheckBox.removeAll();
-        powerfailCheckBox.removeAll();
-        commTrblCheckBox.removeAll();
-        reTestCheckBox.removeAll();
-        storageDischargeCheckBox.removeAll();
-        storageChargeCheckBox.removeAll();
-        engTrblCheckBox.removeAll();
-        engOpeCheckBox.removeAll();
-        lostJudgeCheckBox.removeAll();
+        // IV-V1-2-1 削除開始
+        // areaComboBox.removeAllItems();
+        // prefectureComboBox.removeAllItems();
+        // scComboBox.removeAllItems();
+        // bilComboBox.removeAllItems();
+        // //CWK2-0284SI4 修正開始
+//      //   areaSetupTable.removeAllData();
+//      //   bilSetupTable.removeAllData();
+//      //   equipSetupTable.removeAllData();
+        // getVisibleAreaTable().removeAllData();      //エリアテーブル情報を削除
+        // getVisibleBilTable().removeAllData();       //ビルテーブル情報を削除
+        // getVisibleEquipTable().removeAllData();     //設備設定テーブル情報を削除
+        // //CWK2-0284SI4 修正終了
+        // smjCheckBox.removeAll();
+        // mjCheckBox.removeAll();
+        // mnCheckBox.removeAll();
+        // stCheckBox.removeAll();
+        // usCheckBox.removeAll();
+        // diCheckBox.removeAll();
+        // dtCheckBox.removeAll();
+        // powerfailCheckBox.removeAll();
+        // commTrblCheckBox.removeAll();
+        // reTestCheckBox.removeAll();
+        // storageDischargeCheckBox.removeAll();
+        // storageChargeCheckBox.removeAll();
+        // engTrblCheckBox.removeAll();
+        // engOpeCheckBox.removeAll();
+        // lostJudgeCheckBox.removeAll();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -2701,17 +2972,21 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   コンテキストポップアップメニュー
      */
     private BasePopupMenu getPopupMenu() {
-        if (popupMenu  == null) {
-            removeMenuItm = new BaseMenuItem("削除");
-            removeMenuItm.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    removeAreaSetupInfo();
-                }
-            });
-            popupMenu = new BasePopupMenu();
-            popupMenu.add(removeMenuItm);
-        }
-        return popupMenu;
+        // IV-V1-2-1 削除開始
+        // if (popupMenu  == null) {
+        //     removeMenuItm = new BaseMenuItem("削除");
+        //     removeMenuItm.addActionListener(new ActionListener() {
+        //         public void actionPerformed(ActionEvent e) {
+        //             removeAreaSetupInfo();
+        //         }
+        //     });
+        //     popupMenu = new BasePopupMenu();
+        //     popupMenu.add(removeMenuItm);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return popupMenu;
+        return null;
     }
 
     /**
@@ -2728,17 +3003,20 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
                                   int       dialogMessageType,
                                   int       buttonKind,
                                   String[]  dialogMessage) {
-
-        //ダイアログの取得
-        BaseDialog commonDialog = BaseDialog.createDialog(this,
-                                                          this.getTitle(),
-                                                          null,
-                                                          buttonKind,
-                                                          dialogMessageType,
-                                                          dialogMessageId,
-                                                          dialogMessage
-                                                          );
-        return commonDialog;
+        // IV-V1-2-1 削除開始
+        // //ダイアログの取得
+        // BaseDialog commonDialog = BaseDialog.createDialog(this,
+        //                                                   this.getTitle(),
+        //                                                   null,
+        //                                                   buttonKind,
+        //                                                   dialogMessageType,
+        //                                                   dialogMessageId,
+        //                                                   dialogMessage
+        //                                                   );
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return commonDialog;
+        return null;
     }
 
     /**
@@ -2747,54 +3025,55 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void addAreaSetupTable() {
-
-        SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
-
-        //ブロック支店
-        bo.setSitenNm(areaComboBox.getSelectedItem().toString());
-        bo.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().toString()));
-
-        //県域支店
-        if (prefectureComboBox.getSelectedCode() != null) {
-            bo.setEigyoNm(prefectureComboBox.getSelectedItem().toString());
-            bo.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode().toString()));
-        } else {
-            bo.setEigyoNm("");
-            bo.setEigyoCd(0);
-        }
-        //サービスセンタ
-        if (scComboBox.getSelectedCode() != null) {
-            bo.setScNm(scComboBox.getSelectedItem().toString());
-            bo.setScCd(Integer.parseInt(scComboBox.getSelectedCode().toString()));
-        } else {
-            bo.setScNm("");
-            bo.setScCd(0);
-        }
-        //ビル
-        if (bilComboBox.getSelectedCode() != null) {
-            bo.setBillNm(bilComboBox.getSelectedItem().toString());
-            bo.setBillId(bilComboBox.getSelectedCode().substring(1));
-            bo.setBlRank(bilComboBox.getSelectedCode().substring(0, 1));
-        } else {
-            bo.setBlRank("");
-            bo.setBillNm("");
-            bo.setBillId("0");
-        }
-
-        // コンパレータを設定
-        // CWK2-0284SI4修正開始
-//        areaSetupTable.setComparator(new DataCompare());
-        getVisibleAreaTable().setComparator(new DataCompare());
-        // CWK2-0284SI4 修正終了
-
-        //エリアテーブルに行をソートしながら追加する
-        // CWK2-0284SI4 修正開始
-//        areaSetupTable.compareAdditionTableRowGroup(makeGroup(bo, 2));
-        getVisibleAreaTable().compareAdditionTableRowGroup(makeGroup(bo, 2));
-        // CWK2-0284SI4 修正終了
-
-        //登録ボタンを活性化する
-        entryButton.setEnabled(true);
+        // IV-V1-2-1 削除開始
+        // SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
+        //
+        // //ブロック支店
+        // bo.setSitenNm(areaComboBox.getSelectedItem().toString());
+        // bo.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().toString()));
+        //
+        // //県域支店
+        // if (prefectureComboBox.getSelectedCode() != null) {
+        //     bo.setEigyoNm(prefectureComboBox.getSelectedItem().toString());
+        //     bo.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode().toString()));
+        // } else {
+        //     bo.setEigyoNm("");
+        //     bo.setEigyoCd(0);
+        // }
+        // サービスセンタ
+        // if (scComboBox.getSelectedCode() != null) {
+        //     bo.setScNm(scComboBox.getSelectedItem().toString());
+        //     bo.setScCd(Integer.parseInt(scComboBox.getSelectedCode().toString()));
+        // } else {
+        //     bo.setScNm("");
+        //     bo.setScCd(0);
+        // }
+        // //ビル
+        // if (bilComboBox.getSelectedCode() != null) {
+        //     bo.setBillNm(bilComboBox.getSelectedItem().toString());
+        //     bo.setBillId(bilComboBox.getSelectedCode().substring(1));
+        //     bo.setBlRank(bilComboBox.getSelectedCode().substring(0, 1));
+        // } else {
+        //     bo.setBlRank("");
+        //     bo.setBillNm("");
+        //     bo.setBillId("0");
+        // }
+        //
+        // // コンパレータを設定
+        // // CWK2-0284SI4修正開始
+//      //   areaSetupTable.setComparator(new DataCompare());
+        // getVisibleAreaTable().setComparator(new DataCompare());
+        // // CWK2-0284SI4 修正終了
+        //
+        // //エリアテーブルに行をソートしながら追加する
+        // // CWK2-0284SI4 修正開始
+//      //   areaSetupTable.compareAdditionTableRowGroup(makeGroup(bo, 2));
+        // getVisibleAreaTable().compareAdditionTableRowGroup(makeGroup(bo, 2));
+        // // CWK2-0284SI4 修正終了
+        //
+        // //登録ボタンを活性化する
+        // entryButton.setEnabled(true);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2804,34 +3083,36 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return ビジネスオブジェクト
      */
     private SetupMonitorAreaCustTermBO editComboForRepeatAreaSetupTable() {
-
-        SetupMonitorAreaCustTermBO editBo = new SetupMonitorAreaCustTermBO();
-
-        //エリアコンボボックスに値をセット
-        editBo.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().toString()));
-
-        //県域コンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
-        if (prefectureComboBox.getSelectedCode() == null) {
-            editBo.setEigyoCd(0);
-        } else {
-            editBo.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode()));
-        }
-
-        //サービスセンタコンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
-        if (scComboBox.getSelectedCode() == null) {
-            editBo.setScCd(0);
-        } else {
-            editBo.setScCd(Integer.parseInt(scComboBox.getSelectedCode()));
-        }
-
-        //ビルセンタコンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
-        if (bilComboBox.getSelectedCode() == null) {
-            editBo.setBillId("0");
-        } else {
-            editBo.setBillId(bilComboBox.getSelectedCode().substring(1));
-        }
-
-        return editBo;
+        // IV-V1-2-1 削除開始
+        // SetupMonitorAreaCustTermBO editBo = new SetupMonitorAreaCustTermBO();
+        //
+        // //エリアコンボボックスに値をセット
+        // editBo.setSitenCd(Integer.parseInt(areaComboBox.getSelectedCode().toString()));
+        //
+        // //県域コンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
+        // if (prefectureComboBox.getSelectedCode() == null) {
+        //     editBo.setEigyoCd(0);
+        // } else {
+        //     editBo.setEigyoCd(Integer.parseInt(prefectureComboBox.getSelectedCode()));
+        // }
+        //
+        // //サービスセンタコンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
+        // if (scComboBox.getSelectedCode() == null) {
+        //     editBo.setScCd(0);
+        // } else {
+        //     editBo.setScCd(Integer.parseInt(scComboBox.getSelectedCode()));
+        // }
+        //
+        // //ビルセンタコンボボックスが選択されていない場合、nullが入っているので、"0"をセットする(nullポインタエラー避け)
+        // if (bilComboBox.getSelectedCode() == null) {
+        //     editBo.setBillId("0");
+        // } else {
+        //     editBo.setBillId(bilComboBox.getSelectedCode().substring(1));
+        // }
+        // IV-V1-2-1 削除終了 
+        // IV-V1-2-1 変更行
+        // return editBo;
+        return null;
     }
 
     /**
@@ -2842,31 +3123,34 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return  追加する行がエリア設定テーブルに存在するかどうかをチェックするフラグ
      */
     private boolean checkRepeatAreaSetupTable(SetupMonitorAreaCustTermBO addData) {
-
-        boolean retCode    = true;   //リターンコード
-
-        //エリアテーブルからデータソースを取得
-        //CWK2-0284SI4 修正開始
-//        BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
-        //CWK2-0284SI4 修正終了
-
-        //編集処理
-        int numRows = tableDataModel.getNumRows();
-        for (int i = 1; i < numRows; i++) {
-            //テーブルの詳細テーブル行を1件取得する。
-            IBaseTableRow tableRow = tableDataModel.getTableRow(i);
-            IBaseTableRowGroup group = tableRow.getTableRowGroup();
-
-            //同一のレコードが存在する場合、追加を行わない
-            if (Integer.parseInt(group.getTableRow(0).getValueAt(4).toString()) == addData.getSitenCd()
-                 && Integer.parseInt(group.getTableRow(0).getValueAt(5).toString()) == addData.getEigyoCd()
-                 && Integer.parseInt(group.getTableRow(0).getValueAt(6).toString()) == addData.getScCd()
-                 && (group.getTableRow(0).getValueAt(7).toString().trim()).equals(addData.getBillId().toString())) {
-                retCode =  false;
-            }
-        }
-        return retCode;
+        // IV-V1-2-1 削除開始
+        // boolean retCode    = true;   //リターンコード
+        //
+        // //エリアテーブルからデータソースを取得
+        // //CWK2-0284SI4 修正開始
+//      //   BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
+        // //CWK2-0284SI4 修正終了
+        //
+        // //編集処理
+        // int numRows = tableDataModel.getNumRows();
+        // for (int i = 1; i < numRows; i++) {
+        //     //テーブルの詳細テーブル行を1件取得する。
+        //     IBaseTableRow tableRow = tableDataModel.getTableRow(i);
+        //     IBaseTableRowGroup group = tableRow.getTableRowGroup();
+        //
+        //     //同一のレコードが存在する場合、追加を行わない
+        //     if (Integer.parseInt(group.getTableRow(0).getValueAt(4).toString()) == addData.getSitenCd()
+        //          && Integer.parseInt(group.getTableRow(0).getValueAt(5).toString()) == addData.getEigyoCd()
+        //          && Integer.parseInt(group.getTableRow(0).getValueAt(6).toString()) == addData.getScCd()
+        //          && (group.getTableRow(0).getValueAt(7).toString().trim()).equals(addData.getBillId().toString())) {
+        //         retCode =  false;
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return retCode;
+        return false;
     }
 
     /**
@@ -2876,27 +3160,29 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param  areaComboDetail  エリアコンボボックス詳細行
      */
     private void setAreaComboBoxItem(List areaComboDetail) {
-        //エリアコンボボックスをクリアする
-        areaComboBox.removeAllItems();
-
-        //エリアコンボボックスを活性化する
-        areaComboBox.setEnabled(true);
-        //県域,サービスセンタ,ビルを非活性にする
-        prefectureComboBox.setEnabled(false);
-        scComboBox.setEnabled(false);
-        bilComboBox.setEnabled(false);
-
-        //1行目に表示する空行を設定
-        BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-        areaComboBox.addBaseComboBoxItem(comboItem1);
-      for (int i = 0; i < areaComboDetail.size(); i++) {
-          //コンボボックスにセットするエリアを1件取得
-          SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)areaComboDetail.get(i);
-          //コンボボックスにエリアをセットする
-          BaseComboBoxItem comboItem = new BaseComboBoxItem(detail.getSitenNm(), Integer.toString(detail.getSitenCd()));
-
-          areaComboBox.addBaseComboBoxItem(comboItem);
-      }
+        // IV-V1-2-1 削除開始
+        // //エリアコンボボックスをクリアする
+        // areaComboBox.removeAllItems();
+        //
+        // //エリアコンボボックスを活性化する
+        // areaComboBox.setEnabled(true);
+        // //県域,サービスセンタ,ビルを非活性にする
+        // prefectureComboBox.setEnabled(false);
+        // scComboBox.setEnabled(false);
+        // bilComboBox.setEnabled(false);
+        //
+        // //1行目に表示する空行を設定
+        // BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        // areaComboBox.addBaseComboBoxItem(comboItem1);
+        // for (int i = 0; i < areaComboDetail.size(); i++) {
+        //  //コンボボックスにセットするエリアを1件取得
+        //  SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)areaComboDetail.get(i);
+        //  //コンボボックスにエリアをセットする
+        //  BaseComboBoxItem comboItem = new BaseComboBoxItem(detail.getSitenNm(), Integer.toString(detail.getSitenCd()));
+        //
+        //  areaComboBox.addBaseComboBoxItem(comboItem);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2906,23 +3192,25 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param  eigyoComboDetail  エリアコンボボックス詳細行
      */
     private void setPrefectureComboBoxItem(List eigyoComboDetail) {
-        //県域コンボボックスをクリアする
-        prefectureComboBox.removeAllItems();
-        //県域コンボボックスを活性化する
-        prefectureComboBox.setEnabled(true);
-
-        //1行目に表示する空行を設定
-        BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-        prefectureComboBox.addBaseComboBoxItem(comboItem1);
-        for (int i = 0; i < eigyoComboDetail.size(); i++) {
-            //コンボボックスにセットするエリアを1件取得
-            SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)eigyoComboDetail.get(i);
-            //コンボボックスにエリアをセットする
-            BaseComboBoxItem comboItem
-                = new BaseComboBoxItem(detail.getEigyoNm(), Integer.toString(detail.getEigyoCd()));
-
-            prefectureComboBox.addBaseComboBoxItem(comboItem);
-        }
+        // IV-V1-2-1 削除開始
+        // //県域コンボボックスをクリアする
+        // prefectureComboBox.removeAllItems();
+        // //県域コンボボックスを活性化する
+        // prefectureComboBox.setEnabled(true);
+        //
+        // //1行目に表示する空行を設定
+        // BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        // prefectureComboBox.addBaseComboBoxItem(comboItem1);
+        // for (int i = 0; i < eigyoComboDetail.size(); i++) {
+        //     //コンボボックスにセットするエリアを1件取得
+        //     SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)eigyoComboDetail.get(i);
+        //     //コンボボックスにエリアをセットする
+        //     BaseComboBoxItem comboItem
+        //         = new BaseComboBoxItem(detail.getEigyoNm(), Integer.toString(detail.getEigyoCd()));
+        //
+        //     prefectureComboBox.addBaseComboBoxItem(comboItem);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2932,23 +3220,25 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param scComboDetail サービスセンタコンボボックス詳細行
      */
     private void setScComboboxItem(List scComboDetail) {
-        //サービスセンタコンボボックスをクリアする
-        scComboBox.removeAllItems();
-        //サービスセンタコンボボックスを活性化にする
-        scComboBox.setEnabled(true);
-
-        //1行目に表示する空行を設定
-        BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-        scComboBox.addBaseComboBoxItem(comboItem1);
-        for (int i = 0; i < scComboDetail.size(); i++) {
-            //コンボボックスにセットするエリアを1件取得
-            SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)scComboDetail.get(i);
-            //コンボボックスにエリアをセットする
-            BaseComboBoxItem comboItem
-                = new BaseComboBoxItem(detail.getScNm(), Integer.toString(detail.getScCd()));
-
-            scComboBox.addBaseComboBoxItem(comboItem);
-        }
+        // IV-V1-2-1 削除開始
+        // //サービスセンタコンボボックスをクリアする
+        // scComboBox.removeAllItems();
+        // //サービスセンタコンボボックスを活性化にする
+        // scComboBox.setEnabled(true);
+        //
+        // //1行目に表示する空行を設定
+        // BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        // scComboBox.addBaseComboBoxItem(comboItem1);
+        // for (int i = 0; i < scComboDetail.size(); i++) {
+        //     //コンボボックスにセットするエリアを1件取得
+        //     SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)scComboDetail.get(i);
+        //     //コンボボックスにエリアをセットする
+        //     BaseComboBoxItem comboItem
+        //         = new BaseComboBoxItem(detail.getScNm(), Integer.toString(detail.getScCd()));
+        //
+        //     scComboBox.addBaseComboBoxItem(comboItem);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2958,22 +3248,24 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param bilComboDetail ビルコンボボックス詳細行
      */
     private void setBilComboboxItem(List bilComboDetail) {
-        //ビルコンボボックスをクリアする
-        bilComboBox.removeAllItems();
-        //ビルコンボボックスを活性化する
-        bilComboBox.setEnabled(true);
-
-        //はじめに表示する空行を設定
-        BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
-        bilComboBox.addBaseComboBoxItem(comboItem1);
-        for (int i = 0; i < bilComboDetail.size(); i++) {
-            //コンボボックスにセットするエリアを1件取得
-            SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)bilComboDetail.get(i);
-            //コンボボックスにエリアをセットする
-            BaseComboBoxItem comboItem
-                = new BaseComboBoxItem(detail.getBillNm(), detail.getBlRank() + detail.getBillId());
-            bilComboBox.addBaseComboBoxItem(comboItem);
-        }
+        // IV-V1-2-1 削除開始
+        // //ビルコンボボックスをクリアする
+        // bilComboBox.removeAllItems();
+        // //ビルコンボボックスを活性化する
+        // bilComboBox.setEnabled(true);
+        //
+        // //はじめに表示する空行を設定
+        // BaseComboBoxItem comboItem1 = new BaseComboBoxItem(null, null);
+        // bilComboBox.addBaseComboBoxItem(comboItem1);
+        // for (int i = 0; i < bilComboDetail.size(); i++) {
+        //     //コンボボックスにセットするエリアを1件取得
+        //     SetupMonitorAreaCustTermBO detail = (SetupMonitorAreaCustTermBO)bilComboDetail.get(i);
+        //     //コンボボックスにエリアをセットする
+        //     BaseComboBoxItem comboItem
+        //         = new BaseComboBoxItem(detail.getBillNm(), detail.getBlRank() + detail.getBillId());
+        //     bilComboBox.addBaseComboBoxItem(comboItem);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -2982,46 +3274,47 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void openBillSearchScreen() {
-
-        if (MHH.isDebug()) {
-            MHH.debug("ビル検索画面開始");
-        }
-        // CWK2-0127MA 追加開始
-        // ビル検索画面が表示不可能な場合
-        if (!isShowChildFrame()) {
-            return;
-        }
-        // CWK2-0127MA 追加終了
-        // CWK2-0127MA 修正開始
-//        BilSrchCL frame = new BilSrchCL(this);
-        blSrchCL = new BilSrchCL(this);
-        // CWK2-0127MA 修正終了
-        BilSrchCP parameters = new BilSrchCP();
-
-        //選択数判別フラグを設定
-        parameters.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_MULTI);
-        //業拡判断フラグを設定
-        parameters.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
-        //東西OPC判別フラグ
-        parameters.setWeOpcFlg(0);
-        // CWK2-0127MA 修正開始
-//        frame.setVisible(true);
-//        frame.receiveParentParameter(parameters);
-//        frame.displayBilSrch();
-        blSrchCL.setVisible(true);
-        blSrchCL.receiveParentParameter(parameters);
-        blSrchCL.displayBilSrch();
-        // CWK2-0127MA 修正終了
-
-        //CWK2-0045SI4 修正開始
-        //配信接続要求機能にビル検索画面オブジェクトを登録
-        // CWK2-0127MA 修正開始
-//        PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(frame);
-        PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(blSrchCL);
-        // CWK2-0127MA 修正終了
-        //ビル検索画面生成有無フラグを立てる。
-        isExistsFlg = true;
-        //CWK2-0045SI4 修正終了
+        // IV-V1-2-1 削除開始
+        // if (MHH.isDebug()) {
+        //     MHH.debug("ビル検索画面開始");
+        // }
+        // // CWK2-0127MA 追加開始
+        // // ビル検索画面が表示不可能な場合
+        // if (!isShowChildFrame()) {
+        //     return;
+        // }
+        // // CWK2-0127MA 追加終了
+        // // CWK2-0127MA 修正開始
+//      //   BilSrchCL frame = new BilSrchCL(this);
+        // blSrchCL = new BilSrchCL(this);
+        // // CWK2-0127MA 修正終了
+        // BilSrchCP parameters = new BilSrchCP();
+        //
+        // //選択数判別フラグを設定
+        // parameters.setChoiceSelectedFlg(BilSrchCP.SELECTION_MODE_MULTI);
+        // //業拡判断フラグを設定
+        // parameters.setGyokakuFlg(BilSrchCP.GYOKAKU_MODE_OFF);
+        // //東西OPC判別フラグ
+        // parameters.setWeOpcFlg(0);
+        // // CWK2-0127MA 修正開始
+//      //   frame.setVisible(true);
+//      //   frame.receiveParentParameter(parameters);
+//      //   frame.displayBilSrch();
+        // blSrchCL.setVisible(true);
+        // blSrchCL.receiveParentParameter(parameters);
+        // blSrchCL.displayBilSrch();
+        // // CWK2-0127MA 修正終了
+        //
+        // //CWK2-0045SI4 修正開始
+        // //配信接続要求機能にビル検索画面オブジェクトを登録
+        // // CWK2-0127MA 修正開始
+//      //   PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(frame);
+        // PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(blSrchCL);
+        // // CWK2-0127MA 修正終了
+        // //ビル検索画面生成有無フラグを立てる。
+        // isExistsFlg = true;
+        // //CWK2-0045SI4 修正終了
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3031,82 +3324,83 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param newDelivList ビル検索画面からの戻り値
      */
     public void bilSrchCallBack(List newDelivList) {
-
-        if (MHH.isDebug()) {
-            MHH.debug("ビル検索画面終了");
-        }
-
-        if (newDelivList.size() != 0) {
-
-            //行グループ作成用のビジネスオブジェクトを作成
-            SetupMonitorAreaCustTermBO resMessage = new SetupMonitorAreaCustTermBO();
-
-            Iterator delivItr = newDelivList.iterator();
-            while (delivItr.hasNext()) {
-                BilDataCP bilDataCp = (BilDataCP)delivItr.next();
-
-                resMessage.setSitenCd(bilDataCp.getSitenCd()); //ブロック支店CD
-                resMessage.setEigyoCd(bilDataCp.getEigyoCd()); //県域支店CD
-                resMessage.setScCd(bilDataCp.getScCd());       //サービスセンタCD
-                resMessage.setBillId(bilDataCp.getBillId());   //ビルID
-
-                if (bilDataCp.getSitenNm() == null) {              //ブロック支店名称
-                    resMessage.setSitenNm("？？？？？");
-                } else {
-                    resMessage.setSitenNm(bilDataCp.getSitenNm());
-                }
-
-                if (bilDataCp.getEigyoNm() == null) {              //県域支店名称
-                    resMessage.setEigyoNm("？？？？？");
-                } else {
-                    resMessage.setEigyoNm(bilDataCp.getEigyoNm());
-                }
-
-                if (bilDataCp.getScNm() == null) {                 //サービスセンタ名称
-                    resMessage.setScNm("？？？？？？？？？？");
-                } else {
-                    resMessage.setScNm(bilDataCp.getScNm());
-                }
-
-                if (bilDataCp.getBillNm() == null) {                //ビル名称
-                    resMessage.setBillNm("？？？？？？？？？？？？");
-                } else {
-                    resMessage.setBillNm(bilDataCp.getBillNm());
-                }
-
-                if (bilDataCp.getBillRankName() == null) {
-                    //ビルランクがnullの場合、'　'（全角スペース）をセットする
-                    resMessage.setBlRank("　");
-                } else {
-                    //ビルランクを設定
-                    resMessage.setBlRank(bilDataCp.getBillRankName());
-                }
-
-                //エリアビルの重複をチェック
-                if (checkRepeatAreaSetupTable(resMessage)) {
-                    // コンパレータを設定
-                    // CWK2-0284SI4 修正開始
-//                    areaSetupTable.setComparator(new DataCompare());
-                    getVisibleAreaTable().setComparator(new DataCompare());
-                    // CWK2-0284SI4 修正終了
-
-                    //エリアテーブルに行をソートしながら追加する
-                    // CWK2-0284SI4 修正開始
-//                   areaSetupTable.compareAdditionTableRowGroup(makeGroup(resMessage, 2));
-                    getVisibleAreaTable().compareAdditionTableRowGroup(makeGroup(resMessage, 2));
-                    // CWK2-0284SI4 修正終了
-                }
-            }
-
-            entryButton.setEnabled(true);
-
-            if (MHH.isDebug()) {
-                //CWK2-0045SI4 修正開始
-//                MHH.debug("ピンポイント端末設定表示画面端末グループ名称取得処理要求電文" + reqMessage.toString());
-                MHH.debug("監視区域設定(お客様端末)表示画面区域情報取得処理要求電文" + reqMessage.toString());
-                //CWK2-0045SI4 修正終了
-            }
-        }
+        // IV-V1-2-1 削除開始      
+        // if (MHH.isDebug()) {
+        //     MHH.debug("ビル検索画面終了");
+        // }
+        //
+        // if (newDelivList.size() != 0) {
+        //
+        //     //行グループ作成用のビジネスオブジェクトを作成
+        //     SetupMonitorAreaCustTermBO resMessage = new SetupMonitorAreaCustTermBO();
+        //
+        //     Iterator delivItr = newDelivList.iterator();
+        //     while (delivItr.hasNext()) {
+        //         BilDataCP bilDataCp = (BilDataCP)delivItr.next();
+        //
+        //         resMessage.setSitenCd(bilDataCp.getSitenCd()); //ブロック支店CD
+        //         resMessage.setEigyoCd(bilDataCp.getEigyoCd()); //県域支店CD
+        //         resMessage.setScCd(bilDataCp.getScCd());       //サービスセンタCD
+        //         resMessage.setBillId(bilDataCp.getBillId());   //ビルID
+        //
+        //         if (bilDataCp.getSitenNm() == null) {              //ブロック支店名称
+        //             resMessage.setSitenNm("？？？？？");
+        //         } else {
+        //             resMessage.setSitenNm(bilDataCp.getSitenNm());
+        //         }
+        //
+        //         if (bilDataCp.getEigyoNm() == null) {              //県域支店名称
+        //             resMessage.setEigyoNm("？？？？？");
+        //         } else {
+        //             resMessage.setEigyoNm(bilDataCp.getEigyoNm());
+        //         }
+        //
+        //         if (bilDataCp.getScNm() == null) {                 //サービスセンタ名称
+        //             resMessage.setScNm("？？？？？？？？？？");
+        //         } else {
+        //             resMessage.setScNm(bilDataCp.getScNm());
+        //         }
+        //
+        //         if (bilDataCp.getBillNm() == null) {                //ビル名称
+        //             resMessage.setBillNm("？？？？？？？？？？？？");
+        //         } else {
+        //             resMessage.setBillNm(bilDataCp.getBillNm());
+        //         }
+        //
+        //         if (bilDataCp.getBillRankName() == null) {
+        //             //ビルランクがnullの場合、'　'（全角スペース）をセットする
+        //             resMessage.setBlRank("　");
+        //         } else {
+        //             //ビルランクを設定
+        //             resMessage.setBlRank(bilDataCp.getBillRankName());
+        //         }
+        //
+        //         //エリアビルの重複をチェック
+        //         if (checkRepeatAreaSetupTable(resMessage)) {
+        //             // コンパレータを設定
+        //             // CWK2-0284SI4 修正開始
+//      //               areaSetupTable.setComparator(new DataCompare());
+        //             getVisibleAreaTable().setComparator(new DataCompare());
+        //             // CWK2-0284SI4 修正終了
+        //
+        //             //エリアテーブルに行をソートしながら追加する
+        //             // CWK2-0284SI4 修正開始
+//      //              areaSetupTable.compareAdditionTableRowGroup(makeGroup(resMessage, 2));
+        //             getVisibleAreaTable().compareAdditionTableRowGroup(makeGroup(resMessage, 2));
+        //             // CWK2-0284SI4 修正終了
+        //         }
+        //     }
+        //
+        //     entryButton.setEnabled(true);
+        //
+        //     if (MHH.isDebug()) {
+        //         //CWK2-0045SI4 修正開始
+//      //           MHH.debug("ピンポイント端末設定表示画面端末グループ名称取得処理要求電文" + reqMessage.toString());
+        //         MHH.debug("監視区域設定(お客様端末)表示画面区域情報取得処理要求電文" + reqMessage.toString());
+        //         //CWK2-0045SI4 修正終了
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3116,44 +3410,45 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param    detail 警報種別設定詳細行
      */
     private void setAlarmSbtInfomation(List detail) {
-
-        for (int i = 0; i < detail.size(); i++) {
-            int alarmSbt = Integer.parseInt(detail.get(i).toString());
-            switch (alarmSbt) {
-            case KeihouSbtCdConstants.SMJ:
-                smjCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.MJ:
-                mjCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.MN:
-                mnCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.ST:
-                stCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.US:
-                usCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.DI:
-                diCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.DT:
-                dtCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.POWER_FAILURE:
-                powerfailCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.COMM_TROUBLE:
-                commTrblCheckBox.setSelected(true);
-                break;
-            case KeihouSbtCdConstants.RE_TESTING:
-                reTestCheckBox.setSelected(true);
-                break;
-            default:
-                break;
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // for (int i = 0; i < detail.size(); i++) {
+        //     int alarmSbt = Integer.parseInt(detail.get(i).toString());
+        //     switch (alarmSbt) {
+        //     case KeihouSbtCdConstants.SMJ:
+        //         smjCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.MJ:
+        //         mjCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.MN:
+        //         mnCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.ST:
+        //         stCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.US:
+        //         usCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.DI:
+        //         diCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.DT:
+        //         dtCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.POWER_FAILURE:
+        //         powerfailCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.COMM_TROUBLE:
+        //         commTrblCheckBox.setSelected(true);
+        //         break;
+        //     case KeihouSbtCdConstants.RE_TESTING:
+        //         reTestCheckBox.setSelected(true);
+        //         break;
+        //     default:
+        //         break;
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3163,29 +3458,30 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param    detail 警報種別設定詳細行
      */
     private void setTikiSbtInfomation(List detail) {
-
-        for (int i = 0; i < detail.size(); i++) {
-            int alarmSbt = Integer.parseInt(detail.get(i).toString());
-            switch (alarmSbt) {
-            case TikiTansiSbtCdConstants.BATTERY_DISCHARGE:     //蓄電池放電
-                storageDischargeCheckBox.setSelected(true);
-                break;
-            case TikiTansiSbtCdConstants.BATTERY_CHARGE:        //蓄電池充電
-                storageChargeCheckBox.setSelected(true);
-                break;
-            case TikiTansiSbtCdConstants.ENGINE_TROUBLE:        //エンジン故障
-                engTrblCheckBox.setSelected(true);
-                break;
-            case TikiTansiSbtCdConstants.ENGINE_OPERATION:      //エンジン運転
-                engOpeCheckBox.setSelected(true);
-                break;
-            case TikiTansiSbtCdConstants.REKKA_TEST:            //劣化判定試験
-                lostJudgeCheckBox.setSelected(true);
-                break;
-            default:
-                break;
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // for (int i = 0; i < detail.size(); i++) {
+        //     int alarmSbt = Integer.parseInt(detail.get(i).toString());
+        //     switch (alarmSbt) {
+        //     case TikiTansiSbtCdConstants.BATTERY_DISCHARGE:     //蓄電池放電
+        //         storageDischargeCheckBox.setSelected(true);
+        //         break;
+        //     case TikiTansiSbtCdConstants.BATTERY_CHARGE:        //蓄電池充電
+        //         storageChargeCheckBox.setSelected(true);
+        //         break;
+        //     case TikiTansiSbtCdConstants.ENGINE_TROUBLE:        //エンジン故障
+        //         engTrblCheckBox.setSelected(true);
+        //         break;
+        //     case TikiTansiSbtCdConstants.ENGINE_OPERATION:      //エンジン運転
+        //         engOpeCheckBox.setSelected(true);
+        //         break;
+        //     case TikiTansiSbtCdConstants.REKKA_TEST:            //劣化判定試験
+        //         lostJudgeCheckBox.setSelected(true);
+        //         break;
+        //     default:
+        //         break;
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3194,32 +3490,34 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void removeAreaSetupInfo() {
-        //現在選択行のレコードを削除する
-        //CWK2-0284SI4 修正開始
-//        areaSetupTable.removeTableRowGroup
-//             ((IBaseTableRowGroup)areaSetupTable.getSelectedTableRowGroup().get(0));
-        getVisibleAreaTable().removeTableRowGroup
-            ((IBaseTableRowGroup)getVisibleAreaTable().getSelectedTableRowGroup().get(0));
-        //CWK2-0284SI4 修正終了
-
-        //エリアテーブルからデータソースを取得
-        //CWK2-0284SI4 修正開始
-//        BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
-        //CWK2-0284SI4 修正終了
-
-        //削除後のエリアテーブルの件数取得
-        int numRows = tableDataModel.getNumRows();
-
-        //取得したデータを破棄
-        tableDataModel.dispose();
-
-        //エリアテーブル内のデータが０件になったら登録ボタンを非活性化する
-        if (numRows > 1) {
-            entryButton.setEnabled(true);
-        } else {
-            entryButton.setEnabled(false);
-        }
+        // IV-V1-2-1 削除開始
+        // //現在選択行のレコードを削除する
+        // //CWK2-0284SI4 修正開始
+//      //   areaSetupTable.removeTableRowGroup
+//      //        ((IBaseTableRowGroup)areaSetupTable.getSelectedTableRowGroup().get(0));
+        // getVisibleAreaTable().removeTableRowGroup
+        //     ((IBaseTableRowGroup)getVisibleAreaTable().getSelectedTableRowGroup().get(0));
+        // //CWK2-0284SI4 修正終了
+        //
+        // //エリアテーブルからデータソースを取得
+        // //CWK2-0284SI4 修正開始
+//      //   BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
+        // //CWK2-0284SI4 修正終了
+        //
+        // //削除後のエリアテーブルの件数取得
+        // int numRows = tableDataModel.getNumRows();
+        //
+        // //取得したデータを破棄
+        // tableDataModel.dispose();
+        //
+        // //エリアテーブル内のデータが０件になったら登録ボタンを非活性化する
+        // if (numRows > 1) {
+        //     entryButton.setEnabled(true);
+        // } else {
+        //     entryButton.setEnabled(false);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3233,69 +3531,71 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
 // CWK2-0284SI4 修正開始
 //    private void setCheckBoxEnabled(int tableType, boolean enableFlag) {
     private void setCheckBoxEnabled(int tableType, boolean enableFlag, boolean dispatch) {
-        final BaseTable table;
+        // IV-V1-2-1 削除開始      
+        // final BaseTable table;
 // CWK2-0284SI4 修正終了
-        BaseTableDataModel tableDataModel = null;
-        if (tableType == SetteiCdConstants.BUILDING) {
-            // ビルテーブルからデータソースを取得
-            // CWK2-0284SI4 修正開始
-//            tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
-            table = getVisibleBilTable();
-            tableDataModel = (BaseTableDataModel)table.getDataSource();
-            // CWK2-0284SI4 修正終了
-        } else {
-            // 設備テーブルからデータソースを取得
-            // CWK2-0284SI4 修正開始
-//            tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
-            table = getVisibleEquipTable();
-            tableDataModel = (BaseTableDataModel)table.getDataSource();
-            // CWK2-0284SI4 修正終了
-        }
-
-        //選択チェックボックスを非活性にする
-        int numRows = tableDataModel.getNumRows();
-        for (int i = 1; i < numRows; i++) {
-            //テーブルの詳細テーブル行を1件取得する。
-            IBaseTableRow tableRow = tableDataModel.getTableRow(i);
-            IBaseTableRowGroup group = tableRow.getTableRowGroup();
-            // CWK2-0284SI4 修正開始
-//            BaseCheckBox cBox = new BaseCheckBox();
-//            cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
-//            cBox.setEnabled(enableFlag);
-//            cBox.setVisible(true);
-//            group.getTableRow(0).setValueAt(cBox, 0);
-            BaseCheckBox cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
-            cBox.setEnabled(enableFlag);
-            // CWK2-0284SI4 修正終了
-        }
+        // BaseTableDataModel tableDataModel = null;
+        // if (tableType == SetteiCdConstants.BUILDING) {
+        //     // ビルテーブルからデータソースを取得
+        //     // CWK2-0284SI4 修正開始
+//      //       tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
+        //     table = getVisibleBilTable();
+        //     tableDataModel = (BaseTableDataModel)table.getDataSource();
+        //     // CWK2-0284SI4 修正終了
+        // } else {
+        //     // 設備テーブルからデータソースを取得
+        //     // CWK2-0284SI4 修正開始
+//      //       tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
+        //     table = getVisibleEquipTable();
+        //     tableDataModel = (BaseTableDataModel)table.getDataSource();
+        //     // CWK2-0284SI4 修正終了
+        // }
+        //
+        // //選択チェックボックスを非活性にする
+        // int numRows = tableDataModel.getNumRows();
+        // for (int i = 1; i < numRows; i++) {
+        //     //テーブルの詳細テーブル行を1件取得する。
+        //     IBaseTableRow tableRow = tableDataModel.getTableRow(i);
+        //     IBaseTableRowGroup group = tableRow.getTableRowGroup();
+        //     // CWK2-0284SI4 修正開始
+//      //       BaseCheckBox cBox = new BaseCheckBox();
+//      //       cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
+//      //       cBox.setEnabled(enableFlag);
+//      //       cBox.setVisible(true);
+//      //       group.getTableRow(0).setValueAt(cBox, 0);
+        //     BaseCheckBox cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
+        //     cBox.setEnabled(enableFlag);
+        //     // CWK2-0284SI4 修正終了
+        // }
         // CWK2-0284SI4 修正開始
-//        if (tableType == SetteiCdConstants.BUILDING) {
-//            // ビルテーブルからデータソースを取得
-//            bilSetupTable.setVisible(true);
-//            bilSetupTable.repaint();
-//        } else {
-//            // 設備テーブルからデータソースを取得
-//            equipSetupTable.setVisible(true);
-//            equipSetupTable.repaint();
-//        }
-        if (dispatch) {
-            table.setVisible(true);
-            table.repaint();
-        } else {
-            try {
-                SwingUtilities.invokeAndWait(new Runnable () {
-                    public void run() {
-                        table.setVisible(true);
-                        table.repaint();
-                    }
-                });
-            } catch (InterruptedException e) {
-                // 対応する必要はありません
-            } catch (InvocationTargetException e) {
-                // 対応する必要はありません
-            }
-        }
-        // CWK2-0284SI4 修正終了
+//      //   if (tableType == SetteiCdConstants.BUILDING) {
+//      //       // ビルテーブルからデータソースを取得
+//      //       bilSetupTable.setVisible(true);
+//      //       bilSetupTable.repaint();
+//      //   } else {
+//      //       // 設備テーブルからデータソースを取得
+//      //       equipSetupTable.setVisible(true);
+//      //       equipSetupTable.repaint();
+//      //   }
+        // if (dispatch) {
+        //     table.setVisible(true);
+        //     table.repaint();
+        // } else {
+        //     try {
+        //         SwingUtilities.invokeAndWait(new Runnable () {
+        //             public void run() {
+        //                 table.setVisible(true);
+        //                 table.repaint();
+        //             }
+        //         });
+        //     } catch (InterruptedException e) {
+        //         // 対応する必要はありません
+        //     } catch (InvocationTargetException e) {
+        //         // 対応する必要はありません
+        //     }
+        // }
+        // // CWK2-0284SI4 修正終了
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3304,9 +3604,11 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void setDisableCombobox() {
-        prefectureComboBox.setEnabled(false);
-        scComboBox.setEnabled(false);
-        bilComboBox.setEnabled(false);
+        // IV-V1-2-1 削除開始
+        // prefectureComboBox.setEnabled(false);
+        // scComboBox.setEnabled(false);
+        // bilComboBox.setEnabled(false);
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3316,48 +3618,51 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return  boolean
      */
     private boolean checkEntrySetupMonitorArea() {
-
-        //チェック結果
-        boolean result = true;
-        //激甚判定
-        int operation = TermManageUtil.getUpdOperation(UserDivCdConstants.CUSTOMER_USER);
-        if (operation == NullValueConstants.INT_NULL) {
-           dialog = getDialog("CB12008",
-                   DialogConstants.MESSAGE_KIND_WARNING,
-                   DialogConstants.BUTTON_KIND_OK,
-                   null);
-           dialog.showDialog();
-           return false;
-        }
-        // 運用状態フラグの設定
-        operationFlg = (operation == GekijinFlgConstants.SEVERE_OPERATION ? true : false);
-
-        //ビル設定、設備設定で全ビル、全設備以外が設定されている場合
-        //1つ以上チェックがされているかどうかチェック
-
-        //ビルテーブルの選択をチェック
-        if (!checkSelectedAsstManageCo(0)) {
-            //ビルの「選択」に１つもチェックが入っていない場合
-            String[] putMessage = {"ビル資産"};
-            dialog = getDialog("CB12002",
-                   DialogConstants.MESSAGE_KIND_WARNING,
-                   DialogConstants.BUTTON_KIND_OK,
-                   putMessage);
-            dialog.showDialog();
-            return false;
-        }
-        //設備テーブルの選択をチェック
-        if (!checkSelectedAsstManageCo(1)) {
-            //設備の「選択」に１つもチェックが入っていない場合
-            String[] putMessage = {"設備資産"};
-            dialog = getDialog("CB12002",
-                   DialogConstants.MESSAGE_KIND_WARNING,
-                   DialogConstants.BUTTON_KIND_OK,
-                   putMessage);
-            dialog.showDialog();
-            return false;
-        }
-        return result;
+        // IV-V1-2-1 削除開始
+        // //チェック結果
+        // boolean result = true;
+        // //激甚判定
+        // int operation = TermManageUtil.getUpdOperation(UserDivCdConstants.CUSTOMER_USER);
+        // if (operation == NullValueConstants.INT_NULL) {
+        //    dialog = getDialog("CB12008",
+        //            DialogConstants.MESSAGE_KIND_WARNING,
+        //            DialogConstants.BUTTON_KIND_OK,
+        //            null);
+        //    dialog.showDialog();
+        //    return false;
+        // }
+        // // 運用状態フラグの設定
+        // operationFlg = (operation == GekijinFlgConstants.SEVERE_OPERATION ? true : false);
+        //
+        // //ビル設定、設備設定で全ビル、全設備以外が設定されている場合
+        // //1つ以上チェックがされているかどうかチェック
+        //
+        // //ビルテーブルの選択をチェック
+        // if (!checkSelectedAsstManageCo(0)) {
+        //     //ビルの「選択」に１つもチェックが入っていない場合
+        //     String[] putMessage = {"ビル資産"};
+        //     dialog = getDialog("CB12002",
+        //            DialogConstants.MESSAGE_KIND_WARNING,
+        //            DialogConstants.BUTTON_KIND_OK,
+        //            putMessage);
+        //     dialog.showDialog();
+        //    return false;
+        // }
+        // //設備テーブルの選択をチェック
+        // if (!checkSelectedAsstManageCo(1)) {
+        //     //設備の「選択」に１つもチェックが入っていない場合
+        //     String[] putMessage = {"設備資産"};
+        //     dialog = getDialog("CB12002",
+        //            DialogConstants.MESSAGE_KIND_WARNING,
+        //            DialogConstants.BUTTON_KIND_OK,
+        //            putMessage);
+        //     dialog.showDialog();
+        //     return false;
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return result;
+        return false;
     }
 
     /**
@@ -3368,49 +3673,50 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return  チェックボックスが選択されているかを示すフラグ
      */
     private boolean checkSelectedAsstManageCo(int tableType) {
-
-        boolean result = false;
-
-        //全ビル、全設備、業拡の場合、チェックしない
-        if ((tableType == 0 && allBillRadioButton.isSelected())
-                || (tableType == 0 && gyokakuRadioButton.isSelected())) {
-            return true;
-        } else if (tableType == 1 && allequipRadioButton.isSelected()) {
-            return true;
-        }
-
-        BaseTableDataModel tableDataModel = null;
-        if (tableType == 0) {
-            // ビルテーブルからデータソースを取得
-            // CWK2-0284SI4 修正開始
-//            tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
-            tableDataModel = (BaseTableDataModel) getVisibleBilTable().getDataSource();
-            // CWK2-0284SI4 修正終了
-        } else {
-            // 設備テーブルからデータソースを取得
-            // CWK2-0284SI4 修正開始
-//            tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
-            tableDataModel = (BaseTableDataModel) getVisibleEquipTable().getDataSource();
-            // CWK2-0284SI4 修正終了
-        }
-
-        //選択チェックを行う
-        int numRows = tableDataModel.getNumRows();
-        for (int i = 1; i < numRows; i++) {
-            //テーブルの詳細テーブル行を1件取得する。
-            IBaseTableRow tableRow = tableDataModel.getTableRow(i);
-            IBaseTableRowGroup group = tableRow.getTableRowGroup();
-            BaseCheckBox cBox = new BaseCheckBox();
-            cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
-
-            //チェックボックスがONだったら、リターン
-            if (cBox.isSelected()) {
-                return true;
-            }
-        }
-
-        return result;
-
+        // IV-V1-2-1 削除開始
+        // boolean result = false;
+        //
+        // //全ビル、全設備、業拡の場合、チェックしない
+        // if ((tableType == 0 && allBillRadioButton.isSelected())
+        //         || (tableType == 0 && gyokakuRadioButton.isSelected())) {
+        //     return true;
+        // } else if (tableType == 1 && allequipRadioButton.isSelected()) {
+        //     return true;
+        // }
+        //
+        // BaseTableDataModel tableDataModel = null;
+        // if (tableType == 0) {
+        //     // ビルテーブルからデータソースを取得
+        //     // CWK2-0284SI4 修正開始
+//      //       tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
+        //     tableDataModel = (BaseTableDataModel) getVisibleBilTable().getDataSource();
+        //     // CWK2-0284SI4 修正終了
+        // } else {
+        //     // 設備テーブルからデータソースを取得
+        //     // CWK2-0284SI4 修正開始
+//      //       tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
+        //     tableDataModel = (BaseTableDataModel) getVisibleEquipTable().getDataSource();
+        //     // CWK2-0284SI4 修正終了
+        // }
+        //
+        // //選択チェックを行う
+        // int numRows = tableDataModel.getNumRows();
+        // for (int i = 1; i < numRows; i++) {
+        //     //テーブルの詳細テーブル行を1件取得する。
+        //     IBaseTableRow tableRow = tableDataModel.getTableRow(i);
+        //     IBaseTableRowGroup group = tableRow.getTableRowGroup();
+        //     BaseCheckBox cBox = new BaseCheckBox();
+        //     cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
+        //
+        //     //チェックボックスがONだったら、リターン
+        //     if (cBox.isSelected()) {
+        //         return true;
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return result;
+        return false;
     }
 
     /**
@@ -3419,74 +3725,75 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void checkAreaRepeat() {
-
-        //お客様用監視区域設定登録用リストを初期化する
-        entryCustList = new ArrayList();
-
-        //エリアテーブルからデータソースを取得
-        //CWK2-0284SI4 修正開始
-//        BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
-        //CWK2-0284SI4 修正終了
-
-        //選択チェックボックスを非活性にする
-        int numRows = tableDataModel.getNumRows();
-
-        //エリアテーブルにレコードがない場合、チェック終了
-        if (tableDataModel.getNumRows() < 2) {
-            return;
-        }
-        //1行目を無条件に登録用リストに追加
-        IBaseTableRow tableRow = tableDataModel.getTableRow(1);
-        IBaseTableRowGroup group = tableRow.getTableRowGroup();
-        entryCustList.add(setBoForEntryCustMonitorArea(group));
-
-        //登録したレコードを前レコードとして保存
-        IBaseTableRowGroup group1 = group;
-
-        //重複をチェックする
-        for (int j = 1; j < numRows; j++) {
-            //テーブルの詳細テーブル行を1件取得する。
-            IBaseTableRow tableRow2 = tableDataModel.getTableRow(j);
-            IBaseTableRowGroup group2 = tableRow2.getTableRowGroup();
-
-            //ブロック支店が重複していない場合、登録用リストに追加
-            if (!group1.getTableRow(0).getValueAt(4).toString().trim()
-                    .equals(group2.getTableRow(0).getValueAt(4).toString().trim())) {
-                //登録用リストに追加
-                entryCustList.add(setBoForEntryCustMonitorArea(group2));
-                //登録したレコードを前レコードとして保存
-                group1 = group2;
-            } else if (!group1.getTableRow(0).getValueAt(5).equals("0")) {
-                //前レコードの県域支店CDが0でない場合
-                if (!group1.getTableRow(0).getValueAt(5).toString().trim()
-                        .equals(group2.getTableRow(0).getValueAt(5).toString().trim())) {
-                    //登録用リストに追加
-                    entryCustList.add(setBoForEntryCustMonitorArea(group2));
-                    //登録したレコードを前レコードとして保存
-                    group1 = group2;
-
-                } else if (!group1.getTableRow(0).getValueAt(6).equals("0")) {
-                    //前レコードのサービスセンタCDが0でない場合
-                    if (!group1.getTableRow(0).getValueAt(6).toString().trim()
-                            .equals(group2.getTableRow(0).getValueAt(6).toString().trim())) {
-                        //登録用リストに追加
-                        entryCustList.add(setBoForEntryCustMonitorArea(group2));
-                        //登録したレコードを前レコードとして保存
-                        group1 = group2;
-                    } else if (!group1.getTableRow(0).getValueAt(7).equals("0")) {
-                        // 前レコードのビルIDが0でない場合
-                        if (!group1.getTableRow(0).getValueAt(7).toString().trim()
-                                .equals(group2.getTableRow(0).getValueAt(7).toString().trim())) {
-                            //登録用リストに追加
-                            entryCustList.add(setBoForEntryCustMonitorArea(group2));
-                            //登録したレコードを前レコードとして保存
-                            group1 = group2;
-                        }
-                    }
-                }
-            }
-        }
+        // IV-V1-2-1 削除開始
+        // //お客様用監視区域設定登録用リストを初期化する
+        // entryCustList = new ArrayList();
+        //
+        // //エリアテーブルからデータソースを取得
+        // //CWK2-0284SI4 修正開始
+//      //   BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
+        // //CWK2-0284SI4 修正終了
+        //
+        // //選択チェックボックスを非活性にする
+        // int numRows = tableDataModel.getNumRows();
+        //
+        // //エリアテーブルにレコードがない場合、チェック終了
+        // if (tableDataModel.getNumRows() < 2) {
+        //     return;
+        // }
+        // //1行目を無条件に登録用リストに追加
+        // IBaseTableRow tableRow = tableDataModel.getTableRow(1);
+        // IBaseTableRowGroup group = tableRow.getTableRowGroup();
+        // entryCustList.add(setBoForEntryCustMonitorArea(group));
+        //
+        // //登録したレコードを前レコードとして保存
+        // IBaseTableRowGroup group1 = group;
+        //
+        // //重複をチェックする
+        // for (int j = 1; j < numRows; j++) {
+        //     //テーブルの詳細テーブル行を1件取得する。
+        //     IBaseTableRow tableRow2 = tableDataModel.getTableRow(j);
+        //     IBaseTableRowGroup group2 = tableRow2.getTableRowGroup();
+        //
+        //     //ブロック支店が重複していない場合、登録用リストに追加
+        //     if (!group1.getTableRow(0).getValueAt(4).toString().trim()
+        //             .equals(group2.getTableRow(0).getValueAt(4).toString().trim())) {
+        //         //登録用リストに追加
+        //         entryCustList.add(setBoForEntryCustMonitorArea(group2));
+        //         //登録したレコードを前レコードとして保存
+        //         group1 = group2;
+        //     } else if (!group1.getTableRow(0).getValueAt(5).equals("0")) {
+        //         //前レコードの県域支店CDが0でない場合
+        //         if (!group1.getTableRow(0).getValueAt(5).toString().trim()
+        //                 .equals(group2.getTableRow(0).getValueAt(5).toString().trim())) {
+        //             //登録用リストに追加
+        //             entryCustList.add(setBoForEntryCustMonitorArea(group2));
+        //             //登録したレコードを前レコードとして保存
+        //             group1 = group2;
+        //
+        //         } else if (!group1.getTableRow(0).getValueAt(6).equals("0")) {
+        //             //前レコードのサービスセンタCDが0でない場合
+        //             if (!group1.getTableRow(0).getValueAt(6).toString().trim()
+        //                     .equals(group2.getTableRow(0).getValueAt(6).toString().trim())) {
+        //                 //登録用リストに追加
+        //                 entryCustList.add(setBoForEntryCustMonitorArea(group2));
+        //                 //登録したレコードを前レコードとして保存
+        //                 group1 = group2;
+        //             } else if (!group1.getTableRow(0).getValueAt(7).equals("0")) {
+        //                 // 前レコードのビルIDが0でない場合
+        //                 if (!group1.getTableRow(0).getValueAt(7).toString().trim()
+        //                         .equals(group2.getTableRow(0).getValueAt(7).toString().trim())) {
+        //                     //登録用リストに追加
+        //                     entryCustList.add(setBoForEntryCustMonitorArea(group2));
+        //                     //登録したレコードを前レコードとして保存
+        //                     group1 = group2;
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3497,31 +3804,35 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return   ビジネスオブジェクト
      */
     private SetupMonitorAreaCustTermBO setBoForEntryCustMonitorArea(IBaseTableRowGroup group) {
-        SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
-        //ブロック支店CDをセット
-        bo.setSitenCd(Integer.parseInt(group.getTableRow(0).getValueAt(4).toString()));
-        //県域支店CDをセット
-        bo.setEigyoCd(Integer.parseInt(group.getTableRow(0).getValueAt(5).toString()));
-        //サービスセンタCDをセット
-        bo.setScCd(Integer.parseInt(group.getTableRow(0).getValueAt(6).toString()));
-        //ビルIDをセット
-        bo.setBillId(group.getTableRow(0).getValueAt(7).toString());
-        //設定状況CDをセット
-
-        //県域支店CDが0の場合、ブロック支店までをセット
-        if (group.getTableRow(0).getValueAt(5).toString().trim().equals("0")) {
-            bo.setSetteiCd(SetteiCdConstants.BLOC);
-        } else if (group.getTableRow(0).getValueAt(6).toString().trim().equals("0")) {
-            //サービスセンタCDが0の場合、県域支店までをセット
-            bo.setSetteiCd(SetteiCdConstants.REGION);
-        } else if (group.getTableRow(0).getValueAt(7).toString().trim().equals("0")) {
-            //ビルIDが0の場合、サービスセンタCD支店までをセット
-            bo.setSetteiCd(SetteiCdConstants.SC);
-        } else {
-            //ビルをセット
-            bo.setSetteiCd(SetteiCdConstants.BUILDING);
-        }
-        return bo;
+        // IV-V1-2-1 削除開始
+        // SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
+        // //ブロック支店CDをセット
+        // bo.setSitenCd(Integer.parseInt(group.getTableRow(0).getValueAt(4).toString()));
+        // //県域支店CDをセット
+        // bo.setEigyoCd(Integer.parseInt(group.getTableRow(0).getValueAt(5).toString()));
+        // //サービスセンタCDをセット
+        // bo.setScCd(Integer.parseInt(group.getTableRow(0).getValueAt(6).toString()));
+        // //ビルIDをセット
+        // bo.setBillId(group.getTableRow(0).getValueAt(7).toString());
+        // //設定状況CDをセット
+        //
+        // //県域支店CDが0の場合、ブロック支店までをセット
+        // if (group.getTableRow(0).getValueAt(5).toString().trim().equals("0")) {
+        //     bo.setSetteiCd(SetteiCdConstants.BLOC);
+        // } else if (group.getTableRow(0).getValueAt(6).toString().trim().equals("0")) {
+        //     //サービスセンタCDが0の場合、県域支店までをセット
+        //     bo.setSetteiCd(SetteiCdConstants.REGION);
+        // } else if (group.getTableRow(0).getValueAt(7).toString().trim().equals("0")) {
+        //     //ビルIDが0の場合、サービスセンタCD支店までをセット
+        //     bo.setSetteiCd(SetteiCdConstants.SC);
+        // } else {
+        //     //ビルをセット
+        //     bo.setSetteiCd(SetteiCdConstants.BUILDING);
+        // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+        // return bo;
+        return null;
     }
 
     /**
@@ -3530,15 +3841,17 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void editEntryInfomation() {
-        //ビルテーブル編集処理
-        bilColList = editSelectedAsstManageCo(SetteiCdConstants.BUILDING);
-        //設備テーブル編集処理
-        equipColList = editSelectedAsstManageCo(SetteiCdConstants.EQUIPMENT);
-
-        //警報種別設定編集処理
-        editAlarmSbt();
-        //端子種別設定編集処理
-        editTikiSbt();
+        // IV-V1-2-1 削除開始
+        // //ビルテーブル編集処理
+        // bilColList = editSelectedAsstManageCo(SetteiCdConstants.BUILDING);
+        // //設備テーブル編集処理
+        // equipColList = editSelectedAsstManageCo(SetteiCdConstants.EQUIPMENT);
+        //
+        // //警報種別設定編集処理
+        // editAlarmSbt();
+        // //端子種別設定編集処理
+        // editTikiSbt();
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3549,63 +3862,65 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @return  登録用リストコレクション
      */
     private List editSelectedAsstManageCo(int tableType) {
-
-        SetupMonitorAreaCustTermBO bo = null;
-        List list = new ArrayList();
-
-        //全ビル、全資産の場合、全ビルを登録
-        if ((tableType == SetteiCdConstants.BUILDING && allBillRadioButton.isSelected()
-               || tableType == SetteiCdConstants.EQUIPMENT && allequipRadioButton.isSelected())
-               ) {
-           bo = new SetupMonitorAreaCustTermBO();
-           //全ビルを登録
-           bo.setSisnkaiCd(0);
-           bo.setSetteiCd(SetteiCdConstants.ALL);
-           list.add(bo);
-
-       } else if ((tableType == SetteiCdConstants.BUILDING && gyokakuRadioButton.isSelected())) {
-
-           bo = new SetupMonitorAreaCustTermBO();
-           //業拡有りビルを登録
-           bo.setSisnkaiCd(0);
-           bo.setSetteiCd(SetteiCdConstants.EXBIZ_EQUIP_ON);
-           list.add(bo);
-
-       } else {
-           BaseTableDataModel tableDataModel = null;
-           if (tableType == SetteiCdConstants.BUILDING) {
-               // ビルテーブルからデータソースを取得
-               // CWK2-0284SI4 修正開始
-//               tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
-               tableDataModel = (BaseTableDataModel) getVisibleBilTable().getDataSource();
-               // CWK2-0284SI4 修正終了
-           } else {
-               // 設備テーブルからデータソースを取得
-               // CWK2-0284SI4 修正開始
-//               tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
-               tableDataModel = (BaseTableDataModel) getVisibleEquipTable().getDataSource();
-               // CWK2-0284SI4 修正終了
-           }
-
-           //編集処理
-           int numRows = tableDataModel.getNumRows();
-           for (int i = 1; i < numRows; i++) {
-               //テーブルの詳細テーブル行を1件取得する。
-               IBaseTableRow tableRow = tableDataModel.getTableRow(i);
-               IBaseTableRowGroup group = tableRow.getTableRowGroup();
-               BaseCheckBox cBox = new BaseCheckBox();
-               cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
-               //選択がONの場合のみ登録用リストに登録する
-               if (cBox.isSelected()) {
-                   bo = new SetupMonitorAreaCustTermBO();
-                   bo.setSisnkaiCd(Integer.parseInt(group.getTableRow(0).getValueAt(3).toString()));
-                   bo.setSetteiCd(SetteiCdConstants.INDIVIDUAL);
-                   list.add(bo);
-               }
-           }
-       }
-
-       return list;
+        // IV-V1-2-1 削除開始
+        // SetupMonitorAreaCustTermBO bo = null;
+        // List list = new ArrayList();
+        //
+        // //全ビル、全資産の場合、全ビルを登録
+        // if ((tableType == SetteiCdConstants.BUILDING && allBillRadioButton.isSelected()
+        //       || tableType == SetteiCdConstants.EQUIPMENT && allequipRadioButton.isSelected())
+        //        ) {
+        //    bo = new SetupMonitorAreaCustTermBO();
+        //    //全ビルを登録
+        //    bo.setSisnkaiCd(0);
+        //    bo.setSetteiCd(SetteiCdConstants.ALL);
+        //    list.add(bo);
+        // 
+       // } else if ((tableType == SetteiCdConstants.BUILDING && gyokakuRadioButton.isSelected())) {
+        //
+        //    bo = new SetupMonitorAreaCustTermBO();
+        //    //業拡有りビルを登録
+        //    bo.setSisnkaiCd(0);
+        //    bo.setSetteiCd(SetteiCdConstants.EXBIZ_EQUIP_ON);
+        //    list.add(bo);
+        //
+       // } else {
+        //    BaseTableDataModel tableDataModel = null;
+        //    if (tableType == SetteiCdConstants.BUILDING) {
+        //        // ビルテーブルからデータソースを取得
+        //        // CWK2-0284SI4 修正開始
+//      //          tableDataModel = (BaseTableDataModel) bilSetupTable.getDataSource();
+        //        tableDataModel = (BaseTableDataModel) getVisibleBilTable().getDataSource();
+        //        // CWK2-0284SI4 修正終了
+        //    } else {
+        //        // 設備テーブルからデータソースを取得
+        //        // CWK2-0284SI4 修正開始
+//      //          tableDataModel = (BaseTableDataModel) equipSetupTable.getDataSource();
+        //        tableDataModel = (BaseTableDataModel) getVisibleEquipTable().getDataSource();
+        //        // CWK2-0284SI4 修正終了
+        //    }
+        //
+        //    //編集処理
+        //    int numRows = tableDataModel.getNumRows();
+        //    for (int i = 1; i < numRows; i++) {
+        //        //テーブルの詳細テーブル行を1件取得する。
+        //        IBaseTableRow tableRow = tableDataModel.getTableRow(i);
+        //        IBaseTableRowGroup group = tableRow.getTableRowGroup();
+        //        BaseCheckBox cBox = new BaseCheckBox();
+        //        cBox = (BaseCheckBox)group.getTableRow(0).getValueAt(0);
+        //        //選択がONの場合のみ登録用リストに登録する
+        //        if (cBox.isSelected()) {
+        //            bo = new SetupMonitorAreaCustTermBO();
+        //            bo.setSisnkaiCd(Integer.parseInt(group.getTableRow(0).getValueAt(3).toString()));
+        //            bo.setSetteiCd(SetteiCdConstants.INDIVIDUAL);
+        //            list.add(bo);
+        //        }
+        //    }
+       // }
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 変更行
+       // return list;
+        return null;
     }
 
     /**
@@ -3614,57 +3929,59 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void editAlarmSbt() {
-        ararmSbtList = new ArrayList();
-        SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
-        if (smjCheckBox.isSelected()) {
-            bo.setKeihousbtCd(KeihouSbtCdConstants.SMJ);
-            ararmSbtList.add(bo);
-        }
-        if (mjCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.MJ);
-            ararmSbtList.add(bo);
-        }
-        if (mnCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.MN);
-            ararmSbtList.add(bo);
-        }
-        if (stCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.ST);
-            ararmSbtList.add(bo);
-        }
-        if (usCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.US);
-            ararmSbtList.add(bo);
-        }
-        if (diCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.DI);
-            ararmSbtList.add(bo);
-        }
-        if (dtCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.DT);
-            ararmSbtList.add(bo);
-        }
-        if (powerfailCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.POWER_FAILURE);
-            ararmSbtList.add(bo);
-        }
-        if (commTrblCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.COMM_TROUBLE);
-            ararmSbtList.add(bo);
-        }
-        if (reTestCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(KeihouSbtCdConstants.RE_TESTING);
-            ararmSbtList.add(bo);
-        }
+        // IV-V1-2-1 削除開始
+        // ararmSbtList = new ArrayList();
+        // SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
+        // if (smjCheckBox.isSelected()) {
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.SMJ);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (mjCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.MJ);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (mnCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.MN);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (stCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.ST);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (usCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.US);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (diCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.DI);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (dtCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.DT);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (powerfailCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.POWER_FAILURE);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (commTrblCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.COMM_TROUBLE);
+        //     ararmSbtList.add(bo);
+        // }
+        // if (reTestCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(KeihouSbtCdConstants.RE_TESTING);
+        //     ararmSbtList.add(bo);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3673,32 +3990,34 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      */
     private void editTikiSbt() {
-        tikiSbtList = new ArrayList();
-        SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
-        if (storageDischargeCheckBox.isSelected()) {
-            bo.setKeihousbtCd(TikiTansiSbtCdConstants.BATTERY_DISCHARGE);
-            tikiSbtList.add(bo);
-        }
-        if (storageChargeCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(TikiTansiSbtCdConstants.BATTERY_CHARGE);
-            tikiSbtList.add(bo);
-        }
-        if (engTrblCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(TikiTansiSbtCdConstants.ENGINE_TROUBLE);
-            tikiSbtList.add(bo);
-        }
-        if (engOpeCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(TikiTansiSbtCdConstants.ENGINE_OPERATION);
-            tikiSbtList.add(bo);
-        }
-        if (lostJudgeCheckBox.isSelected()) {
-            bo = new SetupMonitorAreaCustTermBO();
-            bo.setKeihousbtCd(TikiTansiSbtCdConstants.REKKA_TEST);
-            tikiSbtList.add(bo);
-        }
+        // IV-V1-2-1 削除開始
+        // tikiSbtList = new ArrayList();
+        // SetupMonitorAreaCustTermBO bo = new SetupMonitorAreaCustTermBO();
+        // if (storageDischargeCheckBox.isSelected()) {
+        //     bo.setKeihousbtCd(TikiTansiSbtCdConstants.BATTERY_DISCHARGE);
+        //     tikiSbtList.add(bo);
+        // }
+        // if (storageChargeCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(TikiTansiSbtCdConstants.BATTERY_CHARGE);
+        //     tikiSbtList.add(bo);
+        // }
+        // if (engTrblCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(TikiTansiSbtCdConstants.ENGINE_TROUBLE);
+        //     tikiSbtList.add(bo);
+        // }
+        // if (engOpeCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(TikiTansiSbtCdConstants.ENGINE_OPERATION);
+        //     tikiSbtList.add(bo);
+        // }
+        // if (lostJudgeCheckBox.isSelected()) {
+        //     bo = new SetupMonitorAreaCustTermBO();
+        //     bo.setKeihousbtCd(TikiTansiSbtCdConstants.REKKA_TEST);
+        //     tikiSbtList.add(bo);
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3708,13 +4027,15 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param newParam パラメータ
      */
     public void setParameter(TermManageCP newParam) {
-        if (parentFrame == null) {
-            parentFrame = newParam.getFrame();
-
-            // 配信接続要求機能に画面オブジェクトを登録
-            PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(this);
-        }
-        param = newParam;
+        // IV-V1-2-1 削除開始
+        // if (parentFrame == null) {
+        //     parentFrame = newParam.getFrame();
+        //
+        //     // 配信接続要求機能に画面オブジェクトを登録
+        //     PublishingConnect.getInstance().addDispMonitorSetupSttnCustTermChildCL(this);
+        // }
+        // param = newParam;
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3724,23 +4045,25 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * @param    answer 押下ボタン情報
      */
     public void receiveDialogAnswer(int answer) {
-        //CWK2-0136FC 修正開始
-        //ウィンドウが初期表示かつウィンドウクローズ判定フラグがtrueの場合、ウィンドウを強制クローズする。
-        if (nowFirstOpen && isWindowClose) {
-            closeActionPerformed();
-        }
-        //CWK2-0136FC 修正終了
-        if (answer == DialogConstants.YES_OPTION && dialogProcessKind == "ent") {
-            //監視区域設定登録処理を実行
-            entrySetupMonitorArea();
-            //OKボタン押下時判定FLGを初期化
-            dialogProcessKind = null;
-        //OKボタン押下処理
-        } else if (answer == DialogConstants.BUTTON_KIND_OK) {
-            return;
-        } else {
-            return;
-        }
+        // IV-V1-2-1 削除開始
+        // //CWK2-0136FC 修正開始
+        // //ウィンドウが初期表示かつウィンドウクローズ判定フラグがtrueの場合、ウィンドウを強制クローズする。
+        // if (nowFirstOpen && isWindowClose) {
+        //     closeActionPerformed();
+        // }
+        // //CWK2-0136FC 修正終了
+        // if (answer == DialogConstants.YES_OPTION && dialogProcessKind == "ent") {
+        //     //監視区域設定登録処理を実行
+        //     entrySetupMonitorArea();
+        //     //OKボタン押下時判定FLGを初期化
+        //     dialogProcessKind = null;
+        // //OKボタン押下処理
+        // } else if (answer == DialogConstants.BUTTON_KIND_OK) {
+        //     return;
+        // } else {
+        //     return;
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3750,14 +4073,16 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[履 歴] CWK2-0045SI4対応により追加。</p>
      */
     public void toFront() {
-        super.toFront();
-
-        if (isExistsFlg) {
-            //一度ビル検索画面を生成していた場合、配信接続要求機能から削除する。
-            PublishingConnect.getInstance().removeDispMonitorSetupSttnCustTermChildCL();
-            //ビル検索画面生成有無フラグを倒す。
-            isExistsFlg = false;
-        }
+        // IV-V1-2-1 削除開始
+        // super.toFront();
+        //
+        // if (isExistsFlg) {
+        //     //一度ビル検索画面を生成していた場合、配信接続要求機能から削除する。
+        //     PublishingConnect.getInstance().removeDispMonitorSetupSttnCustTermChildCL();
+        //     //ビル検索画面生成有無フラグを倒す。
+        //     isExistsFlg = false;
+        // }
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -3766,10 +4091,11 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $  </p>
      * @author 木下 章子
+     * @author 2026/03/23 彭 淮靖 IV-V1-2-1 削除
      */
     private final class PopupTableRowGroup extends BaseTableRowGroup {
 
@@ -3790,18 +4116,19 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
          * @param event マウスイベント
          */
         public void mouseClicked(MouseEvent event) {
-
-            // II-V1-4 変更開始
-            //右クリックが押された場合
-            // if (event.getButton() == MouseEvent.BUTTON3) {
-            if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
-            // II-V1-4 変更終了
-                // ポップアップメニューをテーブル上に表示
-                // CWK2-0284SI4 修正開始
-//                popupMenu.show(areaSetupTable, event.getX(), event.getY());
-                popupMenu.show(getVisibleAreaTable(), event.getX(), event.getY());
-                // CKW2-0284SI4 修正修了
-            }
+            // IV-V1-2-1 削除開始
+            // // II-V1-4 変更開始
+            // //右クリックが押された場合
+            // // if (event.getButton() == MouseEvent.BUTTON3) {
+            // if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+            // // II-V1-4 変更終了
+            //     // ポップアップメニューをテーブル上に表示
+            //     // CWK2-0284SI4 修正開始
+//          //       popupMenu.show(areaSetupTable, event.getX(), event.getY());
+            //     popupMenu.show(getVisibleAreaTable(), event.getX(), event.getY());
+            //     // CKW2-0284SI4 修正修了
+            // }
+            // IV-V1-2-1 削除終了
         }
     }
 
@@ -3811,10 +4138,11 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
      * <p>[備 考] 特にありません。</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $  </p>
      * @author 木下 章子
+     * @author 2026/03/23 彭 淮靖 IV-V1-2-1 削除
      */
     private final class AreaSetupTableMouseListener extends MouseAdapter {
 
@@ -3826,50 +4154,55 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
          * @see java.awt.event.MouseListener#mouseClicked(java.awt.event.MouseEvent)
          */
         public void mouseClicked(MouseEvent event) {
-            // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、
-            // 列インデックスを取得
-            // CWK2-0284SI4 修正開始
-//            JCCellPosition cp = areaSetupTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisibleAreaTable().XYToCell(event.getX(), event.getY());
-            // CWK2-0284SI4 修正修了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
-            if (-999 == cpRow || cpColumn == -999) {
-                // 全行、及び全列のときは何もしない
-                return;
-            }
-            // テーブルからデータソースを取得
-            // CWK2-0284SI4 修正開始
-//            BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
-            // CWK2-0284SI4 修正修了
-
-            // マウスで選択された行を取得
-            IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
-
-            // 行が所属する行グループを取得
-            IBaseTableRowGroup group = tableRow.getTableRowGroup();
-
-            if (group != null && group instanceof PopupTableRowGroup) {
-                if (group.getTableRow(0).getValueAt(0) != null) {
-                    PopupTableRowGroup group2 = (PopupTableRowGroup) group;
-                    // 行グループにマウスでクリックされたことを通知
-                    group2.mouseClicked(event);
-                }
-            }
+            // IV-V1-2-1 削除開始
+            // // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、
+            // // 列インデックスを取得
+            // // CWK2-0284SI4 修正開始
+//          //   JCCellPosition cp = areaSetupTable.XYToCell(event.getX(), event.getY());
+            // JCCellPosition cp = getVisibleAreaTable().XYToCell(event.getX(), event.getY());
+            // // CWK2-0284SI4 修正修了
+            // int cpRow = cp.row;
+            // int cpColumn = cp.column;
+            // if (-999 == cpRow || cpColumn == -999) {
+            //     // 全行、及び全列のときは何もしない
+            //     return;
+            // }
+            // // テーブルからデータソースを取得
+            // // CWK2-0284SI4 修正開始
+//          //   BaseTableDataModel tableDataModel = (BaseTableDataModel) areaSetupTable.getDataSource();
+            // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleAreaTable().getDataSource();
+            // // CWK2-0284SI4 修正修了
+            //
+            // // マウスで選択された行を取得
+            // IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+            //
+            // // 行が所属する行グループを取得
+            // IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            //
+            // if (group != null && group instanceof PopupTableRowGroup) {
+            //     if (group.getTableRow(0).getValueAt(0) != null) {
+            //         PopupTableRowGroup group2 = (PopupTableRowGroup) group;
+            //         // 行グループにマウスでクリックされたことを通知
+            //         group2.mouseClicked(event);
+            //     }
+            // }
+            // IV-V1-2-1 削除終了
         }
     }
+
 
     /**
      * <p>[概 要] コンパレータインナクラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.1.1.1 $  </p>
      * @author 木下 章子
+     * @author 2026/03/23 彭 淮靖 IV-V1-2-1 削除
      */
-    private final class DataCompare implements Comparator {
+    // IV-V1-2-1 削除開始
+    // private final class DataCompare implements Comparator {
 
         /**
          * <p>[概 要] 比較対象行の減算結果を数値で返します。</p>
@@ -3879,42 +4212,43 @@ public final class SetupMonitorAreaCustTermCL extends AbstractMonitoringFrame
          * @param     o2  追加行
          * @return    int 減算結果
          */
-        public int compare(Object o1, Object o2) {
-            //ブロック支店CDを比較
-            int comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(4).toString());
-            int comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(4).toString());
-            int result = comp1 - comp2;
-            if (result != 0) {
-                // 比較結果を返す
-                return result;
-            }
-
-            //ブロック支店CDが同じときは県域支店CDで比較
-            comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(5).toString());
-            comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(5).toString());
-            result = comp1 - comp2;
-            if (result != 0) {
-                // 比較結果を返す
-                return result;
-            }
-
-            //県域支店CDが同じときはサービスセンタCDで比較
-            comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(6).toString());
-            comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(6).toString());
-            result = comp1 - comp2;
-            if (result != 0) {
-                // 比較結果を返す
-                return result;
-            }
-
-            //サービスセンタCDが同じときはビルIDで比較
-            String compBill1 = ((BaseTableRowGroup)o1).getTableRow(0).getValueAt(7).toString();
-            String compBill2 = ((BaseTableRowGroup)o2).getTableRow(0).getValueAt(7).toString();
-            result = compBill1.compareTo(compBill2);
-
-            return result;
-        }
-    }
+        // public int compare(Object o1, Object o2) {
+        //     //ブロック支店CDを比較
+        //     int comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(4).toString());
+        //     int comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(4).toString());
+        //     int result = comp1 - comp2;
+        //     if (result != 0) {
+        //         // 比較結果を返す
+        //         return result;
+        //     }
+        //
+        //     //ブロック支店CDが同じときは県域支店CDで比較
+        //     comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(5).toString());
+        //     comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(5).toString());
+        //     result = comp1 - comp2;
+        //     if (result != 0) {
+        //         // 比較結果を返す
+        //         return result;
+        //     }
+        //
+        //     //県域支店CDが同じときはサービスセンタCDで比較
+        //     comp1 = Integer.parseInt(((BaseTableRowGroup)o1).getTableRow(0).getValueAt(6).toString());
+        //     comp2 = Integer.parseInt(((BaseTableRowGroup)o2).getTableRow(0).getValueAt(6).toString());
+        //     result = comp1 - comp2;
+        //     if (result != 0) {
+        //         // 比較結果を返す
+        //         return result;
+        //     }
+        // 
+        //     //サービスセンタCDが同じときはビルIDで比較
+        //     String compBill1 = ((BaseTableRowGroup)o1).getTableRow(0).getValueAt(7).toString();
+        //     String compBill2 = ((BaseTableRowGroup)o2).getTableRow(0).getValueAt(7).toString();
+        //    result = compBill1.compareTo(compBill2);
+        //
+        //     return result;
+        // }
+    // }
+    // IV-V1-2-1 削除終了
 }
 
 /*

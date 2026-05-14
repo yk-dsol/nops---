@@ -1,15 +1,15 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail;
 
 import java.util.List;
-
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailRowGroup.FirstTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailRowGroup.FourthTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailRowGroup.SecondTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailRowGroup.ThirdTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailRowGroup.FifthTableRow;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComAlarmKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.constants.GenSttnRowGroupConstants;
 // CWK2-0218PT 追加開始
 import jp.co.ntt_f.ops.common.constants.MainDuringTrblFlagConstants;
@@ -25,13 +25,14 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * <p>[概 要] ビル状況詳細機能で使用するセルの表示、非表示処理を提供します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/28 CWK2-0060 SP 対応。
  *            2006/04/20 CWK2-0218 PT 対応。
  *            2006/10/12 CWK2-0091 MA 対応。
  *            2007/1/09  v2_2-14 変更
- *            2008/5/19 故障管理ID:0000427 対応</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/5/19 故障管理ID:0000427 対応
+ *            2026/02/09 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 辻本 雅章
  * @author 2006/03/28 橋本 浩一 CWK2-0060 SP バグ修正
@@ -40,13 +41,14 @@ import jp.co.ntt_f.ops.common.constants.SinsetuFlgConstants;
  * @author 2007/1/09 田中 久夫 v2_2-14変更
  * @author 2007/02/06 田中 久夫 CW22-7006 SI バグ修正
  * @author 2008/5/19 山田 直樹 故障管理ID:0000427 対応
+ * @author 2026/02/09 申 晙燮 IV-V1-2-1 変更
  */
 final class BilSttnDetailCellOnOff {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: BilSttnDetailCellOnOff.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+    private static final String rcsid = "$Id: ClientMainProcess.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * １列目を表現する定数です。
@@ -548,8 +550,12 @@ final class BilSttnDetailCellOnOff {
         // firstTableRow = (FirstTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.FIRST_TABLE_ROW);
         FirstTableRow firstTableRow = (FirstTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.FIRST_TABLE_ROW);
 
+        // IV-V1-2-1 変更開始
         //CW22-7006 SI 追加行
-        setBackColor(firstTableRow, alarmInfo);
+        //setBackColor(firstTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(firstTableRow, alarmInfo);
+        }
 
         // 2行目の生成
         // CWK2-0060 SP 修正行
@@ -557,7 +563,10 @@ final class BilSttnDetailCellOnOff {
         SecondTableRow secondTableRow = (SecondTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.SECOND_TABLE_ROW);
 
         //CW22-7006 SI 追加行
-        setBackColor(secondTableRow, alarmInfo);
+        //setBackColor(secondTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(secondTableRow, alarmInfo);
+        }
 
         // 3行目の生成
         // CWK2-0060 SP 修正行
@@ -565,7 +574,10 @@ final class BilSttnDetailCellOnOff {
         ThirdTableRow thirdTableRow = (ThirdTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.THIRD_TABLE_ROW);
 
         //CW22-7006 SI　追加行
-        setBackColor(thirdTableRow, alarmInfo);
+        //setBackColor(thirdTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(thirdTableRow, alarmInfo);
+        }
 
         // 4行目の生成
         // CWK2-0060 SP 修正行
@@ -574,15 +586,22 @@ final class BilSttnDetailCellOnOff {
 
 
         //CW22-7006 SI 追加開始
-        setBackColor(forthTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(forthTableRow, alarmInfo);
+        }
+        //setBackColor(forthTableRow, alarmInfo);
         for (int i = 4; i < aRowGroup.getGroupRowCount(); i++) {
             // 5行目の生成
             FifthTableRow fifthTableRow = (FifthTableRow) aRowGroup.getTableRow(
                     i);
             if (null != fifthTableRow) {
-                setBackColorFifth(fifthTableRow, alarmInfo);
+                //setBackColorFifth(fifthTableRow, alarmInfo);
+              if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+                setBackColor(fifthTableRow, alarmInfo);
+              }
             }
         }
+        // IV-V1-2-1 変更終了
         //CW22-7006 SI 追加終了
 
         // 列の ON 処理
@@ -634,28 +653,44 @@ final class BilSttnDetailCellOnOff {
         // 行グループリストから1行取得
         BilSttnDetailAlarmInfo alarmInfo = aRowGroup.getAlarmInfo();
 
+        // IV-V1-2-1 変更開始
         // 1行目の生成
         FirstTableRow firstTableRow = (FirstTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.FIRST_TABLE_ROW);
-        setBackColor(firstTableRow, alarmInfo);
+        //setBackColor(firstTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(firstTableRow, alarmInfo);
+        }
 
         // 2行目の生成
         SecondTableRow secondTableRow = (SecondTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.SECOND_TABLE_ROW);
-        setBackColor(secondTableRow, alarmInfo);
-
+        //setBackColor(secondTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(secondTableRow, alarmInfo);
+        }
         // 3行目の生成
         ThirdTableRow thirdTableRow = (ThirdTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.THIRD_TABLE_ROW);
-        setBackColor(thirdTableRow, alarmInfo);
+        //setBackColor(thirdTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(thirdTableRow, alarmInfo);
+        }
 
         // 4行目の生成
         FourthTableRow forthTableRow = (FourthTableRow) aRowGroup.getTableRow(BilSttnDetailRowGroup.FORTH_TABLE_ROW);
-        setBackColor(forthTableRow, alarmInfo);
+        //setBackColor(forthTableRow, alarmInfo);
+        if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+          setBackColor(forthTableRow, alarmInfo);
+        }
 
         for (int i = 4; i < aRowGroup.getGroupRowCount(); i++) {
             // 5行目の生成
             FifthTableRow fifthTableRow = (FifthTableRow) aRowGroup.getTableRow(
                     i);
             if (null != fifthTableRow) {
-                setBackColorFifth(fifthTableRow, alarmInfo);
+                //setBackColorFifth(fifthTableRow, alarmInfo);
+              if ( !alarmInfo.getTableNewestMTroublecFlg().isEmpty() ) {
+                setBackColor(fifthTableRow, alarmInfo);
+              }
+        // IV-V1-2-1 変更終了
             }
         }
 
@@ -700,27 +735,29 @@ final class BilSttnDetailCellOnOff {
      * @param newFifthTableRow テーブルの5行目です
      * @param alarmInfo 警報情報
      */
-    private static void setBackColorFifth(FifthTableRow newFifthTableRow,
-            BilSttnDetailAlarmInfo alarmInfo) {
-        // Ｍ系異常の色設定
-        BilSttnDetailRowGroup.setCellColorbyMFifth(newFifthTableRow, alarmInfo.getTableNewestMTroublecFlg());
-        // 故障管理ID:0000427 変更開始
-        //BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow, GenSttnListComAlarmKindInfo.getInstance().isShindanFlg());
-        //診断欄セル灰色設定処理呼び出し
-        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
-                BilSttnDetailComAlarmKindInfo.getInstance().isShindanFlg(), BilSttnDetailRowGroup.CELL_CHECK);
-        //停電欄セル灰色設定処理呼び出し
-        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
-                BilSttnDetailComAlarmKindInfo.getInstance().isPowerFailureMskFlg(), BilSttnDetailRowGroup.CELL_MASK_POWERFAIL);
-        //多発欄セル灰色設定処理呼び出し
-        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
-                BilSttnDetailComAlarmKindInfo.getInstance().isManyMskFlg(), BilSttnDetailRowGroup.CELL_MASK_MANY);
-        //遠試欄セル灰色設定処理呼び出し
-        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
-                BilSttnDetailComAlarmKindInfo.getInstance().isEnsikenMskFlg(), BilSttnDetailRowGroup.CELL_MASK_REMOTE);
-        // 故障管理ID:0000427 変更終了
-
-    }
+      // IV-V1-2-1 削除開始
+//    private static void setBackColorFifth(FifthTableRow newFifthTableRow,
+//            BilSttnDetailAlarmInfo alarmInfo) {
+//        // Ｍ系異常の色設定
+//        BilSttnDetailRowGroup.setCellColorbyMFifth(newFifthTableRow, alarmInfo.getTableNewestMTroublecFlg());
+//        // 故障管理ID:0000427 変更開始
+//        //BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow, GenSttnListComAlarmKindInfo.getInstance().isShindanFlg());
+//        //診断欄セル灰色設定処理呼び出し
+//        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
+//                BilSttnDetailComAlarmKindInfo.getInstance().isShindanFlg(), BilSttnDetailRowGroup.CELL_CHECK);
+//        //停電欄セル灰色設定処理呼び出し
+//        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
+//                BilSttnDetailComAlarmKindInfo.getInstance().isPowerFailureMskFlg(), BilSttnDetailRowGroup.CELL_MASK_POWERFAIL);
+//        //多発欄セル灰色設定処理呼び出し
+//        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
+//                BilSttnDetailComAlarmKindInfo.getInstance().isManyMskFlg(), BilSttnDetailRowGroup.CELL_MASK_MANY);
+//        //遠試欄セル灰色設定処理呼び出し
+//        BilSttnDetailRowGroup.setCellColorGrayOutbyRow(newFifthTableRow,
+//                BilSttnDetailComAlarmKindInfo.getInstance().isEnsikenMskFlg(), BilSttnDetailRowGroup.CELL_MASK_REMOTE);
+//        // 故障管理ID:0000427 変更終了
+//
+//    }
+    // IV-V1-2-1 削除終了
 
 }
 

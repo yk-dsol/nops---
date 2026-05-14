@@ -4,19 +4,22 @@ import java.util.Comparator;
 import java.util.Date;
 
 import jp.co.ntt_f.ops.common.constants.NullValueConstants;
-
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.AbstractGenSttnListRowGroup;
 /**
  * <p>[概 要] 発生状況一覧機能で使用する行グループのコレクションで「全体順序付け」を行う比較関数です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/10/31 v3_1-43 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/20 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 武藤 達彦
  * @author 2007/10/31 宮澤 宇寛 v3_1-43 変更
+ * @author 2026/02/20 申 晙燮 IV-V1-2-1 変更
  */
 public final class GenSttnListComparator implements Comparator {
 

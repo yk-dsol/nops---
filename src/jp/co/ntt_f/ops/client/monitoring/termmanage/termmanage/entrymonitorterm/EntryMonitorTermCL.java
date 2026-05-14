@@ -1,5 +1,10 @@
 package jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.entrymonitorterm;
 
+
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import java.awt.Point;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
@@ -17,11 +22,19 @@ import java.util.List;
 import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+// IV-V1-2-1 追加行
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+// IV-V1-2-1 追加開始
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
@@ -29,14 +42,25 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseRadioButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更開始
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
@@ -50,9 +74,14 @@ import jp.co.ntt_f.ops.client.monitoring.termmanage.termmanage.dispmonitorsttnmo
 import jp.co.ntt_f.ops.common.constants.KTermSbtConstants;
 import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.entrymonitorterm.EntryMonitorTermBO;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellPosition;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 監視端末登録機能の端末管理画面クラスです。</p>
@@ -60,22 +89,58 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/05/15 CWK2-0128FC 対応。
- *            2006/05/22 CWK2-0276SI4 対応。
- *            2012/03/08 II-V1-5-2 変更
- *            2012/03/29 II-V1-4 変更</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *           2006/05/22 CWK2-0276SI4 対応。
+ *           2012/03/08 II-V1-5-2 変更
+ *           2012/03/29 II-V1-4 変更</p>
+ *           2026/04/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/15 瀧宮 善正 CWK2-0128FC 再表示ボタン活性化
  * @author 2006/05/22 瀧宮 善正 CWK2-0276SI4 ダブルバッファリング対応
  * @author 林 範そく II-V1-5-2 変更
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/04/13 閔 太盈 IV-V1-2-1 変更
  */
 
 public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
 
+    // IV-V1-2-1 追加開始
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    
+    /**
+     * テーブルの各カラムの横幅です。
+     */
+    private int[] columnWidth = {25, 100, 128, 104, 30, 187, 55};
+    /**
+     * 監視端末一覧データテーブルスクロールペインです。
+     */
+    private JScrollPane sPane = null;
+    /**
+     * 監視端末一覧データテーブルです。
+     */
+    private BaseTable tableData = null;
+    
+    /**
+     * 監視端末一覧Bufferデータテーブルです。
+     */
+    private BaseTable bufferTableData = null;
+    
+    /**
+     * ヘッダテーブルの背景色です。
+     */
+    private Color headerColor = new Color(205, 205, 205);
+    
+    /**
+     * 監視端末一覧データテーブルの横列幅です。
+     */
+    private int columnWidthSize = 629;
+    // IV-V1-2-1 追加終了
    /**
     * 履歴情報格納変数です。
     */
@@ -372,7 +437,9 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         this.setFunctionId(FUNCTION_ID);
         // 画面タイトルを設定
         this.setTitle(FUNCTION_NAME);
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 950, 333));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 950, 333));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 950 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 333 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // フォーカスを設定する。
         this.setFocusTraversalPolicy(addFocus());
@@ -876,13 +943,20 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
      * @return 監視端末一覧テーブル
      */
     private BaseTable createTable() {
-
+        // IV-V1-2-1 追加開始
+        BaseTable table;
+        BaseTableDataModel model = new BaseTableDataModel();
+        table = new BaseTable(model, columnWidth);
+        // IV-V1-2-1 追加終了
+      
         // テーブルの生成
-        BaseTable table = new BaseTable();
+        // IV-V1-2-1 削除開始
+        // BaseTable table = new BaseTable();
         // セルの選択状態を暗くする。
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
         // 固定カラム数
-        table.setFrozenColumns(6);
+        // table.setFrozenColumns(6);
+        // IV-V1-2-1 削除終了
         // カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
@@ -896,30 +970,51 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                 // カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                // IV-V1-2-1 削除行
+                // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
                 cellStyle.setHorizontalAlignment(JLabel.CENTER);
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 追加開始
+                cellStyle.setBackground(headerColor);
+                if (grouploop == 0) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                          false, true));
+                } else if(grouploop == 1) {
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                          true, true));
+                }
+                colRow.setHeight(TABLE_ROW_HEIGHT);
+                // IV-V1-2-1 追加終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             // カラムヘッダ行グループに追加する
             columnHeader.addTableRow(colRow);
         }
         // 列幅
-        int[] columnWidth = {25, 100, 128, 104, 30, 187, 55, 0, 0};
+        // IV-V1-2-1 削除行
+        // int[] columnWidth = {25, 100, 128, 104, 30, 187, 55, 0, 0};
         // テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
+        // IV-V1-2-1 変更行
+        // table.setColumnHeader(columnHeader, columnWidth);
+        table.setColumnHeader(columnHeader);
         // テーブルヘッダ行の高さ設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
+        // IV-V1-2-1 削除行
+        // table.setPixelHeight(JCTableEnum.ALL, 21);
         // テーブルの設定
         table.setEnabled(true);
         table.setLocation(280, 35);
-        table.setSize(655, 231);
+        // IV-V1-2-1 変更行
+        // table.setSize(655, 231);
+        table.setSize(columnWidthSize, TABLE_ROW_HEIGHT);
         //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        // IV-V1-2-1 削除行
+        // table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
 
         // テーブルのマウスリスナークラス
-        TermTableMouseListener mouseListener = new TermTableMouseListener();
-        table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除開始
+        // TermTableMouseListener mouseListener = new TermTableMouseListener();
+        // table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除終了
         return table;
     }
 
@@ -936,6 +1031,9 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(TABLE_COLUMN_SIZE);
         // グループ行内ループ
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加行
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
         // 列ループ
         for (int rowLoop = 0; rowLoop < TABLE_COLUMN_SIZE; rowLoop++) {
             // セルスタイルの設定
@@ -943,7 +1041,8 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             // セル編集可否設定
             cellStyle.setEditable(false);
             // セルボーダー設定
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+            // IV-V1-2-1 削除行
+            // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
             switch (rowLoop) {
                 case 0:
                     // Noを設定
@@ -1004,6 +1103,10 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             cellStyle.setVerticalAlignment(JLabel.CENTER);
             // セル文字色設定
             cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);
+            // IV-V1-2-1 追加開始
+            cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            // IV-V1-2-1 追加終了
             // 行にスタイルを設定
             detailRow.setCellStyleAt(cellStyle, rowLoop);
         }
@@ -1192,10 +1295,17 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         //CWK2-0276SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
 //        int numRows = termTable.getNumRows();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
-        int numRows = getVisibleTable().getNumRows();
+        // IV-V1-2-1 変更開始
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getBaseTableDataModel();
+        // int numRows = getVisibleTable().getNumRows();
+        int numRows = getVisibleTable().getRowCount();
+        // IV-V1-2-1 変更終了
         //CWK2-0276SI4 修正終了
-        for (int i = 1; i < numRows; i++) {
+
+        // IV-V1-2-1 変更行
+        // for (int i = 1; i < numRows; i++) {
+        for (int i = 0; i < numRows; i++) {
             // テーブルの詳細テーブル行を1件取得する。
             IBaseTableRow ibTableRow = tableDataModel.getTableRow(i);
             IBaseTableRowGroup ibGroup = ibTableRow.getTableRowGroup();
@@ -1223,7 +1333,7 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                 if (ibGroup.getTableRow(0).getValueAt(1).toString().equals(ipAddress)) {
                     // ＩＰアドレスのエラーダイアログを表示
                     dialog = getDialog("CB03012"
-                                     , DialogConstants.BUTTON_KIND_OK
+                                                , DialogConstants.BUTTON_KIND_OK
                                      , DialogConstants.MESSAGE_KIND_WARNING
                                      , null);
                     dialog.showDialog();
@@ -1270,13 +1380,18 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
     private BaseTable getVisibleTable() {
 
         // 監視端末登録テーブルが表示されている場合
-        if (getTable().isVisible()) {
+        // IV-V1-2-1 変更開始
+        // if (getTable().isVisible()) {
+        if (tableData.isVisible()) {
             // テーブルを返す。
-            return getTable();
+            // return getTable();
+            return tableData;
         } else {
             // バッファテーブルを返す。
-            return getBufferTable();
+            // return getBufferTable();
+            return bufferTableData;
         }
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -1477,7 +1592,9 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         //端末種別を取得する
         //CWK2-0276SI4 修正開始
 //        IBaseTableRowGroup rg = (IBaseTableRowGroup)(termTable.getSelectedTableRowGroup().get(0));
-        IBaseTableRowGroup rg = (IBaseTableRowGroup)(getVisibleTable().getSelectedTableRowGroup().get(0));
+        // IV-V1-2-1 変更行
+        // IBaseTableRowGroup rg = (IBaseTableRowGroup)(getVisibleTable().getSelectedTableRowGroup().get(0));
+        IBaseTableRowGroup rg = (IBaseTableRowGroup)(getVisibleTable().getSelectedTableRowGroup(0));
         //CWK2-0276SI4 修正終了
         IBaseTableRow      rr = rg.getTableRow(0);
         String termKind       = (String)rr.getValueAt(3);
@@ -1556,6 +1673,7 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             // 監視端末名更新処理
             } else if (resMessage.getProcessId().equals("updNm")) {
                 // 監視端末種別名を詳細テーブル行へセット
+              System.out.println("termName = " + termName);
                 setTermTableValueAt(termName, termNo, 2);
             // 監視端末削除処理
             } else if (resMessage.getProcessId().equals("del")) {
@@ -1751,6 +1869,17 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         // 初期表示情報の取得
         // テーブル展開用配列に詳細データを格納
         col = resMessage.getDetail();
+        
+        // IV-V1-2-1 追加開始
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTableDataModel modelBuffer = new BaseTableDataModel();
+        tableData = new BaseTable(model, columnWidth);
+        bufferTableData = new BaseTable(modelBuffer, columnWidth);
+        
+        TermTableMouseListener mouseListener = new TermTableMouseListener();
+        tableData.addMouseListener(mouseListener);
+        bufferTableData.addMouseListener(mouseListener);
+        // IV-V1-2-1 追加終了
 
         //表示されているテーブル
         final BaseTable visibleTable;
@@ -1759,11 +1888,19 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
 
         //監視端末登録テーブルが表示されている場合
         if (getTable().isVisible()) {
-            visibleTable = getTable();
-            notVisibleTable = getBufferTable();
+            // IV-V1-2-1 変更開始
+            // visibleTable = getTable();
+            visibleTable = tableData;
+            // notVisibleTable = getBufferTable();
+            notVisibleTable = bufferTableData;
+            // IV-V1-2-1 変更終了
         } else {
-            visibleTable = getBufferTable();
-            notVisibleTable = getTable();
+            // IV-V1-2-1 変更開始
+            // visibleTable = getBufferTable();
+            visibleTable = bufferTableData;
+            // notVisibleTable = getTable();
+            notVisibleTable = tableData;
+            // IV-V1-2-1 変更終了
         }
 
         BaseTableRowGroup[] tableRow = new BaseTableRowGroup[col.size()];
@@ -1773,6 +1910,18 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
 
         //表示されていないテーブルに行グループをつべて追加
         notVisibleTable.addTableRowGroups(tableRow);
+        
+        // IV-V1-2-1 追加開始
+        notVisibleTable.setSize(columnWidthSize, tableRow.length * TABLE_ROW_HEIGHT);
+        if(sPane == null) {
+            sPane = new JScrollPane(tableRow.length * TABLE_ROW_HEIGHT > TABLE_ROW_HEIGHT * 10 ? JScrollPane.VERTICAL_SCROLLBAR_ALWAYS : JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(280, 35 + TABLE_ROW_HEIGHT);
+            sPane.setSize(columnWidthSize + 18, tableRow.length * TABLE_ROW_HEIGHT > TABLE_ROW_HEIGHT * 10 ? TABLE_ROW_HEIGHT * 10 : tableRow.length * TABLE_ROW_HEIGHT);
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+        }
+        // IV-V1-2-1 追加終了
 
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
@@ -1780,8 +1929,13 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                     //詳細行を設定する
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(notVisibleTable);
                 }
             });
+            // IV-V1-2-1 追加行
+            mainPanel.add(sPane);
         } catch (InterruptedException e) {
             // 対応する必要はありません
         } catch (InvocationTargetException e) {
@@ -1802,17 +1956,23 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
         // テーブルからデータソースを取得
         //CWK2-0276SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        // IV-V1-2-1 変更行
+        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getBaseTableDataModel();
         //CWK2-0276SI4 修正終了
         // テーブルの詳細テーブル行を取得する。
-        IBaseTableRow ibTableRow = tableDataModel.getTableRow(Integer.parseInt(num));
+        // IV-V1-2-1 変更行
+        // IBaseTableRow ibTableRow = tableDataModel.getTableRow(Integer.parseInt(num));
+        IBaseTableRow ibTableRow = tableDataModel.getTableRow(Integer.parseInt(num) - 1);
         IBaseTableRowGroup ibGroup = ibTableRow.getTableRowGroup();
         // 端末名を詳細テーブル行へセット
         ibGroup.getTableRow(0).setValueAt(value, columnIndex);
         //CWK2-0276SI4 修正開始
 //        termTable.removeTableRowGroup(ibGroup);
 //        termTable.insertTableRowGroup(ibGroup, Integer.parseInt(num) - 1);
-        getVisibleTable().removeTableRowGroup(ibGroup);
+
+        // IV-V1-2-1 削除行
+        // getVisibleTable().removeTableRowGroup(ibGroup);
         getVisibleTable().insertTableRowGroup(ibGroup, Integer.parseInt(num) - 1);
         //CWK2-0276SI4 修正終了
     }
@@ -1953,8 +2113,12 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                         //CWK2-0276SI4 修正開始
 //                        BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
 //                        int numRows = termTable.getNumRows();
-                        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
-                        int numRows = getVisibleTable().getNumRows();
+                        // IV-V1-2-1 変更開始
+                        // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+                        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getBaseTableDataModel();
+                        // int numRows = getVisibleTable().getNumRows();
+                        int numRows = getVisibleTable().getRowCount();
+                        // IV-V1-2-1 変更終了
                         //CWK2-0276SI4 修正終了
                         for (int i = 1; i < numRows; i++) {
                             // テーブルの詳細テーブル行を1件取得する。
@@ -2007,8 +2171,12 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                     //CWK2-0276SI4 修正開始
 //                    BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
 //                    int numRows = termTable.getNumRows();
-                    BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
-                    int numRows = getVisibleTable().getNumRows();
+                    // IV-V1-2-1 変更開始
+                    // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+                    BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getBaseTableDataModel();
+                    // int numRows = getVisibleTable().getNumRows();
+                    int numRows = getVisibleTable().getRowCount();
+                    // IV-V1-2-1 変更終了
                     //CWK2-0276SI4 修正終了
                     for (int i = 1; i < numRows; i++) {
                         // テーブルの詳細テーブル行を1件取得する。
@@ -2092,10 +2260,14 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             // 右クリックされた時
             // if (event.getButton() == MouseEvent.BUTTON3) {
             if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+                // IV-V1-2-1 追加行
+                BaseTable table = (BaseTable) event.getComponent();
             // II-V1-4 変更終了
                 //CWK2-0276SI4 修正開始
 //                popupMenu.show(termTable, event.getX(), event.getY());
-                popupMenu.show(getVisibleTable(), event.getX(), event.getY());
+                // II-V1-4 変更行
+                // popupMenu.show(getVisibleTable(), event.getX(), event.getY());
+                popupMenu.show(table, event.getX(), event.getY());
                 //CWK2-0276SI4 修正終了
             }
         }
@@ -2126,10 +2298,19 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             // 列インデックスを取得
             //CWK2-0276SI4 修正開始
 //            JCCellPosition cp = termTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 削除行
+            // JCCellPosition cp = getVisibleTable().XYToCell(event.getX(), event.getY());
             //CWK2-0276SI4 修正終了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            // IV-V1-2-1 追加開始
+            BaseTable table = (BaseTable) event.getComponent();
+            Point pt = event.getPoint();
+            // IV-V1-2-1 追加終了
+            // IV-V1-2-1 変更開始
+            // int cpRow = cellPos.row;
+            int cpRow = table.rowAtPoint(pt);
+            // int cpColumn = cellPos.column;
+            int cpColumn = table.columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -2137,7 +2318,9 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             //CWK2-0276SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) termTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            // IV-V1-2-1 変更行
+            // BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisibleTable().getDataSource();
+            BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getBaseTableDataModel();
             //CWK2-0276SI4 修正終了
 
             // マウスで選択された行を取得
@@ -2172,6 +2355,9 @@ public final class EntryMonitorTermCL extends AbstractMonitoringFrame {
                     PopupTableRowGroup group2 = (PopupTableRowGroup) group;
                     // 行グループにマウスでクリックされたことを通知
                     group2.mouseClicked(event);
+                    
+                    // IV-V1-2-1 追加行
+                    table.setSelection(group2);
                 }
             }
         }

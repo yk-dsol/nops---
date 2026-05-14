@@ -18,12 +18,14 @@ import jp.co.ntt_f.ops.client.common.util.misc.SsoBrowserLauncher;
  *            対象が <code>ICADInfoDispFilterMenuTarget</code> の実装されていない
  *            インスタンスのときはメニューアイテム「ＣＡＤ情報表示」を作成しません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java 1.8.0_102</p>
- * <p>[履 歴] 2017/04/19 III-V1-5-9 変更</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8</p>
+ * <p>[履 歴] 2017/04/19 III-V1-5-9 変更
+ *              2026/02/09 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.2 $</p>
  * @author 福井 紀隆
  * @author 2017/04/19 鈴木 蒼也 III-V1-5-9 変更
+ * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
  * @see ICADInfoDispFilterMenuTarget
  */
 public final class CADInfoDispFilterPopupMenuItemCreator implements
@@ -64,7 +66,9 @@ public final class CADInfoDispFilterPopupMenuItemCreator implements
                 // メニューアイテム「ＣＡＤ情報表示」クリエイターではチェックしない.
                 // III-V1-5-9変更行
                 //item = new BaseMenuItem("Ｐ－ＣＡＤ");
-                item = new BaseMenuItem("ＣＡＤ情報表示");
+                // IV-V1-2-1 変更行
+                //item = new BaseMenuItem("ＣＡＤ情報表示");
+                item = new BaseMenuItem("図面管理");
 
                 item.addActionListener(new ActionListener() {
 

@@ -9,25 +9,27 @@ import javax.swing.border.BevelBorder;
 // IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
-//TODO IV-V1-2-1 変更開始（後でパッケージ名変更予定）
+// IV-V1-2-1 変更開始
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
-//import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//IV-V1-2-1 変更終了
 // IV-V1-2-1 削除行
 //import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// IV-V1-2-1 変更開始
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
 //import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加開始
 import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
-//TODO IV-V1-2-1 変更終了（後でパッケージ名変更予定）
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableCellRange;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 // IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
@@ -35,10 +37,9 @@ import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 //IV-V1-2-3 追加行
 import jp.co.ntt_f.ops.client.common.constants.ClientCommonPathConstants;
 import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
-//TODO IV-V1-2-1 変更開始（後でパッケージ名変更予定）
+// IV-V1-2-1 変更行
 //import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractMonitoringRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.AbstractMonitoringRowGroup;
-//TODO IV-V1-2-1 変更終了（後でパッケージ名変更予定）
+import jp.co.ntt_f.ops.client.monitoring.monitoring.base.jtable.AbstractMonitoringRowGroup;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.CommonAlarmTermKindInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.common.constants.EngineFlgConstants;
@@ -59,25 +60,29 @@ import java.awt.Color;
  * <p>[概 要] ビル状況一覧フィルタ機能で使用する行グループです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/05/04 CWK2-0233 SI4 対応。
  *            2006/05/22 CWK2-0021 PT2 対応。
- *            2006/12/20 v2_2-15 変更。</p>
- *            2007/09/20 v3_1-99 変更。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision$</p>
+ *            2006/12/20 v2_2-15 変更。
+ *            2007/09/20 v3_1-99 変更。
+ *            2026/02/09 IV-V1-2-1 変更。
+ *            2026/02/09 IV-V1-2-2 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision: 1.1.1.1 $</p>
  * @author 服部 真一
  * @author 2006/05/04 原口 雅則 CWK2-0233 SI4 バグ修正
  * @author 2006/05/22 原口 雅則 CWK2-0021 PT2 バグ修正
  * @author 2006/12/20 鄭林琳 v2_2-15 変更
  * @author 2007/09/20 方頴慧 v3_1-99 変更
+ * @author 2026/02/09 金スヒョン IV-V1-2-1 変更
+ * @author 2026/02/09 金スヒョン IV-V1-2-3 変更
  */
 final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id$";
+    private static final String rcsid = "$Id: BilSttnListFilterRowGroup.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * この行グループのフィルタ状態フラグ。
@@ -116,15 +121,11 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
      */
     public static final int PREBRANCHCD_COL = 2;
 
-
-    // IV-V1-2-1 変更開始
-    ///**
-    // * 県域名項目の列番(3)です。
-    // */
-    //public static final int PREBRANCHNM_COL = 3;
     /**
      * 県域名項目の列番(0)です。
      */
+    // IV-V1-2-1 変更行
+    //public static final int PREBRANCHNM_COL = 3;
     public static final int PREBRANCHNM_COL = 0;
 
     // IV-V1-2-1 削除開始
@@ -133,14 +134,12 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
     // */
     //public static final int BLIID_COL = 4;
     // IV-V1-2-1 削除終了
-
-    ///**
-    // * ビル名称・資産管理会社名称項目の列番(5)です。
-    // */
-    //public static final int BLINM_COL = 5;
+    
     /**
      * ビル名称・資産管理会社名称項目の列番(1)です。
      */
+    // IV-V1-2-1 変更行
+    //public static final int BLINM_COL = 5;
     public static final int BLINM_COL = 1;
     
     // IV-V1-2-1 追加開始
@@ -155,141 +154,96 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
      */
     public static final int BLINMKANA_COL = 6;
 
-    ///**
-    // * 入局項目の列番(7)です。
-    // */
-    //public static final int ENTER_COL = 7;
+    // IV-V1-2-1 変更開始
     /**
      * 入局項目の列番(3)です。
      */
+    //public static final int ENTER_COL = 7;
     public static final int ENTER_COL = 3;
 
-    ///**
-    // * 警報マスク項目の列番(8)です。
-    // */
-    //public static final int ALARMMSK_COL = 8;
     /**
      * 警報マスク項目の列番(4)です。
      */
+    //public static final int ALARMMSK_COL = 8;
     public static final int ALARMMSK_COL = 4;
 
-    ///**
-    // * 故障 M,B項目の列番(9)です。
-    // */
-    //public static final int TRBLMB_COL = 9;
     /**
      * 故障 M,B項目の列番(5)です。
      */
+    //public static final int TRBLMB_COL = 9;
     public static final int TRBLMB_COL = 5;
 
-    ///**
-    // * SMJ項目の列番(10)です。
-    // */
-    //public static final int SMJ_COL = 10;
     /**
      * SMJ項目の列番(6)です。
      */
+    //public static final int SMJ_COL = 10;
     public static final int SMJ_COL = 6;
 
-    ///**
-    // * MJ項目の列番(11)です。
-    // */
-    //public static final int MJ_COL = 11;
     /**
      * MJ項目の列番(7)です。
      */
+    //public static final int MJ_COL = 11;
     public static final int MJ_COL = 7;
 
-    ///**
-    // * MN項目の列番(12)です。
-    // */
-    //public static final int MN_COL = 12;
     /**
      * MN項目の列番(8)です。
      */
+    //public static final int MN_COL = 12;
     public static final int MN_COL = 8;
 
-    ///**
-    // * 通信異常項目の列番(13)です。
-    // */
-    //public static final int COMMTBMN_COL = 13;
     /**
      * 通信異常項目の列番(9)です。
      */
+    //public static final int COMMTBMN_COL = 13;
     public static final int COMMTBMN_COL = 9;
 
-    ///**
-    // * 停電項目の列番(14)です。
-    // */
-    //public static final int POWER_COL = 14;
     /**
      * 停電項目の列番(10)です。
      */
+    //public static final int POWER_COL = 14;
     public static final int POWER_COL = 10;
 
-    ///**
-    // * M系発生日時・経過時間項目の列番(15)です。
-    // */
-    //public static final int MAINGENTIM_COL = 15;
     /**
      * M系発生日時・経過時間項目の列番(11)です。
      */
+    //public static final int MAINGENTIM_COL = 15;
     public static final int MAINGENTIM_COL = 11;
 
-    ///**
-    // * ENG状態・台数項目の列番(16)です。
-    // */
-    //public static final int ENGNUM_COL = 16;
     /**
      * ENG状態・台数項目の列番(12)です。
      */
+    //public static final int ENGNUM_COL = 16;
     public static final int ENGNUM_COL = 12;
 
-    ///**
-    // * ENG状態・運転項目の列番(17)です。
-    // */
-    //public static final int ENGOPT_COL = 17;
     /**
      * ENG状態・運転項目の列番(13)です。
      */
+    //public static final int ENGOPT_COL = 17;
     public static final int ENGOPT_COL = 13;
 
-    ///**
-    // * ENG状態・故障項目の列番(18)です。
-    // */
-    //public static final int ENGTBL_COL = 18;
     /**
      * ENG状態・故障項目の列番(14)です。
      */
+    //public static final int ENGTBL_COL = 18;
     public static final int ENGTBL_COL = 14;
 
-    ///**
-    // * ENG状態・運転可能時間項目の列番(19)です。
-    // */
-    //public static final int ENGOPTTIM_COL = 19;
     /**
      * ENG状態・運転可能時間項目の列番(15)です。
      */
+    //public static final int ENGOPTTIM_COL = 19;
     public static final int ENGOPTTIM_COL = 15;
 
-    ///**
-    // * 充電項目の列番(20)です。
-    // */
-    //public static final int DISCHARGE_COL = 20;
     /**
      * 充電項目の列番(16)です。
      */
+    //public static final int DISCHARGE_COL = 20;
     public static final int DISCHARGE_COL = 16;
 
-    ///**
-    // * 放電残時間項目の列番(21)です。
-    // */
-    //public static final int DISCHARTIM_COL = 21;
     /**
      * 放電残時間項目の列番(17)です。
      */
+    //public static final int DISCHARTIM_COL = 21;
     public static final int DISCHARTIM_COL = 17;
-    
     // IV-V1-2-1 変更終了
 
     /**
@@ -355,23 +309,22 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
     /**
      * テーブルカラムヘッダのデータです。
      */
-//    private static final String[][] TABLE_COLUMN_HEDAER = {
-//            //v2_2-15変更行
-//            //{"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "警マ\n報ス\n　ク", "", "故障",
-//            {"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "マ\nス\nク", "", "故障",
-//                    "", "", "通信\n異常", "", "停電", "ＥＮＧ状態", "", "", "", "蓄電池状態", "", "", "", "", "", "", "", "", ""},
-//            {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Ｍ系発生日時", "台\n数", "運\n転", "故\n障", "運転可能\n時間",
-//                    //v3_1-99 変更行
-//                    //"充\n電", "放電\n残時間", "", "", "", "", "", "", "", ""},
-//                    "充\n電", "最短保持\n時間", "", "", "", "", "", "", "", ""},
-//            {"", "", "", "", "", "", "", "", "", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "",
-//                    "Ｍ系経過時間", "", "", "", "", "", "", "", "", "", "", "", "", "", ""}};
-    
     // IV-V1-2-1 変更行
+    //private static final String[][] TABLE_COLUMN_HEDAER = {
+    //        //v2_2-15変更行
+    //        //{"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "警マ\n報ス\n　ク", "", "故障",
+    //        {"", "", "", "県域\nサービスセンタ", "", "ビル\n資産管理会社", "", "入\n局", "マ\nス\nク", "", "故障",
+    //                "", "", "通信\n異常", "", "停電", "ＥＮＧ状態", "", "", "", "蓄電池状態", "", "", "", "", "", "", "", "", ""},
+    //        {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Ｍ系発生日時", "台\n数", "運\n転", "故\n障", "運転可能\n時間",
+    //                //v3_1-99 変更行
+    //                //"充\n電", "放電\n残時間", "", "", "", "", "", "", "", ""},
+    //                "充\n電", "最短保持\n時間", "", "", "", "", "", "", "", ""},
+    //        {"", "", "", "", "", "", "", "", "", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "",
+    //                "Ｍ系経過時間", "", "", "", "", "", "", "", "", "", "", "", "", "", ""}};
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            {"県域", "ビル", "", "入", "マ", "", "", "故障", "", "通信", "", "停電", "E", "N", "G", "状態", "", "蓄電池状態"},
+            {"県域", "ビル", "", "入", "マ", "", "", "故障", "", "通信", "", "停電", "Ｅ", "Ｎ", "Ｇ", "状態", "", "蓄電池状態"},
             {"サービスセンタ",  "資産管理会社" , "", "", "ス", "", "", "", "", "異常", "", "Ｍ系発生日時", "台", "運", "故", "運転可能", "充", "最短保持"},
-            {"", "",  "","局", "ク", "", "SMJ", "MJ", "MN", "", "", "Ｍ系経過時間", "数", "転", "障", "時間", "電", "時間"}};
+            {"", "",  "","局", "ク", "", "ＳＭＪ", "ＭＪ", "ＭＮ", "", "", "Ｍ系経過時間", "数", "転", "障", "時間", "電", "時間"}};
 
     /**
      * テーブルカラムヘッダグループの列数です。
@@ -400,9 +353,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
     
     // IV-V1-2-1 追加開始
     /**
+     * テーブルヘッダー行のサイズです。
+     */
+    private static final int TABLE_HEADER_HEIGHT = 21;
+    
+    /**
      * テーブル行のサイズです。
      */
-    private static final int TABLE_ROW_HEIGHT = 23;
+    private static final int TABLE_ROW_HEIGHT = 21;
     // IV-V1-2-1 追加終了
     
     // IV-V1-2-3 追加開始
@@ -444,6 +402,15 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
         //----------------------------
         // 1行目クラスのインスタンスを生成
         FirstTableRow firstRow = new FirstTableRow(this.getColumnSize());
+        
+        // IV-V1-2-3 追加開始
+        // ビル名称・資産管理会社名称特異情報を設定
+        if (this.alarmInfo.getBillTokuiFlg() == TokuiFlgConstants.FLG_ON) {
+            firstRow.setValueAt(IMAGE_ICON_UPDATE, BLINM_COL_TOKUI);
+        } else {
+            firstRow.setValueAt("", BLINM_COL_TOKUI);
+        }
+        // IV-V1-2-3 追加終了
 
         // 県域支店名称を設定
         firstRow.setEigyoNm(this.alarmInfo.getTableEigyoNm());
@@ -483,23 +450,9 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
         // 蓄電池状態/放電残時間(-48V)を設定
         firstRow.setDischgRemainder48VTm(this.alarmInfo.getTableDischargeRemainderTmV48());
         
-        // IV-V1-2-1 追加開始
-        // 背景色の設定
-        for (int i = 0; i <= DISCHARTIM_COL; i++) {
-            firstRow.getCellStyleAt(i)
-                    .setBackground(BaseColorConstants.BACK_TABLE_CELL);
-
-            // 通信異常(M系)セルの色設定処理
-            if (i == COMMTBMN_COL) {
-                if (alarmInfo.getCommTrblMnCnt() > NUM_ZERO_AFFAIR
-                        || alarmInfo.getCommTrblComCnt() > NUM_ZERO_AFFAIR) {
-                    // セル背景色設定
-                    firstRow.getCellStyleAt(i)
-                            .setBackground(ScreenColorConstants.BACK_COMM_TRBL);
-                }
-            }
-        }
-        // IV-V1-2-1 追加終了
+        // IV-V1-2-1 追加行
+        // 行高さ設定
+        firstRow.setHeight(TABLE_ROW_HEIGHT);
         
         // 行グループに1行目追加
         this.addTableRow(firstRow);
@@ -510,15 +463,6 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
         // 2行目クラスのインスタンスを生成
         SecondTableRow secondRow = new SecondTableRow(this.getColumnSize());
         
-        // IV-V1-2-3 追加開始
-        // ビル名称・資産管理会社名称特異情報を設定
-        if (this.alarmInfo.getBillTokuiFlg() == TokuiFlgConstants.FLG_ON) {
-            firstRow.setValueAt(IMAGE_ICON_UPDATE, BLINM_COL_TOKUI);
-        } else {
-            firstRow.setValueAt("", BLINM_COL_TOKUI);
-        }
-        // IV-V1-2-3 追加終了
-
         // サービスセンタ名称を設定
         secondRow.setScNm(this.alarmInfo.getTableScNm());
         // 監視資産管理会社名称
@@ -552,14 +496,10 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
         // 蓄電池放電残時間(その他)を設定
         secondRow.setDischgRemainderOtherTm(this.alarmInfo.getTableDischargeRemainderTmOther());
         
-        // IV-V1-2-1 追加開始
-        // 背景色の設定
-        for (int i = 0; i <= DISCHARTIM_COL; i++) {
-            secondRow.getCellStyleAt(i)
-                    .setBackground(BaseColorConstants.BACK_TABLE_CELL);
-        }
-        // IV-V1-2-1 追加終了
-
+        // IV-V1-2-1 追加行
+        // 行高さ設定
+        secondRow.setHeight(TABLE_ROW_HEIGHT);
+        
         // 行グループに2行目追加
         this.addTableRow(secondRow);
 
@@ -580,6 +520,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
         this.addToolTipText(new BaseTableCellRange(0, BLINM_COL, rowCount - 1, BLINM_COL),
                 TextHelper.createBilToolTip(alarmInfo.getBillKnm()));
         // IV-V1-2-1 変更終了
+
     }
 
     /**
@@ -592,10 +533,6 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
         //カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-        
-        // IV-V1-2-1 追加行
-        // ボーダー情報変数を生成
-        MyBevelBorder cellBorder = null;
 
         // テーブルヘッダー作成
         for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
@@ -605,9 +542,10 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             
             // IV-V1-2-1 追加行
             // 行の高さを設定
-            colRow.setHeight(TABLE_ROW_HEIGHT);
+            colRow.setHeight(TABLE_HEADER_HEIGHT);
             
-            int cellBorderSide;
+            // IV-V1-2-1 削除行
+            //int cellBorderSide;
 
             for (int rowloop = 0; rowloop < TABLE_COLUMN_SIZE; rowloop++) {
 
@@ -616,12 +554,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 
+                // IV-V1-2-1 追加開始
                 // セルスタイルに水平表示位置を設定
                 cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
                 // セルスタイルに垂直表示位置を設定
                 cellStyle.setVerticalAlignment(SwingConstants.CENTER);
                 // セルスタイルに背景色を設定
                 cellStyle.setBackground(new Color(205, 205, 205));
+                // IV-V1-2-1 追加終了
                 
                 // IV-V1-2-1 削除開始
                 // 編集不可を設定
@@ -856,31 +796,31 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
           
           if(tableRow.isHidden()) {
               tableRow.setHidden(false);
-              viewTable.setRowHidden(index, tableRow.isHidden(), this, tableRow);
+              viewTable.setRowFilter(index, tableRow.isHidden(), this, tableRow);
           }
         }
         // IV-V1-2-1 追加終了
         
         // IV-V1-2-1 削除開始
-        // // データヴュー取得
-        // BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
-        // // ビューモデルのインデックスを取得
-        // int viewRowIndex = view.getViewRowIndex(this);
-        //
-        // if (0 <= viewRowIndex) {
-        //
-        // // テーブルの行の表示、非表示の境界となる行数分処理繰返し
-        // for (int i = 0; i < DISP_ROW_BOUND; i++) {
-        //
-        // int index = viewRowIndex + i;
-        // IBaseTableRow tablerow = this.getTableRow(i);
-        // // 行グループから行取得
-        // IBaseTableRow tableRow = this.getTableRow(i);
-        // // 行の表示設定
-        // tableRow.setHidden(false);
-        // viewTable.setRowHidden(index, tablerow.isHidden());
-        // }
-        // }
+        //// データヴュー取得
+        //BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+        //// ビューモデルのインデックスを取得
+        //int viewRowIndex = view.getViewRowIndex(this);
+
+        //if (0 <= viewRowIndex) {
+
+        //    // テーブルの行の表示、非表示の境界となる行数分処理繰返し
+        //    for (int i = 0; i < DISP_ROW_BOUND; i++) {
+
+        //        int index = viewRowIndex + i;
+        //        IBaseTableRow tablerow = this.getTableRow(i);
+        //        // 行グループから行取得
+        //        IBaseTableRow tableRow = this.getTableRow(i);
+        //        // 行の表示設定
+        //        tableRow.setHidden(false);
+        //        viewTable.setRowHidden(index, tablerow.isHidden());
+        //    }
+        //}
         // IV-V1-2-1 削除終了
     }
 
@@ -905,29 +845,29 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
             if (!tableRow.isHidden()) {
                 tableRow.setHidden(true);
-                viewTable.setRowHidden(index, tableRow.isHidden(), this, tableRow);
+                viewTable.setRowFilter(index, tableRow.isHidden(), this, tableRow);
             }
         }
         // IV-V1-2-1 追加終了
         
         // IV-V1-2-1 削除開始
-        // // データヴュー取得
-        // BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
-        // // ビューモデルのインデックスを取得
-        // int viewRowIndex = view.getViewRowIndex(this);
-        //
-        // if (0 <= viewRowIndex) {
-        //
-        // for (int i = 0; i < DISP_ROW_BOUND; i++) {
-        //
-        // int index = viewRowIndex + i;
-        // // 行グループから行取得
-        // IBaseTableRow tableRow = this.getTableRow(i);
-        // // 行の表示設定
-        // tableRow.setHidden(true);
-        // viewTable.setRowHidden(index, tableRow.isHidden());
-        // }
-        // }
+        //// データヴュー取得
+        //BaseTableDataView view = (BaseTableDataView) viewTable.getDataView();
+        //// ビューモデルのインデックスを取得
+        //int viewRowIndex = view.getViewRowIndex(this);
+
+        //if (0 <= viewRowIndex) {
+
+        //    for (int i = 0; i < DISP_ROW_BOUND; i++) {
+
+        //        int index = viewRowIndex + i;
+        //        // 行グループから行取得
+        //        IBaseTableRow tableRow = this.getTableRow(i);
+        //        // 行の表示設定
+        //        tableRow.setHidden(true);
+        //        viewTable.setRowHidden(index, tableRow.isHidden());
+        //    }
+        //}
         // IV-V1-2-1 削除終了
     }
     
@@ -955,17 +895,19 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の1行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
-     * <p>$Revision$</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 対応。
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * <p>$Revision: 1.1.1.1 $</p>
      * @author 服部 真一
+     * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
      */
     public final class FirstTableRow extends BaseTableRow {
 
         /**
          * 履歴情報格納変数です。
          */
-        private static final String rcsid = "$Id$";
+        private static final String rcsid = "$Id: BilSttnListFilterRowGroup.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -999,10 +941,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            // IV-V1-2-1 追加行
+            // 背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, PREBRANCHNM_COL);
 
@@ -1013,6 +959,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1026,6 +973,9 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
                 // セル文字サイズ
                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
             }
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL);
             
@@ -1039,7 +989,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
              cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル下線消し
             cellStyle.setBorder(
-                    new MyBevelBorder(BevelBorder.LOWERED, true, false, false, false));
+                new MyBevelBorder(BevelBorder.LOWERED, true, false, false, true));
             // 特定作業中かつお客様端末でない場合
             if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON
                     && !clientInfo.isCustomerUser()) {
@@ -1049,6 +999,8 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
                 // セル文字サイズ
                 cellStyle.setFont(FontFactory.getDefaultBoldFont());
             }
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL_TOKUI);
             // IV-V1-2-1 追加終了
@@ -1062,16 +1014,21 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字色設定
             cellStyle.setForeground(ScreenColorConstants.CHAR_INTO_WORK_SPRE);
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENTER_COL);
 
             // 4列目(警報マスク)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1080,7 +1037,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             if (clientInfo.isCustomerUser()) {
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1099,6 +1062,9 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, TRBLMB_COL);
 
@@ -1122,7 +1088,16 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_SMJ);
+                // IV-V1-2-1 追加開始
+                // セル文字色設定
+                cellStyle.setForeground(ScreenColorConstants.CHAR_SMJ);
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+              // セル文字色設定
+              cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
             }
+            // IV-V1-2-1 追加終了
             // CWK2-0021 PT2 修正終了
             // IV-V1-2-1 追加行 
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
@@ -1130,31 +1105,8 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
-            // セル文字色設定
-            cellStyle.setForeground(ScreenColorConstants.CHAR_SMJ);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // 特定作業中フラグが特定作業有りだった場合
-            if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
-
-                // 垂直位置設定(下)
-                cellStyle.setVerticalAlignment(JLabel.BOTTOM);
-                // 特定作業用赤色に設定
-                cellStyle.setForeground(ScreenColorConstants.CHAR_SPE_WORK_SPRE);
-                // セル文字サイズ
-                cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // 特定作業中フラグが特定作業無しだった場合
-            } else if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_OFF) {
-
-                // 垂直位置設定(下)
-                cellStyle.setVerticalAlignment(JLabel.BOTTOM);
-                // 特定作業用黒色に設定
-                cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-                // セル文字サイズ
-                cellStyle.setFont(FontFactory.getDefaultPlainFont());
-            }
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, SMJ_COL);
 
@@ -1178,7 +1130,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MJ);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // CWK2-0021 PT2 修正終了
             // IV-V1-2-1 追加行 
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
@@ -1188,10 +1146,6 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            setCellColor(cellStyle, ScreenColorConstants.BACK_SMJ,
-                    alarmInfo.getSmjMnCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, MJ_COL);
 
@@ -1215,7 +1169,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MN);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // CWK2-0021 PT2 修正終了
             // IV-V1-2-1 追加行 
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
@@ -1225,18 +1185,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_MJ, alarmInfo.getMjMnCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, MN_COL);
 
             // 9列目(通信異常)セルスタイル設定処理
             // セルスタイル初期化
-            //cellStyle = new BaseCellStyle();
             cellStyle = new BaseCellStyle();
-            // IV-V1-2-1 追加行 
+            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
             // 通信異常設定が無し且つお客様端末の場合
             if (!comAlarmTermInfo.isCommTroubleFlg() && clientInfo.isCustomerUser()) {
@@ -1250,17 +1205,19 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_COMM_TRBL);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_MN, alarmInfo.getMnMnCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, COMMTBMN_COL);
 
@@ -1281,24 +1238,26 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_POWERFAIL);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_COMM_TRBL,
-                    alarmInfo.getCommTrblMnCnt() + alarmInfo.getCommTrblComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, POWER_COL);
 
             // 11列目(M系発生日時/発生経過時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1308,7 +1267,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1319,6 +1284,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 12列目(台数)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1340,24 +1306,26 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_PIECE);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_POWERFAIL,
-                    alarmInfo.getPowerFailMnCnt() + alarmInfo.getPowerFailComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGNUM_COL);
 
             // 13列目(運転)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1374,25 +1342,26 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_OPE);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setEngCellColor(cellStyle, alarmInfo.getEngFlag(),
-                    ScreenColorConstants.BACK_ENG_PIECE, alarmInfo.getEngCnt()
-                            + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGOPT_COL);
 
             // 14列目(故障)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1409,24 +1378,26 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_TRBL);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字サイズ
             cellStyle.setFont(FontFactory.getDefaultBoldFont());
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_ENG_OPE,
-                    alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGTBL_COL);
 
             // 15列目(運転可能時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1436,7 +1407,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1447,6 +1424,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 16列目(充電)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1456,7 +1434,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1469,6 +1453,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 17列目(放電残時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル下線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_LEFT
             //                                                        | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1478,14 +1463,19 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, DISCHARTIM_COL);
-            // IV-V1-2-1 変更終了
         }
 
         /**
@@ -1691,17 +1681,19 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
      * <p>[概 要] 行グループ内の2行目の行クラスです。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
-     * <p>$Revision$</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 対応。
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+     * <p>$Revision: 1.1.1.1 $</p>
      * @author 服部 真一
+     * @author 2026/02/09 金 スヒョン IV-V1-2-1 変更
      */
     public final class SecondTableRow extends BaseTableRow {
 
         /**
          * 履歴情報格納変数です。
          */
-        private static final String rcsid = "$Id$";
+        private static final String rcsid = "$Id: BilSttnListFilterRowGroup.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
         /**
          * <p>[概 要] コンストラクタです。</p>
@@ -1725,22 +1717,24 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
          */
         private void createCell() {
 
-            // IV-V1-2-1 変更開始
             // セルスタイル変数定義
             BaseCellStyle cellStyle;
 
             // 1列目(県域/サービスエリア)セルスタイル設定処理
             // セルスタイル初期化
-            //cellStyle = new BaseCellStyle();
             cellStyle = new BaseCellStyle();
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 変更行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, PREBRANCHNM_COL);
 
@@ -1751,10 +1745,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
+            // IV-V1-2-1 変更行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, false));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL);
             
@@ -1767,6 +1765,8 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, false, true, true));
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, BLINM_COL_TOKUI);
             // IV-V1-2-1 追加終了
@@ -1774,16 +1774,21 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 3列目(入局)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+            // IV-V1-2-1 追加行
+            // セル背景色設定
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENTER_COL);
 
             // 4列目(警報マスク)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 変更行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1793,7 +1798,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ALARMMSK_COL);
 
@@ -1806,10 +1817,15 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // CWK2-0021 PT2 追加終了
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
+            // CWK2-0021 PT2 追加終了
             // 水平位置設定(左寄せ)
             cellStyle.setHorizontalAlignment(JLabel.LEFT);
             // 垂直位置設定(下寄せ)
@@ -1825,9 +1841,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, SMJ_COL);
 
@@ -1846,9 +1867,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MJ);
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
@@ -1873,21 +1898,20 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_MN);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字色設定
             cellStyle.setForeground(ScreenColorConstants.CHAR_MN_SPRE);
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            // MJ(B系)件数が0件以下且つMJ(B系)(共有)警報が1件以上の場合は背景色設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_MJ,
-                    alarmInfo.getMjBCnt() > 0 ? 0 : alarmInfo.getMjBComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, MN_COL);
 
@@ -1906,22 +1930,20 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_COMM_TRBL);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // 水平位置設定(中央)
             cellStyle.setHorizontalAlignment(JLabel.CENTER);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セル文字色設定
             cellStyle.setForeground(ScreenColorConstants.CHAR_COMM_TRBL_SPRE);
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            // MN(B系)件数が0件以下且つMN(B系)(共有)警報が1件以上の場合は背景色設定
-            setCellColor(cellStyle,
-                         ScreenColorConstants.BACK_MN,
-                         alarmInfo.getMnBCnt() > 0 ? 0 : alarmInfo.getMnBComCnt());
-            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, COMMTBMN_COL);
 
@@ -1933,9 +1955,14 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加行
             cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true));
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1948,6 +1975,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 11列目(M系発生日時/発生経過時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1957,7 +1985,13 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
@@ -1968,6 +2002,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 12列目(台数)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -1989,13 +2024,11 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_PIECE);
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            // 通信異常(B系)件数が0件以下且つ通信異常(B系)(共有)警報が1件以上の場合は背景色設定
-            setCellColor(cellStyle,
-                         ScreenColorConstants.BACK_COMM_TRBL,
-                         alarmInfo.getCommTrblBCnt() > 0 ? 0 : alarmInfo.getCommTrblBComCnt());
             // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGNUM_COL);
@@ -2003,6 +2036,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 13列目(運転)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -2019,12 +2053,12 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_OPE);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setEngCellColor(cellStyle, alarmInfo.getEngFlag(),
-                    ScreenColorConstants.BACK_ENG_PIECE, alarmInfo.getEngCnt()
-                            + alarmInfo.getEngOpeComCnt() + alarmInfo.getEngTrblComCnt());
             // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGOPT_COL);
@@ -2032,6 +2066,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 14列目(故障)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -2048,11 +2083,11 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定
                 cellStyle.setBackground(ScreenColorConstants.BACK_ENG_TRBL);
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
-            // IV-V1-2-1 追加開始
-            // セルカラー設定
-            setCellColor(cellStyle, ScreenColorConstants.BACK_ENG_OPE,
-                    alarmInfo.getEngOpeCnt() + alarmInfo.getEngOpeComCnt());
             // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGTBL_COL);
@@ -2060,6 +2095,7 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             // 15列目(運転可能時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -2069,13 +2105,20 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, ENGOPTTIM_COL);
 
             // 16列目(充電)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -2085,13 +2128,20 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, DISCHARGE_COL);
 
             // 17列目(放電残時間)セルスタイル設定処理
             // セルスタイル初期化
             cellStyle = new BaseCellStyle();
+            // IV-V1-2-1 追加行
             // セル上線消し
             //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_LEFT
             //                                                           | JCTableEnum.BORDERSIDE_RIGHT);
@@ -2101,14 +2151,19 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
 
                 // セル背景色設定(グレーアウト)
                 cellStyle.setBackground(ScreenColorConstants.BACK_GRAY_OUT);
+                
+                // IV-V1-2-1 追加開始
+            } else {
+              // セル背景色設定
+              cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
             }
+            // IV-V1-2-1 追加終了
             // 水平位置設定(右寄せ)
             cellStyle.setHorizontalAlignment(JLabel.RIGHT);
             // 垂直位置設定(下寄せ)
             cellStyle.setVerticalAlignment(JLabel.BOTTOM);
             // セルスタイル設定
             this.setCellStyleAt(cellStyle, DISCHARTIM_COL);
-            // IV-V1-2-1 変更終了
         }
 
         /**
@@ -2221,73 +2276,11 @@ final class BilSttnListFilterRowGroup extends AbstractMonitoringRowGroup {
             this.setValueAt(newDischgRemainderOtherTm, DISCHARTIM_COL);
         }
     }
-    
-    // IV-V1-2-1 追加開始
-    /**
-     * <p>[概 要] テーブル更新時にセルの背景色を設定をします。</p>
-     * <p>[詳 細] 特にありません。</p>
-     * <p>[備 考] 特にありません。</p>
-     * @param cellStyle  セルスタイル
-     * @param newColor   背景色
-     * @param keihoCount 警報件数
-     */
-    private void setCellColor(BaseCellStyle cellStyle,
-                                Color newColor,
-                                int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // 警報件数が0件より上の場合
-            if (keihoCount > 0) {
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
-    
-    /**
-     * <p>[概 要] テーブル更新時にＥＮＧ台数のセルの背景色を設定をします。</p>
-     * <p>[詳 細] 特にありません。</p>
-     * <p>[備 考] 特にありません。</p>
-     * @param cellStyle  セルスタイル
-     * @param engFlag    エンジン有無フラグ
-     * @param newColor   背景色
-     * @param keihoCount 警報件数
-     */
-    private void setEngCellColor(BaseCellStyle cellStyle,
-                                int engFlag,
-                                Color newColor,
-                                int keihoCount) {
-
-        // グレーアウトでない場合
-        if (cellStyle.getBackground() == null
-                || !cellStyle.getBackground().equals(ScreenColorConstants.BACK_GRAY_OUT)) {
-
-            // ＥＮＧ有 または ＥＮＧ有（共有） または ＥＮＧ無（共有）の場合
-            if (engFlag == EngineFlgConstants.EXIST
-                    || engFlag == EngineFlgConstants.EXIST_COMMON
-                    || engFlag == EngineFlgConstants.NONE_COMMON) {
-            // CWK2-0233 SI4 修正終了
-
-                //セル背景色設定
-                cellStyle.setBackground(newColor);
-            } else {
-
-                // セルのデフォルト背景色を設定
-                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            }
-        }
-    }
-    // IV-V1-2-1 追加終了
 }
 
 /*
- * $Log$
+ * $Log: BilSttnListFilterRowGroup.java,v $
+ * Revision 1.1.1.1  2017/04/26 10:02:12  cvs
+ *
+ *
  */

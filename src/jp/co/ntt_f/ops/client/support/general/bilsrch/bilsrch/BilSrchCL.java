@@ -1,5 +1,7 @@
 package jp.co.ntt_f.ops.client.support.general.bilsrch.bilsrch;
 
+// IV-V1-2-1 追加行
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -9,24 +11,50 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JOptionPane;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+// IV-V1-2-1 追加終了
 import javax.swing.SwingUtilities;
+// IV-V1-2-1 追加開始
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+// IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.event.ListSelectionEvent;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
 import jp.co.ntt_f.ops.client.support.common.SComEventThread;
@@ -37,9 +65,11 @@ import jp.co.ntt_f.ops.message.cs.general.bilsrch.bilsrch.BilDataReqBO;
 import jp.co.ntt_f.ops.message.cs.general.bilsrch.bilsrch.BilDataResBO;
 import jp.co.ntt_f.ops.message.cs.support.common.AbstractSupportRequestMsgBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCSelectAdapter;
-import com.klg.jclass.table.JCSelectEvent;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCSelectAdapter;
+//import com.klg.jclass.table.JCSelectEvent;
+//import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] ビル検索画面です。</p>
@@ -47,15 +77,16 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/07/14 CWK2-0218PT2 対応。
  *            2007/01/19 v2_2-49 変更。
  *            2007/02/09 CW22-7015SI 対応。
  *            2007/02/09 CW22-7016SI 対応。
  *            2007/03/05 v2_2-49     対応。
- *            2007/03/12 CW22-0166SI 対応。</p>
- *            2011/02/18 CW42-1304 PT 対応。</p>
- * <p>Copyright(c) 2005,2011 NTT FACILITIES. All rights reserved.</p>
+ *            2007/03/12 CW22-0166SI 対応。
+ *            2011/02/18 CW42-1304 PT 対応。
+ *            2026/03/13 IV-V1-2-1 削除。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝
  * @author 2006/07/14 伊藤正顕 CWK2-0218PT2 故障改修
@@ -65,6 +96,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2007/03/05 松島 寿   v2_2-49     対応
  * @author 2007/03/12 松島 寿   CW22-0166SI 対応
  * @author 2011/02/18 方 頴慧   CW42-1304 PT 対応
+ * @author 2026/03/13 久保田 萌実 IV-V1-2-1 削除
  */
 public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver {
 
@@ -109,22 +141,22 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      * テーブルの１レコードに於けるサイズです。
      */
     private static final int TABLE_RECORD_SIZE = 1;
-
-    /**
-     * 表示可能最大行数です。
-     */
-    private static final int MAX_TABLE_ROW = 100;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 表示可能最大行数です。
+    // */
+    //private static final int MAX_TABLE_ROW = 100;
+    // IV-V1-2-1 削除終了
     /**
      * データ行の高さです。
      */
     private static final int TABLE_DATA_ROW_HEIGHT = 21;
-
-    /**
-     * データ追加時の改行数です。
-     */
-    private static final int INCREMENT_GAP = 1;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * データ追加時の改行数です。
+    // */
+    //private static final int INCREMENT_GAP = 1;
+    // IV-V1-2-1 削除終了
     /**
      * 激甚区分が「東激甚運用中」であることを示します。
      */
@@ -216,6 +248,13 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      * バッファテーブルです。
      */
     private BaseTable bilSrchBufferTable = null;
+    
+    //IV-V1-2-1 追加開始
+    /**
+     * テーブルヘッダです。
+     */
+    private BaseTable headerTable = null;
+    //IV-V1-2-1 追加終了
 
     /**
      * 確定ボタンです。
@@ -251,12 +290,12 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      * 終了フラグです。
      */
     private boolean endFlg = false;
-
-    /**
-     * 再検索フラグです。
-     */
-    private boolean reSearchFlg = false;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 再検索フラグです。
+    // */
+    //private boolean reSearchFlg = false;
+    // IV-V1-2-1 削除終了
     /**
      * 東西端末区分です。
      */
@@ -278,6 +317,33 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      */
     private boolean selBlank = false;
     // v2_2-49 追加終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     *  中央揃えです。
+     */
+    private static final int CENTER = 0;
+    
+    /**
+     *  選択範囲です。
+     */
+    public static final int SELECT_MULTIRANGE = 3;
+    
+    /**
+     *  選択範囲です。
+     */
+    public static final int SELECT_SINGLE = 1;
+    
+    /**
+     * ビューテーブルのスクロールペインです。
+     */
+    private JScrollPane sPaneview;
+    
+    /**
+     * バッファテーブルのスクロールペインです。
+     */
+    private JScrollPane sPanebuf;
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -311,7 +377,9 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // サイズを設定
-        this.setSize(978, 491);
+        // IV-V1-2-1 変更行        
+        // this.setSize(978, 491);
+        this.setSize(978 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 491 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
         // 所有者の中心に表示位置を設定
         this.setLocationRelativeTo((AbstractFrame) callBack);
         // コンテントペインを設定
@@ -367,8 +435,59 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
             mainPanel.add(getBilNameTxtFld(), null);
             mainPanel.add(getSrchBtn(), null);
             mainPanel.add(getClearBtn(), null);
-            mainPanel.add(getViewTable(), null);
-            mainPanel.add(getBufferTable(), null);
+            
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {88, 88, 148, 168, 375, 268};
+            headerTable = new BaseTable(model, columnWidth);
+            
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(12, 80);
+            sPaneHeader.setSize(933, 21);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            mainPanel.add(sPaneHeader,null);
+            // IV-V1-2-1 追加終了
+            
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getViewTable(), null);
+            //mainPanel.add(getBufferTable(), null);
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPaneview = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPaneview.setLocation(12, 101);
+            sPaneview.setSize(950, 308);
+            sPaneview.setVisible(true);
+            sPaneview.setViewport(new JViewport());
+            sPaneview.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneview.setBorder(new LineBorder(Color.BLACK, 0));
+            sPaneview.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneview.setViewportView(getViewTable());
+            sPaneview.getHorizontalScrollBar().addAdjustmentListener(e->{
+              headerTable.setLocation(-e.getValue(), headerTable.getLocation().y);
+            });
+            
+            mainPanel.add(sPaneview, null);
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPanebuf = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+            sPanebuf.setLocation(12, 101);
+            sPanebuf.setSize(950, 308);
+            sPanebuf.setVisible(true);
+            sPanebuf.setViewport(new JViewport());
+            sPanebuf.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPanebuf.setBorder(new LineBorder(Color.BLACK, 0));
+            sPanebuf.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPanebuf.setViewportView(getBufferTable());
+            sPanebuf.getHorizontalScrollBar().addAdjustmentListener(e->{
+              headerTable.setLocation(-e.getValue(), headerTable.getLocation().y);
+            });
+            
+            mainPanel.add(sPanebuf, null);           
+            // IV-V1-2-1 追加終了
             mainPanel.add(getSubmitBtn(), null);
             mainPanel.add(getCloseBtn(), null);
         }
@@ -618,46 +737,120 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      */
     private BaseTable getViewTable() {
 
-        if (bilSrchViewTable == null) {
-            bilSrchViewTable = new BaseTable();
-            createTableHeader(bilSrchViewTable);
-            bilSrchViewTable.setEnabled(true);
-            bilSrchViewTable.setLocation(12, 80);
-            bilSrchViewTable.setSize(950, 329);
-            bilSrchViewTable.addSelectListener(new JCSelectAdapter() {
-                public void select(JCSelectEvent e) {
-                    if (bilSrchViewTable.isVisible()) {
-                        // 確定ボタンの活性制御をします。
-                        boolean submitBtnFlg = false;
-                        if (e.getAction() == JCSelectEvent.ADD || e.getAction() == JCSelectEvent.EXTEND) {
-                            submitBtnFlg = true;
-                        } else if (e.getAction() == JCSelectEvent.DESELECT) {
-                            List rowGroupList = bilSrchViewTable.getSelectedTableRowGroup();
-                            if (rowGroupList.isEmpty()) {
-                                // テーブル選択無の場合です。
-                                int selectItemDivision = receParameters.getSelectItemDivision();
-                                if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
-                                    int selected = servcntCmbBx.getSelectedIndex();
-                                    if (selected != 0) {
-                                        // 「必須選択項目区分がＳＣ」 且つ 「ＳＣ選択有」の場合です。
-                                        submitBtnFlg = true;
-                                    }
-                                }
-                            } else {
-                                // テーブル選択有の場合です。
-                                submitBtnFlg = true;
-                            }
-                        }
-                        submitBtn.setEnabled(submitBtnFlg);
-                    }
-                }
-            });
-        }
+      if (bilSrchViewTable == null) {
+          // IV-V1-2-1 追加開始
+          BaseTableDataModel model = new BaseTableDataModel();
+          int[] columnWidth = {88, 88, 148, 168, 375, 268};
+          bilSrchViewTable = new BaseTable(model, columnWidth);
+          // IV-V1-2-1 追加終了
+          // IV-V1-2-1 削除開始
+          //bilSrchViewTable = new BaseTable();
+          // IV-V1-2-1 削除終了
+          createTableHeader(bilSrchViewTable);
+          bilSrchViewTable.setEnabled(true);
+          bilSrchViewTable.setLocation(12, 80);
+          bilSrchViewTable.setSize(950, 329);
+          // IV-V1-2-1 変更開始
+          //bilSrchViewTable.addSelectListener(new JCSelectAdapter() {
+              //public void select(JCSelectEvent e) {
+                  //if (bilSrchViewTable.isVisible()) {
+                      // 確定ボタンの活性制御をします。
+                      //boolean submitBtnFlg = false;
+                      //if (e.getAction() == JCSelectEvent.ADD || e.getAction() == JCSelectEvent.EXTEND) {
+                          //submitBtnFlg = true;
+                      //} else if (e.getAction() == JCSelectEvent.DESELECT) {
+                          //List rowGroupList = bilSrchViewTable.getSelectedTableRowGroup();
+                          //if (rowGroupList.isEmpty()) {
+                              // テーブル選択無の場合です。
+                              //int selectItemDivision = receParameters.getSelectItemDivision();
+                              //if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
+                                  //int selected = servcntCmbBx.getSelectedIndex();
+                                  //if (selected != 0) {
+                                      // 「必須選択項目区分がＳＣ」 且つ 「ＳＣ選択有」の場合です。
+                                      //submitBtnFlg = true;
+                                  //}
+                              //}
+                          //} else {
+                              // テーブル選択有の場合です。
+                            //submitBtnFlg = true;
+                          //}
+                      //}
+                      //submitBtn.setEnabled(submitBtnFlg);
+                  //}
+              //}
+          //});
+      //}
 
-        bilSrchViewTable.repaint();
-        bilSrchViewTable.setVisible(true);
-        return bilSrchViewTable;
-    }
+      //bilSrchViewTable.repaint();
+      //bilSrchViewTable.setVisible(true);
+      //return bilSrchViewTable;
+          // 選択操作が確定しテーブルが表示されている
+          bilSrchViewTable.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+              @Override
+              public void valueChanged(ListSelectionEvent e) {
+                  if (!e.getValueIsAdjusting() && bilSrchViewTable.isVisible()) {              
+                      boolean submitBtnFlg = false;
+                      int[] selectedRows = bilSrchViewTable.getSelectedRows();
+                      int rowGroupCount = bilSrchViewTable.getRowCount();
+                      int colCount = bilSrchViewTable.getColumnCount();
+                      // ヘッダー以外をデフォルト色に直す
+                      for (int r = 1; r < rowGroupCount; r++) {
+                          // データ行グループを取得
+                          IBaseTableRowGroup rowGroup = bilSrchViewTable.getTableRowGroupView(r);
+                          // グループ内の行を順番に処理
+                          for (int i = 0; i < rowGroup.getViewGroupRowCount(); i++) {
+                              IBaseTableRow row = rowGroup.getTableRow(i);
+                              for (int col = 0; col < colCount; col++) {
+                                  BaseCellStyle cellStyle = row.getCellStyleAt(col);
+                                  cellStyle.setBackground(cellStyle.getBackground());
+                                  row.getTableCellItemAt(col).setCellStyle(cellStyle);
+                              }
+                          }
+                      }
+                      // 選択した行を暗くする
+                      int selectedRow = bilSrchViewTable.getSelectedRow();
+                      // ヘッダー以外
+                      if (selectedRow >= 1) {
+                        // データ行グループを取得
+                          IBaseTableRowGroup rowGroup = bilSrchViewTable.getTableRowGroupView(selectedRow);
+                          // グループ内の行を順番に処理
+                          for (int i = 0; i < rowGroup.getViewGroupRowCount(); i++) {
+                              IBaseTableRow row = rowGroup.getTableRow(i);
+                              for (int col = 0; col < colCount; col++) {
+                                  // デフォルトの色から暗くする
+                                  BaseCellStyle cellStyle = row.getCellStyleAt(col);
+                                  cellStyle.setBackground(new Color(239, 238, 183));
+                                  Color color = cellStyle.getBackground().darker();
+                                  cellStyle.setBackground(color);
+                                  row.getTableCellItemAt(col).setCellStyle(cellStyle);
+                              }
+                          }
+                      }
+                      bilSrchViewTable.repaint();      
+                      if (selectedRows.length == 0) {
+                          // テーブル選択無の場合です
+                          int selectItemDivision = receParameters.getSelectItemDivision();
+                          if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
+                              int selected = servcntCmbBx.getSelectedIndex();
+                              if (selected != 0) {
+                                  // 「必須選択項目区分がＳＣ」 且つ 「ＳＣ選択有」の場合
+                                  submitBtnFlg = true;
+                              }
+                          }
+                      } else {
+                          // テーブル選択有の場合です。
+                          submitBtnFlg = true;
+                      }
+                      submitBtn.setEnabled(submitBtnFlg); 
+                  }
+              }
+          });
+      }
+      bilSrchViewTable.repaint();
+      bilSrchViewTable.setVisible(true);
+      return bilSrchViewTable;
+      // IV-V1-2-1 変更終了
+  }
 
     /**
      * <p>[概 要] バッファテーブルを返します。</p>
@@ -668,46 +861,118 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
     private BaseTable getBufferTable() {
 
         if (bilSrchBufferTable == null) {
-            bilSrchBufferTable = new BaseTable();
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            int[] columnWidth = {88, 88, 148, 168, 375, 268};
+            bilSrchBufferTable = new BaseTable(model, columnWidth);
+            // IV-V1-2-1 追加終了
+            // IV-V1-2-1 削除開始
+            //bilSrchBufferTable = new BaseTable();
+            // IV-V1-2-1 削除終了
             createTableHeader(bilSrchBufferTable);
             bilSrchBufferTable.setEnabled(true);
             bilSrchBufferTable.setLocation(12, 80);
             bilSrchBufferTable.setSize(950, 329);
-            bilSrchBufferTable.addSelectListener(new JCSelectAdapter() {
-
-                public void select(JCSelectEvent e) {
-                    if (bilSrchBufferTable.isVisible()) {
-
+            // IV-V1-2-1 変更開始
+            //bilSrchBufferTable.addSelectListener(new JCSelectAdapter() {
+                //public void select(JCSelectEvent e) {
+                    //if (bilSrchViewTable.isVisible()) {
                         // 確定ボタンの活性制御をします。
-                        boolean submitBtnFlg = false;
-                        if (e.getAction() == JCSelectEvent.ADD || e.getAction() == JCSelectEvent.EXTEND) {
-                            submitBtnFlg = true;
-                        } else if (e.getAction() == JCSelectEvent.DESELECT) {
-                            List rowGroupList = bilSrchBufferTable.getSelectedTableRowGroup();
-                            if (rowGroupList.isEmpty()) {
+                        //boolean submitBtnFlg = false;
+                        //if (e.getAction() == JCSelectEvent.ADD || e.getAction() == JCSelectEvent.EXTEND) {
+                            //submitBtnFlg = true;
+                        //} else if (e.getAction() == JCSelectEvent.DESELECT) {
+                            //List rowGroupList = bilSrchViewTable.getSelectedTableRowGroup();
+                            //if (rowGroupList.isEmpty()) {
                                 // テーブル選択無の場合です。
-                                int selectItemDivision = receParameters.getSelectItemDivision();
-                                if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
-                                    int selected = servcntCmbBx.getSelectedIndex();
-                                    if (selected != 0) {
+                                //int selectItemDivision = receParameters.getSelectItemDivision();
+                                //if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
+                                    //int selected = servcntCmbBx.getSelectedIndex();
+                                    //if (selected != 0) {
                                         // 「必須選択項目区分がＳＣ」 且つ 「ＳＣ選択有」の場合です。
-                                        submitBtnFlg = true;
-                                    }
-                                }
-                            } else {
+                                      //submitBtnFlg = true;
+                                    //}
+                                //}
+                            //} else {
                                 // テーブル選択有の場合です。
-                                submitBtnFlg = true;
+                                //submitBtnFlg = true;
+                            //}
+                        //}
+                        //submitBtn.setEnabled(submitBtnFlg);
+                    //}
+                //}
+            //});
+        //}
+
+        //bilSrchBufferTable.repaint();
+        //bilSrchBufferTable.setVisible(true);
+        //return bilSrchBufferTable;
+            bilSrchBufferTable.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+                @Override
+                public void valueChanged(ListSelectionEvent e) {
+                    // 選択操作が確定しテーブルが表示されている
+                    if (!e.getValueIsAdjusting() && bilSrchBufferTable.isVisible()) {              
+                        boolean submitBtnFlg = false;
+                        int[] selectedRows = bilSrchBufferTable.getSelectedRows();
+                        int rowGroupCount = bilSrchBufferTable.getRowCount();
+                        int colCount = bilSrchBufferTable.getColumnCount();
+                        // ヘッダー以外をデフォルト色に直す
+                        for (int r = 1; r < rowGroupCount; r++) {
+                            // データ行グループを取得
+                            IBaseTableRowGroup rowGroup = bilSrchBufferTable.getTableRowGroupView(r);
+                            // グループ内の行を順番に処理
+                            for (int i = 0; i < rowGroup.getViewGroupRowCount(); i++) {
+                                IBaseTableRow row = rowGroup.getTableRow(i);
+                                for (int col = 0; col < colCount; col++) {
+                                    BaseCellStyle cellStyle = row.getCellStyleAt(col);
+                                    cellStyle.setBackground(cellStyle.getBackground());
+                                    row.getTableCellItemAt(col).setCellStyle(cellStyle);
+                                }
                             }
                         }
-                        submitBtn.setEnabled(submitBtnFlg);
+                        // 選択行だけグレーにする
+                        int selectedRow = bilSrchBufferTable.getSelectedRow();
+                        // ヘッダー以外
+                        if (selectedRow >= 1) {
+                            // データ行グループを取得
+                            IBaseTableRowGroup rowGroup = bilSrchBufferTable.getTableRowGroupView(selectedRow);
+                            for (int i = 0; i < rowGroup.getViewGroupRowCount(); i++) {
+                                IBaseTableRow row = rowGroup.getTableRow(i);
+                                for (int col = 0; col < colCount; col++) {
+                                    // デフォルトの色から暗くする
+                                    BaseCellStyle cellStyle = row.getCellStyleAt(col);
+                                    cellStyle.setBackground(new Color(239, 238, 183));
+                                    Color color = cellStyle.getBackground().darker();
+                                    cellStyle.setBackground(color);
+                                    row.getTableCellItemAt(col).setCellStyle(cellStyle);
+                                }
+                            }
+                        }
+                        bilSrchBufferTable.repaint();      
+                        if (selectedRows.length == 0) {
+                            // テーブル選択無の場合です
+                            int selectItemDivision = receParameters.getSelectItemDivision();
+                            if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {
+                                int selected = servcntCmbBx.getSelectedIndex();
+                                if (selected != 0) {
+                                  // 「必須選択項目区分がＳＣ」 且つ 「ＳＣ選択有」の場合
+                                    submitBtnFlg = true;
+                                }
+                            }
+                        } else {
+                            // テーブル選択有の場合です。
+                            submitBtnFlg = true;
+                        }
+                        submitBtn.setEnabled(submitBtnFlg); 
                     }
                 }
             });
         }
 
         bilSrchBufferTable.repaint();
-        bilSrchBufferTable.setVisible(false);
+        bilSrchBufferTable.setVisible(true);
         return bilSrchBufferTable;
+        // IV-V1-2-1 変更終了
     }
 
     /**
@@ -722,13 +987,14 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
             flg = receParameters.getChoiceSelectedFlg();
         }
 
-        if (flg == BilSrchCP.SELECTION_MODE_MULTI) {
-            bilSrchViewTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-            bilSrchBufferTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-        } else {
-            bilSrchViewTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
-            bilSrchBufferTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
-        }
+        // IV-V1-2-1 削除開始
+        //if (flg == BilSrchCP.SELECTION_MODE_MULTI) {
+            //bilSrchViewTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+            //bilSrchBufferTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+        //} else {ectionPolicy(JCTableEnum.SELECT_SINGLE);
+            //bilSrchBufferTable.setSelectionPolicy(JCTableEnum.SELECT_SINGLE);
+        //}
+        // IV-V1-2-1 削除終了
     }
 
     /**
@@ -1188,10 +1454,13 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
         } else {
             viewTable = bilSrchBufferTable;
         }
-
-        int rows = viewTable.getNumRows();
+        // IV-V1-2-1 変更行
+        //int rows = viewTable.getNumRows();
+        int rows = viewTable.getBaseTableDataModel().getNumRows();
         for (int i = 1; i < rows; i++) {
-            if (viewTable.isSelected(i, 0)) {
+            // IV-V1-2-1 変更行
+            //if (viewTable.isSelected(i, 0)) {
+            if (viewTable.isCellSelected(i, 0)) {
                 Map wkMap = (Map) resultBo.getBilResultList().get(i - 1);
                 BilDataCP bilDataCp = new BilDataCP();
                 bilDataCp.setBillId((String)wkMap.get(BilDataResBO.BILL_ID));
@@ -1289,19 +1558,26 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
      */
     private void createTableHeader(BaseTable table) {
 
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除行
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // ヘッダ行(複数行のヘッダをグループ化するためにBaseTableRowGroupを用いる)です。
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
 
         // ボーダーサイドです。
-        int cellBorderSide;
+        // IV-V1-2-1 削除行
+        //int cellBorderSide;
 
         // セルスタイルです。
         BaseCellStyle cellStyle;
 
         // データ行です。
         BaseTableRow tablerow;
+        
+        // IV-V1-2-1 追加開始
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
+        // IV-V1-2-1 追加終了
 
         // カラム数を指定して、行のインスタンスを作成します。
         tablerow = new BaseTableRow(TABLE_COLUMN_SIZE);
@@ -1316,24 +1592,36 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
             cellStyle = new BaseCellStyle();
 
             // カラムのボーダー設定変数です。
-            cellBorderSide = 0;
+            // IV-V1-2-1 削除行
+            //cellBorderSide = 0;
             // 左右のボーダー有りを設定します。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                            | JCTableEnum.BORDERSIDE_RIGHT;
-
+            // IV-V1-2-1 変更開始
+            //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                            //| JCTableEnum.BORDERSIDE_RIGHT;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+            // IV-V1-2-1 変更終了
+            // IV-V1-2-1 変更開始
             // 上下のボーダー有りを設定します。
-            cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                            | JCTableEnum.BORDERSIDE_BOTTOM;
-
+            //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+                            //| JCTableEnum.BORDERSIDE_BOTTOM;
+            cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, cellBorder.isLeftDrawFlag(), true, cellBorder.isRightDrawFlag());
+            // IV-V1-2-1 変更終了
             // カラムヘッダセルのボーダーサイドを設定します。
-              cellStyle.setCellBorderSides(cellBorderSide);
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(cellBorderSide);
+            cellStyle.setBorder(cellBorder);
 
             // セルの編集不可に設定します。
             cellStyle.setEditable(false);
-
+            // IV-V1-2-1 追加行
+            cellStyle.setBackground(new Color(205, 205, 205));
             // タイトルの位置を中央に設定します。
-            cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            // IV-V1-2-1 変更開始
+            //cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+            cellStyle.setHorizontalAlignment(CENTER);
+            //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+            cellStyle.setVerticalAlignment(CENTER);
+            // IV-V1-2-1 変更終了
 
             // スタイルをセットします。
             tablerow.setCellStyleAt(cellStyle, j);
@@ -1347,7 +1635,14 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
 
 
         // テーブルにヘッダを追加します。
-        table.setColumnHeader(columnHeader, columnWidth);
+        // IV-V1-2-1 削除行
+        //table.setColumnHeader(columnHeader, columnWidth);
+        // IV-V1-2-1 追加開始
+        headerTable.setColumnHeader(columnHeader);
+        for (int i = 0; i < columnWidth.length; i++) {
+          headerTable.getColumnModel().getColumn(i).setPreferredWidth(columnWidth[i]);
+        }
+        // IV-V1-2-1 追加終了
     }
 
     /**
@@ -1361,23 +1656,35 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
         final BaseTable viewTable;
         // バッファテーブルです。
         final BaseTable bufferTable;
-
+        // IV-V1-2-1 追加開始
+        final JScrollPane viewScroll;
+        final JScrollPane bufferScroll;
+        // IV-V1-2-1 追加終了
         // ビューテーブル、バッファテーブルの判断処理をします。
         if (bilSrchViewTable.isVisible()) {
             viewTable = bilSrchViewTable;
             bufferTable = bilSrchBufferTable;
+            // IV-V1-2-1 追加開始
+            viewScroll = sPaneview;
+            bufferScroll = sPanebuf;
+            // IV-V1-2-1 追加終了
         } else {
             viewTable = bilSrchBufferTable;
             bufferTable = bilSrchViewTable;
+            // IV-V1-2-1 追加開始
+            viewScroll = sPanebuf;
+            bufferScroll = sPaneview;
+            // IV-V1-2-1 追加終了
         }
 
         List dataList = resultBo.getBilResultList();
         HashMap rowdata = null;
 
-        bufferTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-
+        // IV-V1-2-1 削除行
+        //bufferTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
         // ボーダーサイドです。
-        int cellBorderSide;
+        // IV-V1-2-1 削除行
+        //int cellBorderSide;
 
         // セルスタイルです。
         BaseCellStyle cellStyle;
@@ -1428,25 +1735,37 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
                 cellStyle = new BaseCellStyle();
 
                 // カラムのボーダー設定変数です。
-                cellBorderSide = 0;
+                // IV-V1-2-1 削除行
+                //cellBorderSide = 0;
+                
+                // IV-V1-2-1 追加開始
+                // ボーダー情報変数を生成
+                MyBevelBorder cellBorder = null;
+                // IV-V1-2-1 追加終了
 
                 // 左右のボーダー有りを設定します。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                                | JCTableEnum.BORDERSIDE_RIGHT;
-
+                // IV-V1-2-1 変更開始
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                                //| JCTableEnum.BORDERSIDE_RIGHT;
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, false, true, false, true);
+                // IV-V1-2-1 変更終了
                 // 上下のボーダー有りを設定します。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
-                                | JCTableEnum.BORDERSIDE_BOTTOM;
-
+                // IV-V1-2-1 変更開始
+                //cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_TOP
+                                //| JCTableEnum.BORDERSIDE_BOTTOM;
+                cellBorder = new MyBevelBorder(BevelBorder.RAISED, true, cellBorder.isLeftDrawFlag(), true, cellBorder.isRightDrawFlag());
+                // IV-V1-2-1 変更終了
                 // カラムヘッダセルのボーダーサイドを設定します。
-                cellStyle.setCellBorderSides(cellBorderSide);
-
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorderSides(cellBorderSide);
+                cellStyle.setBorder(cellBorder);
                 // セルの編集不可に設定します。
                 cellStyle.setEditable(false);
 
                 // タイトルの位置を中央に設定します。
-                cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
+                // IV-V1-2-1 変更行
+                //cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+                cellStyle.setVerticalAlignment(CENTER);
                 // スタイルをセットします。
                 tablerow.setCellStyleAt(cellStyle, j);
             }
@@ -1457,12 +1776,25 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
         }
 
         bufferTable.addTableRowGroups(tableRowsList);
-
+        // IV-V1-2-1 追加開始
+        bufferTable.revalidate();
+        bufferTable.repaint();
+        viewTable.revalidate();
+        viewTable.repaint();
+        // IV-V1-2-1 追加終了
         // AWTイベントディスパッチスレッドで非同期的に実行します。
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
-                viewTable.setVisible(false);
+                // IV-V1-2-1 削除開始
+                //viewTable.setVisible(false);
+                //bufferTable.setVisible(true);
+                // IV-V1-2-1 削除終了
                 bufferTable.setVisible(true);
+                // IV-V1-2-1 追加開始
+                viewTable.setVisible(false);
+                bufferScroll.setVisible(true);
+                viewScroll.setVisible(false);
+                // IV-V1-2-1 追加終了
             }
         });
 
@@ -1939,10 +2271,15 @@ public class BilSrchCL extends AbstractSupportFrame implements IMessageReceiver 
             viewTable = bilSrchBufferTable;
         }
         // 選択行グループを取得します。
-        List rowGroupList = viewTable.getSelectedTableRowGroup();
+        // IV-V1-2-1 削除行
+        //List rowGroupList = viewTable.getSelectedTableRowGroup();
+        // IV-V1-2-1 追加行
+        int selectedRowCount = viewTable.getSelectedRowCount();
         // 確定ボタンの活性を制御します。
         boolean submitBtnFlg = false;
-        if (rowGroupList.isEmpty()) {
+        // IV-V1-2-1 変更行
+        //if (rowGroupList.isEmpty()) {
+        if (selectedRowCount == 0) {
             // テーブル選択無の場合
             int selectItemDivision = receParameters.getSelectItemDivision();
             if (selectItemDivision == BilSrchCP.SELECTITEMDIVISION_SC) {

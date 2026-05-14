@@ -4,19 +4,28 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataView;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 削除終了
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// IV-V1-2-1 追加終了
 
 /**
  * <p>[概 要] セルに埋め込むボタンのアクションリスナのクラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 明細行の一番左側に選択チェックボックスがあるテーブルのみ使用して下さい。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>[履 歴] 2026/02/24 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 白石 昌照
+ * @author 2026/02/24 久保田 萌実 IV-V1-2-1 変更
  */
 public class SComTableRowGroupActionListener implements ActionListener {
 
@@ -237,8 +246,11 @@ public class SComTableRowGroupActionListener implements ActionListener {
                     }
                 }
 
-                BaseTableDataView view = (BaseTableDataView) table.getDataView();
-                int viewRowIndex = view.getViewRowIndex(group);
+                // IV-V1-2-1 修正開始
+                //BaseTableDataView view = (BaseTableDataView) table.getDataView();
+                //int viewRowIndex = view.getViewRowIndex(group);
+                int viewRowIndex = table.getRowIndexView(group);
+                // IV-V1-2-1 修正終了
 
                 if (0 <= viewRowIndex) {
 
@@ -246,7 +258,9 @@ public class SComTableRowGroupActionListener implements ActionListener {
                         int index = viewRowIndex + i;
                         IBaseTableRow tablerow = group.getTableRow(i);
                         tablerow.setHidden(hidden);
-                        table.setRowHidden(index, tablerow.isHidden());
+                        // IV-V1-2-1 修正行
+                        //table.setRowHidden(index, tablerow.isHidden());
+                        table.setRowHidden(index, tablerow.isHidden(), group, tablerow);
                     }
                 }
             }

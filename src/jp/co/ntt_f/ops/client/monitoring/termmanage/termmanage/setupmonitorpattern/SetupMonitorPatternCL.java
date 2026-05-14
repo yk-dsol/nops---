@@ -14,24 +14,44 @@ import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+import javax.swing.SwingConstants;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.monitoring.base.AbstractMonitoringFrame;
@@ -49,10 +69,17 @@ import jp.co.ntt_f.ops.message.cs.termmanage.termmanage.setupmonitorpattern.Setu
 //import jp.co.ntt_f.ops.sysutil.dr.change.DRChangeCL;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellBorder;
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
+
+//IV-V1-2-1 追加開始
+import java.awt.Point;
+import java.awt.Color;
+//IV-V1-2-1 追加終了
 
 /**
  * <p>[概 要] 監視パターン設定機能の端末管理画面クラスです。</p>
@@ -60,7 +87,7 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/03/23 CWK2-0035SP 対応。
  *            2006/04/20 CWK2-0094FC 対応。
  *            2006/05/15 CWK2-0133FC 対応。
@@ -68,8 +95,9 @@ import com.klg.jclass.table.JCTableEnum;
  *            2006/09/11 CWK2-0156MA 対応。
  *            2012/03/08 II-V1-5-2 変更。
  *            2012/03/29 II-V1-4 変更。
- *            2017/07/25 III-V1-5-1 変更</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2017/07/25 III-V1-5-1 変更
+ *            2026/02/09 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.3 $</p>
  * @author 木下 章子
  * @author 2006/03/23 瀧宮 善正 CWK2-0035SP バグ修正
@@ -80,6 +108,7 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 林 範そく II-V1-5-2 変更
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
  * @author 2017/07/25 土屋 裕児 III-V1-5-1 変更
+ * @author 2026/02/09 彭 淮靖 IV-V1-2-1 変更
  */
 public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
 
@@ -116,10 +145,14 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
     /**
      * パターン詳細テーブルカラムヘッダのデータです。
      */
+    // IV-V1-2-1 変更開始
+    //private static final String[][] PD_TABLE_COLUMN_HEDAER =
+    //                                {{"No.", "監視端末種別", "統制",  "端末グループ", "端末名", "故障", "停電", "通信\n異常", "監視\n区域", "", ""},
+    //                                 {"", "", "", "", "", "", "", "", "", "", ""}};
     private static final String[][] PD_TABLE_COLUMN_HEDAER =
-                                    {{"No.", "監視端末種別", "統制",  "端末グループ", "端末名", "故障", "停電", "通信\n異常", "監視\n区域", "", ""},
-                                     {"", "", "", "", "", "", "", "", "", "", ""}};
-
+        {{"No.", "監視端末種別", "統制",  "端末グループ", "端末名", "故障", "停電", "通信", "監視", "", ""},
+        {"", "", "", "", "", "", "", "異常", "区域", "", ""}};
+    // IV-V1-2-1 変更終了
     /**
      * パターン詳細テーブルカラムヘッダグループの列数です。
      */
@@ -177,6 +210,18 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * パターン詳細バッファテーブルです。
      */
     private BaseTable bufferPdTable = null;
+
+    // IV-V1-2-1 追加開始
+    /**
+     * パターン一覧テーブルのヘッダーテーブルです。
+     */
+    private BaseTable patternHeaderTable = null;
+    
+    /**
+     * パターン詳細テーブルのヘッダーテーブルです。
+     */
+    private BaseTable patternDetailHeaderTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 再表示ボタンです。
@@ -328,7 +373,34 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      */
     private String dialogPatternName = null;
     // II-V1-5-2 追加終了
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * パターン一覧テーブルのスクロールペインです。
+     */
+    private JScrollPane sPanePt = null;
+    
+    /**
+     * パターン詳細テーブルのスクロールペインです。
+     */
+    private JScrollPane sPanePd = null;
+    
+    /**
+     * パターン一覧テーブルカラムヘッダーのサイズです。
+     */
+    private static final int[] PT_TABLE_COLUMN_WIDTH = {25, 255, 45};
+    
+    /**
+     * パターン詳細テーブルカラムヘッダーのサイズです。
+     */
+    private static final int[] PD_TABLE_COLUMN_WIDTH = {25, 105, 40, 187, 128, 40, 40, 40, 40};
+    
+    /**
+     * パターン詳細テーブルの行のサイズです。
+     */
+    private static final int PD_TABLE_HEADER_ROW_HEIGHT = 21;
+    // IV-V1-2-1 追加終了
+    
     /**
      * <p>[概 要] コンストラクタです。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -352,7 +424,9 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         this.setTitle("監視パターン設定");
         //ポップアップインナークラス用に、自画面を保存する。
         frame = this;
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 689, 485));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 689, 485));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 689 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 485 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         //フォーカスを設定する。
         this.setFocusTraversalPolicy(addFocus());
@@ -385,10 +459,46 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         if (mainPanel == null) {
             mainPanel = new BasePanel();
             mainPanel.setLayout(null);
-            mainPanel.add(getTable(), null);
-            mainPanel.add(getBufferTable(), null);
-            mainPanel.add(getPdTable(), null);
-            mainPanel.add(getBufferPdTable(), null);
+           
+            // IV-V1-2-1 削除開始
+            //mainPanel.add(getTable(), null);
+            //mainPanel.add(getBufferTable(), null);
+            //mainPanel.add(getPdTable(), null);
+            //mainPanel.add(getBufferPdTable(), null);
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加開始
+            // パターン一覧テーブルのヘッダーテーブル作成
+            patternHeaderTable = getPetternTable();
+             
+            // パターン一覧テーブルのヘッダーテーブル用のスクロールペインを生成
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPanePtHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPanePtHeader.setLocation(10, 35);
+            sPanePtHeader.setSize(330, 16);
+            sPanePtHeader.setVisible(true);
+            sPanePtHeader.setViewportView(patternHeaderTable);
+            sPanePtHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPanePtHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPanePtHeader,null);
+            
+            // パターン詳細テーブルのヘッダーテーブル作成
+            patternDetailHeaderTable = getPetternDetailTable();
+            
+            // パターン詳細テーブルのヘッダーテーブル用のスクロールペインを生成
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPanePdHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPanePdHeader.setLocation(10, 166);
+            sPanePdHeader.setSize(649, 42);
+            sPanePdHeader.setVisible(true);
+            sPanePdHeader.setViewportView(patternDetailHeaderTable);
+            sPanePdHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPanePdHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            mainPanel.add(sPanePdHeader,null);
+            // IV-V1-2-1 追加終了
+            
             mainPanel.add(getReplayButton(), null);
             mainPanel.add(getCloseButton(), null);
             this.getPtPopupMenu();
@@ -396,6 +506,7 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         }
         return mainPanel;
     }
+    
 
     /**
      * <p>[概 要] バッファテーブルを返します。</p>
@@ -406,7 +517,14 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
     private BaseTable getBufferTable() {
 
         if (bufferTable == null) {
-            bufferTable = getPetternTable();
+            // IV-V1-2-1 変更開始
+            //bufferTable = getPetternTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            bufferTable = new BaseTable(model, PT_TABLE_COLUMN_WIDTH);
+            //マウスリスナの登録
+            PetternTableMouseListener mouseListener = new PetternTableMouseListener();
+            bufferTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
         }
         return bufferTable;
     }
@@ -420,7 +538,14 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
     private BaseTable getTable() {
 
         if (patternTable == null) {
-            patternTable = getPetternTable();
+            // IV-V1-2-1 変更開始
+            //patternTable = getPetternTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            patternTable = new BaseTable(model, PT_TABLE_COLUMN_WIDTH);
+            //マウスリスナの登録
+            PetternTableMouseListener mouseListener = new PetternTableMouseListener();
+            patternTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             patternTable.setVisible(false);
         }
         return patternTable;
@@ -435,7 +560,14 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
     private BaseTable getBufferPdTable() {
 
         if (bufferPdTable == null) {
-            bufferPdTable = getPetternDetailTable();
+            // IV-V1-2-1 変更開始
+            //bufferPdTable = getPetternDetailTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            bufferPdTable = new BaseTable(model, PD_TABLE_COLUMN_WIDTH);
+            //マウスリスナの登録
+            PetternDetailTableMouseListener mouseListener = new PetternDetailTableMouseListener();
+            bufferPdTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
         }
         return bufferPdTable;
     }
@@ -449,7 +581,14 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
     private BaseTable getPdTable() {
 
         if (patternDetailTable == null) {
-            patternDetailTable = getPetternDetailTable();
+            // IV-V1-2-1 変更開始
+            //patternDetailTable = getPetternDetailTable();
+            BaseTableDataModel model = new BaseTableDataModel();
+            patternDetailTable = new BaseTable(model, PD_TABLE_COLUMN_WIDTH);
+            //マウスリスナの登録
+            PetternDetailTableMouseListener mouseListener = new PetternDetailTableMouseListener();
+            patternDetailTable.addMouseListener(mouseListener);
+            // IV-V1-2-1 変更終了
             patternDetailTable.setVisible(false);
         }
         return patternDetailTable;
@@ -463,13 +602,21 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      */
     private BaseTable getPetternTable() {
 
+        // IV-V1-2-1 変更開始
         //テーブルの生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, PT_TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+        
+        // IV-V1-2-1 削除開始
         //セルの選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         //カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(PT_TABLE_COLUMN_SIZE);
-
+        
         for (int grouploop = 0; grouploop < PT_TABLE_COLUMN_HEDAER.length; grouploop++) {
             //カラムヘッダ行の生成
             BaseTableRow colRow = new BaseTableRow(PT_TABLE_COLUMN_SIZE);
@@ -480,29 +627,51 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, true, true));
+                
+                // IV-V1-2-1 追加開始
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 追加終了
+                
+                // IV-V1-2-1 削除開始
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 削除終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //カラムヘッダ行グループに追加する
-            columnHeader.addTableRow(colRow);
+            columnHeader.addTableRow(colRow); 
         }
-        //列幅
-        int[] columnWidth = {25, 255, 45, 0};
-        //テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-        //テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(10, 35);
-        table.setSize(345, 126);
-
+        
+        // IV-V1-2-1 削除開始
+        ////列幅
+        //int[] columnWidth = {25, 255, 45, 0};
+        ////テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, columnWidth);
+        //     
+        ////垂直スクロールバーを必要なときに設定
+        //table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        ////テーブルの設定
+        //table.setEnabled(true);
+        //table.setLocation(10, 35);
+        //table.setSize(345, 126);
+        // IV-V1-2-1 削除終了 
+        
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
+        // IV-V1-2-1 削除開始
         //マウスリスナの登録
-        PetternTableMouseListener mouseListener = new PetternTableMouseListener();
-        table.addMouseListener(mouseListener);
+        //PetternTableMouseListener mouseListener = new PetternTableMouseListener();
+        //table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除終了
 
         return table;
     }
@@ -515,10 +684,19 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      */
     private BaseTable getPetternDetailTable() {
 
+        // IV-V1-2-1 変更開始
         //テーブルの生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
+      
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, PD_TABLE_COLUMN_WIDTH);
+        // IV-V1-2-1 変更終了
+        
+        // テーブルのデータモデルを生成
+        // IV-V1-2-1 削除開始
         //セルの選択状態を暗くする
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // IV-V1-2-1 削除終了
         //カラムヘッダ行グループの生成
         BaseTableRowGroup columnHeader = new BaseTableRowGroup(PD_TABLE_COLUMN_SIZE);
 
@@ -528,48 +706,77 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             for (int rowLoop = 0; rowLoop < PD_TABLE_COLUMN_SIZE; rowLoop++) {
                 //カラムヘッダセルの値を設定
                 colRow.setValueAt(PD_TABLE_COLUMN_HEDAER[grouploop][rowLoop], rowLoop);
+                
+                // IV-V1-2-1 追加行
+                // 行の高さを設定
+                colRow.setHeight(PD_TABLE_HEADER_ROW_HEIGHT);
 
                 //カラムヘッダ行のセルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();
                 cellStyle.setEditable(false);
-                cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                cellStyle.setHorizontalAlignment(JLabel.CENTER);
-                cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 変更開始
+                //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                if(grouploop == 0) {
+                  cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, false, true));
+                  
+                } else {
+                  cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                  
+                }
+                // IV-V1-2-1 変更終了
+                // IV-V1-2-1 追加開始
+                // セルスタイルに背景色を設定
+                cellStyle.setBackground(new Color(205, 205, 205));
+                // セルスタイルに水平表示位置を設定
+                cellStyle.setHorizontalAlignment(SwingConstants.CENTER);
+                // セルスタイルに垂直表示位置を設定
+                cellStyle.setVerticalAlignment(SwingConstants.CENTER);
+                // IV-V1-2-1 追加終了
+                // IV-V1-2-1 削除開始
+                //cellStyle.setHorizontalAlignment(JLabel.CENTER);
+                //cellStyle.setVerticalAlignment(JLabel.CENTER);
+                // IV-V1-2-1 削除終了
                 colRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //カラムヘッダ行グループに追加する
             columnHeader.addTableRow(colRow);
         }
-        //列幅
-        int[] columnWidth = {25, 105, 40, 187, 128, 40, 40, 40, 40 };
-        //テーブルへヘッダ行の設定
-        table.setColumnHeader(columnHeader, columnWidth);
-
-        //テーブルの設定
-        table.setEnabled(true);
-        table.setLocation(10, 166);
-        table.setSize(664, 252);
-
-        //カラムヘッダのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
-        table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
-        table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
-
-        //垂直スクロールバーを必要なときに設定
-        table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
-
-        //テーブル行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-
+        // IV-V1-2-1 削除開始
+        ////列幅
+        //int[] columnWidth = {25, 105, 40, 187, 128, 40, 40, 40, 40 };
+        ////テーブルへヘッダ行の設定
+        //table.setColumnHeader(columnHeader, columnWidth);
+        //
+        ////テーブルの設定
+        //table.setEnabled(true);
+        //table.setLocation(10, 166);
+        //table.setSize(664, 252);
+        //
+        ////カラムヘッダのスパン(マージ)を設定
+        //table.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+        //table.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+        //table.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+        //table.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+        //table.addSpannedRange(new JCCellRange(0, 4, 1, 4));
+        //table.addSpannedRange(new JCCellRange(0, 5, 1, 5));
+        //table.addSpannedRange(new JCCellRange(0, 6, 1, 6));
+        //table.addSpannedRange(new JCCellRange(0, 7, 1, 7));
+        //table.addSpannedRange(new JCCellRange(0, 8, 1, 8));
+        //
+        ////垂直スクロールバーを必要なときに設定
+        //table.setVertSBDisplay(JCTableEnum.SCROLLBAR_AS_NEEDED);
+        //
+        ////テーブル行の高さを設定
+        //table.setPixelHeight(JCTableEnum.ALL, 21);
+        // IV-V1-2-1 削除終了
+        // IV-V1-2-1 追加行
+        table.setColumnHeader(columnHeader);
+        
+        // IV-V1-2-1 削除開始
         //マウスリスナの登録
-        PetternDetailTableMouseListener mouseListener = new PetternDetailTableMouseListener();
-        table.addMouseListener(mouseListener);
+        //PetternDetailTableMouseListener mouseListener = new PetternDetailTableMouseListener();
+        //table.addMouseListener(mouseListener);
+        // IV-V1-2-1 削除終了
 
         return table;
     }
@@ -849,12 +1056,16 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             //CWK2-0254SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) patternTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+            // IV-V1-2-1 変更開始
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
             //CWK2-0254SI4 修正終了
-
+            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getBaseTableDataModel();
+            // IV-V1-2-1 変更終了
             //運用中の監視パターンCDを親画面（監視状況表示）にセットする。
             int numRows = tableDataModel.getNumRows();
-            for (int i = 1; i < numRows; i++) {
+            // IV-V1-2-1 変更行
+            //for (int i = 1; i < numRows; i++) {
+            for (int i = 0; i < numRows; i++) {
                 //テーブルの詳細テーブル行を1件取得する。
                 IBaseTableRow tableRow = tableDataModel.getTableRow(i);
                 IBaseTableRowGroup group = tableRow.getTableRowGroup();
@@ -1064,6 +1275,10 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         //グループ行内ループ
 
         BaseTableRow detailRow = new BaseTableRow(PT_TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
 
         //CWK2-0133FC 修正開始
 //        // CWK2-0094FC 修正開始
@@ -1110,7 +1325,9 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             //セルスタイルの設定
             BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成()
             cellStyle.setEditable(false);                                        //セル編集可否設定()
-            cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+            // IV-V1-2-1 変更行
+            //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+            cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
             if (rowLoop == 0) {
                 //No.のカラムを右詰に設定する
                 cellStyle.setHorizontalAlignment(JLabel.RIGHT);                  //水平位置設定(左詰)
@@ -1120,7 +1337,15 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
 
             cellStyle.setVerticalAlignment(JLabel.CENTER);                       //垂直位置設定(中央)
             cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);                                //セル文字色設定(黒)
-
+            // IV-V1-2-1 追加開始
+            cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+            if (rowValue.getKansipUnyoFlg() == 1) {
+                cellStyle.setOrgBackground(cellStyle.getBackground());
+                cellStyle.setBackground(cellStyle.getBackground().darker());
+            }
+            cellStyle.setBorder(cellBorder);
+            // IV-V1-2-1 追加終了
+            
             //行にスタイルを設定
             detailRow.setCellStyleAt(cellStyle, rowLoop);
         }
@@ -1132,6 +1357,9 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
 
         detailRowGroup.addTableRow(detailRow);
         //CWK2-0133FC 修正終了
+        // IV-V1-2-1 追加行
+        // 行の高さを設定
+        detailRow.setHeight(PD_TABLE_HEADER_ROW_HEIGHT);
 
         return detailRowGroup;
     }
@@ -1145,6 +1373,10 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * @return 行グループオブジェクト
      */
     private BaseTableRowGroup makeGroupPd(SetupMonitorPatternBO rowValue, int detailloop) {
+
+        // IV-V1-2-1 追加行
+        // ボーダー情報変数を生成
+        MyBevelBorder cellBorder = null;
 
         PopupTableRowGroup detailRowGroup = new PopupTableRowGroup(PD_TABLE_COLUMN_SIZE);
         //グループ行内ループ
@@ -1205,7 +1437,9 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
                 //セルスタイルの設定
                 BaseCellStyle cellStyle = new BaseCellStyle();                       //セルスタイルの生成()
                 cellStyle.setEditable(false);                                        //セル編集可否設定()
-                cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);             //セルボーダー設定
+                // IV-V1-2-1 変更行
+                //cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);            //セルボーダー設定
+                cellBorder = new MyBevelBorder(BevelBorder.LOWERED, true, true, true, true);
                 if (rowLoop == 0) {
                     //No.のカラムを右詰に設定する
                     cellStyle.setHorizontalAlignment(JLabel.RIGHT);                  //水平位置設定(左詰)
@@ -1219,12 +1453,20 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
 
                 cellStyle.setVerticalAlignment(JLabel.CENTER);                       //垂直位置設定(中央)
                 cellStyle.setForeground(BaseColorConstants.FORE_WIDGETS);                                //セル文字色設定(黒)
-
+                
+                // IV-V1-2-1 追加開始
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                cellStyle.setBorder(cellBorder);
+                // IV-V1-2-1 追加終了
+                
                 //行にスタイルを設定
                 detailRow.setCellStyleAt(cellStyle, rowLoop);
             }
             //行グループに行を設定
             detailRowGroup.addTableRow(detailRow);
+            // IV-V1-2-1 追加行
+            // 行の高さを設定
+            detailRow.setHeight(PD_TABLE_HEADER_ROW_HEIGHT);
 
         return detailRowGroup;
     }
@@ -1339,12 +1581,17 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         // テーブルからデータソースを取得
         //CWK2-0254SI4 修正開始
 //        BaseTableDataModel tableDataModel = (BaseTableDataModel) patternTable.getDataSource();
-        BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+        // IV-V1-2-1 変更開始
+        //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+        BaseTableDataModel tableDataModel = getVisiblePtTable().getBaseTableDataModel();
+        // IV-V1-2-1 変更終了
         //CWK2-0254SI4 修正終了
 
         //パターン名が重複していないかどうかチェックする。
         int numRows = tableDataModel.getNumRows();
-        for (int i = 1; i < numRows; i++) {
+        // IV-V1-2-1 変更行
+        //for (int i = 1; i < numRows; i++) {
+        for (int i = 0; i < numRows; i++) {
 
             //テーブルの詳細テーブル行を1件取得する。
             IBaseTableRow tableRow2 = tableDataModel.getTableRow(i);
@@ -1430,11 +1677,25 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * @param resMessage 結果電文
      */
     public void executeInfoDisp(SetupMonitorPatternBO resMessage) {
-
+      // IV-V1-2-1 追加開始
+      if(sPanePt == null) {
+          // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+          sPanePt = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+          sPanePt.setLocation(10, 50);
+          sPanePt.setSize(345, 110);
+          sPanePt.setViewport(new JViewport());
+          sPanePt.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+          sPanePt.setBorder(new LineBorder(Color.BLACK, 0));
+          sPanePt.setVisible(true);
+          mainPanel.add(sPanePt,null);
+      }      
+      // IV-V1-2-1 追加終了
+      
         //初期情報反映
         if (resMessage.getProcessId().equals("init")) {
             ptCol = resMessage.getDetailPt();    //パターンテーブル一覧をセット
             //CWK2-0254SI4 修正開始
+            
 //            pdCol = resMessage.getDetailPd();    //パターンテーブル詳細をセット
 //
 //            SwingUtilities.invokeLater(new Runnable() {
@@ -1472,8 +1733,11 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
                     kansipHenkoFlg = bo.getKansipHenkoFlg();
                 } else {
                     tableRow[i] = makeGroupPt(bo, i);
+                    
                 }
             }
+            
+
 //            //CWK2-0133FC 修正開始
 ////            // CWK2-0094FC 修正開始
 ////            // テーブルに追加。
@@ -1508,6 +1772,12 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
                     public void run() {
                         visibleTable.setVisible(false);
                         notVisibleTable.setVisible(true);
+                        // IV-V1-2-1 追加開始
+                        sPanePt.setViewportView(notVisibleTable);
+                        // スクロールバーのスクロール位置を初期位置に設定
+                        sPanePt.getVerticalScrollBar().setValue(0);
+                        // IV-V1-2-1 追加終了
+    
                     }
                 });
             } catch (InterruptedException e) {
@@ -1573,12 +1843,17 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             //CWK2-0254SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) patternTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+             // IV-V1-2-1 変更開始
+             //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+             BaseTableDataModel tableDataModel =  getVisiblePtTable().getBaseTableDataModel();
+             // IV-V1-2-1 変更終了
             //CWK2-0254SI4 修正終了
 
             //切替前の運用中レコードの運用中フラグをOFFにする。
             int numRows = tableDataModel.getNumRows();
-            for (int i = 1; i < numRows; i++) {
+            // IV-V1-2-1 変更行 
+            //for (int i = 1; i < numRows; i++) {
+            for (int i = 0; i < numRows; i++) {
                 //テーブルの詳細テーブル行を1件取得する。
                 IBaseTableRow tableRow = tableDataModel.getTableRow(i);
                 IBaseTableRowGroup group = tableRow.getTableRowGroup();
@@ -1598,6 +1873,7 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
 
         }
     }
+    
     /**
      * <p>[概 要] パターン詳細テーブルの表示を行います。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1606,6 +1882,18 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * @param resMessage 結果電文
      */
     private void displayTermTable(SetupMonitorPatternBO resMessage) {
+        // IV-V1-2-1 追加開始
+        if(sPanePd == null) {
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPanePd = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPanePd.setLocation(10, 208);
+            sPanePd.setSize(664, 208);            
+            sPanePd.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPanePd.setBorder(new LineBorder(Color.BLACK, 0));
+            sPanePd.setVisible(true);
+            mainPanel.add(sPanePd,null);
+        }
+        // IV-V1-2-1 追加終了
 
         pdCol = resMessage.getDetailPd();    //パターンテーブル詳細をセット
 
@@ -1636,13 +1924,19 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
                 public void run() {
                     visibleTable.setVisible(false);
                     notVisibleTable.setVisible(true);
+                    // IV-V1-2-1 追加開始
+                    sPanePd.setViewportView(notVisibleTable);
+                    // スクロールバーのスクロール位置を初期位置に設定
+                    sPanePd.getVerticalScrollBar().setValue(0);
+                    // IV-V1-2-1 追加終了
                 }
             });
         } catch (InterruptedException e) {
             // 対応する必要はありません
         } catch (InvocationTargetException e) {
             // 対応する必要はありません
-        }
+        }        
+
         visibleTable.removeAllData();
     }
 
@@ -1662,8 +1956,10 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
         //CWK2-0254SI4 修正開始
 //        patternTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
 //        patternDetailTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-        getVisiblePtTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
-        getVisiblePdTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除開始
+        //getVisiblePtTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        //getVisiblePdTable().setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // IV-V1-2-1 削除終了
         //CWK2-0254SI4 修正終了
 
         // テーブルに登録されているMouseListenerを破棄する。
@@ -1759,14 +2055,16 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void controlSvrePopupMenu() {
-        setupGroupMenu.setEnabled(false);        // グループ設定
-        setupAreaMenu.setEnabled(false);         // 区域設定
-        petternNameMenu.setEnabled(false);       // パターン名変更
-        copyPetternMenu.setEnabled(false);       // パターン複写
-        changePetternMenu.setEnabled(true);     // パターン切替
-        deletePetternMenu.setEnabled(false);     // パターン削除
-    }
+    // IV-V1-2-1 削除開始
+//    private void controlSvrePopupMenu() {
+//        setupGroupMenu.setEnabled(false);        // グループ設定
+//        setupAreaMenu.setEnabled(false);         // 区域設定
+//        petternNameMenu.setEnabled(false);       // パターン名変更
+//        copyPetternMenu.setEnabled(false);       // パターン複写
+//        changePetternMenu.setEnabled(true);     // パターン切替
+//        deletePetternMenu.setEnabled(false);     // パターン削除
+//    }
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] 画面間パラメータを返します。</p>
@@ -1879,10 +2177,12 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * <p>[備 考] 特にありません。</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 変更</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.3 $</p>
      * @author 木下 章子
+     * @autohr 2026/02/09 彭 淮靖 IV-V1-2-1 変更
      */
     private final class PetternTableMouseListener extends MouseAdapter {
 
@@ -1895,15 +2195,21 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
          * @see java.awt.event.MouseListener#mouseClicked(java.awt.event.MouseEvent)
          */
         public void mouseClicked(MouseEvent event) {
-
             // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、
             // 列インデックスを取得
             //CWK2-0254SI4 修正開始
 //            JCCellPosition cp = patternTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisiblePtTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 削除行
+            // JCCellPosition cp = getVisiblePtTable().XYToCell(event.getX(), event.getY());
             //CWK2-0254SI4 修正終了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            // IV-V1-2-1 変更開始
+            //int cpRow = cp.row;
+            //int cpColumn = cp.column;
+          
+            Point pt = event.getPoint();
+            int cpRow = getVisiblePtTable().rowAtPoint(pt);
+            int cpColumn = getVisiblePtTable().columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -1911,14 +2217,24 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             //CWK2-0254SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) patternTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+            // IV-V1-2-1 変更開始
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePtTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisiblePtTable().getBaseTableDataModel();
+            // IV-V1-2-1 変更終了
             //CWK2-0254SI4 修正終了
-
+            
+            // IV-V1-2-1 変更行
             // マウスで選択された行を取得
-            IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+            //IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+            IBaseTableRow tableRow = tableDataModel.getTableRowView(cpRow);
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            
+            // IV-V1-2-1 追加行
+            getVisiblePtTable().setSelection(group);
+            // IV-V1-2-1 追加行
+            getVisiblePtTable().repaint();
 
             if (group != null && group instanceof PopupTableRowGroup) {
                 if (group.getTableRow(0).getValueAt(1) != null) {
@@ -1948,10 +2264,12 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
      * <p>[備 考] 特にありません。</p>
      * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
      *            使用するためには外部での同期が必要になります。</p>
-     * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
-     * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/02/09 IV-V1-2-1 変更</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.3 $</p>
      * @author 木下 章子
+     * @autohr 2026/02/09 彭 淮靖 IV-V1-2-1 変更
      */
     private final class PetternDetailTableMouseListener extends MouseAdapter {
 
@@ -1964,15 +2282,19 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
          */
         public void mouseClicked(MouseEvent event) {
 
-
             // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、
             // 列インデックスを取得
             //CWK2-0254SI4 修正開始
 //            JCCellPosition cp = patternDetailTable.XYToCell(event.getX(), event.getY());
-            JCCellPosition cp = getVisiblePdTable().XYToCell(event.getX(), event.getY());
+            // IV-V1-2-1 変更開始
+            //JCCellPosition cp = getVisiblePdTable().XYToCell(event.getX(), event.getY());
             //CWK2-0254SI4 修正終了
-            int cpRow = cp.row;
-            int cpColumn = cp.column;
+            //int cpRow = cp.row;
+            //int cpColumn = cp.column;
+            Point pt = event.getPoint();
+            int cpRow = getVisiblePdTable().rowAtPoint(pt);
+            int cpColumn = getVisiblePdTable().columnAtPoint(pt);
+            // IV-V1-2-1 変更終了
             if (-999 == cpRow || cpColumn == -999) {
                 // 全行、及び全列のときは何もしない
                 return;
@@ -1981,14 +2303,23 @@ public final class SetupMonitorPatternCL extends AbstractMonitoringFrame {
             // テーブルからデータソースを取得
             //CWK2-0254SI4 修正開始
 //            BaseTableDataModel tableDataModel = (BaseTableDataModel) patternDetailTable.getDataSource();
-            BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePdTable().getDataSource();
+            // IV-V1-2-1 変更行
+            //BaseTableDataModel tableDataModel = (BaseTableDataModel) getVisiblePdTable().getDataSource();
+            BaseTableDataModel tableDataModel = getVisiblePdTable().getBaseTableDataModel();            
             //CWK2-0254SI4 修正終了
-
+            
+            // IV-V1-2-1 変更行
             // マウスで選択された行を取得
-            IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+            //IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+            IBaseTableRow tableRow = tableDataModel.getTableRowView(cpRow);
 
             // 行が所属する行グループを取得
             IBaseTableRowGroup group = tableRow.getTableRowGroup();
+            
+            // IV-V1-2-1 追加行
+            getVisiblePdTable().setSelection(group);
+            // IV-V1-2-1 追加行
+            getVisiblePdTable().repaint();
 
             if (group != null && group instanceof PopupTableRowGroup) {
                 if (group.getTableRow(0).getValueAt(1) != null) {

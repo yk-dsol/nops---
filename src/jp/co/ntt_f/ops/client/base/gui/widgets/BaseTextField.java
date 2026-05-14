@@ -8,8 +8,9 @@ import jp.co.ntt_f.ops.client.base.util.AlphaNumericPlainDocument;
 import jp.co.ntt_f.ops.client.base.util.BasePlainDocument;
 import jp.co.ntt_f.ops.client.base.util.NumericPlainDocument;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
-import com.klg.jclass.field.JCTextField;
-
+//IV-V1-2-1 変更行
+//import com.klg.jclass.field.JCTextField;
+import javax.swing.JTextField;
 
 /**
  * <p>[概 要] 汎用テキストフィールドです。</p>
@@ -17,16 +18,20 @@ import com.klg.jclass.field.JCTextField;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8</p>
  * <p>[履 歴] 2006/12/15 v2_2-52 変更
  *            2007/06/04 故障管理ID:0000354 対応</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision: 1.1.1.1 $</p>
+ *            2026/03/04 IV-V1-2-1 変更
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision$</p>
  * @author 鎌田 佳代子
  * @author 2006/12/15 重井 真 v2_2-52 変更
  * @author 2007/06/04 方頴慧 故障管理ID:0000354 対応
+ * @author 2026/03/04 松山勝彦 IV-V1-2-1 変更
  */
-public class BaseTextField extends JCTextField {
+//IV-V1-2-1 変更行
+//public class BaseTextField extends JCTextField {
+public class BaseTextField extends JTextField {
 
     /**
      * 履歴情報格納変数です。
@@ -203,6 +208,18 @@ public class BaseTextField extends JCTextField {
     public void setImeEnabled(boolean b) {
         imeEnabled = b;
     }
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] テキストを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param value
+     */
+    public void setValue (String value) {
+        //通信監視処理としては文字列しか扱ってないので文字列を設定する
+        setText(value);
+    }
+	//IV-V1-2-1 追加終了
 
 }
 

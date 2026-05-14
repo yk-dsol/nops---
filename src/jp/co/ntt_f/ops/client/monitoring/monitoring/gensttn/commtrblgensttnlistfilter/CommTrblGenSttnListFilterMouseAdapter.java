@@ -4,6 +4,11 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
+//IV-V1-2-3 追加開始
+import java.awt.Cursor;
+import java.awt.Point;
+import javax.swing.JButton;
+//IV-V1-2-3 追加終了
 // CWK2-0047 PT3 追加行
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -14,10 +19,18 @@ import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 変更終了
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.constants.SpecialtyInfoReqKindCdConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.gui.menu.AlarmMaskCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.AlarmMaskFilterPopupMenuItemCreator;
@@ -26,7 +39,8 @@ import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.FixtimeMeasDispFuncCP;
@@ -54,11 +68,17 @@ import jp.co.ntt_f.ops.client.common.gui.menu.IWorkPlanListDispCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.IWorkPlanListDispFilterMenuTarget;
 import jp.co.ntt_f.ops.client.common.gui.menu.MapSysCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.MapSysFilterPopupMenuItemCreator;
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.common.gui.menu.ISupportInfoSearchCondSetupFilterMenuTarget;
+import jp.co.ntt_f.ops.client.common.gui.menu.SupportInfoSearchCondSetupFilterPopupMenuItemCreator;
+//IV-V1-2-1 追加終了
 // v4-3-2追加開始
 import jp.co.ntt_f.ops.client.common.gui.menu.TrblSupportCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.TrblSupportFilterPopupMenuItemCreator;
 // v4-3-2追加終了
 import jp.co.ntt_f.ops.client.common.gui.menu.WorkPlanListDispCP;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.common.util.misc.SpecialtyInfoDispUtil;
 // III-V1-5-10 削除行
 //import jp.co.ntt_f.ops.client.common.gui.menu.WorkPlanListDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.util.misc.SsoBrowserLauncher;
@@ -103,7 +123,8 @@ import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdi
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispCP;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp.RegIntMeasDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+// import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 // CWK2-0296 PT2 追加行
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCL;
@@ -139,12 +160,14 @@ import jp.co.ntt_f.ops.message.cs.common.SsoBrowserGetOpcSbtCdReplyMsgBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.common.SSOConst;
-import com.klg.jclass.table.JCCellPosition;
+// IV-V1-2-1 削除行
+// import com.klg.jclass.table.JCCellPosition;
 // CWK2-0050 PT3 削除行
 //import com.klg.jclass.table.JCTableDataEvent;
 // CWK2-0050 PT3 削除行
 //import com.klg.jclass.table.JCTableDataListener;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCTableEnum;
 
 /**
  * <p>[概 要] 通信異常発生状況一覧「テーブル」マウスアダプタです。</p>
@@ -153,7 +176,7 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1</p>
+ * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/04/13 CWK2-0154 SI4 対応。<br>
  *            2006/07/06 CWK2-0211 PT2 対応。<br>
  *            2006/07/07 CWK2-0296 PT2 対応。<br>
@@ -167,7 +190,9 @@ import com.klg.jclass.table.JCTableEnum;
  *            2012/06/18 II-V1-5-7 変更<br>
  *            2017/05/26 III-V1-5-10 変更<br>
  *            2017/12/06 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ *            2026/03/30 IV-V1-2-1 変更。</p>
+ *            2026/03/30 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 原口 雅則
  * @author 2006/04/13 橋本 浩一 CWK2-0154 SI4 バグ修正
@@ -183,6 +208,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2012/06/18 林 範そく II-V1-5-7 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+ * @author 2026/03/30 申 晙燮 IV-V1-2-1 変更
+ * @author 2026/03/30 申 晙燮 IV-V1-2-3 変更
  */
 final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
 
@@ -248,6 +275,29 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
      */
     private static final String OPESTATINFO_SHORI_NO = "00";
 
+    // IV-V1-2-1 追加行
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+
+    // IV-V1-2-3 追加開始
+    /**
+     * ビル指定を表します。
+     */
+    static final int BILL_REQCD = 1;
+
+    /**
+     * 監視装置指定を表します。
+     */
+    static final int EQUIP_REQCD = 2;
+
+    /**
+     * 警報指定を表します。
+     */
+    static final int KEIHO_REQCD = 3;
+    // IV-V1-2-3 追加終了
+
     /**
      * 通信異常発生状況一覧（フィルタ）画面です。
      */
@@ -293,26 +343,42 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
 
                 BaseTable table = (BaseTable) event.getComponent();
                 // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
+                // IV-V1-2-1 削除開始
+                //JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+                //int cpRow = cp.row;
+                //int cpColumn = cp.column;
+                // IV-V1-2-1 削除終了
+                // IV-V1-2-1 追加開始
+                Point pt = event.getPoint();
+                int cpRow = table.rowAtPoint(pt);
+                //int cpColumn = table.columnAtPoint(pt);
+                if(cpRow == -1) {
+                    return;
+                }
+                // IV-V1-2-1 追加終了
                 // CWK2-0050 PT3 修正開始
 //                if (JCTableEnum.NOTFOUND == cpRow
 //                        || JCTableEnum.NOTFOUND == cpColumn) {
 //
 //                        return;
 //                }
-                if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
-                    if (menu != null && menu.isShowing()) {
-                        menu.setVisible(false);
-                    }
-                    return;
-                }
+                // IV-V1-2-1 削除開始
+                //if (JCTableEnum.NOTFOUND == cpRow || JCTableEnum.NOTFOUND == cpColumn) {
+                    //if (menu != null && menu.isShowing()) {
+                        //menu.setVisible(false);
+                    //}
+                    //return;
+                //}
+                // IV-V1-2-1 削除終了
                 // CWK2-0050 PT3 修正終了
                 // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+                // IV-V1-2-1 変更行
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
                 // マウスで右クリックされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                // IV-V1-2-1 変更行
+                //IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                IBaseTableRow tableRow = tableDataModel.getTableRowView(cpRow);
                 // 行が所属する行グループを取得
                 IBaseTableRowGroup group = tableRow.getTableRowGroup();
 
@@ -326,6 +392,86 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
                     menu.show(target, table, event.getX(), event.getY());
                 }
             }
+        // IV-V1-2-3 追加開始
+        } else if (event.getButton() == MouseEvent.BUTTON1) {
+            // マウスで左クリックされたとき
+            // ポップアップメニューが表示されていたら消去する
+            if ((menu != null) && menu.isShowing()) {
+                menu.setVisible(false);
+            }
+            if (event.getComponent() instanceof BaseTable) {
+
+                BaseTable table = (BaseTable) event.getComponent();
+                // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                Point pt = event.getPoint();
+                int cpRow = table.rowAtPoint(pt);
+                int cpColumn = table.columnAtPoint(pt);
+        
+                if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                    return;
+                }
+
+                // JTableにマウスクリックを通知する処理
+                if (cpRow < table.getRowCount() && cpRow >= 0 && cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                    Object value = table.getValueAt(cpRow, cpColumn);
+            
+                    // クリックされたオブジェクトがボタンか否かを判定
+                    if (value instanceof JButton) {
+                        if(((JButton)value).isVisible()) {
+                            ((JButton)value).doClick();
+                        }
+                    }
+                    // テーブルからデータソースを取得
+                    BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                    // マウスでクリックされたテーブル行のインスタンスを取得
+                    IBaseTableRow tableRowGroup1 = tableDataModel1.getTableRowView(cpRow);
+                    // 行が所属する行グループを取得
+                    IBaseTableRowGroup group1 = tableRowGroup1.getTableRowGroup();
+
+                    if ((group1 != null) && (group1 instanceof CommTrblGenSttnListFilterRowGroup)) {
+                        table.setSelectionFilter(group1);
+                    }
+                }
+                // カーソルが変更されていなければ処理しない
+                if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                    return;
+                }
+
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel1 = (BaseTableDataModel)table.getBaseTableDataModel();
+                // マウスでクリックされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel1.getTableRowView(cpRow);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+
+                if ((group != null) && (group instanceof CommTrblGenSttnListFilterRowGroup)) {
+
+                    // 端末共通情報を取得
+                    ClientCommonInfo clientCommonInfo = ClientCommonInfo.getInstance();
+
+                    CommTrblGenSttnListFilterRowGroup rowGroup = (CommTrblGenSttnListFilterRowGroup) group;
+
+                    if ((cpColumn == CommTrblGenSttnListFilterRowGroup.CELL_BILL_TOKUI)
+                        && !clientCommonInfo.isCustomerUser()) {
+                        // 特異情報管理機能を呼び出す
+                        tokuiInfoActionPerformed((CommTrblGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo(), BILL_REQCD);
+                    }
+
+                    //装置特異情報
+                    if ((cpColumn == CommTrblGenSttnListFilterRowGroup.CELL_EQUIP_TOKUI)
+                            && !clientCommonInfo.isCustomerUser()) {
+                        // 特異情報管理機能を呼び出す
+                        tokuiInfoActionPerformed((CommTrblGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo(), EQUIP_REQCD);
+                    } 
+                    //警報特異情報
+                    if ((cpColumn == CommTrblGenSttnListFilterRowGroup.CELL_ALARM_TOKUI)
+                            && !clientCommonInfo.isCustomerUser()) {
+                        // 特異情報管理機能を呼び出す
+                        tokuiInfoActionPerformed((CommTrblGenSttnListFilterAlarmInfo) rowGroup.getAlarmInfo(), KEIHO_REQCD);
+                    }
+                }
+            }
+        // IV-V1-2-3 追加終了
         // CWK2-0050 PT3 追加開始
         } else {
             if (menu != null && menu.isShowing()) {
@@ -334,6 +480,50 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
         // CWK2-0050 PT3 追加終了
         }
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] 特異情報管理機能の呼び出し処理です。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] IV-V1-2-1 追加。</p>
+     * @param alarmInfo 警報情報
+     * @param type 呼び出し種別
+     */
+    public void tokuiInfoActionPerformed(CommTrblGenSttnListFilterAlarmInfo alarmInfo, int type) {
+        // 要求種別
+        String reqKind = null;
+        // ビル指定
+        if (type == Integer.parseInt(SpecialtyInfoReqKindCdConstants.BILL_REQCD)) {
+            reqKind = SpecialtyInfoReqKindCdConstants.BILL_REQCD;
+        // 監視装置指定
+        } else if (type == Integer.parseInt(SpecialtyInfoReqKindCdConstants.EQUIP_REQCD)) {
+            reqKind = SpecialtyInfoReqKindCdConstants.EQUIP_REQCD;
+        // 警報指定
+        } else if (type == Integer.parseInt(SpecialtyInfoReqKindCdConstants.KEIHO_REQCD)) {
+            reqKind = SpecialtyInfoReqKindCdConstants.KEIHO_REQCD;
+        }
+        //東西ＯＰＣ識別ＣＤ
+        String opcCd = null;
+        int opcDistingCd = CommonOpcInfoMap.getInstance().getOpssbtCd(alarmInfo.getSitenCd());
+        if (opcDistingCd != NullValueConstants.INT_NULL) {
+            opcCd = String.valueOf(opcDistingCd);
+        }
+        //表示対象キー
+        String dispTargetKey = null;
+        long diTargetKey = 1L;
+        if(reqKind == SpecialtyInfoReqKindCdConstants.BILL_REQCD) {
+            dispTargetKey = alarmInfo.getBillId();
+        } else if (reqKind == SpecialtyInfoReqKindCdConstants.EQUIP_REQCD) {
+            dispTargetKey = alarmInfo.getSotiId();
+        } else if (reqKind == SpecialtyInfoReqKindCdConstants.KEIHO_REQCD) {
+            diTargetKey = alarmInfo.getGenId();
+            dispTargetKey = Long.toString(diTargetKey);
+        }
+        // 特異情報管理機能の呼び出し処理
+        SpecialtyInfoDispUtil.specialtyInfoDisp(reqKind, opcCd, dispTargetKey);
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] フィルタポップアップメニューを作成します。</p>
@@ -414,7 +604,8 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
         // 「連絡・配信」
         // CWK2-0296 PT2 修正開始
         //filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(frame));
+        // IV-V1-2-3 削除行
+        //filterPopupMenu.addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(frame));
         // CWK2-0296 PT2 修正終了
 
         // 「イベント履歴」
@@ -434,7 +625,8 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
         filterPopupMenu.addFilterPopupMenuItemCreator(new AlarmMaskFilterPopupMenuItemCreator());
 
         // 「周知連絡」
-        filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        // IV-V1-2-3 削除行
+        //filterPopupMenu.addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
 
         // 「定時計測」
         filterPopupMenu.addFilterPopupMenuItemCreator(new FixtimeMeasDispFuncFilterPopupMenuItemCreator());
@@ -447,6 +639,11 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
         filterPopupMenu.addFilterPopupMenuItemCreator(new TrblSupportFilterPopupMenuItemCreator());
         // v4-3-2追加終了
 
+        // IV-V1-2-3 追加開始
+        // 「対応情報検索」
+        filterPopupMenu.addFilterPopupMenuItemCreator(new SupportInfoSearchCondSetupFilterPopupMenuItemCreator());
+        // IV-V1-2-3 追加終了
+
         return filterPopupMenu;
     }
 
@@ -455,12 +652,16 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
      * <p>[詳 細] マウスクリックされた通信異常発生状況一覧（フィルタ）画面「テーブル」の行が対象となります。
      *            「テーブル」の行をラップしています。</p>
      * <p>[備 考] 特にありません。</p>
-     * <p>[環 境] JavaSE8, Raspberry 1.4.1</p>
+     * <p>[環 境] JDK21.0.8, Raspberry 1.4.1</p>
      * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
-     * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+     *            2026/03/30 IV-V1-2-1 変更
+     *            2026/03/30 IV-V1-2-3 変更</p>
+     * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
      * <p>$Revision: 1.4 $</p>
      * @author 原口 雅則
      * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+     * @author 2026/03/30 申 晙燮 IV-V1-2-1 変更
+     * @author 2026/03/30 申 晙燮 IV-V1-2-3 変更
      */
     private final class CommTrblGenSttnListFilterMenuTarget implements
         IRegIntMeasDispFilterMenuTarget,
@@ -483,7 +684,10 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
         ICADInfoDispFilterMenuTarget,
         // 追加行
         ITrblSupportFilterMenuTarget,
-        IExternalSystemUrlCallBack {
+        IExternalSystemUrlCallBack,
+        // IV-V1-2-3 追加行
+        ISupportInfoSearchCondSetupFilterMenuTarget
+        {
 
         /**
          * 履歴情報格納変数です。
@@ -1620,6 +1824,9 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
             alarmMaskCP.setEigyoCd(alarmInfo.getEigyoCd());
             // ビルＩＤ
             alarmMaskCP.setBillId(alarmInfo.getBillId());
+            // IV-V1-2-1 追加行
+            // 東西ＯＰＣ識別ＣＤ
+            alarmMaskCP.setOpcsbtCd(CommonOpcInfoMap.getInstance().getOpssbtCd(alarmInfo.getSitenCd()));
 
             return alarmMaskCP;
         }
@@ -1780,7 +1987,8 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
             // 監視装置ＩＤ
             trblSupportCP.setSotiId(alarmInfo.getSotiId());
             // 警報ＩＤ
-            trblSupportCP.setKeihoId(alarmInfo.getGenId());
+            // IV-V1-2-3 削除行
+            //trblSupportCP.setKeihoId(alarmInfo.getGenId());
             // 東西ＯＰＣ識別ＣＤ
             // ブロック支店ＣＤをキーに東西ＯＰＣ識別マップから東西ＯＰＣ識別を取得する。
             trblSupportCP.setOpssbtCd(
@@ -2080,6 +2288,49 @@ final class CommTrblGenSttnListFilterMouseAdapter extends MouseAdapter {
             }
             return opeStatBOWork;
         }
+
+        // IV-V1-2-3 追加開始
+        /**
+         * <p>[概 要] メニューアイテム「対応情報検索」の表示可能フラグを返します。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * <p>[履 歴] IV-V1-2-3 追加。</p>
+         * @return 「対応情報検索」の表示可能フラグ
+         */
+        public boolean canVisibleSupportInfoSearchCondSetupFilter() {
+            return true;
+        }
+        
+        /**
+         * <p>[概 要] 対応情報検索条件設定の画面間パラメータを返します。</p>
+         * <p>[詳 細] 特にありません。</p>
+         * <p>[備 考] 特にありません。</p>
+         * <p>[履 歴] IV-V1-2-3 追加。</p>
+         * @return 対応情報検索条件設定の画面間パラメータを返します
+         */
+        public SupportInfoSearchCondSetupCP getSupportInfoSearchCondSetupFilterCP() {
+          
+            SupportInfoSearchCondSetupCP supportFilterCP = new SupportInfoSearchCondSetupCP();
+          
+            // 東西OPC識別CD
+            supportFilterCP.setOpcSbtCd(CommonOpcInfoMap.getInstance().getOpssbtCd(alarmInfo.getSitenCd()));
+            // ブロック支店CD
+            supportFilterCP.setSitenCd(alarmInfo.getSitenCd());
+            // 県域支店CD
+            supportFilterCP.setEigyoCd(alarmInfo.getEigyoCd());
+            // サービスセンタCD
+            supportFilterCP.setScCd(alarmInfo.getScCd());
+            // ビルID
+            supportFilterCP.setBillId(alarmInfo.getBillId());
+            // 設置フロアCD
+            supportFilterCP.setFloorCd(alarmInfo.getFloorCd());
+            // 監視装置ID
+            supportFilterCP.setSotiId(alarmInfo.getSotiId());
+          
+            return supportFilterCP;
+        }
+        // IV-V1-2-3 追加終了
+
     }
 
     /**

@@ -8,7 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 //CWK2-0089 SI3 リソース改善 対応により追加
 import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
@@ -28,6 +29,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.CacheObject;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
@@ -54,20 +57,22 @@ import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryComboB
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryReqBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryResBO;
 import jp.co.nttcom.parts.io.ComwareConfigAccessException;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.wrapper.SSOFacade;
 
 /**
  * <p>[概 要] 対応情報登録(業拡[監視対象外])2/2画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/02/22 CWK2-0089 SI3 対応。
  *            2006/05/16 CWK2-0013 FC  バグ修正。
  *            2006/05/22 CWK2-0060 FC  対応。
  *            2006/05/24 CWK2-0152 FC  バグ修正。
- *            2006/08/08 CWK2-0082 MA  対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/08/08 CWK2-0082 MA  対応。
+ *            2026/04/14 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/02/22 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -75,6 +80,7 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  * @author 2006/05/22 内海 淳   CWK2-0060 FC  対応
  * @author 2006/05/24 相原 淳二 CWK2-0152 FC  バグ修正
  * @author 2006/08/08 山口 優   CWK2-0082 MA  コード変換異常処理対応
+ * @author 2026/04/14 西川 徹　 IV-V1-2-1 変更
  */
 public class SeExbizMonitorOutTarget2CL
         extends AbstractSupportFrame
@@ -106,12 +112,12 @@ public class SeExbizMonitorOutTarget2CL
      * 入力必須チェックに失敗した場合に出力するダイアログのメッセージＩＤです。
      */
     private static final String INDISP_WARNING_DIALOG = "CZ00001";
-
-    /**
-     * システムエラー場合に出力するダイアログのメッセージＩＤです。
-     */
-    private static final String SYSTEM_WARNING_DIALOG = "CZ00102";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * システムエラー場合に出力するダイアログのメッセージＩＤです。
+    // */
+    //private static final String SYSTEM_WARNING_DIALOG = "CZ00102";
+    // IV-V1-2-1 削除終了
     /**
      * 登録が正常に完了のメッセージＩＤです。
      */
@@ -138,12 +144,12 @@ public class SeExbizMonitorOutTarget2CL
      * 集計区分コンボボックスのXMLファイル名です。
      */
     private static final String TOTAL_DIV_XML = "totaldiv.xml";
-
-    /**
-     * デバッグログの出力を行うための MessageHandlingHelper です。
-     */
-    private static final MessageHandlingHelper MHH = MessageHandlerUtil.getMessageHandlingHelper(SeExbizMonitorOutTarget2CL.class);
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * デバッグログの出力を行うための MessageHandlingHelper です。
+    // */
+    //private static final MessageHandlingHelper MHH = MessageHandlerUtil.getMessageHandlingHelper(SeExbizMonitorOutTarget2CL.class);
+    // IV-V1-2-1 削除終了
     // CWK2-0013 FC 追加開始
     /**
      * 複数画面が起動された時の警告メッセージＩＤです。
@@ -503,7 +509,10 @@ public class SeExbizMonitorOutTarget2CL
         // 位置とサイズを設定(VisualEditorでは動的な処理を認識しない為、下記を規約とする)
         // 実行時及び商用環境にはコメントアウト(VisualEditor編集用)
         this.setContentPane(getMainPanel());
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735, 412));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735, 412));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 412 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         // フォーカストラヴァーサルポリシーを生成
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -661,15 +670,16 @@ public class SeExbizMonitorOutTarget2CL
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      */
-    private void allSetEnabled() {
-        entryButton.setEnabled(false);
-        backButton.setEnabled(false);
-        nextButton.setEnabled(false);
-        haCdConversionButton.setEnabled(false);
-        tidenGainComboBox.setEditable(false);
-        syukeiKbnComboBox.setEditable(false);
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void allSetEnabled() {
+//        entryButton.setEnabled(false);
+//        backButton.setEnabled(false);
+//        nextButton.setEnabled(false);
+//        haCdConversionButton.setEnabled(false);
+//        tidenGainComboBox.setEditable(false);
+//        syukeiKbnComboBox.setEditable(false);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 登録ボタンを押下すると呼び出されます。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -871,31 +881,33 @@ public class SeExbizMonitorOutTarget2CL
      * @param errKind エラーの種類
      * @param errText エラーメッセージ文
      */
-    private void showInformMsgDlg(String errKind, String[] errText) {
-
-        SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-        BaseDialog dialog = BaseDialog.createDialog(this,
-                this.getTitle(),
-                sdf.format(new Date()),
-                DialogConstants.BUTTON_KIND_OK,
-                DialogConstants.MESSAGE_KIND_INFORMATION,
-                errKind,
-                errText);
-
-        // ダイアログを表示します。
-        dialog.showDialog();
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void showInformMsgDlg(String errKind, String[] errText) {
+//
+//        SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//        BaseDialog dialog = BaseDialog.createDialog(this,
+//                this.getTitle(),
+//                sdf.format(new Date()),
+//                DialogConstants.BUTTON_KIND_OK,
+//                DialogConstants.MESSAGE_KIND_INFORMATION,
+//                errKind,
+//                errText);
+//
+//        // ダイアログを表示します。
+//        dialog.showDialog();
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] エラーダイアログを出します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      * @param errKind エラーの種類
      */
-    private void showErrorMsgDlg(String errKind) {
-        showErrorMsgDlg(errKind, null);
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void showErrorMsgDlg(String errKind) {
+//        showErrorMsgDlg(errKind, null);
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] メインパネルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -1316,7 +1328,8 @@ public class SeExbizMonitorOutTarget2CL
         BaseComboBoxItem empty = new BaseComboBoxItem("");
         comboBox.addBaseComboBoxItem(empty);
         int idx = 0;
-        String bkcode = "";
+        // IV-V1-2-1 削除行
+        //String bkcode = "";
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 Map row = (Map) dataList.get(i);

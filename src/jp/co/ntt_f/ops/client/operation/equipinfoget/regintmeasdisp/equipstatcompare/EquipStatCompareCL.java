@@ -1,5 +1,7 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.equipstatcompare;
 
+//IV-V1-2-1 追加行
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
@@ -11,8 +13,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-
+//IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
+//IV-V1-2-1 追加終了
 import javax.swing.SwingUtilities;
+//IV-V1-2-1 追加行
+import javax.swing.border.LineBorder;
 
 import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
@@ -26,13 +33,28 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
+import jp.co.ntt_f.ops.client.base.gui.widgets.BaseScrollPane;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// IV-V1-2-1 削除終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
+//IV-V1-2-1 追加終了
+import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.operation.base.AbstractOperationFrame;
@@ -49,22 +71,24 @@ import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.F
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.MeasSnapInfoGetRsltBO;
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.OpeTimeSnapInfoGetRsltBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCTableEnum;
 
 
 /**
  * <p>[概 要] 設備状態比較画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/06/06 伊藤正顕 CWK2-0034 PT2対応</p>
  * <p>[履 歴] 2007/01/16 v2_2-6,28 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/28 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/06/06 伊藤正顕 CWK2-0034 PT2 故障改修
  * @author 2007/01/16 服部 俊平 v2_2-6,28 変更
+ * @author 2026/02/28 竹村 昇丸 IV-V1-2-1 変更
  */
 public class EquipStatCompareCL extends AbstractOperationFrame implements
     ISortCondInputCallBack {
@@ -101,7 +125,7 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
      */
     private static final int NO_EQUIP = 0;
     //CWK2-0034PT2 追加終了
-
+    
     /**
      * 設備状態比較画面引渡パラメータです。
      */
@@ -126,6 +150,13 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
      * フッターパネルです。
      */
     private BasePanel footerPanel;
+
+    //IV-V1-2-1 追加開始
+    /**
+     * スクロールペインです。
+     */
+    private JScrollPane sPane;
+    //IV-V1-2-1 追加終了
 
     /**
      * 閉じるボタンです。
@@ -262,6 +293,13 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
      */
     private BaseTable table2 = null;
 
+    //IV-V1-2-1 追加開始
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+    //IV-V1-2-1 追加終了
+
     /**
      * 並べ替え画面遷移パラメータです。
      */
@@ -319,13 +357,20 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
 
         // ビルの情報を画面に設定する
         setupBillInfo();
-        final int[] columnWidth = new int[] {70, 220, 300, 180, 180};
+        // IV-V1-2-1 削除開始
+        //final int[] columnWidth = new int[] {70, 220, 300, 180, 180};
+        // IV-V1-2-1 削除終了
         // テーブル 1 のヘッダを設定
-        getTable1().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp),
-                columnWidth);
+        //IV-V1-2-1 修正開始
+        //getTable1().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp),
+        //    columnWidth);
+        //getTable1().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp));
         // テーブル 2 のヘッダを設定
-        getTable2().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp),
-                columnWidth);
+        //getTable2().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp),
+        //    columnWidth);
+        //getTable2().setColumnHeader(EquipStatCompareTableRow.createColumnHeader(cp));
+        getHeaderTable().addTableRowGroup(EquipStatCompareTableRow.createColumnHeader(cp));
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -358,7 +403,10 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
      * <p>[備 考] 特にありません。</p>
      */
     public EquipStatCompareCL() {
-        super(true, true, 990);
+        //IV-V1-2-1 修正行
+        //super(true, true, 990);
+        super(true, true, 990 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
+        //super(true, true, 1010 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         initialize();
     }
 
@@ -380,7 +428,13 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
 //        this.setBounds(0, 0, 1000, 730);
 
         // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 990, 687));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 990, 687));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 990 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 687 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1010 + GraphicsUtil.WINDOW_MARGIN_LEFT
+        //     + GraphicsUtil.WINDOW_MARGIN_RIGHT, 687 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+
 
         this.setContentPane(getMainPanel());
 
@@ -473,15 +527,71 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
     protected BasePanel getBodyPanel() {
         if (bodyPanel == null) {
             bodyPanel = new BasePanel();
-            bodyPanel.setBounds(0, 150, 990, 470);
+            //bodyPanel.setBounds(0, 150, 990, 470);
+            bodyPanel.setBounds(0, 150, 990, 457);
             // 最適化サイズを必ず設定
-            bodyPanel.setPreferredSize(new Dimension(990, 470));
+            //bodyPanel.setPreferredSize(new Dimension(990, 470));
+            bodyPanel.setPreferredSize(new Dimension(990, 457));
             bodyPanel.setLayout(null);
-            bodyPanel.add(getTable1(), null);
-            bodyPanel.add(getTable2(), null);
+            //IV-V1-2-1 変更開始
+            //bodyPanel.add(getTable1(), null);
+            //bodyPanel.add(getTable2(), null);
+            //bodyPanel.add(getTable1(), null);
+            //bodyPanel.add(getHeaderTable(), null);
+            //テーブル用のスクロールペインを生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            sPane.setLocation(10,45);
+            sPane.setSize(969,407);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK,0));
+            sPane.setVisible(true);
+
+            //ヘッダーテーブル作成
+            headerTable = createHeaderTable();
+            //headerTable.setLocation(10,5);
+            //headerTable.setSize(968,42);
+            
+            //ヘッダーテーブル用のスクロールペインを生成
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(10,5);
+            sPaneHeader.setSize(950,40);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK,0));
+            sPaneHeader.setVisible(true);
+            bodyPanel.add(sPaneHeader,null);
+
+            //テーブルを作成
+            getTable1();
+            getTable2();
+            bodyPanel.add(sPane,null);
             // コンポーネントアダプタの登録
             bodyPanel.addComponentListener(new ComponentAdapter() {
+            //bodyPanel.addComponentListener(new ComponentAdapter() {
+            	//public void componentResized(ComponentEvent e) {
 
+                    //BasePanel panel = (BasePanel) e.getSource();
+                    //Dimension dimension = panel.getSize();
+                    //Insets insets = panel.getInsets();
+
+                    //Dimension dimension = table1SPane.getSize();
+                    //Insets insets = table1SPane.getInsets();
+                    
+                    
+                    //int width = (int) dimension.getWidth() - insets.left - insets.right;
+                    //int height = (int) dimension.getHeight() - insets.top - insets.bottom;
+
+                    //width = width - 10 - 10;
+                    //height = height - 5 - 5;
+
+                    //table1.setSize(width, height);
+                    //table1.revalidate();
+                    //table2.setSize(width, height);
+                    //table2.revalidate();
+                //}
+            //});
+            //TODO IV-1-2-1 変更終了
                 public void componentResized(ComponentEvent e) {
 
                     BasePanel panel = (BasePanel) e.getSource();
@@ -908,6 +1018,21 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
         return table2;
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] ヘッダーテーブルを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ヘッダーテーブル
+     */
+    private BaseTable getHeaderTable() {
+
+        if (headerTable == null) {
+            headerTable = createHeaderTable();
+        }
+        return headerTable;
+    }
+    //IV-V1-2-1 追加終了
     /**
      * <p>[概 要] 表示中の設備状態比較テーブルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -946,25 +1071,63 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
      */
     private static BaseTable createTable(EquipStatCompareCL equipStatCompareCL) {
 
-        BaseTable table = new BaseTable();
+        //IV-V1-2-1 変更開始
+        //BaseTable table = new BaseTable();
+        BaseTableDataModel model = new BaseTableDataModel();
+        // 列幅
+        int[] columnWidth = {70, 220, 300, 180, 180};
+        BaseTable table = new BaseTable(model, columnWidth);
 
-        table.setPixelHeight(JCTableEnum.ALL, 21);
-        table.setBounds(10, 5, 970, 460);
-//
-//        // 最適化サイズを必ず設定
-//        bodyPanel.setPreferredSize(new Dimension(970, 460));
+        //table.setPixelHeight(JCTableEnum.ALL, 21);
+        table.setRowHeight(21);
+        //IV-V1-2-1 変更終了
+        table.setBounds(10, 45, 950, 407);
+
+        // 最適化サイズを必ず設定
+        //IV-V1-2-1 削除行
+        //bodyPanel.setPreferredSize(new Dimension(970, 460));
 
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //IV-V1-2-1 削除行
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         EquipStatCompareMouseAdapter mouseAdapter = new EquipStatCompareMouseAdapter(
             equipStatCompareCL);
         table.addMouseListener(mouseAdapter);
-        table.getDataSource().addTableDataListener(
-            mouseAdapter.createTableDataListener());
+        //IV-V1-2-1 削除開始
+        //table.getDataSource().addTableDataListener(
+        //  mouseAdapter.createTableDataListener());
+        //IV-V1-2-1 削除終了
         return table;
     }
 
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] ヘッダーテーブルを作成しそれを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[履 歴] JTableにて追加。</p>
+     * @return ヘッダーテーブル
+     */
+    private static BaseTable createHeaderTable() {
+
+        BaseTableDataModel model = new BaseTableDataModel();
+        // 列幅
+        int[] columnWidth = {70, 220, 300, 180, 180};
+        BaseTable table = new BaseTable(model, columnWidth);
+
+        table.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+
+        table.setRowHeight(21);
+
+        table.setBounds(10, 3, 950, 42);
+
+        // 最適化サイズを必ず設定
+        //bodyPanel.setPreferredSize(new Dimension(970, 460));
+
+        return table;
+    }
+    //IV-V1-2-1 追加終了
 
 
     /**
@@ -1113,10 +1276,14 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
                     updateComboBox(groupList, floorList, sisnkaiList, equipInfo);
 
                     // スクロールバーの値を取得
-                    int sbValue = visibleTable.getVertSB().getValue();
-                    hiddenTable.getVertSB().setValue(sbValue);
+                    //IV-V1-2-1 削除開始
+                    //int sbValue = visibleTable.getVertSB().getValue();
+                    //hiddenTable.getVertSB().setValue(sbValue);
+                    //IV-V1-2-1 削除終了
                     hiddenTable.setVisible(true);
                     visibleTable.setVisible(false);
+                    //IV-V1-2-1 追加行
+                    sPane.setViewportView(hiddenTable);
                     // テーブルのデータ削除
                     visibleTable.removeAllData();
                 }
@@ -1150,9 +1317,12 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
                 public void run() {
 
                     // スクロールバーを一番上に設定
-                    hiddenTable.getVertSB().setValue(0);
+                    //IV-V1-2-1 削除行
+                    //hiddenTable.getVertSB().setValue(0);
                     hiddenTable.setVisible(true);
                     visibleTable.setVisible(false);
+                    //IV-V1-2-1 追加行
+                    sPane.setViewportView(hiddenTable);
                     // テーブルのデータ削除
                     visibleTable.removeAllData();
                 }
@@ -1822,6 +1992,17 @@ public class EquipStatCompareCL extends AbstractOperationFrame implements
         }
 //        updateTable(Arrays.asList(tableRows));
     }
+    //IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] スクロールペインを返します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return スクロールペイン
+     */
+    protected JScrollPane getSPane() {
+        return this.sPane;
+    }
+    //IV-V1-2-1 追加終了
 }
 
 /*

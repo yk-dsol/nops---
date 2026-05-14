@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Map;
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 //CWK2-0089 SI3 リソース改善 対応により追加
 import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
@@ -50,7 +53,8 @@ import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryComboB
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryReqBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryResBO;
 import jp.co.nttcom.parts.io.ComwareConfigAccessException;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+//IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 import jp.co.nttf.sso.wrapper.SSOFacade;
 
 /**
@@ -62,13 +66,15 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  *            2006/05/22 CWK2-0060 FC  対応。
  *            2006/06/28 CWK2-0019 FC  対応。
  *            2006/08/08 CWK2-0082 MA  対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2026/04/15 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/02/20 千葉 哲也 CWK2-0089 SI3 リソース改善対応
  * @author 2006/05/22 内海 淳   CWK2-0060 FC  対応
  * @author 2006/06/28 相原 淳二 CWK2-0019 FC  対応
  * @author 2006/08/08 山口 優   CWK2-0082 MA  コード変換異常処理対応
+ * @author 2026/04/15 久保田 萌実 IV-V1-2-1 変更
  */
 public class ScBlExbizMonitorTarget2CL
             extends AbstractSupportFrame
@@ -141,13 +147,13 @@ public class ScBlExbizMonitorTarget2CL
      */
     private static final String API_GETINFOMATION_ERROR = "CI01001";
     // CWK2-0082 MA 追加終了
-
+    // IV-V1-2-1 削除開始
     /**
      * デバッグログの出力を行うための MessageHandlingHelper です。
      */
-    private static final MessageHandlingHelper MHH = MessageHandlerUtil
-                    .getMessageHandlingHelper(ScBlExbizMonitorTarget2CL.class);
-
+    //private static final MessageHandlingHelper MHH = MessageHandlerUtil
+    //                .getMessageHandlingHelper(ScBlExbizMonitorTarget2CL.class);
+    // IV-V1-2-1 削除終了
     /**
      * 親画面です。
      */
@@ -368,7 +374,9 @@ public class ScBlExbizMonitorTarget2CL
         // 位置とサイズを設定(VisualEditorでは動的な処理を認識しない為、下記を規約とする)
         // 実行時及び商用環境にはコメントアウト(VisualEditor編集用)
         this.setContentPane(getMainPanel());
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735, 580));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735, 580));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 735 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT,  580 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
 
         // フォーカストラヴァーサルポリシーを生成
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();

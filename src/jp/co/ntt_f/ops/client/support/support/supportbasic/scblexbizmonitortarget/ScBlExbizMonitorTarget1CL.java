@@ -13,13 +13,18 @@ import java.util.List;
 import java.util.Map;
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -60,13 +65,14 @@ import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryComboBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryReqBO;
 import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportEntryResBO;
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
 /**
  * <p>[概 要] 対応情報変更(ＢＬ・業拡[監視対象])1/2です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, WebLogic 12.2.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/20 CWK2-0089 SI3 リソース改善 対応。
  *            2006/05/23 CWK2-0060FC 対応。
  *            2006/06/01 CWK2-0147FC 対応。
@@ -77,8 +83,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2008/01/23 v3_2-35 削除。
  *            2012/08/27 CWII-1533 SIバグ修正。
  *            2016/12/06 故障管理ID：0002506 対応。
- *            2018/06/04 CWIII-0927 修正。</p>
- * <p>Copyright(c) 2005,2018 NTT FACILITIES. All rights reserved.</p>
+ *            2018/06/04 CWIII-0927 修正。
+ *            2026/04/15 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/2/20 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -92,6 +99,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2012/08/27 林 範そく CWII-1533 SIバグ修正
  * @author 2016/12/06 李 恵真 故障管理ID：0002506 対応
  * @author 2018/06/04 鈴木 蒼也 CWIII-0927 修正
+ * @author 2026/04/15 久保田 萌実 IV-V1-2-1 変更
  */
 public class ScBlExbizMonitorTarget1CL
             extends AbstractSupportFrame
@@ -101,28 +109,27 @@ public class ScBlExbizMonitorTarget1CL
      * 履歴情報格納変数です。
      */
     private static final String rcsid = "$Id: ScBlExbizMonitorTarget1CL.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
-
+    // IV-V1-2-1 削除開始
     /**
      * デバッグログの出力を行うための MessageHandlingHelper です。
      */
-    private static final MessageHandlingHelper MHH = MessageHandlerUtil
-                    .getMessageHandlingHelper(ScBlExbizMonitorTarget1CL.class);
-
+    //private static final MessageHandlingHelper MHH = MessageHandlerUtil
+    //                .getMessageHandlingHelper(ScBlExbizMonitorTarget1CL.class);
     /**
      * 必須入力チェック です。
      */
     private static final String HISS_ERROR_MESSAGE_ID = "CF16002";
-
+    // IV-V1-2-1 削除終了
     /**
      * 電文ID です。
      */
     private static final String MESSAGE_ID = "BF0507";
-
-    /**
-     * 対応区分設定画面ID です。
-     */
-    private static final String TAIOU_KUBN_ID = "F010600";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 対応区分設定画面ID です。
+    // */
+    //private static final String TAIOU_KUBN_ID = "F010600";
+    // IV-V1-2-1 削除終了
     /**
      * 検索結果がゼロ件だった場合のメッセージIDです。
      */
@@ -137,12 +144,12 @@ public class ScBlExbizMonitorTarget1CL
      * 指定されたデータ存在しない場合のメッセージIDです。
      */
     private static final String SEARCH_RESULT_NOTEXIST = "CZ00014";
-
-    /**
-     * SQLエラーメッセージIDです。
-     */
-    private static final String SQL_ERROR = "CZ00101";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * SQLエラーメッセージIDです。
+    // */
+    //private static final String SQL_ERROR = "CZ00101";
+    // IV-V1-2-1 削除終了
     /**
      * 警報発生日時>警報復旧日時の警告メッセージＩＤです。
      */
@@ -165,12 +172,12 @@ public class ScBlExbizMonitorTarget1CL
      * 対応情報変更(ＢＬ・業拡[監視対象])1/2の画面名 です。
      */
     private static final String FUNCTION_NAME = "対応情報変更(ＢＬ・業拡[監視対象])1/2";
-
-    /**
-     * ビル検索の子画面から受け取った遷移パラメータです。
-     */
-    private List delivListBil = null;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * ビル検索の子画面から受け取った遷移パラメータです。
+    // */
+    //private List delivListBil = null;
+    // IV-V1-2-1 削除終了
     /**
      * 親画面です。
      */
@@ -210,12 +217,12 @@ public class ScBlExbizMonitorTarget1CL
      * 対応情報登録(ＢＬ[監視対象外])2/2画面です。
      */
     private ScBlExbizMonitorTarget2CL nextPage = null;
-
-    /**
-     * 更新が正常に完了のメッセージＩＤです。
-     */
-    private static final String REGIST_FINISHED_DIALOG = "CZ00015";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 更新が正常に完了のメッセージＩＤです。
+    // */
+    //private static final String REGIST_FINISHED_DIALOG = "CZ00015";
+    // IV-V1-2-1 削除終了
     /**
      * イベント有効・無効フラグです。
      */
@@ -257,12 +264,12 @@ public class ScBlExbizMonitorTarget1CL
      * ダイアログの処理種別コードです。
      */
     private int dialogKind = 0;
-
-    /**
-     * ダイアログの処理種別コード（変更完了OK）です。
-     */
-    private static final int DIALOG_KIND_REGOK = 1;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * ダイアログの処理種別コード（変更完了OK）です。
+    // */
+    //private static final int DIALOG_KIND_REGOK = 1;
+    // IV-V1-2-1 削除終了
     /**
      * ダイアログの処理種別コード（変更情報取得失敗）です。
      */
@@ -569,7 +576,9 @@ public class ScBlExbizMonitorTarget1CL
         // 実行時及び本番環境ではコメントアウト(VisualEditor編集用)
         // this.setBounds(0, 0, 835, 540);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 595));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 595));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 595 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // 画面項目のフォーカスを設定します。
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -1164,7 +1173,8 @@ public class ScBlExbizMonitorTarget1CL
         }
 
         // 画面検索条件の取得
-        String sisanCd = sisnkaiComboBox.getSelectedCode();
+        // IV-V1-2-1 削除行
+        //String sisanCd = sisnkaiComboBox.getSelectedCode();
 
         // リクエストＢＯを作成
         reqBO = getRequestBO();
@@ -2497,7 +2507,8 @@ public class ScBlExbizMonitorTarget1CL
         comboBox.addBaseComboBoxItem(empty);
 
         int idx = 0;
-        String bkcode = "";
+        // IV-V1-2-1 削除行
+        //String bkcode = "";
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 Map row = (Map) dataList.get(i);
@@ -2668,7 +2679,8 @@ public class ScBlExbizMonitorTarget1CL
      * @return 比較結果値
      */
     private boolean isStrEquals(String str1, String str2) {
-        boolean isEquals = false;
+        // IV-V1-2-1 削除行
+        //boolean isEquals = false;
         str1 = str1 == null ? "" : str1;
         str2 = str2 == null ? "" : str2;
         return str2.equals(str1);

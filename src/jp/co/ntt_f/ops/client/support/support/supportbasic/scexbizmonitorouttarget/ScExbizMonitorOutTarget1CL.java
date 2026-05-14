@@ -26,7 +26,11 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+// IV-V1-2-1 修正行
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -78,7 +82,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報変更(業拡[監視対象外])1/2画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/20 CWK2-0089 SI3 リソース改善 対応。
  *            2006/5/21 CWK2-0103 FC バグ修正。
  *            2006/05/23 CWK2-0060FC 対応。
@@ -90,8 +94,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2006/09/07 CWK2-0143MA 対応。
  *            2008/01/23 v3_2-35 削除。
  *            2012/04/02 II-V1-4 変更。
- *            2016/12/06 故障管理ID：0002506 対応。</p>
- * <p>Copyright(c) 2005,2016 NTT FACILITIES. All rights reserved.</p>
+ *            2016/12/06 故障管理ID：0002506 対応。
+ *            2026/02/20 IV-V1-2-1 削除。</p></p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/2/20 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -106,6 +111,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2008/01/23 阿部 雄太 v3_2-35 削除
  * @author 2012/04/02 水野 陽一 II-V1-4 変更
  * @author 2016/12/06 李 恵真 故障管理ID：0002506 対応
+ * @author 2026/02/20 久保田 萌実 IV-V1-2-1 削除
  */
 public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
             implements IMessageReceiver, ICustSearchCallBack, IExbizEquipSrchCallBack,
@@ -197,12 +203,12 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
      * 未来日時警告メッセージＩＤです。
      */
     private static final String IS_FUTURETIME_ERROR = "CZ00118";
-
-    /**
-     * 登録が正常に完了のメッセージＩＤです。
-     */
-    private static final String REGIST_FINISHED_DIALOG = "CZ00015";
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 登録が正常に完了のメッセージＩＤです。
+    // */
+    //private static final String REGIST_FINISHED_DIALOG = "CZ00015";
+    // IV-V1-2-1 削除終了
     /**
      * 検索結果がゼロ件だった場合のメッセージIDです。
      */
@@ -262,12 +268,12 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
      * ダイアログの処理種別コードです。
      */
     private int dialogKind = 0;
-
-    /**
-     * ダイアログの処理種別コード（変更完了OK）です。
-     */
-    private static final int DIALOG_KIND_REGOK = 1;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * ダイアログの処理種別コード（変更完了OK）です。
+    // */
+   //private static final int DIALOG_KIND_REGOK = 1;
+    // IV-V1-2-1 削除終了
     /**
      * ダイアログの処理種別コード（変更情報取得失敗）です。
      */
@@ -599,7 +605,9 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
         // タイトル
         this.setTitle(FUNCTION_NAME);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 615));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 615));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT,  615 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // フォーカスのセット
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -1648,21 +1656,22 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
      * @param errKind エラーの種類
      * @param errText エラーメッセージ文
      */
-    private void showInformMsgDlg(String errKind, String[] errText) {
-
-        SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
-        BaseDialog dialog = BaseDialog.createDialog(this,
-                this.getTitle(),
-                sdf.format(new Date()),
-                DialogConstants.BUTTON_KIND_OK,
-                DialogConstants.MESSAGE_KIND_INFORMATION,
-                errKind,
-                errText);
-
-        // ダイアログを表示します。
-        dialog.showDialog();
-    }
-
+    // IV-V1-2-1 削除開始
+//    private void showInformMsgDlg(String errKind, String[] errText) {
+//
+//        SimpleDateFormat sdf = new SimpleDateFormat("MM'/'dd' 'HH':'mm");
+//        BaseDialog dialog = BaseDialog.createDialog(this,
+//                this.getTitle(),
+//                sdf.format(new Date()),
+//                DialogConstants.BUTTON_KIND_OK,
+//                DialogConstants.MESSAGE_KIND_INFORMATION,
+//                errKind,
+//                errText);
+//
+//        // ダイアログを表示します。
+//        dialog.showDialog();
+//    }
+    // IV-V1-2-1 削除終了
     /**
      * <p>[概 要] 対応番号ラベルを返します。</p>
      * <p>[詳 細] 特にありません。</p>
@@ -2657,7 +2666,9 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
             userPanel.add(getUserBusyoLabel(), null);
             userPanel.add(getUserKaiText(), null);
             userPanel.add(getUserBusyoText(), null);
-            userPanel.add(getUserSearchButton(), null);
+            // IV-V1-2-1 削除開始
+            //userPanel.add(getUserSearchButton(), null);
+            // IV-V1-2-1 削除終了
         }
         return userPanel;
     }
@@ -2696,7 +2707,9 @@ public class ScExbizMonitorOutTarget1CL extends AbstractSupportFrame
             // CWK2-0103 FC 追加開始
             areaPanel.add(getGoukiText(), null);
             // CWK2-0103 FC 追加終了
-            areaPanel.add(getGyokakuSearchButton(), null);
+            // IV-V1-2-1 削除開始           
+            //areaPanel.add(getGyokakuSearchButton(), null);
+            // IV-V1-2-1 削除終了
             areaPanel.add(getClearButton(), null);
         }
         return areaPanel;

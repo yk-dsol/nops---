@@ -31,9 +31,10 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2007/01/19 v2_2-25,28 •ÏXB
  *            2007/01/31 v2_2-18 •ÏXB
  *            2007/04/16 CW22-0271SI •ÏXB
- *            2008/01/29 v3_2-365 •ÏXB</p>
- * <p>[ŠÂ ‹«] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ *            2008/01/29 v3_2-365 •ÏXB
+ *            2026/03/06 IV-V1-2-3 •ÏXB</p>
+ * <p>[ŠÂ ‹«] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author ‹v•Û ’
  * @author 2006/06/07 Œ´Œû ‰ë‘¥ CWK2-0137 PT2 ‘Î‰
@@ -42,6 +43,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2007/01/31 —› ‰Â v2_2-18  •ÏX
  * @author 2007/04/16 •û‰oŒd CW22-0271SI  ƒoƒOC³
  * @author 2008/01/29 •û‰oŒd v3_2-365 •ÏX
+ * @author 2026/03/06 ‹à ƒXƒqƒ‡ƒ“ IV-V1-2-3 •ÏX
  */
 public class ConfirmAlarmDetailCacheReader extends AbstractAlarmCacheReader {
 
@@ -257,6 +259,20 @@ public class ConfirmAlarmDetailCacheReader extends AbstractAlarmCacheReader {
             // ƒrƒ‹“ÁˆÙî•ñ—L–³ƒtƒ‰ƒO
             confirmAlarmDetailBillInfo.setBillTokuiFlg(billInfo.getBilTokuInfoFlg());
             // v3_2-365 ’Ç‰ÁI—¹
+            // IV-V1-2-3 ’Ç‰ÁŠJn
+            // ‚aŒn‚l‚iŒx•ñi‹¤—LjŒ”
+            confirmAlarmDetailBillInfo.setMjBComCnt(billInfo.getUdgenAlarmInfo().getMjBComCnt());
+            // ‚aŒn‚l‚mŒx•ñi‹¤—LjŒ”
+            confirmAlarmDetailBillInfo.setMnBComCnt(billInfo.getUdgenAlarmInfo().getMnBComCnt());
+            // ‚aŒn’ÊMˆÙíŒx•ñi‹¤—LjŒ”
+            confirmAlarmDetailBillInfo.setCommTrblBComCnt(billInfo.getUdgenAlarmInfo().getCommTrblBComCnt());
+            // ‚aŒn‚l‚iŒx•ñŒ”
+            confirmAlarmDetailBillInfo.setMjBCnt(billInfo.getUdgenAlarmInfo().getMjBCnt());
+            // ‚aŒn‚l‚mŒx•ñŒ”
+            confirmAlarmDetailBillInfo.setMnBCnt(billInfo.getUdgenAlarmInfo().getMnBCnt());
+            // ‚aŒn’ÊMˆÙíŒx•ñŒ”
+            confirmAlarmDetailBillInfo.setCommTrblBCnt(billInfo.getUdgenAlarmInfo().getCommTrblBCnt());
+            // IV-V1-2-3 ’Ç‰ÁI—¹
 
             // ƒrƒ‹î•ñ‚É•R‚Ã‚­Œx•ñî•ñ‚Ìæ“¾
             List alarmInfoList = billInfo.findAlarmInfoList(

@@ -1,16 +1,32 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.equipstatcompare;
 
+//IV-V1-2-1 追加行
+import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JScrollPane;
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -18,26 +34,28 @@ import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistory
 import jp.co.ntt_f.ops.common.constants.RenrakuKbnCdConstants;
 import jp.co.ntt_f.ops.message.cs.equipinfoget.regintmeasdisp.equipstatcompare.EquipInfoGetRsltBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableDataEvent;
-import com.klg.jclass.table.JCTableDataListener;
-import com.klg.jclass.table.JCTableEnum;
-
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableDataEvent;
+//import com.klg.jclass.table.JCTableDataListener;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備状態比較「テーブル」マウスアダプタです。</p>
  * <p>[詳 細] 設備状態比較画面の「テーブル」にマウスで右クリックされたときに
  * ポップアップメニューを表示させます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, JClass 6.4</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.4</p>
  * <p>[履 歴] 2006/07/11 CWK2-0304PT2 対応。
- *                  2012/03/29 II-V1-4 変更。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *                  2012/03/29 II-V1-4 変更。
+ *                  2026/02/10 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
  * @author 2006/07/11 伊藤正顕 CWK2-0304 PT2 故障修正
  * @author 2012/03/29 尹 喜眞 II-V1-4 変更
+ * @author 2026/02/10 竹村 昇丸 IV-V1-2-1 変更
  */
 final class EquipStatCompareMouseAdapter extends MouseAdapter {
 
@@ -87,34 +105,82 @@ final class EquipStatCompareMouseAdapter extends MouseAdapter {
         // マウスで右クリックされたとき
         // II-V1-4 変更行
         // if (event.getButton() == MouseEvent.BUTTON3) {
-        if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+        if (event.getButton() == MouseEvent.BUTTON3 || event.getButton() == MouseEvent.BUTTON1) {
 
+            //IV-V1-2-1 変更開始
+            //if (event.getComponent() instanceof BaseTable) {
+            //    BaseTable table = (BaseTable) event.getComponent();
             if (event.getComponent() instanceof BaseTable) {
                 BaseTable table = (BaseTable) event.getComponent();
                 // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
-                if (JCTableEnum.NOTFOUND == cpRow
-                    || JCTableEnum.NOTFOUND == cpColumn) {
-                    return;
-                }
+                //JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+                Point pt = event.getPoint();
+                //int cpRow = cp.row;
+                int cpRow = table.rowAtPoint(pt);
+                //int cpColumn = cp.column;
+                int cpColumn = table.columnAtPoint(pt);
+            //IV-V1-2-1 変更終了
+                //IV-V1-2-1 削除開始
+                //if (JCTableEnum.NOTFOUND == cpRow
+                //    || JCTableEnum.NOTFOUND == cpColumn) {
+                    //return;
+                //}
+                //IV-V1-2-1 削除終了
 
                 // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
-                // マウスで右クリックされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
-                // 行が所属する行グループを取得
-                IBaseTableRowGroup group = tableRow.getTableRowGroup();
-                if (group != null && group instanceof EquipStatCompareTableRow) {
+                //IV-V1-2-1 削除開始
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getDataSource();
 
-                    EquipStatCompareTableRow equipStatCompareTableRow =
-                        (EquipStatCompareTableRow) group;
-                    // 対象オブジェクトを作成
+                // マウスで右クリックされたテーブル行のインスタンスを取得
+                // IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                // // 行が所属する行グループを取得
+                // IBaseTableRowGroup group = tableRow.getTableRowGroup();
+                // if (group != null && group instanceof EquipStatCompareTableRow) {
+                //   //IV-V1-2-1 追加行
+                //   table.setSelection(group);
+
+                //     EquipStatCompareTableRow equipStatCompareTableRow =
+                //         (EquipStatCompareTableRow) group;
+                //     // 対象オブジェクトを作成
+                //     EquipStatCompareFilterMenuTarget target =
+                //         new EquipStatCompareFilterMenuTarget(equipStatCompareTableRow);
+                //     // コンテキストメニューを表示
+                //     menu.show(target, table, event.getX(), event.getY());
+                // }
+                //IV-V1-2-1 削除終了
+                if(cpRow < table.getRowCount() && cpRow >= 0 &&
+                       cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                    List tableData = table.getSnapShotGroupRowList();
+                    ArrayList<IBaseTableRow> tableViewData = new ArrayList<>();
+                    int rowCount = 0;
+                    for (int viewRowGroupCount = 0; viewRowGroupCount < tableData.size(); viewRowGroupCount++){
+                        EquipStatCompareTableRow viewGroup = (EquipStatCompareTableRow) tableData.get(viewRowGroupCount);
+                        rowCount = viewGroup.getGroupRowCount();
+                        for (int rowNum = 0; rowNum < rowCount; rowNum++) {
+                            IBaseTableRow tableViewRow = viewGroup.getTableRow(rowNum);
+                            if (!tableViewRow.isHidden()) {
+                                tableViewData.add(tableViewRow);
+                            }
+                        }
+                    }
+                
+                    // マウスでクリックされたテーブル行のインスタンスを取得
+                    IBaseTableRow tableRow = (IBaseTableRow) tableViewData.get(cpRow);
+                    // 選択行のカウントを行グループの１行目に合わせる
+                    if (!(tableRow.getGroupRowIndex() == 0)) {
+                        cpRow = cpRow - (tableRow.getGroupRowIndex());
+                    }
+                    // 行が所属する行グループを取得
+                    EquipStatCompareTableRow group = (EquipStatCompareTableRow) tableRow.getTableRowGroup();
                     EquipStatCompareFilterMenuTarget target =
-                        new EquipStatCompareFilterMenuTarget(equipStatCompareTableRow);
+                    new EquipStatCompareFilterMenuTarget(group);
+                    table.setSelectionFilter(group,cpRow);
+                    JScrollPane equipStatCompareSPane = equipStatCompareCL.getSPane();
+                    equipStatCompareSPane.setViewportView(table);
                     // コンテキストメニューを表示
+                    if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
                     menu.show(target, table, event.getX(), event.getY());
+                    }
                 }
             }
         }
@@ -148,8 +214,10 @@ final class EquipStatCompareMouseAdapter extends MouseAdapter {
         //CWK2-0304PT2 修正開始
 //        filterPopupMenu
 //            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(equipStatCompareCL));
+        // IV-V1-2-1 削除開始
+        //filterPopupMenu
+        //    .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(equipStatCompareCL));
+        // IV-V1-2-1 削除終了
         //CWK2-0304PT2 修正終了
 
         // 「イベント履歴」
@@ -568,10 +636,12 @@ final class EquipStatCompareMouseAdapter extends MouseAdapter {
      * <p>[備 考] 特にありません。</p>
      * @return データモデルアダプタ
      */
-    TableDataAdapter createTableDataListener() {
+    // IV-V1-2-1 削除開始
+    //TableDataAdapter createTableDataListener() {
 
-        return new TableDataAdapter(menu);
-    }
+        //return new TableDataAdapter(menu);
+    //}
+    // IV-V1-2-1 削除終了
 }
 
 /**
@@ -579,24 +649,26 @@ final class EquipStatCompareMouseAdapter extends MouseAdapter {
  * <p>[詳 細] 設備状態比較画面の「テーブル」のデータモデルが変更された時にポップアップメニューが表示されていた場合
  * そのポップアップメニューを非表示にします。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/10 IV-V1-2-1 対応。
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則
+ * @author 2026/02/10 竹村 昇丸 IV-V1-2-1 変更
  */
 
-
-class TableDataAdapter implements JCTableDataListener {
+// IV-V1-2-1 削除開始
+//class TableDataAdapter implements JCTableDataListener {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: EquipStatCompareMouseAdapter.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
+    //private static final String rcsid = "$Id: EquipStatCompareMouseAdapter.java,v 1.1.1.1 2017/04/26 10:02:12 cvs Exp $";
 
     /**
      * コンテキストメニューです。
      */
-    private BaseFilterPopupMenu menu = null;
+    //private BaseFilterPopupMenu menu = null;
 
 
     /**
@@ -605,10 +677,10 @@ class TableDataAdapter implements JCTableDataListener {
      * <p>[備 考] 特にありません。</p>
      * @param newMenu コンテキストメニュー
      */
-    TableDataAdapter(BaseFilterPopupMenu newMenu) {
+    //TableDataAdapter(BaseFilterPopupMenu newMenu) {
 
-        menu = newMenu;
-    }
+        //menu = newMenu;
+    //}
 
     /**
      * <p>[概 要] テーブルデータモデルが変更されたことをリスナーに通知します。</p>
@@ -616,16 +688,17 @@ class TableDataAdapter implements JCTableDataListener {
      * <p>[備 考] 特にありません。</p>
      * @param tableDataEvent テーブルデータイベント
      */
-    public void dataChanged(JCTableDataEvent tableDataEvent) {
+    //public void dataChanged(JCTableDataEvent tableDataEvent) {
 
         // テーブルのデータが変更されたときにポップアップを表示している行と現在表示している行が
         // 同じとは限らないのでテーブルのデータが変更されたときはポップアップメニューを消去する。
 
-        if (menu != null && menu.isVisible()) {
-            menu.setVisible(false);
-        }
-    }
-}
+        //if (menu != null && menu.isVisible()) {
+            //menu.setVisible(false);
+        //}
+    //}
+//}
+// IV-V1-2-1 削除終了
 
 /*
  * $Log: EquipStatCompareMouseAdapter.java,v $

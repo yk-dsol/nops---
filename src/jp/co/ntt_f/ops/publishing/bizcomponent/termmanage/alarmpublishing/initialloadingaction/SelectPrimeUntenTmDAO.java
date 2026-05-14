@@ -23,14 +23,16 @@ import jp.co.ntt_f.ops.common.util.db.ResultSetWrap;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2, Oracle JDBC Driver 23.8.0</p>
  * <p>[履 歴] 2005/12/6 CWK2-0274PT 対応。
  *            2005/12/13 CWK2-0290PT 対応。
- *            2006/6/6 CWK2-0120PT2 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ *            2006/6/6 CWK2-0120PT2 対応。
+ *            2026/2/9  IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 笹本 雅也
  * @author 2006/6/6 戸谷 孝太郎 CWK2-0120PT2 バグ修正
+ * @author 2026/2/9 石井 大樹 IV-V1-2-3 変更
  * @see AbstractSelectDAO
  */
 public final class SelectPrimeUntenTmDAO extends AbstractSelectDAO {
@@ -85,6 +87,9 @@ public final class SelectPrimeUntenTmDAO extends AbstractSelectDAO {
         sb.append("SOTI.A_SISNKAI_CD, ");
         sb.append("SOTI.A_SINSETU_FLG, ");
         sb.append("SISNKAI.A_GYK_FLG, ");
+        // IV-V1-2-3 追加開始
+        sb.append("SISNKAI.A_SISNKAI_NM, ");
+        // IV-V1-2-3 追加終了
         sb.append("UNTEN.A_ENGBATSBT_CD, ");
         sb.append("UNTEN.A_SOUCHI_COND, ");
         sb.append("UNTEN.A_UNTEN_DT, ");
@@ -156,6 +161,9 @@ public final class SelectPrimeUntenTmDAO extends AbstractSelectDAO {
             //row.setUntenImTm(rs.getInt("A_UNTEN_IM_TM"));
             row.setUntenImTm(rsWrap.getIntNull("A_UNTEN_IM_TM"));
             //CWK2-0120PT2 修正終了
+            //IV-V1-2-3 追加開始
+            row.setSisnkaiNm(rs.getString("A_SISNKAI_NM"));
+            //IV-V1-2-3 追加終了
 
             if (MHH.isDebug()) {
                 //CWK2-0120PT2 修正開始
@@ -166,7 +174,7 @@ public final class SelectPrimeUntenTmDAO extends AbstractSelectDAO {
 //                + ", A_ENGBATSBT_CD = " + rs.getString("A_ENGBATSBT_CD")
 //                + ", A_SOUCHI_COND = " + rs.getInt("A_SOUCHI_COND")
 //                + ", A_UNTEN_DT = " + rs.getTimestamp("A_UNTEN_DT")
-//                + ", A_UNTEN_IM_TM = " + rs.getInt("A_UNTEN_IM_TM"));
+//                + ", A_UNTEN_IM_TM = " + rs.getInt("A_UNTEN_IM_TM")
                 MHH.debug(row.toString());
                 //CWK2-0120PT2 修正終了
             }

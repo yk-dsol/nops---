@@ -6,8 +6,8 @@ import java.awt.event.ActionListener;
 //import java.util.Map;
 // CWK2-0032 PT2 削除終了
 import javax.swing.JPasswordField;
-
-import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
@@ -20,10 +20,13 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.util.BasePlainDocument;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.operation.base.AbstractOperationFrame;
-import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup.RemoteCtrlSetupCL;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup.RemoteCtrlSetupCL;
 // CWK2-0032 PT2 削除開始
 //import jp.co.ntt_f.ops.client.operation.remotectrl.remotectrlsetup.remotectrlsetup.RemoteCtrlSetupReceParamCP;
 // CWK2-0032 PT2 削除終了
@@ -32,7 +35,8 @@ import jp.co.ntt_f.ops.client.support.general.menuindicator.menuindicator.MenuIn
 //import jp.co.ntt_f.ops.common.constants.FunctionNumConstants;
 //import jp.co.ntt_f.ops.common.constants.UserDivCdConstants;
 // CWK2-0032 PT2 削除終了
-import jp.co.nttcom.parts.io.MessageHandlingHelper;
+// IV-V1-2-1 削除行
+//import jp.co.nttcom.parts.io.MessageHandlingHelper;
 // CWK2-0032 PT2 削除開始
 //import jp.co.nttf.sso.common.SSOConst;
 //import jp.co.nttf.sso.wrapper.SSOFacade;
@@ -45,14 +49,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/05/30 CWK2-0032 PT2 対応。</p>
  * <p>[履 歴] 2007/06/04 故障管理ID:0000354 対応。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/06 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 西村 正英
  * @author 2006/05/30 梅崎 聡 CWK2-0032 PT2 故障対応
  * @author 2007/06/04 原口 雅則 故障管理ID:0000354 対応
+ * @author 2026/03/06 竹村 昇丸 IV-V1-2-1 変更
  */
 public class RemoteCtrlPswdInputCL extends AbstractOperationFrame {
 
@@ -70,13 +76,13 @@ public class RemoteCtrlPswdInputCL extends AbstractOperationFrame {
      * 機能名に遠隔制御パスワード入力の画面名を設定します。
      */
     private static final String FUNCTION_NAME = "遠隔制御用パスワード入力";
-
-    /**
-     * デバッグログを出力するための MessageHandlingHelper です。
-     */
-    private static final MessageHandlingHelper MHH = MessageHandlerUtil
-        .getMessageHandlingHelper(RemoteCtrlPswdInputCL.class);
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * デバッグログを出力するための MessageHandlingHelper です。
+    // */
+    //private static final MessageHandlingHelper MHH = MessageHandlerUtil
+    //    .getMessageHandlingHelper(RemoteCtrlPswdInputCL.class);
+    // IV-V1-2-1 削除終了
     /**
      * 遠隔制御パスワード入力画面の表示領域の高さです。
      */
@@ -133,12 +139,12 @@ public class RemoteCtrlPswdInputCL extends AbstractOperationFrame {
      * 機能終了フラグです。
      */
     private boolean endFuncFlag;
-
-    /**
-     * 遠隔制御設定画面です。
-     */
-    private RemoteCtrlSetupCL remoteCtrlSetupCL;
-
+    // IV-V1-2-1 削除開始
+    ///**
+    // * 遠隔制御設定画面です。
+    // */
+    //private RemoteCtrlSetupCL remoteCtrlSetupCL;
+    // IV-V1-2-1 削除終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -163,7 +169,10 @@ public class RemoteCtrlPswdInputCL extends AbstractOperationFrame {
         // タイトル
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH, VIEW_HEIGHT));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH, VIEW_HEIGHT));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, VIEW_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, VIEW_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // contentPaneプロパティを設定
         this.setContentPane(getMainPanel());
 

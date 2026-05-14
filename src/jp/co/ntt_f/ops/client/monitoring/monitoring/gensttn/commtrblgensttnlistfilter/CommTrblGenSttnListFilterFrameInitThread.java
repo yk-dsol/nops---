@@ -58,7 +58,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            使用するためには外部での同期が必要になります。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
  * <p>[履 歴] 2006/3/6 CWK2-0225 PT 対応。
- *            2006/08/24 CWK2-0087 FC2 対応。</p>
+ *            2006/08/24 CWK2-0087 FC2 対応。
  * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 原口 雅則

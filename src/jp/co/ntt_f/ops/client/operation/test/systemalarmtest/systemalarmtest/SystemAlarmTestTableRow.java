@@ -5,20 +5,31 @@ import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.misc.StringUtil;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 // v3_1-56 追加行
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//IV-V1-2-1 修正開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+//IV-V1-2-1 修正終了
 import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuTarget;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
 // v3_2-365 追加行
@@ -50,14 +61,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] システム警報試験テーブル行です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, JClass 6.3</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, JClass 6.3</p>
  * <p>[履 歴] 2007/11/08 v3_1-56,v3_2-365 変更</p>
  * <p>[履 歴] 2008/02/13 CW31-0172 SI 修正</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/26 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鎌田 佳代子
  * @author 2007/11/08 原口 雅則 v3_1-56,v3_2-365 変更
  * @author 2008/02/13 原口 雅則 CW31-0172 SI 修正
+ * @author 2026/02/26 竹村 昇丸 IV-V1-2-1 削除
  */
 final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
     IFilterMenuTarget {
@@ -239,8 +252,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newExecuteFlg 実行フラグ
      */
     public void setExecuteFlg(boolean newExecuteFlg) {
-
-        executeFlg = newExecuteFlg;
+        //IV-V1-2-1 削除行
+        //executeFlg = newExecuteFlg;
     }
 
 
@@ -251,8 +264,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return 実行フラグ
      */
     public boolean isExecuteFlg() {
-
-        return executeFlg;
+        //IV-V1-2-1 修正行
+        //return executeFlg;
+        return false;
     }
 
 
@@ -263,8 +277,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return 強制実行フラグ
      */
     public int getCompulExecuteFlg() {
-
-        return compulExecuteFlg;
+        //IV-V1-2-1 修正行
+        //return compulExecuteFlg;
+        return Integer.MIN_VALUE;
     }
 
 
@@ -275,8 +290,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newCompulExecuteFlg 強制実行フラグ
      */
     public void setCompulExecuteFlg(int newCompulExecuteFlg) {
-
-        compulExecuteFlg = newCompulExecuteFlg;
+        //IV-V1-2-1 削除行
+        //compulExecuteFlg = newCompulExecuteFlg;
     }
 
 
@@ -287,8 +302,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return サービスセンタ情報
      */
     public ServcntInfoBO getServcntInfoBO() {
-
-        return servcntInfoBO;
+        //IV-V1-2-1 修正行
+        //return servcntInfoBO;
+        return null;
     }
 
 
@@ -299,8 +315,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newServcntInfoBO サービスセンタ情報
      */
     public void setServcntInfoBO(ServcntInfoBO newServcntInfoBO) {
-
-        servcntInfoBO = newServcntInfoBO;
+        //IV-V1-2-1 削除行
+        //servcntInfoBO = newServcntInfoBO;
     }
 
 
@@ -311,8 +327,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return 情報転送装置情報
      */
     public InfoTransEquipInfoBO getInfoTransEquipInfoBO() {
-
-        return infoTransEquipInfoBO;
+        //IV-V1-2-1 修正行
+        //return infoTransEquipInfoBO;
+        return null;
     }
 
 
@@ -323,8 +340,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newInfoTransEquipInfoBO 情報転送装置情報
      */
     public void setInfoTransEquipInfoBO(InfoTransEquipInfoBO newInfoTransEquipInfoBO) {
-
-        infoTransEquipInfoBO = newInfoTransEquipInfoBO;
+        //IV-V1-2-1 削除行
+        //infoTransEquipInfoBO = newInfoTransEquipInfoBO;
     }
 
 
@@ -342,18 +359,21 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
                 ServcntInfoBO newServcntInfoBO,
                 InfoTransEquipInfoBO newInfoTransEquipInfoBO) {
 
-        SystemAlarmTestTableRow tableRow
-            = new SystemAlarmTestTableRow(newFrameCL);
-        tableRow.setServcntInfoBO(newServcntInfoBO);
-        tableRow.setInfoTransEquipInfoBO(newInfoTransEquipInfoBO);
-        tableRow.setInfoTransEquipInfo(newInfoTransEquipInfoBO, true);
-        tableRow.setDataCellStyle();
-        // v3_1-56 追加開始
-        tableRow.setTbseBInfo(new SystemAlarmTestTbseBInfo());
-        tableRow.setHidden(!newInfoTransEquipInfoBO.isSystemAlarmTestTargetFlg());
-        // v3_1-56 追加終了
-
-        return tableRow;
+        //IV-V1-2-1 修正開始
+//        SystemAlarmTestTableRow tableRow
+//            = new SystemAlarmTestTableRow(newFrameCL);
+//        tableRow.setServcntInfoBO(newServcntInfoBO);
+//        tableRow.setInfoTransEquipInfoBO(newInfoTransEquipInfoBO);
+//        tableRow.setInfoTransEquipInfo(newInfoTransEquipInfoBO, true);
+//        tableRow.setDataCellStyle();
+//        // v3_1-56 追加開始
+//        tableRow.setTbseBInfo(new SystemAlarmTestTbseBInfo());
+//        tableRow.setHidden(!newInfoTransEquipInfoBO.isSystemAlarmTestTargetFlg());
+//        // v3_1-56 追加終了
+//
+//        return tableRow;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -365,44 +385,46 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearSystemAlarmTestRsltInfo() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        // 試験結果（Ｍ系・ＭＮ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
-        // 試験結果（Ｍ系・ＭＪ）をクリア
-        row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
-        // 試験結果（Ｂ系・ＭＮ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
-        // 試験結果（Ｂ系・ＭＪ）をクリア
-        row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
-        // 発生中警報（Ｍ系・ＳＭＪ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOSMJM);
-        // 発生中警報（Ｍ系・ＭＪ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMJM);
-        // 発生中警報（Ｍ系・停電）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOTEIM);
-        // 発生中警報（Ｍ系・ＭＮ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMNM);
-        // 発生中警報（Ｂ系・ＭＪ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMJB);
-        // 発生中警報（Ｂ系・ＭＮ）をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMNB);
-        // 試験状態をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SKNJIS);
-        // 試験実施日時をクリア
-        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENMDT);
-
-        // v3_1-56 追加開始
-        // 試験結果（Ｍ系・ＭＮ）をクリア
-        rsltInfo.setSknKekkaMnm("");
-        // 試験結果（Ｍ系・ＭＪ）をクリア
-        rsltInfo.setSknKekkaMjm("");
-        // 試験結果（Ｂ系・ＭＮ）をクリア
-        rsltInfo.setSknKekkaMnb("");
-        // 試験結果（Ｂ系・ＭＪ）をクリア
-        rsltInfo.setSknKekkaMjb("");
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        // 試験結果（Ｍ系・ＭＮ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
+//        // 試験結果（Ｍ系・ＭＪ）をクリア
+//        row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
+//        // 試験結果（Ｂ系・ＭＮ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
+//        // 試験結果（Ｂ系・ＭＪ）をクリア
+//        row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
+//        // 発生中警報（Ｍ系・ＳＭＪ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOSMJM);
+//        // 発生中警報（Ｍ系・ＭＪ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMJM);
+//        // 発生中警報（Ｍ系・停電）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOTEIM);
+//        // 発生中警報（Ｍ系・ＭＮ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMNM);
+//        // 発生中警報（Ｂ系・ＭＪ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMJB);
+//        // 発生中警報（Ｂ系・ＭＮ）をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_KEIHOMNB);
+//        // 試験状態をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SKNJIS);
+//        // 試験実施日時をクリア
+//        row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENMDT);
+//
+//        // v3_1-56 追加開始
+//        // 試験結果（Ｍ系・ＭＮ）をクリア
+//        rsltInfo.setSknKekkaMnm("");
+//        // 試験結果（Ｍ系・ＭＪ）をクリア
+//        rsltInfo.setSknKekkaMjm("");
+//        // 試験結果（Ｂ系・ＭＮ）をクリア
+//        rsltInfo.setSknKekkaMnb("");
+//        // 試験結果（Ｂ系・ＭＪ）をクリア
+//        rsltInfo.setSknKekkaMjb("");
         // v3_1-56 追加終了
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -415,118 +437,119 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
     void updateTableRow(
             AbstractSystemAlarmTestResponseMsgBO rsltMessage, int pattern) {
 
-        if (rsltMessage instanceof SystemAlarmTestActReplyMsgBO) {
-            // 応答電文がシステム警報試験実施依頼応答の場合
-
-            if (MHH.isDebug()) {
-                MHH.debug("応答電文がシステム警報試験実施依頼応答です");
-            }
-
-            SystemAlarmTestActReplyMsgBO reply = (SystemAlarmTestActReplyMsgBO) rsltMessage;
-
-            // v3_1-56 追加開始
-            // Ｍ系警報通知有り設定
-            if (reply.getKeihorInfoMKei() != null) {
-                // 警報通知有りを設定
-                setKeihorInfoMKei(reply.getKeihorInfoMKei());
-            }
-            // Ｂ系警報通知有り設定
-            if (reply.getKeihorInfoBKei() != null) {
-                // 警報通知有りを設定
-                setKeihorInfoBKei(reply.getKeihorInfoBKei());
-            }
-            // v3_1-56 追加終了
-
-            // CW31-0172 SI 追加開始
-            // 警報通知有りを設定
-            if (reply.getKeihorInfoMKei() != null) {
-                setAlarmNoticeMKei();
-            }
-            if (infoTransEquipInfoBO.getKanniReId() == null
-                    || "".equals(infoTransEquipInfoBO.getKanniReId().trim())) {
-                if (tbseBInfo.isAlarmNoticeUm()) {
-                    setAlarmNoticeBKei();
-                }
-            } else {
-                if (reply.getKeihorInfoBKei() != null) {
-                    setAlarmNoticeBKei();
-                }
-            }
-            // CW31-0172 SI 追加終了
-
-            // 試験結果を設定
-            setSknKekkaColumn(reply.getSikenkmCd(), reply.getSikenkbCd(), 0);
-
-            if (pattern == 0) {
-                // 発生中警報を設定
-                setKeihoColumn(reply.getKeihoSmjmFlg(), reply.getKeihoMjmFlg(),
-                        reply.getKeihoTeimFlg(), reply.getKeihoMnmFlg(),
-                        reply.getKeihoMjbFlg(), reply.getKeihoMnbFlg());
-                // 試験実施日時を設定
-                setSikenMdtColumn("実施中", 0);
-
-            // CW31-0172 SI 削除開始
-            // v3_1-56 追加開始
-            //} else if (pattern == 2) {
-            //    // 警報通知有りを設定
-            //    if (reply.getKeihorInfoMKei() != null) {
-            //        setAlarmNoticeMKei();
-            //    }
-            //    if (infoTransEquipInfoBO.getKanniReId() == null) {
-            //        if (tbseBInfo.isAlarmNoticeUm()) {
-            //            setAlarmNoticeBKei();
-            //        }
-            //    } else {
-            //        if (reply.getKeihorInfoBKei() != null) {
-            //            setAlarmNoticeBKei();
-            //        }
-            //    }
-            // v3_1-56 追加終了
-            // CW31-0172 SI 削除終了
-
-            } else {
-                // 試験状態を設定
-                setSknjColumn(reply.getSknjisCd());
-            }
-
-        } else if (rsltMessage instanceof SystemAlarmTestRsltGetReplyMsgBO) {
-            // 応答電文がシステム警報試験結果取得応答の場合
-
-            if (MHH.isDebug()) {
-                MHH.debug("応答電文がシステム警報試験結果取得応答です");
-            }
-
-            SystemAlarmTestRsltGetReplyMsgBO reply = (SystemAlarmTestRsltGetReplyMsgBO) rsltMessage;
-
-            if (pattern == 0) {
-                // 結果が正常（完了）の場合
-
-                if (reply.getServcntInfoBO() != null && reply.getInfoTransEquipInfoBO() != null) {
-                    setServcntInfoBO(reply.getServcntInfoBO());
-                    setInfoTransEquipInfoBO(reply.getInfoTransEquipInfoBO());
-                    // ビル、フロア、設備・号器、ビルツールチップを設定
-                    setInfoTransEquipInfo(reply.getInfoTransEquipInfoBO(), false);
-                }
-            }
-
-            // 試験結果を設定
-            setSknKekkaColumn(reply.getSikenkmCd(), reply.getSikenkbCd(), 1);
-
-            // 試験状態を設定
-            setSknjColumn(reply.getSknjisCd());
-
-            if (pattern == 0
-                    && reply.getSikenMdt() != null) {
-
-                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmm");
-                String sikenMdt = dateFormat.format(reply.getSikenMdt());
-                // 試験実施日時を設定
-                setSikenMdtColumn(formatDate(sikenMdt), 1);
-            }
-
-
-        }
-
+        //IV-V1-2-1 削除開始
+//        if (rsltMessage instanceof SystemAlarmTestActReplyMsgBO) {
+//            // 応答電文がシステム警報試験実施依頼応答の場合
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("応答電文がシステム警報試験実施依頼応答です");
+//            }
+//
+//            SystemAlarmTestActReplyMsgBO reply = (SystemAlarmTestActReplyMsgBO) rsltMessage;
+//
+//            // v3_1-56 追加開始
+//            // Ｍ系警報通知有り設定
+//            if (reply.getKeihorInfoMKei() != null) {
+//                // 警報通知有りを設定
+//                setKeihorInfoMKei(reply.getKeihorInfoMKei());
+//            }
+//            // Ｂ系警報通知有り設定
+//            if (reply.getKeihorInfoBKei() != null) {
+//                // 警報通知有りを設定
+//                setKeihorInfoBKei(reply.getKeihorInfoBKei());
+//            }
+//            // v3_1-56 追加終了
+//
+//            // CW31-0172 SI 追加開始
+//            // 警報通知有りを設定
+//            if (reply.getKeihorInfoMKei() != null) {
+//                setAlarmNoticeMKei();
+//            }
+//            if (infoTransEquipInfoBO.getKanniReId() == null
+//                    || "".equals(infoTransEquipInfoBO.getKanniReId().trim())) {
+//                if (tbseBInfo.isAlarmNoticeUm()) {
+//                    setAlarmNoticeBKei();
+//                }
+//            } else {
+//                if (reply.getKeihorInfoBKei() != null) {
+//                    setAlarmNoticeBKei();
+//                }
+//            }
+//            // CW31-0172 SI 追加終了
+//
+//            // 試験結果を設定
+//            setSknKekkaColumn(reply.getSikenkmCd(), reply.getSikenkbCd(), 0);
+//
+//            if (pattern == 0) {
+//                // 発生中警報を設定
+//                setKeihoColumn(reply.getKeihoSmjmFlg(), reply.getKeihoMjmFlg(),
+//                        reply.getKeihoTeimFlg(), reply.getKeihoMnmFlg(),
+//                        reply.getKeihoMjbFlg(), reply.getKeihoMnbFlg());
+//                // 試験実施日時を設定
+//                setSikenMdtColumn("実施中", 0);
+//
+//            // CW31-0172 SI 削除開始
+//            // v3_1-56 追加開始
+//            //} else if (pattern == 2) {
+//            //    // 警報通知有りを設定
+//            //    if (reply.getKeihorInfoMKei() != null) {
+//            //        setAlarmNoticeMKei();
+//            //    }
+//            //    if (infoTransEquipInfoBO.getKanniReId() == null) {
+//            //        if (tbseBInfo.isAlarmNoticeUm()) {
+//            //            setAlarmNoticeBKei();
+//            //        }
+//            //    } else {
+//            //        if (reply.getKeihorInfoBKei() != null) {
+//            //            setAlarmNoticeBKei();
+//            //        }
+//            //    }
+//            // v3_1-56 追加終了
+//            // CW31-0172 SI 削除終了
+//
+//            } else {
+//                // 試験状態を設定
+//                setSknjColumn(reply.getSknjisCd());
+//            }
+//
+//        } else if (rsltMessage instanceof SystemAlarmTestRsltGetReplyMsgBO) {
+//            // 応答電文がシステム警報試験結果取得応答の場合
+//
+//            if (MHH.isDebug()) {
+//                MHH.debug("応答電文がシステム警報試験結果取得応答です");
+//            }
+//
+//            SystemAlarmTestRsltGetReplyMsgBO reply = (SystemAlarmTestRsltGetReplyMsgBO) rsltMessage;
+//
+//            if (pattern == 0) {
+//                // 結果が正常（完了）の場合
+//
+//                if (reply.getServcntInfoBO() != null && reply.getInfoTransEquipInfoBO() != null) {
+//                    setServcntInfoBO(reply.getServcntInfoBO());
+//                    setInfoTransEquipInfoBO(reply.getInfoTransEquipInfoBO());
+//                    // ビル、フロア、設備・号器、ビルツールチップを設定
+//                    setInfoTransEquipInfo(reply.getInfoTransEquipInfoBO(), false);
+//                }
+//            }
+//
+//            // 試験結果を設定
+//            setSknKekkaColumn(reply.getSikenkmCd(), reply.getSikenkbCd(), 1);
+//
+//            // 試験状態を設定
+//            setSknjColumn(reply.getSknjisCd());
+//
+//            if (pattern == 0
+//                    && reply.getSikenMdt() != null) {
+//
+//                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmm");
+//                String sikenMdt = dateFormat.format(reply.getSikenMdt());
+//                // 試験実施日時を設定
+//                setSikenMdtColumn(formatDate(sikenMdt), 1);
+//            }
+//
+//
+//        }
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -541,129 +564,131 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private void setSknKekkaColumn(int sikenkmCd, int sikenkbCd, int replyKbn) {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        // 試験結果（Ｍ系・ＭＮ）を設定
-        if (sikenkmCd != NullValueConstants.INT_NULL) {
-            row1.setValueAt(getMnSknKekkaNm(sikenkmCd), SystemAlarmTestConstants.INDEX_SIKENKM);
-            row1.setCellStyleAt(createSknKekkaMnmCellStyle(sikenkmCd),
-                    SystemAlarmTestConstants.INDEX_SIKENKM);
-            // v3_1-56 追加行
-            rsltInfo.setSknKekkaMnm(getMnSknKekkaNm(sikenkmCd));
-        }
-
-        // 試験結果（Ｍ系・ＭＪ）を設定
-        if (sikenkmCd != NullValueConstants.INT_NULL) {
-            String mjSknKekkaNm = "";
-            if (sikenkmCd != SikenKMCdConstants.MJ_MN) {
-                mjSknKekkaNm = getMjSknKekkaNm(sikenkmCd);
-            }
-            row2.setValueAt(mjSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKM);
-            row2.setCellStyleAt(createSknKekkaMjmCellStyle(sikenkmCd),
-                    SystemAlarmTestConstants.INDEX_SIKENKM);
-            // v3_1-56 追加行
-            rsltInfo.setSknKekkaMjm(mjSknKekkaNm);
-        }
-
-
-        // 現在の試験結果（Ｂ系・ＭＮ）
-        String currentMnSknKekkaNm = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-        // 現在の試験結果（Ｂ系・ＭＪ）
-        String currentMjSknKekkaNm = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-
-        if (MHH.isDebug()) {
-            MHH.debug("応答区分 [" + replyKbn + "]");
-            MHH.debug("現在の試験結果（Ｂ系・ＭＮ） [" + currentMnSknKekkaNm + "]");
-            MHH.debug("現在の試験結果（Ｂ系・ＭＪ） [" + currentMjSknKekkaNm + "]");
-        }
-
-        // 試験結果（Ｂ系・ＭＮ）を設定
-        if (sikenkbCd != NullValueConstants.INT_NULL) {
-            String mnSknKekkaNm = getMnSknKekkaNm(sikenkbCd);
-
-            if (replyKbn == 1) {
-                // 試験結果取得の場合
-
-                if (sikenkbCd == SikenKBCdConstants.ORDER) {
-                    // 試験結果Ｂ系ＣＤが"検出順序異常"の場合
-
-                    if (currentMnSknKekkaNm != null
-                            && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                        // 現在の設定値が"○"の場合、上書きしない
-                        mnSknKekkaNm = currentMnSknKekkaNm;
-                    } else {
-
-                        if (currentMjSknKekkaNm != null
-                                && currentMjSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                            // ＭＪが"○"の場合、"●"を設定
-                            mnSknKekkaNm = TEXT_BLACK_CIRCLE;
-                        }
-                    }
-
-
-                } else {
-                    if (currentMnSknKekkaNm != null
-                            && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                        // 現在の設定値が"○"の場合、上書きしない
-                        mnSknKekkaNm = currentMnSknKekkaNm;
-                    }
-                }
-            }
-
-            row1.setValueAt(mnSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKB);
-            row1.setCellStyleAt(createSknKekkaMnbCellStyle(sikenkbCd, mnSknKekkaNm),
-                    SystemAlarmTestConstants.INDEX_SIKENKB);
-            // v3_1-56 追加開始
-            rsltInfo.setSknKekkaMnb(mnSknKekkaNm);
-        }
-
-        // 試験結果（Ｂ系・ＭＪ）を設定
-        if (sikenkbCd != NullValueConstants.INT_NULL) {
-            String mjSknKekkaNm = getMjSknKekkaNm(sikenkbCd);
-
-            if (replyKbn == 1) {
-                // 試験結果取得の場合
-
-                if (currentMjSknKekkaNm != null
-                        && currentMjSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                    // 現在の設定値が"○"の場合、上書きしない
-                    mjSknKekkaNm = currentMjSknKekkaNm;
-                } else {
-
-                    if (sikenkbCd == SikenKBCdConstants.MJ_MN) {
-                        // 試験結果Ｂ系ＣＤが"ＭＪ／ＭＮ試験異常"の場合
-
-                        // 発生中警報（Ｂ系・ＭＪ）
-                        String keihoMjb = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJB);
-                        // 発生中警報（Ｂ系・ＭＮ）
-                        String keihoMnb = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNB);
-
-                        if ((keihoMjb == null || keihoMjb.equals(""))
-                                && (keihoMnb == null || keihoMnb.equals(""))) {
-                            // 発生中警報（Ｂ系・ＭＪ）、発生中警報（Ｂ系・ＭＮ）が両方とも
-                            // 警報なしの場合、""を設定
-                            mjSknKekkaNm = "";
-                        }
-                    }
-                    if (sikenkbCd == SikenKBCdConstants.ORDER) {
-                        // 試験結果Ｂ系ＣＤが"検出順序異常"の場合
-
-                        if (currentMnSknKekkaNm != null
-                                && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                            // ＭＮが"○"の場合、"●"を設定
-                            mjSknKekkaNm = TEXT_BLACK_CIRCLE;
-                        }
-                    }
-                }
-            }
-
-            row2.setValueAt(mjSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKB);
-            row2.setCellStyleAt(createSknKekkaMjbCellStyle(sikenkbCd),
-                    SystemAlarmTestConstants.INDEX_SIKENKB);
-            // v3_1-56 追加行
-            rsltInfo.setSknKekkaMjb(mjSknKekkaNm);
-        }
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        // 試験結果（Ｍ系・ＭＮ）を設定
+//        if (sikenkmCd != NullValueConstants.INT_NULL) {
+//            row1.setValueAt(getMnSknKekkaNm(sikenkmCd), SystemAlarmTestConstants.INDEX_SIKENKM);
+//            row1.setCellStyleAt(createSknKekkaMnmCellStyle(sikenkmCd),
+//                    SystemAlarmTestConstants.INDEX_SIKENKM);
+//            // v3_1-56 追加行
+//            rsltInfo.setSknKekkaMnm(getMnSknKekkaNm(sikenkmCd));
+//        }
+//
+//        // 試験結果（Ｍ系・ＭＪ）を設定
+//        if (sikenkmCd != NullValueConstants.INT_NULL) {
+//            String mjSknKekkaNm = "";
+//            if (sikenkmCd != SikenKMCdConstants.MJ_MN) {
+//                mjSknKekkaNm = getMjSknKekkaNm(sikenkmCd);
+//            }
+//            row2.setValueAt(mjSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKM);
+//            row2.setCellStyleAt(createSknKekkaMjmCellStyle(sikenkmCd),
+//                    SystemAlarmTestConstants.INDEX_SIKENKM);
+//            // v3_1-56 追加行
+//            rsltInfo.setSknKekkaMjm(mjSknKekkaNm);
+//        }
+//
+//
+//        // 現在の試験結果（Ｂ系・ＭＮ）
+//        String currentMnSknKekkaNm = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//        // 現在の試験結果（Ｂ系・ＭＪ）
+//        String currentMjSknKekkaNm = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//
+//        if (MHH.isDebug()) {
+//            MHH.debug("応答区分 [" + replyKbn + "]");
+//            MHH.debug("現在の試験結果（Ｂ系・ＭＮ） [" + currentMnSknKekkaNm + "]");
+//            MHH.debug("現在の試験結果（Ｂ系・ＭＪ） [" + currentMjSknKekkaNm + "]");
+//        }
+//
+//        // 試験結果（Ｂ系・ＭＮ）を設定
+//        if (sikenkbCd != NullValueConstants.INT_NULL) {
+//            String mnSknKekkaNm = getMnSknKekkaNm(sikenkbCd);
+//
+//            if (replyKbn == 1) {
+//                // 試験結果取得の場合
+//
+//                if (sikenkbCd == SikenKBCdConstants.ORDER) {
+//                    // 試験結果Ｂ系ＣＤが"検出順序異常"の場合
+//
+//                    if (currentMnSknKekkaNm != null
+//                            && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                        // 現在の設定値が"○"の場合、上書きしない
+//                        mnSknKekkaNm = currentMnSknKekkaNm;
+//                    } else {
+//
+//                        if (currentMjSknKekkaNm != null
+//                                && currentMjSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                            // ＭＪが"○"の場合、"●"を設定
+//                            mnSknKekkaNm = TEXT_BLACK_CIRCLE;
+//                        }
+//                    }
+//
+//
+//                } else {
+//                    if (currentMnSknKekkaNm != null
+//                            && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                        // 現在の設定値が"○"の場合、上書きしない
+//                        mnSknKekkaNm = currentMnSknKekkaNm;
+//                    }
+//                }
+//            }
+//
+//            row1.setValueAt(mnSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKB);
+//            row1.setCellStyleAt(createSknKekkaMnbCellStyle(sikenkbCd, mnSknKekkaNm),
+//                    SystemAlarmTestConstants.INDEX_SIKENKB);
+//            // v3_1-56 追加開始
+//            rsltInfo.setSknKekkaMnb(mnSknKekkaNm);
+//        }
+//
+//        // 試験結果（Ｂ系・ＭＪ）を設定
+//        if (sikenkbCd != NullValueConstants.INT_NULL) {
+//            String mjSknKekkaNm = getMjSknKekkaNm(sikenkbCd);
+//
+//            if (replyKbn == 1) {
+//                // 試験結果取得の場合
+//
+//                if (currentMjSknKekkaNm != null
+//                        && currentMjSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                    // 現在の設定値が"○"の場合、上書きしない
+//                    mjSknKekkaNm = currentMjSknKekkaNm;
+//                } else {
+//
+//                    if (sikenkbCd == SikenKBCdConstants.MJ_MN) {
+//                        // 試験結果Ｂ系ＣＤが"ＭＪ／ＭＮ試験異常"の場合
+//
+//                        // 発生中警報（Ｂ系・ＭＪ）
+//                        String keihoMjb = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMJB);
+//                        // 発生中警報（Ｂ系・ＭＮ）
+//                        String keihoMnb = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_KEIHOMNB);
+//
+//                        if ((keihoMjb == null || keihoMjb.equals(""))
+//                                && (keihoMnb == null || keihoMnb.equals(""))) {
+//                            // 発生中警報（Ｂ系・ＭＪ）、発生中警報（Ｂ系・ＭＮ）が両方とも
+//                            // 警報なしの場合、""を設定
+//                            mjSknKekkaNm = "";
+//                        }
+//                    }
+//                    if (sikenkbCd == SikenKBCdConstants.ORDER) {
+//                        // 試験結果Ｂ系ＣＤが"検出順序異常"の場合
+//
+//                        if (currentMnSknKekkaNm != null
+//                                && currentMnSknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                            // ＭＮが"○"の場合、"●"を設定
+//                            mjSknKekkaNm = TEXT_BLACK_CIRCLE;
+//                        }
+//                    }
+//                }
+//            }
+//
+//            row2.setValueAt(mjSknKekkaNm, SystemAlarmTestConstants.INDEX_SIKENKB);
+//            row2.setCellStyleAt(createSknKekkaMjbCellStyle(sikenkbCd),
+//                    SystemAlarmTestConstants.INDEX_SIKENKB);
+//            // v3_1-56 追加行
+//            rsltInfo.setSknKekkaMjb(mjSknKekkaNm);
+//        }
+      //IV-V1-2-1 削除終了
 
     }
 
@@ -683,61 +708,63 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
             int keihoSmjmFlg, int keihoMjmFlg, int keihoTeimFlg,
             int keihoMnmFlg, int keihoMjbFlg, int keihoMnbFlg) {
 
-        IBaseTableRow row1 = getTableRow(0);
-
-        // 発生中警報（Ｍ系・ＳＭＪ）を設定
-        String text = "";
-        if (keihoSmjmFlg == KeihoSmjmFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOSMJM);
-        row1.setCellStyleAt(createKeihoCellStyle(0),
-                SystemAlarmTestConstants.INDEX_KEIHOSMJM);
-
-        // 発生中警報（Ｍ系・ＭＪ）を設定
-        text = "";
-        if (keihoMjmFlg == KeihoMjmFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMJM);
-        row1.setCellStyleAt(createKeihoCellStyle(1),
-                SystemAlarmTestConstants.INDEX_KEIHOMJM);
-
-        // 発生中警報（Ｍ系・停電）を設定
-        text = "";
-        if (keihoTeimFlg == KeihoTeiMFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOTEIM);
-        row1.setCellStyleAt(createKeihoCellStyle(3),
-                SystemAlarmTestConstants.INDEX_KEIHOTEIM);
-
-        // 発生中警報（Ｍ系・ＭＮ）を設定
-        text = "";
-        if (keihoMnmFlg == KeihoMnmFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMNM);
-        row1.setCellStyleAt(createKeihoCellStyle(2),
-                SystemAlarmTestConstants.INDEX_KEIHOMNM);
-
-        // 発生中警報（Ｂ系・ＭＪ）を設定
-        text = "";
-        if (keihoMjbFlg == KeihoMjbFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMJB);
-        row1.setCellStyleAt(createKeihoCellStyle(1),
-                SystemAlarmTestConstants.INDEX_KEIHOMJB);
-
-        // 発生中警報（Ｂ系・ＭＮ）を設定
-        text = "";
-        if (keihoMnbFlg == KeihoMnbFlgConstants.FLAG_ON) {
-            text = TEXT_BLACK_CIRCLE;
-        }
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMNB);
-        row1.setCellStyleAt(createKeihoCellStyle(2),
-                SystemAlarmTestConstants.INDEX_KEIHOMNB);
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//
+//        // 発生中警報（Ｍ系・ＳＭＪ）を設定
+//        String text = "";
+//        if (keihoSmjmFlg == KeihoSmjmFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOSMJM);
+//        row1.setCellStyleAt(createKeihoCellStyle(0),
+//                SystemAlarmTestConstants.INDEX_KEIHOSMJM);
+//
+//        // 発生中警報（Ｍ系・ＭＪ）を設定
+//        text = "";
+//        if (keihoMjmFlg == KeihoMjmFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMJM);
+//        row1.setCellStyleAt(createKeihoCellStyle(1),
+//                SystemAlarmTestConstants.INDEX_KEIHOMJM);
+//
+//        // 発生中警報（Ｍ系・停電）を設定
+//        text = "";
+//        if (keihoTeimFlg == KeihoTeiMFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOTEIM);
+//        row1.setCellStyleAt(createKeihoCellStyle(3),
+//                SystemAlarmTestConstants.INDEX_KEIHOTEIM);
+//
+//        // 発生中警報（Ｍ系・ＭＮ）を設定
+//        text = "";
+//        if (keihoMnmFlg == KeihoMnmFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMNM);
+//        row1.setCellStyleAt(createKeihoCellStyle(2),
+//                SystemAlarmTestConstants.INDEX_KEIHOMNM);
+//
+//        // 発生中警報（Ｂ系・ＭＪ）を設定
+//        text = "";
+//        if (keihoMjbFlg == KeihoMjbFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMJB);
+//        row1.setCellStyleAt(createKeihoCellStyle(1),
+//                SystemAlarmTestConstants.INDEX_KEIHOMJB);
+//
+//        // 発生中警報（Ｂ系・ＭＮ）を設定
+//        text = "";
+//        if (keihoMnbFlg == KeihoMnbFlgConstants.FLAG_ON) {
+//            text = TEXT_BLACK_CIRCLE;
+//        }
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_KEIHOMNB);
+//        row1.setCellStyleAt(createKeihoCellStyle(2),
+//                SystemAlarmTestConstants.INDEX_KEIHOMNB);
+          //IV-V1-2-1 削除終了
 
     }
 
@@ -750,16 +777,18 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private void setSknjColumn(String sknjisCd) {
 
-        IBaseTableRow row1 = getTableRow(0);
-
-        // 試験状態を設定
-        String text = "";
-        if (sknjisCd != null) {
-            text = getSknjisNm(sknjisCd);
-            if (text != null) {
-                row1.setValueAt(text, SystemAlarmTestConstants.INDEX_SKNJIS);
-            }
-        }
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//
+//        // 試験状態を設定
+//        String text = "";
+//        if (sknjisCd != null) {
+//            text = getSknjisNm(sknjisCd);
+//            if (text != null) {
+//                row1.setValueAt(text, SystemAlarmTestConstants.INDEX_SKNJIS);
+//            }
+//        }
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -773,12 +802,14 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setSikenMdtColumn(String text, int pattern) {
 
-        IBaseTableRow row1 = getTableRow(0);
-
-        // 試験実施日時を設定
-        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_SIKENMDT);
-        row1.setCellStyleAt(createSikenMdtCellStyle(pattern),
-                SystemAlarmTestConstants.INDEX_SIKENMDT);
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//
+//        // 試験実施日時を設定
+//        row1.setValueAt(text, SystemAlarmTestConstants.INDEX_SIKENMDT);
+//        row1.setCellStyleAt(createSikenMdtCellStyle(pattern),
+//                SystemAlarmTestConstants.INDEX_SIKENMDT);
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -792,19 +823,22 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private String getSknjisNm(String sknjisCd) {
 
-        SknjisNmInfoBO[] sknjisNmInfoBO
-            = frameCL.getInitInfo().getSknjisNmInfoBO();
-
-        int length = 0;
-        if (sknjisNmInfoBO != null) {
-            length = sknjisNmInfoBO.length;
-        }
-        for (int i = 0; i < length; i++) {
-            if (sknjisCd.equals(sknjisNmInfoBO[i].getSknjisCd())) {
-                return sknjisNmInfoBO[i].getSknjisNm();
-            }
-        }
-        return "？？？？？？？";
+        //IV-V1-2-1 修正開始
+//        SknjisNmInfoBO[] sknjisNmInfoBO
+//            = frameCL.getInitInfo().getSknjisNmInfoBO();
+//
+//        int length = 0;
+//        if (sknjisNmInfoBO != null) {
+//            length = sknjisNmInfoBO.length;
+//        }
+//        for (int i = 0; i < length; i++) {
+//            if (sknjisCd.equals(sknjisNmInfoBO[i].getSknjisCd())) {
+//                return sknjisNmInfoBO[i].getSknjisNm();
+//            }
+//        }
+//        return "？？？？？？？";
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -817,16 +851,19 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private String getMnSknKekkaNm(int sikenkCd) {
 
-        SknKekkaNmInfoBO[] sknKekkaNmInfo
-        = frameCL.getInitInfo().getSknKekkaNmInfoBO();
-
-        for (int i = 0; i < sknKekkaNmInfo.length; i++) {
-            if (sikenkCd == sknKekkaNmInfo[i].getSknKekkaCd()) {
-                return sknKekkaNmInfo[i].getMnSknKekkaNm();
-            }
-        }
-
-        return "？";
+        //IV-V1-2-1 修正開始
+//        SknKekkaNmInfoBO[] sknKekkaNmInfo
+//        = frameCL.getInitInfo().getSknKekkaNmInfoBO();
+//
+//        for (int i = 0; i < sknKekkaNmInfo.length; i++) {
+//            if (sikenkCd == sknKekkaNmInfo[i].getSknKekkaCd()) {
+//                return sknKekkaNmInfo[i].getMnSknKekkaNm();
+//            }
+//        }
+//
+//        return "？";
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -839,16 +876,19 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private String getMjSknKekkaNm(int sikenkCd) {
 
-        SknKekkaNmInfoBO[] sknKekkaNmInfo
-        = frameCL.getInitInfo().getSknKekkaNmInfoBO();
-
-        for (int i = 0; i < sknKekkaNmInfo.length; i++) {
-            if (sikenkCd == sknKekkaNmInfo[i].getSknKekkaCd()) {
-                return sknKekkaNmInfo[i].getMjSknKekkaNm();
-            }
-        }
-
-        return "？";
+        //IV-V1-2-1 修正開始
+//        SknKekkaNmInfoBO[] sknKekkaNmInfo
+//        = frameCL.getInitInfo().getSknKekkaNmInfoBO();
+//
+//        for (int i = 0; i < sknKekkaNmInfo.length; i++) {
+//            if (sikenkCd == sknKekkaNmInfo[i].getSknKekkaCd()) {
+//                return sknKekkaNmInfo[i].getMjSknKekkaNm();
+//            }
+//        }
+//
+//        return "？";
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -861,76 +901,78 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private void setInfoTransEquipInfo(InfoTransEquipInfoBO newInfoTransEquipInfoBO, boolean initFlg) {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        if (initFlg) {
-            // 選択チェックボックスを設定
-            row1.setValueAt(getCheckBoxSelection(), SystemAlarmTestConstants.INDEX_SELECT);
-        }
-
-        // ビルを設定
-        row1.setValueAt(createBillText(
-                newInfoTransEquipInfoBO.getBillId(),
-                newInfoTransEquipInfoBO.getBlrankCd(),
-                newInfoTransEquipInfoBO.getBlrankNm(),
-                newInfoTransEquipInfoBO.getBillNm()), SystemAlarmTestConstants.INDEX_BILL);
-
-
-        // ビルツールチップをクリア
-        List toolTipText = getToolTipText();
-        if (toolTipText != null) {
-            toolTipText.clear();
-        }
-
-        // ビルツールチップを設定
-        addToolTipText(new JCCellRange(
-                0, SystemAlarmTestConstants.INDEX_BILL, 1, SystemAlarmTestConstants.INDEX_BILL),
-                SystemAlarmTestCL.createToolTipText(
-                        newInfoTransEquipInfoBO.getBillId(),
-                        newInfoTransEquipInfoBO.getBillKnm(),
-                        newInfoTransEquipInfoBO.getSisnkaiNm()));
-
-        // フロアを設定
-        row1.setValueAt(newInfoTransEquipInfoBO.getFloorNm(), SystemAlarmTestConstants.INDEX_FLOOR);
-
-        String[] equipGoki = createEquipGokiText(newInfoTransEquipInfoBO.getXferRid(),
-                                                newInfoTransEquipInfoBO.getXferCnm(),
-                                                newInfoTransEquipInfoBO.getXferKnm(),
-                                                newInfoTransEquipInfoBO.getGoki());
-        // 設備・号器を設定
-        row1.setValueAt(equipGoki[0], SystemAlarmTestConstants.INDEX_EQUIPGOKI);
-        row2.setValueAt(equipGoki[1], SystemAlarmTestConstants.INDEX_EQUIPGOKI);
-
-        // v3_2-365 追加開始
-        // 特異情報有無（ビル）を設定
-        if (newInfoTransEquipInfoBO.getTokuiInfoFlgBill() == TokuiInfoUmConstants.ARI) {
-            // 特異情報有りマークを設定
-            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_BILL);
-            // 特異情報有りツールチップを設定
-            addToolTipText(new JCCellRange(
-                    0, SystemAlarmTestConstants.INDEX_TOKUI_BILL, 1, SystemAlarmTestConstants.INDEX_TOKUI_BILL),
-                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
-        }
-        // 特異情報有無（情報転送装置）を設定
-        if (newInfoTransEquipInfoBO.getTokuiInfoFlgXfer() == TokuiInfoUmConstants.ARI) {
-            // 特異情報有りマークを設定
-            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
-            // 特異情報有りツールチップを設定
-            addToolTipText(new JCCellRange(
-                    0, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI, 1, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI),
-                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
-        }
-        // 特異情報有無（ＳＩＲＵ）を設定
-        if (newInfoTransEquipInfoBO.getTokuiInfoFlgSiru() == TokuiInfoUmConstants.ARI) {
-            // 特異情報有りマークを設定
-            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
-            // 特異情報有りツールチップを設定
-            addToolTipText(new JCCellRange(
-                    0, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI, 1, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI),
-                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
-        }
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        if (initFlg) {
+//            // 選択チェックボックスを設定
+//            row1.setValueAt(getCheckBoxSelection(), SystemAlarmTestConstants.INDEX_SELECT);
+//        }
+//
+//        // ビルを設定
+//        row1.setValueAt(createBillText(
+//                newInfoTransEquipInfoBO.getBillId(),
+//                newInfoTransEquipInfoBO.getBlrankCd(),
+//                newInfoTransEquipInfoBO.getBlrankNm(),
+//                newInfoTransEquipInfoBO.getBillNm()), SystemAlarmTestConstants.INDEX_BILL);
+//
+//
+//        // ビルツールチップをクリア
+//        List toolTipText = getToolTipText();
+//        if (toolTipText != null) {
+//            toolTipText.clear();
+//        }
+//
+//        // ビルツールチップを設定
+//        addToolTipText(new JCCellRange(
+//                0, SystemAlarmTestConstants.INDEX_BILL, 1, SystemAlarmTestConstants.INDEX_BILL),
+//                SystemAlarmTestCL.createToolTipText(
+//                        newInfoTransEquipInfoBO.getBillId(),
+//                        newInfoTransEquipInfoBO.getBillKnm(),
+//                        newInfoTransEquipInfoBO.getSisnkaiNm()));
+//
+//        // フロアを設定
+//        row1.setValueAt(newInfoTransEquipInfoBO.getFloorNm(), SystemAlarmTestConstants.INDEX_FLOOR);
+//
+//        String[] equipGoki = createEquipGokiText(newInfoTransEquipInfoBO.getXferRid(),
+//                                                newInfoTransEquipInfoBO.getXferCnm(),
+//                                                newInfoTransEquipInfoBO.getXferKnm(),
+//                                                newInfoTransEquipInfoBO.getGoki());
+//        // 設備・号器を設定
+//        row1.setValueAt(equipGoki[0], SystemAlarmTestConstants.INDEX_EQUIPGOKI);
+//        row2.setValueAt(equipGoki[1], SystemAlarmTestConstants.INDEX_EQUIPGOKI);
+//
+//        // v3_2-365 追加開始
+//        // 特異情報有無（ビル）を設定
+//        if (newInfoTransEquipInfoBO.getTokuiInfoFlgBill() == TokuiInfoUmConstants.ARI) {
+//            // 特異情報有りマークを設定
+//            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_BILL);
+//            // 特異情報有りツールチップを設定
+//            addToolTipText(new JCCellRange(
+//                    0, SystemAlarmTestConstants.INDEX_TOKUI_BILL, 1, SystemAlarmTestConstants.INDEX_TOKUI_BILL),
+//                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
+//        }
+//        // 特異情報有無（情報転送装置）を設定
+//        if (newInfoTransEquipInfoBO.getTokuiInfoFlgXfer() == TokuiInfoUmConstants.ARI) {
+//            // 特異情報有りマークを設定
+//            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
+//            // 特異情報有りツールチップを設定
+//            addToolTipText(new JCCellRange(
+//                    0, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI, 1, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI),
+//                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
+//        }
+//        // 特異情報有無（ＳＩＲＵ）を設定
+//        if (newInfoTransEquipInfoBO.getTokuiInfoFlgSiru() == TokuiInfoUmConstants.ARI) {
+//            // 特異情報有りマークを設定
+//            row1.setValueAt(ImageIconConstants.IMAGE_TOKUI_L.getImage(), SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
+//            // 特異情報有りツールチップを設定
+//            addToolTipText(new JCCellRange(
+//                    0, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI, 1, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI),
+//                    SystemAlarmTestConstants.TOOLTIPTEXT_TOKUI_ARI);
+//        }
         // v3_2-365 追加終了
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -947,9 +989,12 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
     private String createBillText(String billId, int blrankCd, String blrankNm,
         String billNm) {
 
-        String blrankText = blrankNm != null ? blrankNm : "";
-        String billText = billNm != null ? billNm : "";
-        return blrankText + billText;
+        //IV-V1-2-1 修正開始
+//        String blrankText = blrankNm != null ? blrankNm : "";
+//        String billText = billNm != null ? billNm : "";
+//        return blrankText + billText;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
     /**
@@ -968,32 +1013,35 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
     private String[] createEquipGokiText(long xferRid, String xferCnm,
                             String xferKnm, int goki) {
 
-        String[] equipGoki = new String[2];
-
-        String setEquip = "";
-        if (xferCnm != null) {
-            setEquip = xferCnm.trim() + " ";
-        }
-
-        String setGoki = "";
-        if (goki != NullValueConstants.INT_NULL) {
-
-            setGoki = String.valueOf(goki);
-        } else {
-
-            setGoki = "????";
-        }
-
-        equipGoki[0] = StringUtil.rightPadding(setEquip, " ", 31)
-                        + StringUtil.leftPadding(setGoki, " ", 4);
-
-        if (xferKnm != null) {
-            equipGoki[1] = xferKnm.trim();
-        } else {
-            equipGoki[1] = "－";
-        }
-
-        return equipGoki;
+        //IV-V1-2-1 修正開始
+//        String[] equipGoki = new String[2];
+//
+//        String setEquip = "";
+//        if (xferCnm != null) {
+//            setEquip = xferCnm.trim() + " ";
+//        }
+//
+//        String setGoki = "";
+//        if (goki != NullValueConstants.INT_NULL) {
+//
+//            setGoki = String.valueOf(goki);
+//        } else {
+//
+//            setGoki = "????";
+//        }
+//
+//        equipGoki[0] = StringUtil.rightPadding(setEquip, " ", 31)
+//                        + StringUtil.leftPadding(setGoki, " ", 4);
+//
+//        if (xferKnm != null) {
+//            equipGoki[1] = xferKnm.trim();
+//        } else {
+//            equipGoki[1] = "－";
+//        }
+//
+//        return equipGoki;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1005,11 +1053,12 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param chkBox 選択チェックボックス
      */
     private void chkBoxActionPerformed(ActionEvent event, BaseCheckBox chkBox) {
-
+        //IV-V1-2-1 削除開始
         // v3_1-56 変更開始
         //frameCL.chkBoxActionPerformed(event, chkBox);
         frameCL.chkBoxActionPerformed(event, chkBox, this);
         // v3_1-56 変更終了
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1021,22 +1070,25 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCheckBox getCheckBoxSelection() {
 
-        // 選択チェックボックスを作成
-        final BaseCheckBox chkBox = new BaseCheckBox();
-        // 選択チェックボックスのアクションを設定
-        chkBox.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                chkBoxActionPerformed(e, chkBox);
-            }
-        });
-        // 選択チェックボックスのサイズを設定
-        chkBox.setSize(20, 20);
-        // 選択チェックボックスを非選択状態に設定
-        chkBox.setSelected(false);
-        // 選択チェックボックスを透明化に設定
-        chkBox.setOpaque(false);
-
-        return chkBox;
+        //IV-V1-2-1 修正開始
+//        // 選択チェックボックスを作成
+//        final BaseCheckBox chkBox = new BaseCheckBox();
+//        // 選択チェックボックスのアクションを設定
+//        chkBox.addActionListener(new ActionListener() {
+//            public void actionPerformed(ActionEvent e) {
+//                chkBoxActionPerformed(e, chkBox);
+//            }
+//        });
+//        // 選択チェックボックスのサイズを設定
+//        chkBox.setSize(20, 20);
+//        // 選択チェックボックスを非選択状態に設定
+//        chkBox.setSelected(false);
+//        // 選択チェックボックスを透明化に設定
+//        chkBox.setOpaque(false);
+//
+//        return chkBox;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1048,14 +1100,16 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setEnabledSelChkBox(boolean enabled) {
 
-        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
-                SystemAlarmTestConstants.INDEX_SELECT);
-
-        if (chkBox != null) {
-
-            // チェックボックスの活性状態を設定
-            chkBox.setEnabled(enabled);
-        }
+        //IV-V1-2-1 削除開始
+//        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
+//                SystemAlarmTestConstants.INDEX_SELECT);
+//
+//        if (chkBox != null) {
+//
+//            // チェックボックスの活性状態を設定
+//            chkBox.setEnabled(enabled);
+//        }
+        //IV-V1-2-1 削除終了
 
     }
 
@@ -1068,25 +1122,27 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setSelectedSelChkBox(boolean selected) {
 
-        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
-                SystemAlarmTestConstants.INDEX_SELECT);
-
-        if (chkBox != null) {
-
-            // v3_1-56 変更開始
-            // チェックボックスの選択状態を設定
-            //chkBox.setSelected(selected);
-            if (!isHidden()) {
-                // 表示されている行の場合
-
-                // チェックボックスの選択状態を設定
-                chkBox.setSelected(selected);
-            }
-            if (frameCL.getCheckBoxNonDisp().isSelected() && !isSelectedSelChkBox()) {
-                setHidden(true);
-            }
-            // v3_1-56 変更終了
-        }
+        //IV-V1-2-1 削除開始
+//        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
+//                SystemAlarmTestConstants.INDEX_SELECT);
+//
+//        if (chkBox != null) {
+//
+//            // v3_1-56 変更開始
+//            // チェックボックスの選択状態を設定
+//            //chkBox.setSelected(selected);
+//            if (!isHidden()) {
+//                // 表示されている行の場合
+//
+//                // チェックボックスの選択状態を設定
+//                chkBox.setSelected(selected);
+//            }
+//            if (frameCL.getCheckBoxNonDisp().isSelected() && !isSelectedSelChkBox()) {
+//                setHidden(true);
+//            }
+//            // v3_1-56 変更終了
+//        }
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1098,14 +1154,16 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     boolean isSelectedSelChkBox() {
 
-        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
-                SystemAlarmTestConstants.INDEX_SELECT);
-
-        if (chkBox != null) {
-
-            // チェックボックスの選択状態を返す
-            return chkBox.isSelected();
-        }
+        //IV-V1-2-1 削除開始
+//        BaseCheckBox chkBox = (BaseCheckBox) getTableRow(0).getValueAt(
+//                SystemAlarmTestConstants.INDEX_SELECT);
+//
+//        if (chkBox != null) {
+//
+//            // チェックボックスの選択状態を返す
+//            return chkBox.isSelected();
+//        }
+        //IV-V1-2-1 削除終了
         return false;
     }
 
@@ -1118,9 +1176,11 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setSikenMdtCellStyle(int pattern) {
 
-        IBaseTableRow row = getTableRow(0);
-        row.setCellStyleAt(createSikenMdtCellStyle(pattern),
-                SystemAlarmTestConstants.INDEX_SIKENMDT);
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row = getTableRow(0);
+//        row.setCellStyleAt(createSikenMdtCellStyle(pattern),
+//                SystemAlarmTestConstants.INDEX_SIKENMDT);
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1133,30 +1193,33 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createSikenMdtCellStyle(int pattern) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        if (pattern == 0) {
-            // 文字色：赤、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_DURING_SIKEN);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        } else if (pattern == 1) {
-            // 文字色：青、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_SIKEN_MDT);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        } else {
-            // 文字色：黒、強調表示なし
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-            cellStyle.setFont(FontFactory.getDefaultPlainFont());
-        }
-
-        // ボーダーサイドを |￣| に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        if (pattern == 0) {
+//            // 文字色：赤、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_DURING_SIKEN);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        } else if (pattern == 1) {
+//            // 文字色：青、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_SIKEN_MDT);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        } else {
+//            // 文字色：黒、強調表示なし
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//            cellStyle.setFont(FontFactory.getDefaultPlainFont());
+//        }
+//
+//        // ボーダーサイドを |￣| に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1169,27 +1232,30 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createSknKekkaMnmCellStyle(int sikenkCd) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        if (sikenkCd == SikenKMCdConstants.NOMAL
-                || sikenkCd == SikenKMCdConstants.MJ) {
-            // 文字色：黄、強調表示なし
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
-            cellStyle.setFont(FontFactory.getDefaultPlainFont());
-        } else {
-            // 文字色：赤、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        }
-
-        // ボーダーサイドを |￣| に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        if (sikenkCd == SikenKMCdConstants.NOMAL
+//                || sikenkCd == SikenKMCdConstants.MJ) {
+//            // 文字色：黄、強調表示なし
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
+//            cellStyle.setFont(FontFactory.getDefaultPlainFont());
+//        } else {
+//            // 文字色：赤、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        }
+//
+//        // ボーダーサイドを |￣| に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1202,27 +1268,30 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createSknKekkaMjmCellStyle(int sikenkCd) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        if (sikenkCd == SikenKMCdConstants.NOMAL
-                || sikenkCd == SikenKMCdConstants.MN) {
-            // 文字色：赤、強調表示なし
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
-            cellStyle.setFont(FontFactory.getDefaultPlainFont());
-        } else {
-            // 文字色：赤、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        }
-
-        // ボーダーサイドを |＿| に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        if (sikenkCd == SikenKMCdConstants.NOMAL
+//                || sikenkCd == SikenKMCdConstants.MN) {
+//            // 文字色：赤、強調表示なし
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
+//            cellStyle.setFont(FontFactory.getDefaultPlainFont());
+//        } else {
+//            // 文字色：赤、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        }
+//
+//        // ボーダーサイドを |＿| に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1236,42 +1305,45 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createSknKekkaMnbCellStyle(int sikenkCd, String sknKekkaNm) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        if (sikenkCd == SIKENKCD_OBLINE) {
-            // 文字色：黒、強調表示なし
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-            cellStyle.setFont(FontFactory.getDefaultPlainFont());
-        } else if (sikenkCd == SikenKBCdConstants.MN
-                || sikenkCd == SikenKBCdConstants.MJ_MN) {
-            if (sknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
-                // ○の場合、文字色：黄
-                cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
-            } else {
-                // ○以外の場合、文字色：赤
-                cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
-            }
-            // 強調表示
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        } else if (sikenkCd == SikenKBCdConstants.ORDER
-                || sikenkCd == SIKENKCD_COMMTRBL) {
-            // 文字色：赤、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        } else {
-            // 文字色：黄、強調表示
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
-            cellStyle.setFont(FontFactory.getDefaultBoldFont());
-        }
-
-        // ボーダーサイドを |￣| に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        if (sikenkCd == SIKENKCD_OBLINE) {
+//            // 文字色：黒、強調表示なし
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//            cellStyle.setFont(FontFactory.getDefaultPlainFont());
+//        } else if (sikenkCd == SikenKBCdConstants.MN
+//                || sikenkCd == SikenKBCdConstants.MJ_MN) {
+//            if (sknKekkaNm.equals(TEXT_WHITE_CIRCLE)) {
+//                // ○の場合、文字色：黄
+//                cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
+//            } else {
+//                // ○以外の場合、文字色：赤
+//                cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
+//            }
+//            // 強調表示
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        } else if (sikenkCd == SikenKBCdConstants.ORDER
+//                || sikenkCd == SIKENKCD_COMMTRBL) {
+//            // 文字色：赤、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_TRBL);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        } else {
+//            // 文字色：黄、強調表示
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
+//            cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//        }
+//
+//        // ボーダーサイドを |￣| に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_TOP);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1284,20 +1356,23 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createSknKekkaMjbCellStyle(int sikenkCd) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        // 文字色：赤、強調表示
-        cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
-        cellStyle.setFont(FontFactory.getDefaultBoldFont());
-
-        // ボーダーサイドを |＿| に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
-            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        // 文字色：赤、強調表示
+//        cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
+//        cellStyle.setFont(FontFactory.getDefaultBoldFont());
+//
+//        // ボーダーサイドを |＿| に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_LEFT
+//            | JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_BOTTOM);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 修正終了
     }
 
 
@@ -1310,29 +1385,32 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private BaseCellStyle createKeihoCellStyle(int pattern) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-
-        if (pattern == 0) {
-            // 文字色：赤
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_SMJ);
-        } else if (pattern == 1) {
-            // 文字色：赤
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
-        } else if (pattern == 2) {
-            // 文字色：黄
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
-        } else {
-            // 文字色：緑
-            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_POWERFAIL);
-        }
-
-        // ボーダーサイドを □ に設定
-        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//
+//        if (pattern == 0) {
+//            // 文字色：赤
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_SMJ);
+//        } else if (pattern == 1) {
+//            // 文字色：赤
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MJ);
+//        } else if (pattern == 2) {
+//            // 文字色：黄
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_MN);
+//        } else {
+//            // 文字色：緑
+//            cellStyle.setForeground(SystemAlarmTestConstants.CHAR_POWERFAIL);
+//        }
+//
+//        // ボーダーサイドを □ に設定
+//        cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_ALL);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1346,24 +1424,27 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     static BaseCellStyle createHeaderCellStyle(int rowIndex, int columnIndex) {
 
-        BaseCellStyle cellStyle = new BaseCellStyle();
-        cellStyle.setEditable(false);
-        int cellBorderSide = 0;
-        // セルスタイルにセルボーダーを設定
-        cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-        cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle.setCellBorderSides(cellBorderSide);
-        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
-        if (rowIndex == 2
-            // v3_2-365 変更行
-            //    && (columnIndex > 5 && columnIndex < 12)) {
-                && (columnIndex > 8 && columnIndex < 15)) {
-            cellStyle.setVerticalAlignment(JCTableEnum.BOTTOM);
-        } else {
-            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
-        }
-        return cellStyle;
+        //IV-V1-2-1 修正開始
+//        BaseCellStyle cellStyle = new BaseCellStyle();
+//        cellStyle.setEditable(false);
+//        int cellBorderSide = 0;
+//        // セルスタイルにセルボーダーを設定
+//        cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+//        cellBorderSide = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle.setCellBorderSides(cellBorderSide);
+//        cellStyle.setHorizontalAlignment(JCTableEnum.CENTER);
+//        if (rowIndex == 2
+//            // v3_2-365 変更行
+//            //    && (columnIndex > 5 && columnIndex < 12)) {
+//                && (columnIndex > 8 && columnIndex < 15)) {
+//            cellStyle.setVerticalAlignment(JCTableEnum.BOTTOM);
+//        } else {
+//            cellStyle.setVerticalAlignment(JCTableEnum.CENTER);
+//        }
+//        return cellStyle;
+        return null;
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1374,135 +1455,137 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private void setDataCellStyle() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        BaseCellStyle cellStyle1 = new BaseCellStyle();
-        cellStyle1.setEditable(false);
-        int cellBorderSide1 = 0;
-        // セルスタイルにセルボーダーを設定
-        //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-        cellBorderSide1 = JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT
-                | JCTableEnum.BORDERSIDE_TOP;
-
-        cellStyle1.setCellBorderSides(cellBorderSide1);
-
-        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_BILL);
-        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_FLOOR);
-        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_EQUIPGOKI);
-        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_SKNJIS);
-
-
-        BaseCellStyle cellStyle2 = new BaseCellStyle();
-        cellStyle2.setEditable(false);
-        int cellBorderSide2 = 0;
-        cellBorderSide2 = JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT
-                | JCTableEnum.BORDERSIDE_BOTTOM;
-
-        cellStyle2.setCellBorderSides(cellBorderSide2);
-
-        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_BILL);
-        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_FLOOR);
-        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_EQUIPGOKI);
-        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_SKNJIS);
-
-
-        BaseCellStyle cellStyle3 = new BaseCellStyle();
-        cellStyle3.setEditable(false);
-        int cellBorderSide3 = 0;
-        cellBorderSide3 = JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT
-                | JCTableEnum.BORDERSIDE_TOP;
-
-        cellStyle3.setCellBorderSides(cellBorderSide3);
-        cellStyle3.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle3.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENKM);
-        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENKB);
-        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENMDT);
-
-
-        BaseCellStyle cellStyle4 = new BaseCellStyle();
-        cellStyle4.setEditable(false);
-        int cellBorderSide4 = 0;
-        cellBorderSide4 = JCTableEnum.BORDERSIDE_LEFT
-                | JCTableEnum.BORDERSIDE_RIGHT
-                | JCTableEnum.BORDERSIDE_BOTTOM;
-
-        cellStyle4.setCellBorderSides(cellBorderSide4);
-        cellStyle4.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle4.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENKM);
-        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENKB);
-        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENMDT);
-
-
-        BaseCellStyle cellStyle5 = new BaseCellStyle();
-        cellStyle5.setEditable(false);
-        int cellBorderSide5 = 0;
-        cellBorderSide5 = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle5.setCellBorderSides(cellBorderSide5);
-        cellStyle5.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle5.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle5, SystemAlarmTestConstants.INDEX_SELECT);
-
-
-        BaseCellStyle cellStyle6 = new BaseCellStyle();
-        cellStyle6.setEditable(false);
-        int cellBorderSide6 = 0;
-        cellBorderSide6 = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle6.setCellBorderSides(cellBorderSide6);
-        cellStyle6.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle6.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOSMJM);
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMJM);
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOTEIM);
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMNM);
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMJB);
-        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMNB);
-
-        // v3_2-365 追加開始
-        BaseCellStyle cellStyle7 = new BaseCellStyle();
-        cellStyle7.setEditable(false);
-        int cellBorderSide7 = 0;
-        cellBorderSide7 = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle7.setCellBorderSides(cellBorderSide7);
-        cellStyle7.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle7.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle7, SystemAlarmTestConstants.INDEX_TOKUI_BILL);
-
-        BaseCellStyle cellStyle8 = new BaseCellStyle();
-        cellStyle8.setEditable(false);
-        int cellBorderSide8 = 0;
-        cellBorderSide8 = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle8.setCellBorderSides(cellBorderSide8);
-        cellStyle8.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle8.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle8, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
-
-        BaseCellStyle cellStyle9 = new BaseCellStyle();
-        cellStyle9.setEditable(false);
-        int cellBorderSide9 = 0;
-        cellBorderSide9 = JCTableEnum.BORDERSIDE_ALL;
-
-        cellStyle9.setCellBorderSides(cellBorderSide9);
-        cellStyle9.setHorizontalAlignment(JCTableEnum.CENTER);
-        cellStyle9.setVerticalAlignment(JCTableEnum.CENTER);
-
-        row1.setCellStyleAt(cellStyle9, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
-        // v3_2-365 追加終了
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        BaseCellStyle cellStyle1 = new BaseCellStyle();
+//        cellStyle1.setEditable(false);
+//        int cellBorderSide1 = 0;
+//        // セルスタイルにセルボーダーを設定
+//        //cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+//        cellBorderSide1 = JCTableEnum.BORDERSIDE_LEFT
+//                | JCTableEnum.BORDERSIDE_RIGHT
+//                | JCTableEnum.BORDERSIDE_TOP;
+//
+//        cellStyle1.setCellBorderSides(cellBorderSide1);
+//
+//        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_BILL);
+//        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_FLOOR);
+//        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_EQUIPGOKI);
+//        row1.setCellStyleAt(cellStyle1, SystemAlarmTestConstants.INDEX_SKNJIS);
+//
+//
+//        BaseCellStyle cellStyle2 = new BaseCellStyle();
+//        cellStyle2.setEditable(false);
+//        int cellBorderSide2 = 0;
+//        cellBorderSide2 = JCTableEnum.BORDERSIDE_LEFT
+//                | JCTableEnum.BORDERSIDE_RIGHT
+//                | JCTableEnum.BORDERSIDE_BOTTOM;
+//
+//        cellStyle2.setCellBorderSides(cellBorderSide2);
+//
+//        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_BILL);
+//        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_FLOOR);
+//        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_EQUIPGOKI);
+//        row2.setCellStyleAt(cellStyle2, SystemAlarmTestConstants.INDEX_SKNJIS);
+//
+//
+//        BaseCellStyle cellStyle3 = new BaseCellStyle();
+//        cellStyle3.setEditable(false);
+//        int cellBorderSide3 = 0;
+//        cellBorderSide3 = JCTableEnum.BORDERSIDE_LEFT
+//                | JCTableEnum.BORDERSIDE_RIGHT
+//                | JCTableEnum.BORDERSIDE_TOP;
+//
+//        cellStyle3.setCellBorderSides(cellBorderSide3);
+//        cellStyle3.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle3.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENKM);
+//        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENKB);
+//        row1.setCellStyleAt(cellStyle3, SystemAlarmTestConstants.INDEX_SIKENMDT);
+//
+//
+//        BaseCellStyle cellStyle4 = new BaseCellStyle();
+//        cellStyle4.setEditable(false);
+//        int cellBorderSide4 = 0;
+//        cellBorderSide4 = JCTableEnum.BORDERSIDE_LEFT
+//                | JCTableEnum.BORDERSIDE_RIGHT
+//                | JCTableEnum.BORDERSIDE_BOTTOM;
+//
+//        cellStyle4.setCellBorderSides(cellBorderSide4);
+//        cellStyle4.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle4.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENKM);
+//        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENKB);
+//        row2.setCellStyleAt(cellStyle4, SystemAlarmTestConstants.INDEX_SIKENMDT);
+//
+//
+//        BaseCellStyle cellStyle5 = new BaseCellStyle();
+//        cellStyle5.setEditable(false);
+//        int cellBorderSide5 = 0;
+//        cellBorderSide5 = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle5.setCellBorderSides(cellBorderSide5);
+//        cellStyle5.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle5.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle5, SystemAlarmTestConstants.INDEX_SELECT);
+//
+//
+//        BaseCellStyle cellStyle6 = new BaseCellStyle();
+//        cellStyle6.setEditable(false);
+//        int cellBorderSide6 = 0;
+//        cellBorderSide6 = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle6.setCellBorderSides(cellBorderSide6);
+//        cellStyle6.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle6.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOSMJM);
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMJM);
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOTEIM);
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMNM);
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMJB);
+//        row1.setCellStyleAt(cellStyle6, SystemAlarmTestConstants.INDEX_KEIHOMNB);
+//
+//        // v3_2-365 追加開始
+//        BaseCellStyle cellStyle7 = new BaseCellStyle();
+//        cellStyle7.setEditable(false);
+//        int cellBorderSide7 = 0;
+//        cellBorderSide7 = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle7.setCellBorderSides(cellBorderSide7);
+//        cellStyle7.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle7.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle7, SystemAlarmTestConstants.INDEX_TOKUI_BILL);
+//
+//        BaseCellStyle cellStyle8 = new BaseCellStyle();
+//        cellStyle8.setEditable(false);
+//        int cellBorderSide8 = 0;
+//        cellBorderSide8 = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle8.setCellBorderSides(cellBorderSide8);
+//        cellStyle8.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle8.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle8, SystemAlarmTestConstants.INDEX_TOKUI_M_KEI);
+//
+//        BaseCellStyle cellStyle9 = new BaseCellStyle();
+//        cellStyle9.setEditable(false);
+//        int cellBorderSide9 = 0;
+//        cellBorderSide9 = JCTableEnum.BORDERSIDE_ALL;
+//
+//        cellStyle9.setCellBorderSides(cellBorderSide9);
+//        cellStyle9.setHorizontalAlignment(JCTableEnum.CENTER);
+//        cellStyle9.setVerticalAlignment(JCTableEnum.CENTER);
+//
+//        row1.setCellStyleAt(cellStyle9, SystemAlarmTestConstants.INDEX_TOKUI_B_KEI);
+        // v3_2-365 追加終了      
+        //IV-V1-2-1 削除終了
     }
 
 
@@ -1515,21 +1598,24 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     private String formatDate(String date) {
 
-        if (date == null || date.length() < 12) {
-            return "";
-        }
-
-        // 月、日、時はゼロサプレス
-        String year = date.substring(0, 4);
-        String month = date.substring(4, 5).equals("0")
-                        ? SPACE_HAN + date.substring(5, 6) : date.substring(4, 6);
-        String day = date.substring(6, 7).equals("0")
-                        ? SPACE_HAN + date.substring(7, 8) : date.substring(6, 8);
-        String hour = date.substring(8, 9).equals("0")
-                        ? SPACE_HAN + date.substring(9, 10) : date.substring(8, 10);
-        String minute = date.substring(10, 12);
-
-        return year + "/" + month + "/" + day + SPACE_HAN + hour + ":" + minute;
+        //IV-V1-2-1 修正開始
+//        if (date == null || date.length() < 12) {
+//            return "";
+//        }
+//
+//        // 月、日、時はゼロサプレス
+//        String year = date.substring(0, 4);
+//        String month = date.substring(4, 5).equals("0")
+//                        ? SPACE_HAN + date.substring(5, 6) : date.substring(4, 6);
+//        String day = date.substring(6, 7).equals("0")
+//                        ? SPACE_HAN + date.substring(7, 8) : date.substring(6, 8);
+//        String hour = date.substring(8, 9).equals("0")
+//                        ? SPACE_HAN + date.substring(9, 10) : date.substring(8, 10);
+//        String minute = date.substring(10, 12);
+//
+//        return year + "/" + month + "/" + day + SPACE_HAN + hour + ":" + minute;
+        return null;
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1541,26 +1627,28 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setHidden(boolean hide) {
 
-        BaseTable viewTable = frameCL.getVisibleTable();
-        BaseTableDataModel dataModel = (BaseTableDataModel) viewTable.getDataSource();
-        int dataIndex = dataModel.getDataRowIndex(this);
-
-        // システム警報試験対象外の場合、パラメータの状態に関わらず常に非表示
-        if (!infoTransEquipInfoBO.isSystemAlarmTestTargetFlg()) {
-            hide = true;
-        }
-
-        int row = this.getGroupRowCount();
-
-        for (int i = 0; i < row; i++) {
-            IBaseTableRow rowTmp = this.getTableRow(i);
-            rowTmp.setHidden(hide);
-            if (-1 < dataIndex) {
-                viewTable.setRowHidden(dataIndex, hide);
-                dataIndex++;
-            }
-        }
-        isHidden = hide;
+        //IV-V1-2-1 削除開始
+//        BaseTable viewTable = frameCL.getVisibleTable();
+//        BaseTableDataModel dataModel = (BaseTableDataModel) viewTable.getDataSource();
+//        int dataIndex = dataModel.getDataRowIndex(this);
+//
+//        // システム警報試験対象外の場合、パラメータの状態に関わらず常に非表示
+//        if (!infoTransEquipInfoBO.isSystemAlarmTestTargetFlg()) {
+//            hide = true;
+//        }
+//
+//        int row = this.getGroupRowCount();
+//
+//        for (int i = 0; i < row; i++) {
+//            IBaseTableRow rowTmp = this.getTableRow(i);
+//            rowTmp.setHidden(hide);
+//            if (-1 < dataIndex) {
+//                viewTable.setRowHidden(dataIndex, hide);
+//                dataIndex++;
+//            }
+//        }
+//        isHidden = hide;
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1572,7 +1660,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     boolean isHidden() {
 
-        return isHidden;
+        //IV-V1-2-1 修正行
+        //return isHidden;
+        return false;
     }
 
     /**
@@ -1583,20 +1673,22 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setAlarmNoticeMKei() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        BaseCellStyle c1 = row1.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKM);
-        BaseCellStyle c2 = row2.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKM);
-
-        // 文字色：黒、強調表示なし
-        c1.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-        c1.setFont(FontFactory.getDefaultPlainFont());
-        c2.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-        c2.setFont(FontFactory.getDefaultPlainFont());
-
-        row1.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER, SystemAlarmTestConstants.INDEX_SIKENKM);
-        row2.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER, SystemAlarmTestConstants.INDEX_SIKENKM);
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        BaseCellStyle c1 = row1.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKM);
+//        BaseCellStyle c2 = row2.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKM);
+//
+//        // 文字色：黒、強調表示なし
+//        c1.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//        c1.setFont(FontFactory.getDefaultPlainFont());
+//        c2.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//        c2.setFont(FontFactory.getDefaultPlainFont());
+//
+//        row1.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER, SystemAlarmTestConstants.INDEX_SIKENKM);
+//        row2.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER, SystemAlarmTestConstants.INDEX_SIKENKM);
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1607,20 +1699,22 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void setAlarmNoticeBKei() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        BaseCellStyle c1 = row1.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-        BaseCellStyle c2 = row2.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-
-        // 文字色：黒、強調表示なし
-        c1.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-        c1.setFont(FontFactory.getDefaultPlainFont());
-        c2.setForeground(SystemAlarmTestConstants.CHAR_BASE);
-        c2.setFont(FontFactory.getDefaultPlainFont());
-
-        row1.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER, SystemAlarmTestConstants.INDEX_SIKENKB);
-        row2.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER, SystemAlarmTestConstants.INDEX_SIKENKB);
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        BaseCellStyle c1 = row1.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//        BaseCellStyle c2 = row2.getCellStyleAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//
+//        // 文字色：黒、強調表示なし
+//        c1.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//        c1.setFont(FontFactory.getDefaultPlainFont());
+//        c2.setForeground(SystemAlarmTestConstants.CHAR_BASE);
+//        c2.setFont(FontFactory.getDefaultPlainFont());
+//
+//        row1.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER, SystemAlarmTestConstants.INDEX_SIKENKB);
+//        row2.setValueAt(SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER, SystemAlarmTestConstants.INDEX_SIKENKB);
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1631,7 +1725,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newRsltInfo 試験結果情報
      */
     void setRsltInfo(SystemAlarmTestRsltInfo newRsltInfo) {
-        rsltInfo = newRsltInfo;
+        //IV-V1-2-1 削除行
+        //rsltInfo = newRsltInfo;
     }
 
     /**
@@ -1642,7 +1737,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return 試験結果情報
      */
     SystemAlarmTestRsltInfo getRsltInfo() {
-        return rsltInfo;
+        //IV-V1-2-1 削除行
+        //return rsltInfo;
+        return null;
     }
 
     /**
@@ -1653,7 +1750,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return Ｍ系警報履歴情報
      */
     KeihorInfoBO getKeihorInfoMKei() {
-        return keihorInfoMKei;
+        //IV-V1-2-1 修正行
+        //return keihorInfoMKei;
+        return null;
     }
 
     /**
@@ -1664,7 +1763,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newKeihorInfoMKei Ｍ系警報履歴情報
      */
     void setKeihorInfoMKei(KeihorInfoBO newKeihorInfoMKei) {
-        keihorInfoMKei = newKeihorInfoMKei;
+        //IV-V1-2-1 削除行
+        //keihorInfoMKei = newKeihorInfoMKei;
     }
 
     /**
@@ -1675,7 +1775,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return Ｂ系警報履歴情報
      */
     KeihorInfoBO getKeihorInfoBKei() {
-        return keihorInfoBKei;
+        //IV-V1-2-1 修正行
+        //return keihorInfoBKei;
+        return null;
     }
 
     /**
@@ -1686,7 +1788,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newKeihorInfoBKei Ｂ系警報履歴情報
      */
     void setKeihorInfoBKei(KeihorInfoBO newKeihorInfoBKei) {
-        keihorInfoBKei = newKeihorInfoBKei;
+        //IV-V1-2-1 削除行
+        //keihorInfoBKei = newKeihorInfoBKei;
     }
 
     /**
@@ -1697,7 +1800,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @param newTbseBInfo TBSE-B情報
      */
     void setTbseBInfo(SystemAlarmTestTbseBInfo newTbseBInfo) {
-        tbseBInfo = newTbseBInfo;
+        //IV-V1-2-1 削除行
+        //tbseBInfo = newTbseBInfo;
     }
 
     /**
@@ -1708,7 +1812,9 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * @return TBSE-B情報
      */
     SystemAlarmTestTbseBInfo getTbseBInfo() {
-        return tbseBInfo;
+        //IV-V1-2-1 修正行
+        //return tbseBInfo;
+        return null;
     }
 
     /**
@@ -1719,14 +1825,16 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearAlarmNotice() {
 
+        //IV-V1-2-1 削除開始
         // 警報履歴をクリア
-        clearKeihor();
+        //clearKeihor();
         // TBSE-B情報をクリア
-        clearTbseB();
+        //clearTbseB();
         // 試験結果（Ｍ系）の警報通知有りをクリア
-        clearAlarmNoticeMKei();
+        //clearAlarmNoticeMKei();
         // 試験結果（Ｂ系）の警報通知有りをクリア
-        clearAlarmNoticeBKei();
+        //clearAlarmNoticeBKei();
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1737,8 +1845,10 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearKeihor() {
 
-        keihorInfoMKei = null;
-        keihorInfoBKei = null;
+        //IV-V1-2-1 削除開始
+        //keihorInfoMKei = null;
+        //keihorInfoBKei = null;
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1748,7 +1858,8 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      * <p>[履 歴] 2007/11/08 v3_1-56 追加</p>
      */
     void clearRsltInfo() {
-        rsltInfo = null;
+        //IV-V1-2-1 削除行
+        //rsltInfo = null;
     }
 
     /**
@@ -1759,9 +1870,11 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearTbseB() {
 
-        if (tbseBInfo != null) {
-            tbseBInfo.clear();
-        }
+        //IV-V1-2-1 削除開始
+        //if (tbseBInfo != null) {
+        //    tbseBInfo.clear();
+        //}
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1772,19 +1885,21 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearAlarmNoticeMKei() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        // 上段が「警報通知」
-        // 下段が「有り　　」
-        // と一致した場合、クリア
-        String s1 = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKM);
-        String s2 = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKM);
-        if (SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER.equals(s1)
-                && SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER.equals(s2)) {
-            row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
-            row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
-        }
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        // 上段が「警報通知」
+//        // 下段が「有り　　」
+//        // と一致した場合、クリア
+//        String s1 = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKM);
+//        String s2 = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKM);
+//        if (SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER.equals(s1)
+//                && SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER.equals(s2)) {
+//            row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
+//            row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKM);
+//        }
+        //IV-V1-2-1 削除終了
     }
 
     /**
@@ -1795,19 +1910,21 @@ final class SystemAlarmTestTableRow extends BaseTableRowGroup implements
      */
     void clearAlarmNoticeBKei() {
 
-        IBaseTableRow row1 = getTableRow(0);
-        IBaseTableRow row2 = getTableRow(1);
-
-        // 上段が「警報通知」
-        // 下段が「有り　　」
-        // と一致した場合、クリア
-        String s1 = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-        String s2 = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
-        if (SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER.equals(s1)
-                && SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER.equals(s2)) {
-            row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
-            row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
-        }
+        //IV-V1-2-1 削除開始
+//        IBaseTableRow row1 = getTableRow(0);
+//        IBaseTableRow row2 = getTableRow(1);
+//
+//        // 上段が「警報通知」
+//        // 下段が「有り　　」
+//        // と一致した場合、クリア
+//        String s1 = (String) row1.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//        String s2 = (String) row2.getValueAt(SystemAlarmTestConstants.INDEX_SIKENKB);
+//        if (SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_UPPER.equals(s1)
+//                && SystemAlarmTestConstants.MESSAGE_ALARM_NOTICE_LOWER.equals(s2)) {
+//            row1.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
+//            row2.setValueAt("", SystemAlarmTestConstants.INDEX_SIKENKB);
+//        }
+        //IV-V1-2-1 削除終了
     }
 }
 

@@ -6,6 +6,7 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuItemCreation;
 import jp.co.ntt_f.ops.client.base.gui.widgets.IFilterMenuTarget;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bilsttndetail.BilSttnDetailFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfosearchcondsetup.SupportInfoSearchCondSetupCL;
+import jp.co.ntt_f.ops.client.support.support.supportbasic.supportinfosearchcondsetup.SupportInfoSearchCondSetupCP;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
 import java.awt.event.ActionEvent;
@@ -22,19 +23,13 @@ import javax.swing.SwingUtilities;
  *            対象が <code>ISupportInfoSearchCondSetupFilterMenuTarget</code> の実装されていない
  *            インスタンスのときはメニューアイテム「対応情報検索」を作成しません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE21</p>
- * <p>Copyright(c) 2026 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision$</p>
- * @author 金 スヒョン
+ * <p>[環 境] JDK 21.0.8</p>
+ * <p>[履 歴] 2026/02/09 IV-V1-2-3 新規</p>
+ * <p>Copyright(c) 2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * @author 2026/02/09 金 スヒョン IV-V1-2-3 初版
  * @see ISupportInfoSearchCondSetupFilterMenuTarget
  */
-public class SupportInfoSearchCondSetupFilterPopupMenuItemCreator implements
-IFilterMenuItemCreation {
-    
-    /**
-     * 履歴情報格納変数です。
-     */
-    private static final String rcsid = "$Id$";
+public class SupportInfoSearchCondSetupFilterPopupMenuItemCreator implements IFilterMenuItemCreation {
     
     /**
      * デバッグログを出力するための MessageHandlingHelper です。
@@ -46,11 +41,6 @@ IFilterMenuItemCreation {
      * メニューアイテム「対応情報検索」表示対象です。
      */
     private ISupportInfoSearchCondSetupFilterMenuTarget target;
-    
-    /**
-     * 「対応情報検索」メニューアイテム文字列です。
-     */
-    private static final String MENU_ITEM_NAME_REGINTMEAS = "対応情報検索";
 
     /**
      * <p>[概 要] メニュー表示対象を判定しその判定に応じたメニューアイテムを返します。</p>
@@ -63,15 +53,15 @@ IFilterMenuItemCreation {
 
         if (newTarget != null
                 && newTarget instanceof ISupportInfoSearchCondSetupFilterMenuTarget) {
-            // 対象が運転状態アイテム表示対象のとき
+          // 対象が対応情報検索アイテム表示対象のとき
 
             this.target = (ISupportInfoSearchCondSetupFilterMenuTarget) newTarget;
 
             BaseMenuItem item = null;
             if (MHH.isDebug()) {
-                MHH.debug("対応情報検索creator:" + target.canVisibleSupportInfoSearchCondSetup());
+                MHH.debug("対応情報検索creator:" + target.canVisibleSupportInfoSearchCondSetupFilter());
             }
-            if (target.canVisibleSupportInfoSearchCondSetup()) {
+            if (target.canVisibleSupportInfoSearchCondSetupFilter()) {
                 item = new BaseMenuItem("対応情報検索");
                 item.addActionListener(new ActionListener() {
 
@@ -81,7 +71,7 @@ IFilterMenuItemCreation {
 
                             public void run() {
                                 SupportInfoSearchCondSetupCL frame = SupportInfoSearchCondSetupCL.getInstance();
-                                ISupportInfoSearchCondSetupCP setupCp = target.getSupportInfoSearchCondSetupCP();
+                                SupportInfoSearchCondSetupCP setupCp = target.getSupportInfoSearchCondSetupFilterCP();
                                 frame.receiveParameter(frame, setupCp);
                                 frame.setVisible(true);
                                 frame.doDisplaySupportInfoSearchCondSetupCL();
@@ -95,7 +85,3 @@ IFilterMenuItemCreation {
         return null;
     }
 }
-
-/*
- * $Log$
- */

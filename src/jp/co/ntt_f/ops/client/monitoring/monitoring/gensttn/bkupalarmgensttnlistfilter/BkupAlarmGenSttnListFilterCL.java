@@ -1,9 +1,17 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlistfilter;
 
+//IV-V1-2-1 追加行
+import java.awt.Color;
+//IV-V1-2-3 追加行
+import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+//IV-V1-2-3 追加行
+import java.awt.event.MouseEvent;
+//IV-V1-2-3 追加行
+import java.awt.event.MouseMotionListener;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -14,7 +22,13 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+//IV-V1-2-3 追加行
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+//IV-V1-2-1 追加行
+import javax.swing.JScrollPane;
+//IV-V1-2-1 追加行
+import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
 //v3_1-43 追加開始
 import javax.swing.border.LineBorder;
@@ -26,19 +40,30 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.adapter.ContentPaneComponentAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCheckBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+//IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.base.util.XsltHelperException;
 //v3_1-43 追加開始
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
@@ -49,13 +74,17 @@ import jp.co.ntt_f.ops.client.common.constants.ScreenColorConstants;
 import jp.co.ntt_f.ops.client.common.util.misc.FileNameMaker;
 import jp.co.ntt_f.ops.client.common.util.misc.HtmlUtil;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+//IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IMonitoringEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.ManyAlrmMskUnLockEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.TokuteiFlgEventParameters;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.DoubleBufferingJuge;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.monitoring.monitoring.common.TextHelper;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.GenRestDistingConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.common.constants.UdgenScrDispFlgConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitormanage.AlarmCacheException;
@@ -67,8 +96,12 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlist
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlistfilter.BkupAlarmGenSttnListFilterRowGroup.ThirdTableRow;
 //v3_1-43 追加終了
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.bkupalarmgensttnlistfilter.BkupAlarmGenSttnListFilterRowGroup.FirstTableRow;
+//IV-V1-2-1 変更開始
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.BkupAlarmGenSttnListCsvWriter;
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.BkupAlarmGenSttnListCsvWriter;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListComparator;
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.GenSttnListComparator;
+//IV-V1-2-1 変更終了
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListFilterBillComboBoxItem;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListFilterComboBoxItem;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListFilterEigyoComboBoxItem;
@@ -76,8 +109,14 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListFi
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListFilterScComboBoxItem;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListNewestAlarmInfo;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListNewestStatCreator;
+//IV-V1-2-1 変更開始
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListPrinter;
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.GenSttnListPrinter;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.GenSttnListSystemDefaultSorter;
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.jtable.GenSttnListSystemDefaultSorter;
+//IV-V1-2-1 変更終了
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.gensttn.common.constants.GenSttnRowGroupConstants;
 import jp.co.ntt_f.ops.client.support.general.menuindicator.menuindicator.MenuIndicatorCL;
 import jp.co.ntt_f.ops.client.support.general.sort.sort.ISortCondInputCallBack;
@@ -96,8 +135,10 @@ import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.PreregiListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.ServcntListBO;
 import jp.co.ntt_f.ops.message.cs.monitoring.gensttn.gensttnlist.SitenListBO;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellRange;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 
 /**
  * <p>[概 要] 設備監視システム B系警報発生状況一覧（フィルタ）機能の画面です。</p>
@@ -105,15 +146,17 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2006/02/15 CWK2-0089 SI3 対応。
  *            2006/05/23 CWK2-0305 SI4 対応。
  *            2006/08/23 CWK2-0087 FC2 対応。
  *            2006/09/07 CWK2-0050 PT3 対応。</p>
  * <p>[履 歴] 2007/11/22 v3_1-43 変更
- *            2008/3/8   CW31-0350SI 修正</p>
- * <p>Copyright(c) 2005,2008 NTT FACILITIES. All rights reserved.</p>
- * <p>$Revision: 1.1.1.1 $</p>
+ *            2008/3/8   CW31-0350SI 修正
+ *            2026/03/09 IV-V1-2-1 変更。
+ *            2026/03/09 IV-V1-2-3 変更。
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>$Revision$</p>
  * @author 梶村 健太
  * @author 2006/02/15 橋本 浩一 CWK2-0089 SI3 バグ修正
  * @author 2006/05/23 梶村 健太 CWK2-0305 SI4 バグ修正
@@ -121,6 +164,8 @@ import com.klg.jclass.table.JCTableEnum;
  * @author 2006/09/07 西村 正英 CWK2-0050 PT3 バグ修正
  * @author 2007/11/22 宮澤 宇寛 v3_1-43 変更
  * @author 2008/3/8  宮澤 宇寛 CW31-0350SI 修正
+ * @author 2026/03/09 申 晙燮 IV-V1-2-1 変更
+ * @author 2026/03/09 申 晙燮 IV-V1-2-3 変更
  */
 public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
     implements IDoubleBufferedTableOwner, ISortCondInputCallBack {
@@ -167,6 +212,18 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
      */
     private static final String ID_SYSTEM_ERROR_LOG = "LZ00104";
     // CWK2-0087 FC2 追加終了
+
+    // IV-V1-2-1 追加開始
+    /**
+     * スクロールペインです。
+     */
+    private JScrollPane sPane;
+
+    /**
+     * ヘッダーテーブルです。
+     */
+    private BaseTable headerTable = null;
+    // IV-V1-2-1 追加終了
 
     /**
      * 並べ替え条件入力画面に設定する優先されるキーのリスト項目の値です。
@@ -417,7 +474,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
     /**
      * 項目の最大数です。
      */
-    static final int CELL_MAX_COL = 5;
+    // IV-V1-2-1 変更行
+    //static final int CELL_MAX_COL = 5;
+    static final int CELL_MAX_COL = 8;
     //v3_1-43 追加終了
 
     /**
@@ -427,7 +486,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
      */
     public BkupAlarmGenSttnListFilterCL() {
 
-        super(1024);
+        // IV-V1-2-1 変更行
+        //super(1024);
+        super(1099 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT);
         initialize();
     }
 
@@ -443,7 +504,10 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
         // 位置とサイズを設定
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1024, 700));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 1099 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 
+        700 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
 
@@ -513,23 +577,74 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
             panelMain = new BasePanel();
             panelMain.setLayout(null);
             panelMain.add(getPanelHeader(), null);
-            panelMain.add(getTableBkupAlarmGenSttnListFilter(), null);
-            panelMain.add(getBufferTableBkupAlarmGenSttnListFilter(), null);
+            // IV-V1-2-1 削除開始
+            //panelMain.add(getTableBkupAlarmGenSttnListFilter(), null);
+            //panelMain.add(getBufferTableBkupAlarmGenSttnListFilter(), null);
+            // IV-V1-2-1 削除終了
             panelMain.add(getPanelFooter(), null);
 
+            // IV-V1-2-1 追加開始
+            // スクロールバーの表示設定を垂直は必要になったら表示、水平も必要になったら表示に設定して生成
+            sPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPane.setLocation(8, 260);
+            sPane.setSize(997, 352);
+            sPane.setViewport(new JViewport());
+            sPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            sPane.setBorder(new LineBorder(Color.BLACK, 0));
+            sPane.setVisible(true);
+            
+            // ヘッダーテーブル作成
+            headerTable = createTable();
+            
+            // カラムヘッダーを生成
+            IBaseTableRowGroup columnHeader = BkupAlarmGenSttnListFilterRowGroup.createColumnHeader();
+            
+            // ヘッダーテーブルにカラムヘッダーを設定
+            headerTable.setColumnHeader(columnHeader);
+            headerTable.setLocation(8, 190);
+            headerTable.setSize(992, 70);         
+            
+            // ヘッダーテーブル用のスクロールペインを生成
+            // これをしないと警報情報表示用のテーブルとサイズがずれてしまうため
+            JScrollPane sPaneHeader = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+            sPaneHeader.setLocation(8, 191);
+            sPaneHeader.setSize(992, 70);
+            sPaneHeader.setVisible(true);
+            sPaneHeader.setViewportView(headerTable);
+            sPaneHeader.setBorder(new LineBorder(Color.BLACK, 0));
+            // スクロールペインのスクロールバー表示領域の背景色を設定
+            sPaneHeader.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+            panelMain.add(sPaneHeader,null);
+            
+            // テーブル作成
+            getTableBkupAlarmGenSttnListFilter();
+            
+            // バッファーテーブル作成
+            getBufferTableBkupAlarmGenSttnListFilter();
+            
+            panelMain.add(sPane,null);
+            // IV-V1-2-1 追加終了
             // コンテントペインコンポーネントリスナーを生成
             ContentPaneComponentAdapter cpca = new ContentPaneComponentAdapter();
             // 描画する領域の高さを設定
             cpca.setViewHeight(665);
+            // IV-V1-2-1 変更開始
             // ヘッダ区画の高さを設定
-            cpca.setHeaderHeight(190);
+            //cpca.setHeaderHeight(190);
+            cpca.setHeaderHeight(260);
             // リサイズコンポネント区画の最低描画の高さを設定
-            cpca.setMinimumResizeHeight(161);
+            //cpca.setMinimumResizeHeight(161);
+            cpca.setMinimumResizeHeight(82);
+            // IV-V1-2-1 変更終了
             // フッタ区画の高さを設定
             cpca.setFooterHeight(40);
             // リサイズと再配置するコンポーネントを登録
-            cpca.addResizeComponent(getTableBkupAlarmGenSttnListFilter());
-            cpca.addResizeComponent(getBufferTableBkupAlarmGenSttnListFilter());
+            // IV-V1-2-1 削除開始
+            //cpca.addResizeComponent(getTableBkupAlarmGenSttnListFilter());
+            //cpca.addResizeComponent(getBufferTableBkupAlarmGenSttnListFilter());
+            // IV-V1-2-1 削除終了
+            // IV-V1-2-1 追加行
+            cpca.addResizeComponent(sPane);
             // 再配置するコンポーネントを登録(リサイズしない)
             cpca.addRelocationComponent(getPanelFooter());
 
@@ -574,7 +689,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
             panelFooter = new BasePanel();
             panelFooter.setLayout(null);
             panelFooter.setLocation(8, 635);
-            panelFooter.setSize(1002, 30);
+            // IV-V1-2-1 変更行
+            //panelFooter.setSize(1002, 30);
+            panelFooter.setSize(1040, 30);
 
             //v3_1-43 追加開始
             panelFooter.add(getFootLabel1(), null);
@@ -1335,8 +1452,11 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
 
             tableBkupAlarmGenSttnListFilter = createTable();
             // テーブルのサイズと位置を設定
-            tableBkupAlarmGenSttnListFilter.setLocation(8, 190);
-            tableBkupAlarmGenSttnListFilter.setSize(1002, 435);
+            // IV-V1-2-1 変更行
+            //tableBkupAlarmGenSttnListFilter.setLocation(8, 190);
+            tableBkupAlarmGenSttnListFilter.setLocation(0, 0);
+            // IV-V1-2-1 削除行
+            //tableBkupAlarmGenSttnListFilter.setSize(1002, 435);
             // テーブルを表示に設定
             tableBkupAlarmGenSttnListFilter.setVisible(true);
         }
@@ -1355,8 +1475,11 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
 
             bufferTableBkupAlarmGenSttnListFilter = createTable();
             // テーブルのサイズと位置を設定
-            bufferTableBkupAlarmGenSttnListFilter.setLocation(8, 190);
-            bufferTableBkupAlarmGenSttnListFilter.setSize(1002, 435);
+            // IV-V1-2-1 変更行
+            //bufferTableBkupAlarmGenSttnListFilter.setLocation(8, 190);
+            bufferTableBkupAlarmGenSttnListFilter.setLocation(0, 0);
+            // IV-V1-2-1 変更行
+            //bufferTableBkupAlarmGenSttnListFilter.setSize(1002, 435);
             // バッファテーブルを非表示に設定
             bufferTableBkupAlarmGenSttnListFilter.setVisible(false);
         }
@@ -1371,33 +1494,57 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
+        // IV-V1-2-1 変更開始
         // テーブルを生成
-        BaseTable table = new BaseTable();
+        //BaseTable table = new BaseTable();
 
+        // IV-V1-2-1 追加開始
+        // テーブルのデータモデルを生成
+        BaseTableDataModel model = new BaseTableDataModel();
+        BaseTable table = new BaseTable(model, BkupAlarmGenSttnListFilterRowGroup.TABLE_COLUMN_WIDTH) {
+            // ビル名称・資産管理会社名称特異情報項目セルにツールチップ設定処理
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+          
+                Object value = getValueAt(row,col);
+              
+                // 特異情報有りマークが表示されている場合
+                if(value instanceof ImageIcon) {
+                    return TextHelper.createTokuiInfoToolTipText();
+                }
+                // デフォルトのカーソルタイプを設定
+                return super.getToolTipText(e);
+            }
+        };
+        // IV-V1-2-1 追加終了
+        // IV-V1-2-1 削除開始
         // テーブルの行の高さを設定
-        table.setPixelHeight(JCTableEnum.ALL, 23);
+        //table.setPixelHeight(JCTableEnum.ALL, 23);
 
         // セルタイプを設定
-        table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        //table.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
 
         // カラムヘッダーを生成
-        IBaseTableRowGroup columnHeader = BkupAlarmGenSttnListFilterRowGroup.createColumnHeader(this);
+        //IBaseTableRowGroup columnHeader = BkupAlarmGenSttnListFilterRowGroup.createColumnHeader(this);
 
         // テーブルにカラムヘッダーを設定
-        table.setColumnHeader(columnHeader, BkupAlarmGenSttnListFilterRowGroup.TABLE_COLUMN_WIDTH);
+        //table.setColumnHeader(columnHeader, BkupAlarmGenSttnListFilterRowGroup.TABLE_COLUMN_WIDTH);
 
         // テーブルのカラムヘッダーのスパン(マージ)を設定
-        table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
-        table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
-        table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
-        table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
-        table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
-        table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
-        table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
-        table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
-        table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
-        table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
-        table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        //table.addSpannedRange(new JCCellRange(0, 0, 2, 0));
+        //table.addSpannedRange(new JCCellRange(0, 1, 2, 1));
+        //table.addSpannedRange(new JCCellRange(0, 2, 2, 2));
+        //table.addSpannedRange(new JCCellRange(0, 3, 2, 3));
+        //table.addSpannedRange(new JCCellRange(0, 4, 0, 4));
+        //table.addSpannedRange(new JCCellRange(0, 5, 2, 5));
+        //table.addSpannedRange(new JCCellRange(0, 6, 0, 9));
+        //table.addSpannedRange(new JCCellRange(1, 6, 2, 6));
+        //table.addSpannedRange(new JCCellRange(1, 7, 2, 7));
+        //table.addSpannedRange(new JCCellRange(1, 8, 2, 8));
+        //table.addSpannedRange(new JCCellRange(1, 9, 2, 9));
+        // IV-V1-2-1 削除終了
 
         // テーブルにマウスリスナを登録
         // CWK2-0050 PT3 削除行
@@ -1405,7 +1552,69 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
         table.addMouseListener(mouseAdapter);
         // CWK2-0050 PT3 削除行
 //        table.getDataSource().addTableDataListener(mouseAdapter.createTableDataListener());
+        // IV-V1-2-3 追加開始
+        table.addMouseMotionListener(new MouseMotionListener() {
 
+            public void mouseDragged(MouseEvent event) {
+            }
+
+            public void mouseMoved(MouseEvent event) {
+            
+                // テーブルからデータソースを取得
+                BaseTable table = (BaseTable) event.getComponent();
+
+                // マウスのポイントされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                int cpRow = table.rowAtPoint(event.getPoint());
+                int cpColumn = table.columnAtPoint(event.getPoint());
+
+                if (cpRow == -1) {
+                    return;
+                }
+              
+                // テーブルからデータソースを取得
+                BaseTableDataModel tableDataModel = table.getBaseTableDataModel();
+                // マウスでポイントされたテーブル行のインスタンスを取得
+                IBaseTableRow tableRowGroup = tableDataModel.getTableRowView(cpRow);
+                // 行が所属する行グループを取得
+                IBaseTableRowGroup group = tableRowGroup.getTableRowGroup();
+              
+                // デフォルトのカーソルタイプを設定
+                int cursorType = Cursor.getDefaultCursor().getType();
+
+                // テーブルのヘッダ行の場合は除外
+                if (group instanceof BkupAlarmGenSttnListFilterRowGroup) {
+
+                    // ビル特異情報
+                    if (cpColumn == BkupAlarmGenSttnListFilterRowGroup.CELL_BILL_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                                .getValueAt(BkupAlarmGenSttnListFilterRowGroup.CELL_BILL_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                          cursorType = Cursor.HAND_CURSOR;
+                        }
+                     // 監視装置特異情報
+                    } else if (cpColumn == BkupAlarmGenSttnListFilterRowGroup.CELL_EQUIP_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(BkupAlarmGenSttnListFilterRowGroup.CELL_EQUIP_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    // 警報特異情報
+                    } else if (cpColumn == BkupAlarmGenSttnListFilterRowGroup.CELL_ALARM_TOKUI) {
+                        Object o = table.getBaseTableDataModel().getTableRowView(cpRow)
+                              .getValueAt(BkupAlarmGenSttnListFilterRowGroup.CELL_ALARM_TOKUI);
+                        // 特異情報有りマークが表示されている場合
+                        if (o instanceof ImageIcon) {
+                            cursorType = Cursor.HAND_CURSOR;
+                        }
+                    }
+                }
+                // マウスカーソルを設定
+                table.setCursor(new Cursor(cursorType));
+            }
+        });
+        // IV-V1-2-3 追加終了
         return table;
     }
 
@@ -1420,7 +1629,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
         if (buttonClose == null) {
 
             buttonClose = new BaseButton("閉じる");
-            buttonClose.setLocation(892, 0);
+            // IV-V1-2-1 変更行
+            //buttonClose.setLocation(892, 0);
+            buttonClose.setLocation(930, 0);
             // 閉じるボタン専用のアクションリスナーを登録
             buttonClose.addActionListener(new CloseButtonActionAdapter(this));
         }
@@ -1962,6 +2173,8 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                     // スナップショットを取得
                     List rowGroupList = bufferTable.getSnapShotGroupRowList();
                     // フィルタ項目で入力した条件を元に表示・非表示を判定
@@ -2331,6 +2544,8 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                 }
             });
         } catch (InterruptedException e) {
@@ -2426,7 +2641,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
         }
 
         // 表示されているテーブルの行数
-        int visibleTableRowCount = visibleTable.getSnapShotGroupRowList().size();
+        // IV-V1-2-1 変更行
+        //int visibleTableRowCount = visibleTable.getSnapShotGroupRowList().size();
+        int visibleTableRowCount = visibleTable.getSnapShotGroupRowViewList().size();
         // 全イベントの警報情報数
         int allEventAlarmInfoCount = 0;
         for (int i = 0; i < event.length; i++) {
@@ -2652,7 +2869,10 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     bufferTable.setVisible(true);
-                    bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //bufferTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 追加行
+                    sPane.setViewportView(bufferTable);
                     List rowGroupList = bufferTable.getSnapShotGroupRowList();
                     // フィルタリング処理
                     filteringRowGroupList(rowGroupList);
@@ -3792,7 +4012,8 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 try {
                     final int rangeCountF = rangeCount;
                     final int removeStartPositionF = removeStartPosition;
-                    final int bkupCountF = bkupCount;
+                    // IV-V1-2-1 削除行
+                    //final int bkupCountF = bkupCount;
                     final BkupAlarmGenSttnListFilterAlarmInfo alarmInfoF = alarmInfo;
                     final List sortRowGroupListF = new ArrayList(sortRowGroupList);
                     final List otherBillRowGroupListF = new ArrayList(otherBillRowGroupList);
@@ -4988,7 +5209,8 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
             try {
                 final int rangeCountF = rangeCount;
                 final int removeStartPositionF = removeStartPosition;
-                final int bkupCountF = bkupCount;
+                // IV-V1-2-1 削除行
+                //final int bkupCountF = bkupCount;
                 final ArrayList sortRowGroupListF = new ArrayList(sortRowGroupList);
                 final ArrayList otherBillRowGroupListF = new ArrayList(otherBillRowGroupList);
                 final int alarminfoNewestMTroublecFlgF
@@ -5246,12 +5468,16 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
 
                     // 行グループより1行目の行を取得
-                    FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
-                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除開始
+//                    FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
+//                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除終了
 
                     // 1行目の行よりセルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(
-                            BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    // IV-V1-2-1 変更行
+                    //BaseCellStyle cellStyle = firstRow.getCellStyleAt(
+                            //BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    BaseCellStyle cellStyle = new BaseCellStyle();
 
                     // 特定作業中フラグが特定作業有りだった場合
                     if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
@@ -5313,12 +5539,16 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                 if (parameters.getBillIdList()[i].equals(alarmInfo.getBillId())) {
 
                     // 行グループより1行目の行を取得
-                    FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
-                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除開始
+//                    FirstTableRow firstRow = (FirstTableRow) rowGroup.getTableRow(
+//                            GenSttnRowGroupConstants.FIRST_TABLE_ROW);
+                    // IV-V1-2-1 削除終了
 
                     // 1行目の行よりセルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(
-                            BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    // IV-V1-2-1 変更行
+                    //BaseCellStyle cellStyle = firstRow.getCellStyleAt(
+                            //BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    BaseCellStyle cellStyle = new BaseCellStyle();
 
                     // 特定作業中フラグが特定作業有りだった場合
                     if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {
@@ -5459,7 +5689,9 @@ public class BkupAlarmGenSttnListFilterCL extends AbstractAsyncFrame
                     // *** 1行目セルスタイル更新 *** //
                     firstRow = (FirstTableRow) rowGroup.getTableRow(GenSttnRowGroupConstants.FIRST_TABLE_ROW);
                     // セルスタイルを取得
-                    BaseCellStyle cellStyle = firstRow.getCellStyleAt(BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    // IV-V1-2-1 変更行
+                    //BaseCellStyle cellStyle = firstRow.getCellStyleAt(BkupAlarmGenSttnListFilterRowGroup.CELL_BILL);
+                    BaseCellStyle cellStyle = new BaseCellStyle();
 
                     // 特定作業中フラグが特定作業有りだった場合
                     if (alarmInfo.getTokuteiOnFlg() == TokuteiFlgConstants.FLAG_ON) {

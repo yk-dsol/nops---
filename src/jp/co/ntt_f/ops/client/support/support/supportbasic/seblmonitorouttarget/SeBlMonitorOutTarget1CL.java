@@ -31,7 +31,9 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+// IV-V1-2-1 修正行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCalendarPanel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCalendarPanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBox;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseComboBoxItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
@@ -43,6 +45,8 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTextField;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTitledBorder;
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.FontFactory;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.support.base.AbstractSupportFrame;
 import jp.co.ntt_f.ops.client.support.common.IMessageReceiver;
@@ -77,7 +81,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 対応情報登録(ＢＬ[監視対象外])1/2です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE6, Raspberry 1.3.7, WebLogic 10.3.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/2/21 リソース改善 対応。
  *            2006/5/12 CWK2-0012 FC バグ修正。
  *            2006/5/16 CWK2-0011FC バグ修正。
@@ -89,7 +93,8 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2008/01/23 v3_2-35 削除。</p>
  *            2012/03/30 II-V1-4 変更。</p>
  *            2012/08/31 CWII-1562 SIバグ修正。</p>
- * <p>Copyright(c) 2005,2012 NTT FACILITIES. All rights reserved.</p>
+ *            2026/03/31 IV-V1-2-1 修正。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 唐 俊輝 初版
  * @author 2006/2/21 千葉 哲也 CWK2-0089 SI3 リソース改善対応
@@ -103,6 +108,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2008/01/23 阿部 雄太 v3_2-35 削除
  * @author 2012/03/30 水野 陽一 II-V1-4 変更
  * @author 2012/08/31 林 範そく CWII-1562 SIバグ修正
+ * @author 2026/03/31 西川 徹 IV-V1-2-1 修正
  */
 public class SeBlMonitorOutTarget1CL
         extends AbstractSupportFrame
@@ -539,7 +545,10 @@ public class SeBlMonitorOutTarget1CL
         // タイトル
         this.setTitle(FUNCTION_NAME);
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 560));
+        //IV-V1-2-1 修正行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835, 560));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 835 + GraphicsUtil.WINDOW_MARGIN_LEFT
+             + GraphicsUtil.WINDOW_MARGIN_RIGHT, 560 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         this.setContentPane(getMainPanel());
         // 画面項目フォーカスを設定します。
         BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
@@ -1064,7 +1073,8 @@ public class SeBlMonitorOutTarget1CL
         String sitendCd = areaComboBox.getSelectedCode();
         String eigyoCd = kenikiComboBox.getSelectedCode();
         String scCd = scComboBox.getSelectedCode();
-        String billId = billComboBox.getSelectedCode();
+        // IV-V1-2-1 削除行
+        //String billId = billComboBox.getSelectedCode();
         String sisanCd = sisnkaiComboBox.getSelectedCode();
 
         // コンボボックスの配列を生成する
@@ -2741,7 +2751,8 @@ public class SeBlMonitorOutTarget1CL
         comboBox.addBaseComboBoxItem(empty);
 
         int idx = 0;
-        String bkcode = "";
+        // IV-V1-2-1 削除行
+        //String bkcode = "";
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 Map row = (Map) dataList.get(i);
@@ -3086,7 +3097,8 @@ public class SeBlMonitorOutTarget1CL
      * @return 比較結果値
      */
     private boolean isStrEquals(String str1, String str2) {
-        boolean isEquals = false;
+        // IV-V1-2-1 削除行
+        //boolean isEquals = false;
         str1 = str1 == null ? "" : str1;
         str2 = str2 == null ? "" : str2;
         return str2.equals(str1);

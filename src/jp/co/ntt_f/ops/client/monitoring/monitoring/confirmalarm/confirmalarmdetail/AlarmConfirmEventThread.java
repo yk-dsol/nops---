@@ -1,7 +1,8 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.confirmalarm.confirmalarmdetail;
-
-import java.awt.Toolkit;
-import java.awt.event.WindowEvent;
+// IV-V1-2-1 削除開始
+//import java.awt.Toolkit;
+//import java.awt.event.WindowEvent;
+// IV-V1-2-1 削除終了
 import java.lang.reflect.InvocationTargetException;
 
 import javax.swing.SwingUtilities;
@@ -14,7 +15,9 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.exception.ClientTimeoutException;
 import jp.co.ntt_f.ops.client.base.exception.ConnectException;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
 import jp.co.ntt_f.ops.client.base.net.CommunicationClient;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
@@ -30,15 +33,16 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 警報確認機能のイベント処理を非同期で行う為のスレッドです。</p>
  * <p>[詳 細] DBアクセス時に呼ばれます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2005/12/27 CWK2-0328 PT  対応。
  *            2006/03/20 CWK2-0021 SP  対応。
  *            2006/05/29 CWK2-0086 SP  対応。
  *            2006/08/24 CWK2-0083 FC2 対応。
  *            2006/09/08 CWK2-0129 MA  対応。
  *            2006/09/29 CWK2-0043 MA  対応。
- *            2007/11/04 v3_1-23 変更。</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ *            2007/11/04 v3_1-23 変更。
+ *            2026/02/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2006/03/20 原口 雅則 CWK2-0021 SP バグ修正
@@ -47,6 +51,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2006/09/08 原口 雅則 CWK2-0129 MA バグ修正
  * @author 2006/09/29 梶村 健太 CWK2-0043 MA バグ修正
  * @author 2007/11/04 方 頴慧 v3_1-23 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-1 変更
  */
 public final class AlarmConfirmEventThread extends AbstractMonitoringEventThread  {
 

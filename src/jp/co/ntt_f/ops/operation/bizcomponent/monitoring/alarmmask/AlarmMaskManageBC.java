@@ -36,10 +36,12 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 警報マスク管理編集処理クラスです。</p>
  * <p>[詳 細] 警報マスク設定テーブルより取得したデータを警報マスク管理テーブルに反映します。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J, Oracle JDBC Driver 10.1.0</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
+ * <p>[履 歴] IV-V1-2-1 対応。</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 鈴木 貞祥
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 final class AlarmMaskManageBC extends AbstractOperationBusinessComponent {
 
@@ -116,7 +118,13 @@ final class AlarmMaskManageBC extends AbstractOperationBusinessComponent {
         try {
 
             // 監視装置ID
-            String[] sotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+            // IV-V1-2-1 変更開始　String[]→SotiIdIdArrayBO
+            // String[] sotiId = alarmMaskSetupEndYmdDeleteBO.getSotiId();
+            String[] sotiId = new String[alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().size()];
+            for (int i = 0; i < alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().size(); i++) {
+                sotiId[i] = alarmMaskSetupEndYmdDeleteBO.getSotiId().getSotiId().get(i);
+            }
+            // IV-V1-2-1 変更終了　String[]→SotiIdIdArrayBO
 
             //警報マスク管理テーブルを削除
             for (int i = 0; i < sotiId.length; i++) {

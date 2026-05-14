@@ -3,18 +3,23 @@
  */
 package jp.co.ntt_f.ops.operation.soap.monitoring;
 
+import jp.co.ntt_f.ops.operation.bizcomponent.monitoring.alarmmask.KeihoMskIdArrayBO;
+import jp.co.ntt_f.ops.operation.bizcomponent.monitoring.alarmmask.SotiIdArrayBO;
+
 /**
  * <p>[概 要] Soapの依頼電文抽象クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] wscldのAntタスクで自動生成後に修正。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, WebLogic 12.2.1, Oracle JDBC Driver 12.1.0.2.0</p>
+ * <p>[環 境] JavaSE21.0.8, Raspberry 1.4.2, WebLogic 14.1.2, Oracle JDBC Driver 12.1.0.2.0</p>
  * <p>[履 歴] CWIII-0225 対応。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>        IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision$</p>
  * @author 鈴木 貞祥
  * @author 2017/10/21 土屋 裕児 CWIII-0225 対応
+ * @author 2026/03/17 市川 伸悟 IV-V1-2-1 対応
  */
 public class AlarmMaskSetupReqBO extends jp.co.ntt_f.ops.base.message.soap.AbstractSoapRequestMessage {
     
@@ -23,15 +28,20 @@ public class AlarmMaskSetupReqBO extends jp.co.ntt_f.ops.base.message.soap.Abstr
      */
     private static final String rcsid = "$Id$";
 
-    private java.lang.String[] keihoMskId;
+    // IV-V1-2-1 変更開始　String[]→KeihoMskIdArrayBO
+    //   private java.lang.String[] keihoMskId;
+    private KeihoMskIdArrayBO keihoMskId;
 
-    public java.lang.String[] getKeihoMskId() {
+    //public String[] getKeihoMskId() {
+    public KeihoMskIdArrayBO getKeihoMskId() {
         return this.keihoMskId;
     }
 
-    public void setKeihoMskId(java.lang.String[] keihoMskId) {
+    //public void setKeihoMskId(String[] keihoMskId) {
+    public void setKeihoMskId(KeihoMskIdArrayBO keihoMskId) {
         this.keihoMskId = keihoMskId;
     }
+    // IV-V1-2-1 変更終了
 
     private java.lang.String repeatKeihoMskId;
 
@@ -73,15 +83,20 @@ public class AlarmMaskSetupReqBO extends jp.co.ntt_f.ops.base.message.soap.Abstr
         this.sguJisiSYMD = sguJisiSYMD;
     }
 
-    private java.lang.String[] sotiId;
+    // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+    //private String[] sotiId;
+    private SotiIdArrayBO sotiId;
 
-    public java.lang.String[] getSotiId() {
+    //public String[] getSotiId() {
+    public SotiIdArrayBO getSotiId() {
         return this.sotiId;
     }
 
-    public void setSotiId(java.lang.String[] sotiId) {
+    //public void setSotiId(String[] sotiId) {
+    public void setSotiId(SotiIdArrayBO sotiId) {
         this.sotiId = sotiId;
     }
+    // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
 
     private java.lang.String updKind;
 
@@ -109,10 +124,12 @@ public class AlarmMaskSetupReqBO extends jp.co.ntt_f.ops.base.message.soap.Abstr
         sb.append(", repeatNumKei = ");
         sb.append(repeatKeihoMskId);
         if (keihoMskId != null) {
-            for (int i = 0; i < getKeihoMskId().length; i++) {
+            // IV-V1-2-1 変更開始　String[]→KeihoMskIdArrayBO
+            for (int i = 0; i < getKeihoMskId().getkeihoMskId().size(); i++) {
                 sb.append(", keihoMskId = ");
-                sb.append(keihoMskId[i]);
+                sb.append(keihoMskId.getkeihoMskId().get(i));
             }
+            // IV-V1-2-1 変更終了　String[]→KeihoMskIdArrayBO
         }
         sb.append(", sguJisiSYMD = ");
         sb.append(sguJisiSYMD);
@@ -121,10 +138,12 @@ public class AlarmMaskSetupReqBO extends jp.co.ntt_f.ops.base.message.soap.Abstr
         sb.append(", repeatNumSoti = ");
         sb.append(repeatSotiId);
         if (sotiId != null) {
-            for (int i = 0; i < sotiId.length; i++) {
+            // IV-V1-2-1 変更開始　String[]→SotiIdArrayBO
+            for (int i = 0; i < sotiId.getSotiId().size(); i++) {
                 sb.append(", sotiId = ");
-                sb.append(sotiId[i]);
+                sb.append(sotiId.getSotiId().get(i));
             }
+            // IV-V1-2-1 変更終了　String[]→SotiIdArrayBO
         }
         return sb.toString();
     }

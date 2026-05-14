@@ -9,10 +9,12 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
  * <p>[概 要] 故障発生状況一覧（フィルタ）機能で使用する警報情報を表現します。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2026/04/20 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 西村 正英
+ * @author 2026/04/20 曹 卓卿 IV-V1-2-3 変更
  */
 final class TrblGenSttnListFilterAlarmInfo extends AbstractGenSttnListAlarmInfo {
 
@@ -45,6 +47,23 @@ final class TrblGenSttnListFilterAlarmInfo extends AbstractGenSttnListAlarmInfo 
      * 警報情報の最新時間しきい値 2 設定値です。
      */
     private int newestTm2Value = NullValueConstants.INT_NULL;
+
+    // IV-V1-2-3 追加開始
+    /**
+     * ビル特異情報フラグです。
+     */
+    private int billTokuiFlag = NullValueConstants.INT_NULL;
+
+    /**
+     * 監視装置特異情報フラグです。
+     */
+    private int sotiTokuiFlag = NullValueConstants.INT_NULL;
+
+    /**
+     * 警報特異情報フラグです。
+     */
+    private int genTokuiFlag = NullValueConstants.INT_NULL;
+    // IV-V1-2-3 追加終了
 
     /**
      * 警報情報の発生計測値情報です。
@@ -168,6 +187,68 @@ final class TrblGenSttnListFilterAlarmInfo extends AbstractGenSttnListAlarmInfo 
     public List getGenMeasValInfoList() {
         return this.genMeasValInfoList;
     }
+
+    // IV-V1-2-3 追加開始
+    /**
+     * <p>[概 要] ビル特異情報フラグを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return ビル特異情報フラグ
+     */
+    public int getBillTokuiFlag() {
+        return this.billTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] ビル特異情報フラグを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newBillTokuiFlag ビル特異情報フラグ
+     */
+    public void setBillTokuiFlag(int newBillTokuiFlag) {
+        this.billTokuiFlag = newBillTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] 監視装置特異情報フラグを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 監視装置特異情報フラグ
+     */
+    public int  getSotiTokuiFlag() {
+        return this.sotiTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] 監視装置特異情報フラグを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newSotiTokuiFlag 監視装置特異情報フラグ
+     */
+    public void setSotiTokuiFlag(int newSotiTokuiFlag) {
+        this.sotiTokuiFlag = newSotiTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] 警報異情報フラグを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 警報特異情報フラグ
+     */
+    public int getGenTokuiFlag() {
+        return this.genTokuiFlag;
+    }
+
+    /**
+     * <p>[概 要] 警報異情報フラグを設定します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param newGenId 警報特異情報フラグ
+     */
+    public void setGenTokuiFlag(int newGenTokuiFlag) {
+        this.genTokuiFlag = newGenTokuiFlag;
+    }
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] オブジェクトの文字列表現を返します。</p>

@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
+// IV-V1-2-1 追加行
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
@@ -39,7 +41,7 @@ import jp.co.ntt_f.ops.client.base.gui.widgets.BaseMenuItem;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu;
 import jp.co.ntt_f.ops.client.base.util.CacheObject;
-import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+		import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 // v4-3-2追加開始
 import jp.co.ntt_f.ops.client.common.gui.menu.IExternalSystemUrlCallBack;
@@ -129,7 +131,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/03/10 CWK2-0192 PT CWK2-0193 PT対応。
  *            2006/04/14 CWK2-0062 SP,CWK2-0065 SP,CWK2-0066 SP対応。
  *            2006/04/28 CWK2-0142 SP対応。
@@ -154,8 +156,9 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            2007/03/20 CW22-0202SI 対応。
  *            2008/01/23 v3_2-35 削除。
  *            2009/08/19 v4-3-2 追加。
- *            2009/09/01 v4-3-3 削除。</p>
- * <p>Copyright(c) 2005,2009 NTT FACILITIES. All rights reserved.</p>
+ *            2009/09/01 v4-3-3 削除。
+ *            2026/02/13 IV-V1-2-1,IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 遠藤 充浩 初版
  * @author 2006/03/10 武正 貴嗣 CWK2-0192 PT CWK2-0193 PT対応
@@ -183,6 +186,7 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * @author 2008/01/23 阿部 雄太 v3_2-35 削除
  * @author 2009/08/19 阿部 雄太 v4-3-2 追加
  * @author 2009/09/01 阿部 雄太 v4-3-3 削除
+ * @author 2026/02/13 久保田 萌実 IV-V1-2-1,IV-V1-2-3 変更
  */
 // CWK2-0108PT2 修正開始
 //// CWK2-0142 SP 修正開始
@@ -318,12 +322,34 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
     /**
      * 一覧表示用テーブルの幅です。
      */
-    protected static final int TABLE_WIDTH = 997;
+    // IV-V1-2-1 修正行
+    //protected static final int TABLE_WIDTH = 997;
+    protected static final int TABLE_WIDTH = 2872;
 
     /**
      * 一覧表示用テーブルの高さです。
      */
-    protected static final int TABLE_HEIGHT = 517;
+    // IV-V1-2-1 修正行
+    //protected static final int TABLE_HEIGHT = 517;
+    protected static final int TABLE_HEIGHT = 413;
+
+    // IV-V1-2-1 追加開始
+    /**
+     * 一覧表示用テーブルヘッダの高さです。
+     */
+    protected static final int TABLE_HEADER_HEIGHT = 84;
+
+    /**
+     * 一覧表示用静止テーブルの幅です。
+     */
+    protected static final int STAY_TABLE_WIDTH = 144;
+
+    /**
+     * 一覧表示用静止テーブルの高さです。
+     */
+    protected static final int STAY_TABLE_HEIGHT = 433;
+    
+    // IV-V1-2-1 追加終了
 
     /**
      * 再対応メニューアイテムの活性状態を表す区分です。
@@ -388,7 +414,7 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
 
     // v4-3-2追加開始
     /**
-     * 故障対応サポートへの画面遷移を表す区分です。
+     * 代替ユニット検索への画面遷移を表す区分です。
      */
     protected static final int OPEN_ORDER_TRBLSUPPORT = 11;
     // v4-3-2追加終了
@@ -642,7 +668,8 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      */
     // CWK2-0108PT2 修正開始
 //    protected int sbVertValue = 0;
-    private int sbVertValue = 0;
+    // IV-V1-2-1 削除行
+    //private int sbVertValue = 0;
     // CWK2-0108PT2 修正終了
 
     /**
@@ -650,7 +677,8 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      */
     // CWK2-0108PT2 修正開始
 //    protected int sbHorizValue = 0;
-    private int sbHorizValue = 0;
+    // IV-V1-2-1 削除行
+    //private int sbHorizValue = 0;
     // CWK2-0108PT2 修正終了
 
     /**
@@ -792,7 +820,7 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
 
     // v4-3-2追加開始
     /**
-     * 故障対応サポートメニューアイテムです。
+     * 代替手配ユニットサポートメニューアイテムです。
      */
     protected BaseMenuItem trblSupportMenuItem = null;
     //  v4-3-2追加終了
@@ -894,6 +922,39 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      * 一覧表示用テーブル(バッファ)
      */
     protected BaseSupportInfoListTable bufferInfoTable = null;
+
+    // IV-V1-2-1 追加開始
+    /**
+     * 一覧表示用静止テーブル
+     */
+    protected BaseSupportInfoListTable stayInfoTable = null;
+
+    /**
+     * 一覧表示用テーブルヘッダ
+     */
+    protected BaseSupportInfoListTable infoTableHeader = null;
+
+    /**
+     * 一覧表示用静止テーブルヘッダ
+     */
+    protected BaseSupportInfoListTable stayInfoTableHeader = null;
+
+    /**
+     * 一覧表示用テーブルスクロールペイン
+     */
+    protected JScrollPane sPane;
+
+    /**
+     * 一覧表示用静止テーブルスクロールペイン
+     */
+    protected JScrollPane staySPane;
+    
+    /**
+     * 行列の外のエラー値です。
+     * 
+     */
+    protected int ROW_COLUMN_ERROR = -999;
+    // IV-V1-2-1 追加終了
 
     /**
      * サーバへ送信するリクエストBOです。
@@ -1235,13 +1296,21 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
         // バッファテーブル
         final BaseSupportInfoListTable bufferTable;
 
+        // IV-V1-2-1 追加開始
+        // 可視テーブル
+        final BaseSupportInfoListTable stayViewTable;
+        // IV-V1-2-1 追加終了
         // 対応情報表示テーブルが可視の場合
         if (getInfoTable().isVisible()) {
             viewTable = getInfoTable();
             bufferTable = getBufferInfoTable();
+            // IV-V1-2-1 追加行
+            stayViewTable = getStayInfoTable();
         } else {
             viewTable = getBufferInfoTable();
             bufferTable = getInfoTable();
+            // IV-V1-2-1 追加行
+            stayViewTable = getStayInfoTable();
         }
 
         // テーブルを再度ペイント
@@ -1255,6 +1324,11 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
         // v2_2-32 変更開始
         //bufferTable.createTableData(tableData);
         bufferTable.createTableData(tableData, this.getTitle());
+        // IV-V1-2-1 追加開始
+        stayViewTable.createTableData(tableData, this.getTitle());
+        sPane.setViewportView(bufferTable);
+        staySPane.setViewportView(stayViewTable);
+        // IV-V1-2-1 追加終了
         // AWTイベントディスパッチスレッドで非同期的に実行
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
@@ -1263,8 +1337,10 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
                 // ボタンの有効・無効の制御をおこないます。
                 bufferTable.buttonController();
                 // スクロールバーの位置を設定します。
-                bufferTable.getVertSB().setValue(sbVertValue);
-                bufferTable.getHorizSB().setValue(sbHorizValue);
+                // IV-V1-2-1 削除開始
+                //bufferTable.getVertSB().setValue(sbVertValue);
+                //bufferTable.getHorizSB().setValue(sbHorizValue);
+                // IV-V1-2-1 削除終了
             }
         });
         // 可視テーブルのカラムヘッダー以外の全行を削除
@@ -2639,10 +2715,12 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      * <p>[備 考] 特にありません。</p>
      */
     private void showMonitorOutAreaMainSupportInfoListCL() {
-        MonitorOutAreaMainSupportInfoListCL monitorOutAreaMainSupportInfoListCL =
-            MonitorOutAreaMainSupportInfoListCL.getInstance();
+        // IV-V1-2-1 削除行
+        //MonitorOutAreaMainSupportInfoListCL monitorOutAreaMainSupportInfoListCL =
+            //MonitorOutAreaMainSupportInfoListCL.getInstance();
         // パラメータは不要
-        monitorOutAreaMainSupportInfoListCL.setVisible(true);
+        // IV-V1-2-1 削除行
+        // monitorOutAreaMainSupportInfoListCL.setVisible(true);
     }
 
     /**
@@ -2926,30 +3004,32 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
     }
 
     /**
-     * <p>[概 要] 故障対応サポートメニューアイテムを返します。</p>
-     * <p>[詳 細] 故障対応サポートでは外部システムURL起動処理の例外通知用インターフェイスを使用します。<br>
+     * <p>[概 要] 代替手配ユニットメニューアイテムを返します。</p>
+     * <p>[詳 細] 代替手配ユニット検索サポートでは外部システムURL起動処理の例外通知用インターフェイスを使用します。<br>
      *            そのため、当該メニューアイテムを使用するサブクラスではインターフェイスの実装が必要となります。<br>
      *            インターフェイスを実装していないサブクラスには空のメニューアイテムを返します。<br>
-     *            故障対応サポートで使用するインターフェイス：IExternalSystemUrlCallBack</p>
+     *            代替手配ユニット検索サポートで使用するインターフェイス：IExternalSystemUrlCallBack</p>
      * <p>[備 考] 特にありません。</p>
      * <p>[履 歴] 2009/08/19 v4-3-2 追加</p>
-     * @return 故障対応サポートメニューアイテム
+     * @return 代替手配ユニットメニューアイテム
      */
     protected BaseMenuItem getTrblsupportMenuItem() {
 
-        // インターフェイスを実装していない画面でない場合、故障対応サポートメニューアイテムを返さない。
+        // インターフェイスを実装していない画面でない場合、代替手配ユニットメニューアイテムを返さない。(IV-V1-2-1 故障対応サポート→代替ユニット)
         if (this instanceof IExternalSystemUrlCallBack) {
 
             if (trblSupportMenuItem == null) {
                 trblSupportMenuItem = new BaseMenuItem();
-                trblSupportMenuItem.setText("故障対応サポート");
-
-                //故障対応サポートメニューアイテム押下時に処理を実行。
+                // IV-V1-2-1 変更開始 
+                // trblSupportMenuItem.setText("故障対応サポート");
+                trblSupportMenuItem.setText("代替ユニット検索");
+                // IV-V1-2-1 変更終了 
+                //代替手配ユニットメニューアイテム押下時に処理を実行。(IV-V1-2-1 故障対応サポート→代替ユニット)
                 trblSupportMenuItem.addActionListener(new java.awt.event.ActionListener() {
                     public void actionPerformed(java.awt.event.ActionEvent e) {
 
 
-                        // 故障対応サポートパラメータを取得。
+                        // 代替手配ユニットパラメータを取得。(IV-V1-2-1 故障対応サポート→代替ユニット)
                         ITrblSupportCP itrblSupportCP = getTrblSupportCP();
 
                         //例外及びエラー発生時の通知対象を設定。
@@ -2957,16 +3037,25 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
                                         .getExternalSystemUrlCallBack();
 
                         if (MHH.isDebug()) {
-                            MHH.debug("保守支援Web・故障対応サポート起動要求処理開始（他システム連携機能 Ｗｅｂ起動処理）");
+                            // IV-V1-2-1 変更開始
+//                            MHH.debug("保守支援Web・故障対応サポート起動要求処理開始（他システム連携機能 Ｗｅｂ起動処理）");
+                            MHH.debug("保守支援Web・代替ユニット検索サポート起動要求処理開始（他システム連携機能 Ｗｅｂ起動処理）");
+                            // IV-V1-2-1 変更終了
                             MHH.debug("引継ぎ情報：監視装置ＩＤ（必須）は" + itrblSupportCP.getSotiId() + "です。");
-                            MHH.debug("引継ぎ情報：警報ＩＤ（任意）は" + itrblSupportCP.getKeihoId() + "です。");
+                            // IV-V1-2-1 削除開始
+                            // MHH.debug("引継ぎ情報：警報ＩＤ（任意）は" + itrblSupportCP.getKeihoId() + "です。");
+                            // IV-V1-2-1 削除終了
                             MHH.debug("引継ぎ情報：対応基本情報に紐付く東西ＯＰＣ識別ＣＤ（必須）は" + itrblSupportCP.getOpssbtCd() + "です。");
                         }
 
                         try {
                             int code = SsoBrowserLauncher.launchTrblSupport(
                                 itrblSupportCP.getSotiId(),
-                                itrblSupportCP.getKeihoId(),
+                                // IV-V1-2-1 変更開始
+                                // 画面引渡パラメータから警報IDを削除
+                                // itrblSupportCP.getKeihoId(),
+                                NullValueConstants.LONG_NULL,
+                                // IV-V1-2-1 変更終了
                                 itrblSupportCP.getOpssbtCd());
                             if (callBack != null) {
                                 // 返却されたコードを通知
@@ -2981,7 +3070,10 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
                             }
                         }
                         if (MHH.isDebug()) {
-                            MHH.debug("保守支援Web・故障対応サポート起動要求処理終了（他システム連携機能 Ｗｅｂ起動処理）");
+                        // IV-V1-2-1 変更開始
+                            // MHH.debug("保守支援Web・故障対応サポート起動要求処理終了（他システム連携機能 Ｗｅｂ起動処理）");
+                            MHH.debug("保守支援Web・代替ユニット検索サポート起動要求処理終了（他システム連携機能 Ｗｅｂ起動処理）");
+                        // IV-V1-2-1 変更終了
                         }
                     }
                 });
@@ -2997,11 +3089,11 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
     }
 
     /**
-     * <p>[概 要] 保守支援Web・故障対応サポートパラメータを取得します。</p>
+     * <p>[概 要] 保守支援Web・代替ユニット検索パラメータを取得します。</p>
      * <p>[詳 細] 特にありません。</p>
      * <p>[備 考] 特にありません。</p>
      * <p>[履 歴] 2009/08/19 v4-3-2 追加</p>
-     * @return 保守支援Web・故障対応サポート引継ぎパラメータ
+     * @return 保守支援Web・代替ユニット検索引継ぎパラメータ
      */
     private ITrblSupportCP getTrblSupportCP() {
 
@@ -3018,7 +3110,9 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
         // 対応基本情報に紐付く監視装置ＩＤ
         trblSupportCP.setSotiId(supportInfoSearchResultBO.getSotiId());
         // 対応基本情報に紐付く警報ＩＤ
-        trblSupportCP.setKeihoId(supportInfoSearchResultBO.getKeihoId());
+        // IV-V1-2-1 削除開始
+        // trblSupportCP.setKeihoId(supportInfoSearchResultBO.getKeihoId());
+        // IV-V1-2-1 削除終了
         // 対応基本情報に紐付く東西ＯＰＣ識別ＣＤ
         trblSupportCP.setOpssbtCd(supportInfoSearchResultBO.getOpssbtCd());
 
@@ -3785,7 +3879,7 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
                                             && (billId != null && billId.trim().length() > 0));
             // CWK2-0098 FC 修正終了
             // v4-3-2追加開始
-            // 故障対応サポート
+            // 代替手配ユニット (IV-V1-2-1 故障対応サポート→代替手配ユニット)
             // 対応基本情報に監視装置ＩＤが設定されていない場合には非活性
             menuItemEnable[OPEN_ORDER_TRBLSUPPORT] = (menuItemEnable[OPEN_ORDER_TRBLSUPPORT]
                                                                      && (sotiId != null && sotiId.trim().length() > 0));
@@ -4251,6 +4345,16 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      * @return 情報一覧リストテーブル
      */
     protected abstract BaseSupportInfoListTable getBufferInfoTable();
+
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 情報一覧リストテーブルを取得します。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @return 情報一覧リストテーブル
+     */
+    protected abstract BaseSupportInfoListTable getStayInfoTable();
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] フォーカス移動順序を設定します。</p>
@@ -5690,10 +5794,13 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      */
     protected void filter() {
         // 表示されているテーブルを取得します。
-        BaseSupportInfoListTable viewTable = getViewTable();
+        // IV-V1-2-1 削除行
+        //BaseSupportInfoListTable viewTable = getViewTable();
         // スクロールバーの値を取得します。
-        sbVertValue = viewTable.getVertSB().getValue();
-        sbHorizValue = viewTable.getHorizSB().getValue();
+        // IV-V1-2-1 削除開始
+        //sbVertValue = viewTable.getVertSB().getValue();
+        //sbHorizValue = viewTable.getHorizSB().getValue();
+        // IV-V1-2-1 削除終了
 
         String taio = taiouJoutaiComboBox.getSelectedCode();
         String sc = scComboBox.getSelectedCode();
@@ -5702,16 +5809,24 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
         if (iSc > 0) {
             infoTable.setScKbn(Integer.parseInt(sc));
             bufferInfoTable.setScKbn(Integer.parseInt(sc));
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(Integer.parseInt(sc));
         } else {
             infoTable.setScKbn(NullValueConstants.INT_NULL);
             bufferInfoTable.setScKbn(NullValueConstants.INT_NULL);
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(NullValueConstants.INT_NULL);
         }
         if (iTtaio > 0) {
             infoTable.setTaiouJyoutaiFlg(Integer.parseInt(taio));
             bufferInfoTable.setTaiouJyoutaiFlg(Integer.parseInt(taio));
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(Integer.parseInt(taio));
         } else {
             infoTable.setTaiouJyoutaiFlg(NullValueConstants.INT_NULL);
             bufferInfoTable.setTaiouJyoutaiFlg(NullValueConstants.INT_NULL);
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(NullValueConstants.INT_NULL);
         }
 
         // テーブルを更新
@@ -5734,16 +5849,24 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
         if (iSc > 0) {
             infoTable.setScKbn(Integer.parseInt(sc));
             bufferInfoTable.setScKbn(Integer.parseInt(sc));
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(Integer.parseInt(sc));
         } else {
             infoTable.setScKbn(NullValueConstants.INT_NULL);
             bufferInfoTable.setScKbn(NullValueConstants.INT_NULL);
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(NullValueConstants.INT_NULL);
         }
         if (iTtaio > 0) {
             infoTable.setTaiouJyoutaiFlg(Integer.parseInt(taio));
             bufferInfoTable.setTaiouJyoutaiFlg(Integer.parseInt(taio));
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(Integer.parseInt(taio));
         } else {
             infoTable.setTaiouJyoutaiFlg(NullValueConstants.INT_NULL);
             bufferInfoTable.setTaiouJyoutaiFlg(NullValueConstants.INT_NULL);
+            // IV-V1-2-1 追加行
+            stayInfoTable.setScKbn(NullValueConstants.INT_NULL);
         }
         sort();
     }
@@ -5755,17 +5878,24 @@ public abstract class AbstractSupportInfoListCL extends AbstractSupportFrame imp
      */
     protected void sort() {
         // 表示されているテーブルを取得します。
-        BaseSupportInfoListTable viewTable = getViewTable();
+        // IV-V1-2-1 削除行
+        //BaseSupportInfoListTable viewTable = getViewTable();
         // スクロールバーの値を取得します。
-        sbVertValue = viewTable.getVertSB().getValue();
-        sbHorizValue = viewTable.getHorizSB().getValue();
+        // IV-V1-2-1 削除開始
+        //sbVertValue = viewTable.getVertSB().getValue();
+        //sbHorizValue = viewTable.getHorizSB().getValue();
+        // IV-V1-2-1 削除終了
 
         if (sortCondInputCP == null) {
             ComparatorSupportInfoList comparator = new ComparatorSupportInfoList();
             // CWK2-0051 FC 修正開始
 //            comparator.setParam(3, 4, 18, 1, true, true, false, false);
             // FC引継ぎフラグをソートから削除
-            comparator.setParam(4, 18, 1, true, false, false);
+            // IV-V1-2-3 変更開始
+            // 発生日時(降順)のみに変更
+//            comparator.setParam(4, 18, 1, true, false, false);
+            comparator.setParam(18, 0, 0, false, true, true);
+            // IV-V1-2-3 変更終了
             // CWK2-0051 FC 修正終了
             // ソート処理
             Collections.sort(getListData(), comparator);

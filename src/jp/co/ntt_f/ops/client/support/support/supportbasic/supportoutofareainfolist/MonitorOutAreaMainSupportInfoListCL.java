@@ -28,7 +28,8 @@ import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportBasicOutput
 //import jp.co.ntt_f.ops.message.cs.support.supportbasic.common.SupportInfoReqBO;
 // CWK2-0108SP 削除行
 //import jp.co.nttcom.parts.io.MessageHandlingHelper;
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+// import com.klg.jclass.table.JCTableEnum;
 
 /**
  * <p>[概 要] 監視対象エリア外重要対応情報一覧画面です。</p>
@@ -36,20 +37,24 @@ import com.klg.jclass.table.JCTableEnum;
  * <p>[備 考] 特にありません。</p>
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7, WebLogic 8.1J</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2006/05/19 CWK2-0108SP 対応。
  *            2006/06/07 CWK2-0160SI4 対応。
  *            2006/06/21 CWK2-0108PT2 対応。
- *            2009/09/01 v4-3-3 削除。</p>
- * <p>Copyright(c) 2005,2009 NTT FACILITIES. All rights reserved.</p>
+ *            2009/09/01 v4-3-3 削除。
+ *            2026/03/12 IV-V1-2-1 削除</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 馬場 宝伯
  * @author 2006/05/19 西村 正英 CWK2-0108SP 対応
  * @author 2006/06/07 西村 正英 CWK2-0160SI4 対応
  * @author 2006/06/21 西村 正英 CWK2-0108PT2 対応
  * @author 2009/09/01 阿部 雄太 v4-3-3 削除
+ * @author 2026/03/12 久保田 萌美 IV-V1-2-1 削除
  */
-public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportInfoListCL {
+// IV-V1-2-1 修正行
+// public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportInfoListCL {
+public final class MonitorOutAreaMainSupportInfoListCL {
 
     /**
      * 履歴情報格納変数です。
@@ -104,19 +109,24 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return BaseButton 対応メニューボタン
      */
     private BaseButton getTaiouButton() {
-        if (taiouButton == null) {
-            taiouButton = new BaseButton();
-            taiouButton.setText("     対応     ▼");
-            taiouButton.setBounds(12, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            taiouButton.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    getTaiouPopupMenu();
-                    buttonController();
-                    taiouPopupMenu.show(getTaiouButton(), 0, getTaiouButton().getHeight());
-                }
-            });
-        }
-        return taiouButton;
+      // IV-V1-2-1 削除開始
+//        if (taiouButton == null) {
+//            taiouButton = new BaseButton();
+//            taiouButton.setText("     対応     ▼");
+//            taiouButton.setBounds(12, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            taiouButton.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    getTaiouPopupMenu();
+//                    buttonController();
+//                    taiouPopupMenu.show(getTaiouButton(), 0, getTaiouButton().getHeight());
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      //return taiouButton;
+      return null;
     }
 
     /**
@@ -126,26 +136,31 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return jp.co.ntt_f.ops.client.base.gui.widgets.BasePopupMenu
      */
     private BasePopupMenu getTaiouPopupMenu() {
-        if (taiouPopupMenu == null) {
-            taiouPopupMenu = new BasePopupMenu();
-            taiouPopupMenu.add(getTaiouJoukyoMenuItem());
-            // v4-3-3 削除行
-            //taiouPopupMenu.add(getFdcMenuItem());
-            taiouPopupMenu.add(getMakerOpenMenuItem());
-            taiouPopupMenu.add(getSearchMenuItem());
-            taiouPopupMenu.add(getKijiMenuItem());
-            taiouPopupMenu.addPopupMenuListener(new PopupMenuListener() {
-                public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
-                    menuCount++;
-                }
-                public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
-                    menuCount--;
-                }
-                public void popupMenuCanceled(PopupMenuEvent e) {
-                }
-            });
-        }
-        return taiouPopupMenu;
+      // IV-V1-2-1 削除開始
+//        if (taiouPopupMenu == null) {
+//            taiouPopupMenu = new BasePopupMenu();
+//            taiouPopupMenu.add(getTaiouJoukyoMenuItem());
+//            // v4-3-3 削除行
+//            //taiouPopupMenu.add(getFdcMenuItem());
+//            taiouPopupMenu.add(getMakerOpenMenuItem());
+//            taiouPopupMenu.add(getSearchMenuItem());
+//            taiouPopupMenu.add(getKijiMenuItem());
+//            taiouPopupMenu.addPopupMenuListener(new PopupMenuListener() {
+//                public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+//                    menuCount++;
+//                }
+//                public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+//                    menuCount--;
+//                }
+//                public void popupMenuCanceled(PopupMenuEvent e) {
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return taiouPopupMenu;
+      return null;
     }
 
     /**
@@ -154,8 +169,10 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備 考] 特にありません。</p>
      */
     protected void showTeidenDialog() {
-        // デシジョンポイントを指定して、記事一括設定ダイアログの表示に必要なコンボ情報を取得します。
-        showTeidenDialog();
+      // IV-V1-2-1 削除開始
+//        // デシジョンポイントを指定して、記事一括設定ダイアログの表示に必要なコンボ情報を取得します。
+//        showTeidenDialog();
+      // IV-V1-2-1 削除終了
     }
 
 
@@ -166,18 +183,23 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return BaseButton 情報メニューボタン
      */
     private BaseButton getInfoButton() {
-        if (infoButton == null) {
-            infoButton = new BaseButton();
-            infoButton.setBounds(153, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            infoButton.setText("     情報     ▼");
-            infoButton.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    getInfoPopupMenu();
-                    infoPopupMenu.show(getInfoButton(), 0, getInfoButton().getHeight());
-                }
-            });
-        }
-        return infoButton;
+      // IV-V1-2-1 削除開始
+//        if (infoButton == null) {
+//            infoButton = new BaseButton();
+//            infoButton.setBounds(153, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            infoButton.setText("     情報     ▼");
+//            infoButton.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    getInfoPopupMenu();
+//                    infoPopupMenu.show(getInfoButton(), 0, getInfoButton().getHeight());
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return infoButton;
+      return null;
     }
 
     /**
@@ -187,28 +209,33 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return 電力会社連絡ボタン
      */
     private BaseButton getDenryokuButton() {
-        if (denryokuButton == null) {
-            denryokuButton = new BaseButton();
-            denryokuButton.setText("電力会社連絡");
-            denryokuButton.setBounds(294, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            denryokuButton.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    // 表示されているテーブルです。
-                    BaseSupportInfoListTable viewTable = getViewTable();
-                    List checked = viewTable.getCheckBoList();
-                    if (checked.size() == 0) {
-                        showEPCContactListCL(null);
-                    } else {
-                        Iterator it = checked.iterator();
-                        if (it.hasNext()) {
-                            SupportBasicOutputBO supportInfoSearchResultBO = (SupportBasicOutputBO) it.next();
-                            showEPCContactListCL(supportInfoSearchResultBO); // 電力会社連絡先一覧画面を起動
-                        }
-                    }
-                }
-            });
-        }
-        return denryokuButton;
+      // IV-V1-2-1 削除開始
+//        if (denryokuButton == null) {
+//            denryokuButton = new BaseButton();
+//            denryokuButton.setText("電力会社連絡");
+//            denryokuButton.setBounds(294, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            denryokuButton.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    // 表示されているテーブルです。
+//                    BaseSupportInfoListTable viewTable = getViewTable();
+//                    List checked = viewTable.getCheckBoList();
+//                    if (checked.size() == 0) {
+//                        showEPCContactListCL(null);
+//                    } else {
+//                        Iterator it = checked.iterator();
+//                        if (it.hasNext()) {
+//                            SupportBasicOutputBO supportInfoSearchResultBO = (SupportBasicOutputBO) it.next();
+//                            showEPCContactListCL(supportInfoSearchResultBO); // 電力会社連絡先一覧画面を起動
+//                        }
+//                    }
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return denryokuButton;
+      return null;
     }
 
     /**
@@ -218,26 +245,31 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return BaseButton 並べ替えボタン
      */
     private BaseButton getSortButton() {
-        if (sortButton == null) {
-            sortButton = new BaseButton();
-            sortButton.setBounds(570, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            sortButton.setText("並べ替え");
-            // CWK2-0108PT2 修正開始
-//            final MonitorOutAreaMainSupportInfoListCL parentFrame = this;
-            final MonitorOutAreaMainSupportInfoListCL frame = this;
-            // CWK2-0108PT2 修正終了
-            sortButton.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    // CWK2-0108PT2 修正開始
-//                    SortCondInputCL sort = new SortCondInputCL(parentFrame,
-//                            SORT_COMBO_ITEMS);
-                    SortCondInputCL sort = new SortCondInputCL(frame, SORT_COMBO_ITEMS);
-                    // CWK2-0108PT2 修正終了
-                    sort.displaySortCondInput();
-                }
-            });
-        }
-        return sortButton;
+      // IV-V1-2-1 削除開始
+//        if (sortButton == null) {
+//            sortButton = new BaseButton();
+//            sortButton.setBounds(570, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            sortButton.setText("並べ替え");
+//            // CWK2-0108PT2 修正開始
+////            final MonitorOutAreaMainSupportInfoListCL parentFrame = this;
+//            final MonitorOutAreaMainSupportInfoListCL frame = this;
+//            // CWK2-0108PT2 修正終了
+//            sortButton.addActionListener(new ActionListener() {
+//                public void actionPerformed(ActionEvent e) {
+//                    // CWK2-0108PT2 修正開始
+////                    SortCondInputCL sort = new SortCondInputCL(parentFrame,
+////                            SORT_COMBO_ITEMS);
+//                    SortCondInputCL sort = new SortCondInputCL(frame, SORT_COMBO_ITEMS);
+//                    // CWK2-0108PT2 修正終了
+//                    sort.displaySortCondInput();
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return sortButton;
+      return null;
     }
 
     /**
@@ -248,17 +280,22 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return 再表示ボタン
      */
     private BaseButton getReviewButton() {
-        if (reviewButton == null) {
-            reviewButton = new BaseButton();
-            reviewButton.setBounds(711, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
-            reviewButton.setText("再表示");
-            reviewButton.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent e) {
-                    doRefreshAction(true);
-                }
-            });
-        }
-        return reviewButton;
+      // IV-V1-2-1 削除開始
+//        if (reviewButton == null) {
+//            reviewButton = new BaseButton();
+//            reviewButton.setBounds(711, 12, BUTTON_WIDTH, BUTTON_HEIGHT);
+//            reviewButton.setText("再表示");
+//            reviewButton.addActionListener(new java.awt.event.ActionListener() {
+//                public void actionPerformed(java.awt.event.ActionEvent e) {
+//                    doRefreshAction(true);
+//                }
+//            });
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return reviewButton;
+      return null;
     }
 
     /**
@@ -268,13 +305,18 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return 閉じるボタン
      */
     private BaseButton getCloseButton() {
-        if (closeButton == null) {
-            closeButton = new BaseButton();
-            closeButton.setLocation(887, 15);
-            closeButton.setText("閉じる");
-            closeButton.addActionListener(new CloseButtonActionAdapter(this));
-        }
-        return closeButton;
+      // IV-V1-2-1 削除開始
+//        if (closeButton == null) {
+//            closeButton = new BaseButton();
+//            closeButton.setLocation(887, 15);
+//            closeButton.setText("閉じる");
+//            closeButton.addActionListener(new CloseButtonActionAdapter(this));
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return closeButton;
+      return null;
     }
 
     /**
@@ -283,7 +325,8 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備 考] 外部からのインスタンスの生成を禁止します。</p>
      */
     private MonitorOutAreaMainSupportInfoListCL() {
-        super(true);
+        // IV-V1-2-1 削除行
+        // super(true);
         initialize();
     }
 
@@ -293,24 +336,26 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備 考] 特にありません。</p>
      */
     protected void setFocusControl() {
-        // フォーカストラヴァーサルポリシーを生成
-        BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
-
-        // 「対応メニューボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(taiouButton);
-        // 「情報メニューボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(infoButton);
-        // 「電力会社連絡ボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(denryokuButton);
-        // 「並べ替えボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(sortButton);
-        // 「再表示ボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(reviewButton);
-        // 「閉じるボタン」をフォーカスオーダーの次に設定します。
-        order.addOrderComponent(closeButton);
-
-        // フォーカストラヴァーサルポリシーをフレームに設定
-        this.setFocusTraversalPolicy(order);
+      // IV-V1-2-1 削除開始
+//        // フォーカストラヴァーサルポリシーを生成
+//        BaseFocusTraversalPolicy order = new BaseFocusTraversalPolicy();
+//
+//        // 「対応メニューボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(taiouButton);
+//        // 「情報メニューボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(infoButton);
+//        // 「電力会社連絡ボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(denryokuButton);
+//        // 「並べ替えボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(sortButton);
+//        // 「再表示ボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(reviewButton);
+//        // 「閉じるボタン」をフォーカスオーダーの次に設定します。
+//        order.addOrderComponent(closeButton);
+//
+//        // フォーカストラヴァーサルポリシーをフレームに設定
+//        this.setFocusTraversalPolicy(order);
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -320,13 +365,17 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return このクラスのインスタンス
      */
     public static MonitorOutAreaMainSupportInfoListCL getInstance() {
+      // IV-V1-2-1 削除開始
+//        // インスタンスが作成されていなければ新たに作成する。
+//        if (thisInstance == null) {
+//            MonitorOutAreaMainSupportInfoListCL.thisInstance = new MonitorOutAreaMainSupportInfoListCL();
+//            thisInstance.receiveParameter(null);
+//        }
+      // IV-V1-2-1 削除終了
 
-        // インスタンスが作成されていなければ新たに作成する。
-        if (thisInstance == null) {
-            MonitorOutAreaMainSupportInfoListCL.thisInstance = new MonitorOutAreaMainSupportInfoListCL();
-            thisInstance.receiveParameter(null);
-        }
-        return thisInstance;
+      // IV-V1-2-1 変更行
+      // return thisInstance;
+      return null;
     }
 
     /**
@@ -336,15 +385,20 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return BasePanel コンテントペイン
      */
     protected BasePanel getMainPanel() {
-        if (mainPanel == null) {
-            mainPanel = new BasePanel();
-            mainPanel.setLayout(null);
-            mainPanel.add(getHeaderPanel(), null);
-            mainPanel.add(getInfoTable(), null);
-            mainPanel.add(getBufferInfoTable(), null);
-            mainPanel.add(getFooterPanel(), null);
-        }
-        return mainPanel;
+      // IV-V1-2-1 削除開始
+//        if (mainPanel == null) {
+//            mainPanel = new BasePanel();
+//            mainPanel.setLayout(null);
+//            mainPanel.add(getHeaderPanel(), null);
+//            mainPanel.add(getInfoTable(), null);
+//            mainPanel.add(getBufferInfoTable(), null);
+//            mainPanel.add(getFooterPanel(), null);
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return mainPanel;
+      return null;
     }
     /**
      * <p>[概 要] ヘッダーパネルを取得します。</p>
@@ -353,17 +407,22 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return ヘッダーパネル
      */
     protected BasePanel getHeaderPanel() {
-        if (headerPanel == null) {
-            headerPanel = new BasePanel();
-            headerPanel.setLayout(null);
-            headerPanel.setBounds(0, 0, MAX_WIDTH, 37);
-            headerPanel.add(getTaiouButton(), null);
-            headerPanel.add(getInfoButton(), null);
-            headerPanel.add(getDenryokuButton(), null);
-            headerPanel.add(getSortButton(), null);
-            headerPanel.add(getReviewButton(), null);
-        }
-        return headerPanel;
+      // IV-V1-2-1 削除開始
+//        if (headerPanel == null) {
+//            headerPanel = new BasePanel();
+//            headerPanel.setLayout(null);
+//            headerPanel.setBounds(0, 0, MAX_WIDTH, 37);
+//            headerPanel.add(getTaiouButton(), null);
+//            headerPanel.add(getInfoButton(), null);
+//            headerPanel.add(getDenryokuButton(), null);
+//            headerPanel.add(getSortButton(), null);
+//            headerPanel.add(getReviewButton(), null);
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return headerPanel;
+      return null;
     }
 
     /**
@@ -373,25 +432,30 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return 情報一覧リストテーブル
      */
     protected BaseSupportInfoListTable getInfoTable() {
-        if (infoTable == null) {
-            infoTable = new BaseSupportInfoListTable(this);
-            infoTable.setBounds(12, 43, TABLE_WIDTH, TABLE_HEIGHT);
-            infoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-            infoTable.addMouseListener(new MouseAdapter() {
-                public void mouseReleased(MouseEvent mouseevent) {
-                    getInfoTable().buttonController();
-                }
-            });
-            infoTable.addKeyListener(new KeyAdapter() {
-                public void keyReleased(KeyEvent e)  {
-                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                        getInfoTable().buttonController();
-                    }
-                }
-            });
-            infoTable.setVisible(true);
-        }
-        return infoTable;
+      // IV-V1-2-1 削除開始
+//        if (infoTable == null) {
+//            infoTable = new BaseSupportInfoListTable(this);
+//            infoTable.setBounds(12, 43, TABLE_WIDTH, TABLE_HEIGHT);
+//            infoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+//            infoTable.addMouseListener(new MouseAdapter() {
+//                public void mouseReleased(MouseEvent mouseevent) {
+//                    getInfoTable().buttonController();
+//                }
+//            });
+//            infoTable.addKeyListener(new KeyAdapter() {
+//                public void keyReleased(KeyEvent e)  {
+//                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+//                        getInfoTable().buttonController();
+//                    }
+//                }
+//            });
+//            infoTable.setVisible(true);
+//        }
+      // IV-V1-2-1 削除終了
+      
+      // IV-V1-2-1 変更行
+      // return infoTable;
+      return null;
     }
 
     /**
@@ -401,25 +465,30 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return 情報一覧リストテーブル
      */
     protected BaseSupportInfoListTable getBufferInfoTable() {
-        if (bufferInfoTable == null) {
-            bufferInfoTable = new BaseSupportInfoListTable(this);
-            bufferInfoTable.setBounds(12, 43, TABLE_WIDTH, TABLE_HEIGHT);
-            bufferInfoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
-            bufferInfoTable.addMouseListener(new MouseAdapter() {
-                public void mouseReleased(MouseEvent mouseevent) {
-                    getBufferInfoTable().buttonController();
-                }
-            });
-            bufferInfoTable.addKeyListener(new KeyAdapter() {
-                public void keyReleased(KeyEvent e)  {
-                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                        getBufferInfoTable().buttonController();
-                    }
-                }
-            });
-            bufferInfoTable.setVisible(false);
-        }
-        return bufferInfoTable;
+      // IV-V1-2-1 削除開始
+//        if (bufferInfoTable == null) {
+//            bufferInfoTable = new BaseSupportInfoListTable(this);
+//            bufferInfoTable.setBounds(12, 43, TABLE_WIDTH, TABLE_HEIGHT);
+//            bufferInfoTable.setSelectionPolicy(JCTableEnum.SELECT_MULTIRANGE);
+//            bufferInfoTable.addMouseListener(new MouseAdapter() {
+//                public void mouseReleased(MouseEvent mouseevent) {
+//                    getBufferInfoTable().buttonController();
+//                }
+//            });
+//            bufferInfoTable.addKeyListener(new KeyAdapter() {
+//                public void keyReleased(KeyEvent e)  {
+//                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+//                        getBufferInfoTable().buttonController();
+//                    }
+//                }
+//            });
+//            bufferInfoTable.setVisible(false);
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return bufferInfoTable;
+      return null;
     }
 
     /**
@@ -429,13 +498,18 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * @return フッターパネル
      */
     protected BasePanel getFooterPanel() {
-        if (footerPanel == null) {
-            footerPanel = new BasePanel();
-            footerPanel.setBounds(0, 560, MAX_WIDTH, 60);
-            footerPanel.setLayout(null);
-            footerPanel.add(getCloseButton(), null);
-        }
-        return footerPanel;
+      // IV-V1-2-1 削除開始
+//        if (footerPanel == null) {
+//            footerPanel = new BasePanel();
+//            footerPanel.setBounds(0, 560, MAX_WIDTH, 60);
+//            footerPanel.setLayout(null);
+//            footerPanel.add(getCloseButton(), null);
+//        }
+      // IV-V1-2-1 削除終了
+
+      // IV-V1-2-1 変更行
+      // return footerPanel;
+      return null;
     }
 
     /**
@@ -444,9 +518,11 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備考]特にありません。</p>
      */
     public void closeActionPerformed() {
-        super.closeActionPerformed();
-        thisInstance = null;
-        dispose();
+      // IV-V1-2-1 削除開始
+//        super.closeActionPerformed();
+//        thisInstance = null;
+//        dispose();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -455,7 +531,9 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備 考] 特にありません。</p>
      */
     protected void initializeComponent() {
-        chgCheckBoxState();
+      // IV-V1-2-1 削除開始
+      // chgCheckBoxState();
+      // IV-V1-2-1 削除終了
     }
 
     /**
@@ -480,30 +558,31 @@ public final class MonitorOutAreaMainSupportInfoListCL extends AbstractSupportIn
      * <p>[備 考] 特にありません。</p>
      */
     private void initialize() {
-
-        // 機能IDを設定
-        setFunctionId(FUNCTION_ID);
-        setMessageId(MESSAGE_ID);
-        // CWK2-0108PT2 削除開始
-//        setFunctionName(FUNCTION_NAME);
-        // CWK2-0108PT2 削除終了
-        setTitle(FUNCTION_NAME);
-
-        this.setContentPane(getMainPanel());
-
-        // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, MAX_WIDTH, MAX_HEIGHT));
-
-        // コンポーネントの初期化
-        initializeComponent();
-
-        // フォーカストラヴァーサルポリシーの設定
-        setFocusControl();
-
-        // CWK2-0108SP 削除開始
-//        // 検索モードをセットします。
-//        setSearchMode(SupportInfoReqBO.SEARCH_MODE_OUTAREA);
-        // CWK2-0108SP 削除終了
+      // IV-V1-2-1 削除開始
+//        // 機能IDを設定
+//        setFunctionId(FUNCTION_ID);
+//        setMessageId(MESSAGE_ID);
+//        // CWK2-0108PT2 削除開始
+////        setFunctionName(FUNCTION_NAME);
+//        // CWK2-0108PT2 削除終了
+//        setTitle(FUNCTION_NAME);
+//
+//        this.setContentPane(getMainPanel());
+//
+//        // 実行時及び商用環境ではコメント解除(実行時及び商用環境用)
+//        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, MAX_WIDTH, MAX_HEIGHT));
+//
+//        // コンポーネントの初期化
+//        initializeComponent();
+//
+//        // フォーカストラヴァーサルポリシーの設定
+//        setFocusControl();
+//
+//        // CWK2-0108SP 削除開始
+////        // 検索モードをセットします。
+////        setSearchMode(SupportInfoReqBO.SEARCH_MODE_OUTAREA);
+//        // CWK2-0108SP 削除終了
+      // IV-V1-2-1 削除終了
     }
 }
 

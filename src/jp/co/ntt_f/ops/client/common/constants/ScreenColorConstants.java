@@ -14,18 +14,20 @@ import jp.co.ntt_f.ops.client.common.util.misc.ColorUtil;
  * <p>[同 期] 不変 - このクラスのインスタンスは定数として扱えます。
  *            また、このクラスに定義される定数も全て不変です。
  *            外部での同期は必要ありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/01/15 v2_2-52 変更</p>
  * <p>        2007/02/09 CW22-5004SI バグ修正</p>
  * <p>        2007/11/09 v3_1-43 変更</p>
- * <p>        2007/12/27 v3_2-35 変更</p>
- * <p>Copyright(c) 2005,2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>        2007/12/27 v3_2-35 変更
+ * <p>        2026/02/13 IV-V1-2-3 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 久保 崇
  * @author 2007/01/15 重井 真 v2_2-52 変更
  * @author 2007/02/13 重井 真 CW22-5004SI バグ修正
  * @author 2007/11/09 宮澤 宇寛 v3_1-43 変更
  * @author 2007/12/27 宮澤 宇寛 v3_2-35 変更
+ * @author 2026/02/13 金 スヒョン IV-V1-2-3 変更
  */
 public final class ScreenColorConstants {
 
@@ -211,6 +213,22 @@ public final class ScreenColorConstants {
         defaultColors.put("BACK_SETUP_STEP", new Color(128, 128, 128));
         defaultColors.put("CHAR_ERR_GENYOU", new Color(255, 0, 0));
         //v3_2-35 追加終了
+        // IV-V1-2-3 追加開始
+        defaultColors.put("BACK_MJ_ALARM_OFF", new Color(216, 216, 191));
+        defaultColors.put("BACK_MJ_ALARM_ON", new Color(255, 0, 0));
+        defaultColors.put("BACK_MJ_ALARM_OTHER", new Color(128, 128, 128));
+        defaultColors.put("CHAR_MJ_ALARM_OFF", new Color(128, 128, 128));
+        defaultColors.put("CHAR_MJ_ALARM_ON", new Color(0, 0, 0));
+        defaultColors.put("BACK_MN_ALARM_OFF", new Color(216, 216, 191));
+        defaultColors.put("BACK_MN_ALARM_ON", new Color(255, 193, 50));
+        defaultColors.put("BACK_MN_ALARM_OTHER", new Color(128, 128, 128));
+        defaultColors.put("CHAR_MN_ALARM_OFF", new Color(128, 128, 128));
+        defaultColors.put("CHAR_MN_ALARM_ON", new Color(0, 0, 0));
+        defaultColors.put("BACK_COMMTROUBLE_ALARM_OFF", new Color(216, 216, 191));
+        defaultColors.put("BACK_COMMTROUBLE_ALARM_ON", new Color(255, 0, 0));
+        defaultColors.put("CHAR_COMMTROUBLE_ALARM_OFF", new Color(128, 128, 128));
+        defaultColors.put("CHAR_COMMTROUBLE_ALARM_ON", new Color(0, 0, 0));
+        // IV-V1-2-3 追加終了
 
         DEFAULT_COLORS = Collections.unmodifiableMap(defaultColors);
 
@@ -1059,6 +1077,79 @@ public final class ScreenColorConstants {
      */
     public static final Color CHAR_ERR_GENYOU = (Color)SCREEN_COLORS.get("CHAR_ERR_GENYOU");
     //v3_2-35 追加終了
+    
+    // IV-V1-2-3 追加開始
+    // 【警報確認詳細画面】
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＪ）の背景色（小麦）です。
+     */
+    public static final Color BACK_MJ_ALARM_OFF = (Color)SCREEN_COLORS.get("BACK_MJ_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＪ）の背景色（赤）です。
+     */
+    public static final Color BACK_MJ_ALARM_ON = (Color)SCREEN_COLORS.get("BACK_MJ_ALARM_ON");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＪ）の背景色（灰）です。
+     */
+    public static final Color BACK_MJ_ALARM_OTHER = (Color)SCREEN_COLORS.get("BACK_MJ_ALARM_OTHER");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＪ）の文字色（灰）です。
+     */
+    public static final Color CHAR_MJ_ALARM_OFF = (Color)SCREEN_COLORS.get("CHAR_MJ_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＪ）の背景色（黒）です。
+     */
+    public static final Color CHAR_MJ_ALARM_ON = (Color)SCREEN_COLORS.get("CHAR_MJ_ALARM_ON");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＮ）の背景色（小麦）です。
+     */
+    public static final Color BACK_MN_ALARM_OFF = (Color)SCREEN_COLORS.get("BACK_MN_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＮ）の背景色（橙）です。
+     */
+    public static final Color BACK_MN_ALARM_ON = (Color)SCREEN_COLORS.get("BACK_MN_ALARM_ON");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＮ）の背景色（灰）です。
+     */
+    public static final Color BACK_MN_ALARM_OTHER = (Color)SCREEN_COLORS.get("BACK_MN_ALARM_OTHER");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＮ）の文字色（灰）です。
+     */
+    public static final Color CHAR_MN_ALARM_OFF = (Color)SCREEN_COLORS.get("CHAR_MN_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（ＭＮ）の文字色（黒）です。
+     */
+    public static final Color CHAR_MN_ALARM_ON = (Color)SCREEN_COLORS.get("CHAR_MN_ALARM_ON");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（通信異常）の背景色（小麦）です。
+     */
+    public static final Color BACK_COMMTROUBLE_ALARM_OFF = (Color)SCREEN_COLORS.get("BACK_COMMTROUBLE_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（通信異常）の背景色（赤）です。
+     */
+    public static final Color BACK_COMMTROUBLE_ALARM_ON = (Color)SCREEN_COLORS.get("BACK_COMMTROUBLE_ALARM_ON");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（通信異常）の文字色（灰）です。
+     */
+    public static final Color CHAR_COMMTROUBLE_ALARM_OFF = (Color)SCREEN_COLORS.get("CHAR_COMMTROUBLE_ALARM_OFF");
+    
+    /**
+     * 警報確認詳細画面でB系警報発生状態（通信異常）の文字色（黒）です。
+     */
+    public static final Color CHAR_COMMTROUBLE_ALARM_ON = (Color)SCREEN_COLORS.get("CHAR_COMMTROUBLE_ALARM_ON");
+    // IV-V1-2-3 追加終了
 
     /**
      * <p>[概 要] コンストラクタです。</p>

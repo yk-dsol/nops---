@@ -14,6 +14,8 @@ import javax.swing.JPasswordField;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 //III-V1-5-1 追加行
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 // CWK2-0260 PT 対応により削除
 //import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 // CWK2-0260 PT 対応により追加
@@ -51,12 +53,14 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[履 歴] 2006/2/14 CWK2-0260 PT 対応。
  *            2007/06/04 故障管理ID:0000354 対応
  *            2017/08/07 III-V1-5-1 変更</p>
+ *            2026/04/15 IV-V1-2-1 変更。</p>
  * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
  * <p>$Revision: 1.5 $</p>
  * @author 安藤 友一
  * @author 2006/2/14 西村 正英 CWK2-0260 PT 対応
  * @author 2007/06/04 方頴慧 故障管理ID:0000354 対応
  * @author 2017/08/07 土屋 裕児  III-V1-5-1 変更
+ * @author 2026/04/15 久保田 萌実 IV-V1-2-1 変更
  */
 public final class LoginCL extends AbstractFrame {
 
@@ -212,7 +216,9 @@ public final class LoginCL extends AbstractFrame {
         // 実行時及び本番環境ではコメント解除(実行時及び本番環境用)
         // III-V1-5-1 修正行
 //        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 270, 250));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 320, 250));
+        // IV-V1-2-1 変更行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 320, 250));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 320 + GraphicsUtil.WINDOW_MARGIN_RIGHT + GraphicsUtil.WINDOW_MARGIN_LEFT, 250 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
         
         this.setContentPane(getMainPanel());
 

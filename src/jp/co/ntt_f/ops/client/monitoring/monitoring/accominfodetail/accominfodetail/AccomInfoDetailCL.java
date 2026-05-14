@@ -1,11 +1,27 @@
 package jp.co.ntt_f.ops.client.monitoring.monitoring.accominfodetail.accominfodetail;
 
+// IV-V1-2-1 追加開始 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+// IV-V1-2-1 追加終了
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+// IV-V1-2-1 追加開始
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+// IV-V1-2-1 追加終了
 import java.util.ArrayList;
 import java.util.List;
 
+//IV-V1-2-1 追加行
+import javax.swing.JButton;
 import javax.swing.JLabel;
+// IV-V1-2-1 追加開始
+import javax.swing.JScrollPane;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
@@ -15,15 +31,30 @@ import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.AbstractFrame;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseLabel;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+
+//IV-V1-2-1 削除開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+// IV-V1-2-1 変更開始
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRowGroup;
+// import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableRow;
+// IV-V1-2-1 変更終了
+
+// IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.MyBevelBorder;
+// IV-V1-2-1 追加終了
 import jp.co.ntt_f.ops.client.base.util.ClientUtil;
 import jp.co.ntt_f.ops.client.base.util.CsvHelper;
 import jp.co.ntt_f.ops.client.base.util.CsvHelperException;
@@ -43,20 +74,28 @@ import jp.co.ntt_f.ops.common.constants.NullValueConstants;
 import jp.co.ntt_f.ops.common.constants.PaddingCharConstants;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
-import com.klg.jclass.table.JCCellBorder;
-import com.klg.jclass.table.JCCellRange;
-import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
+
+// IV-V1-2-1 削除開始
+// import com.klg.jclass.table.JCCellBorder;
+// import com.klg.jclass.table.JCCellRange;
+// import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除終了
+
 
 /**
  * <p>[概 要] 収容情報詳細クラスです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>[履 歴] 2006/3/28 CWK2-0061 SP 対応。</p>
- * <p>Copyright(c) 2005,2006 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+ * <p>[履 歴] 2006/3/28 CWK2-0061 SP 対応。
+ *           2026/03/02 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 田島 邦彦
  * @author 2006/3/28 橋本 浩一 CWK2-0061 SP バグ修正
+ * @author 2026/03/02 閔 太盈 IV-V1-2-1 変更
  */
 public class AccomInfoDetailCL extends AbstractMonitoringFrame {
 
@@ -129,12 +168,63 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
      * 区間情報画面テーブルです。
      */
     private BaseTable tableSrcListSect = null;
-
+    
     /**
      * 対象設備一覧画面テーブルです。
      */
     private BaseTable tableSrcList = null;
-
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * ヘッダテーブルの背景色です。
+     */
+    private Color headerColor = new Color(205, 205, 205);
+    /**
+     * 区間情報画面テーブルの列幅です。
+     */
+    private int[] tableSrcListSectColumnWidth = {10, 258, 66, 258};
+    /**
+     * 区間情報画面データテーブルです。
+     */
+    private BaseTable tableSrcListSectData = null;
+    
+    /**
+     * 区間情報画面データの横幅サイズです。
+     */
+    private int tableSrcListSectHorSize = 618;
+    
+    /**
+     * 対象設備一覧画面データテーブルの列幅です。
+     */
+    private int[] tableSrcListColumnWidth = {248, 66, 248 , 247};
+    
+    /**
+     * 対象設備一覧画面データテーブルです。
+     */
+    private BaseTable tableSrcListData = null;
+    
+    /**
+     * 対象設備一覧画面データの横幅サイズです。
+     */
+    private int tableSrcListHorSize = 826;
+    
+    /**
+     * 対象設備一覧画面データテーブルクロールペインです。
+     */
+    private JScrollPane tableSrcListDataSPane;
+    
+    /**
+     * テーブル行のサイズです。
+     */
+    private static final int TABLE_ROW_HEIGHT = 21;
+    
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+    
+    // IV-V1-2-1 追加終了
+    
     /**
      * OPCの場合の判定フラグです。
      */
@@ -161,27 +251,37 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
      */
     private static final String TABLE_ROW_HEDAER_ITA = "至";
 
+    // IV-V1-2-1 変更開始
     /**
      * 区間情報テーブルカラムヘッダのデータです。
      */
+    // private static final String[][] SECT_TABLE_COLUMN_HEDAER = {
+    //         {"", "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //             "フロア",
+    //             "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
+    //         {"", "", "", "", ""}
+    //         };
     private static final String[][] SECT_TABLE_COLUMN_HEDAER = {
-            {"", "ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社"},
-            {"", "", "", "", ""}
+            {"", "ビル", "フロア", "設備・号器"},
+            {"", "資産管理会社", "", "資産管理会社"}
             };
 
     /**
      * 対象設備一覧テーブルカラムヘッダのデータです。
      */
+    // private static final String[][] TABLE_COLUMN_HEDAER = {
+    //         {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //             "フロア",
+    //             "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
+    //             "Ｂ系装置"},
+    //         {"", "", "" , ""}
+    //         };
+    
     private static final String[][] TABLE_COLUMN_HEDAER = {
-            {"ビル" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "フロア",
-                "設備・号器" + ClientUtil.LINE_SEPARATOR + "資産管理会社",
-                "Ｂ系装置"},
-            {"", "", "" , ""}
+            {"ビル", "フロア", "設備・号器", "Ｂ系装置"},
+            {"資産管理会社", "", "資産管理会社" , ""}
             };
-
+    // IV-V1-2-1 変更終了
     /**
      * 区間情報の項目です。
      */
@@ -258,7 +358,9 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
      * <p>[備 考] 特にありません。</p>
      */
     public AccomInfoDetailCL () {
-        super(true);
+        // IV-V1-2-1 変更行
+        // super(true);
+        super(true, false, 900);
         initialize();
     }
 
@@ -272,7 +374,10 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
         this.setFunctionId(FUNCTION_ID);
         // タイトルを設定
         this.setTitle(FUNCTION_NAME);
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 875, 613));
+        // IV-V1-2-1 追加行
+        // this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 875, 613));
+        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 875 + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 613 + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM));
+        
         this.setContentPane(getPanelMain());
         // フォーカスオーダーの設定
         // 通信状況確認ボタンはタブ移動なし
@@ -476,6 +581,7 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
     private BaseButton getbuttonCommSttn() {
         if (buttonCommSttn == null) {
             buttonCommSttn = new BaseButton();
+            // IV-V1-2-1 変更行
             buttonCommSttn.setLocation(10, 546);
             buttonCommSttn.setSize(110, 25);
             buttonCommSttn.setText("通信状況確認");
@@ -583,6 +689,7 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
     private BaseButton getButtonClose() {
         if (buttonClose == null) {
             buttonClose = new BaseButton();
+            // IV-V1-2-1 変更行
             buttonClose.setLocation(734, 546);
             buttonClose.setSize(110, 25);
             buttonClose.setText("閉じる");
@@ -600,17 +707,32 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
     private BaseTable getSectTableSrcList() {
         if (tableSrcListSect == null) {
             // テーブルの生成
-            tableSrcListSect = new BaseTable();
+            // IV-V1-2-1 削除行
+            // tableSrcListSect = new BaseTable();
+            
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcListSect = new BaseTable(model, tableSrcListSectColumnWidth);
+            // IV-V1-2-1 追加終了
+            
             // テーブルサイズ
             tableSrcListSect.setLocation(10, 60);
-            tableSrcListSect.setSize(618, 177);
-            tableSrcListSect.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 変更行
+            // tableSrcListSect.setSize(618, 177);
+            tableSrcListSect.setSize(tableSrcListSectHorSize, SECT_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT);
+            
+            // IV-V1-2-1 削除開始
+            // tableSrcListSect.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // スクロールバー(縦)は「必要に応じて表示」に設定
-            tableSrcListSect.setVertSBDisplay(2);
+            // tableSrcListSect.setVertSBDisplay(2);
             // スクロールバー(横)は「非表示」に設定
-            tableSrcListSect.setHorizSBDisplay(0);
+            // tableSrcListSect.setHorizSBDisplay(0);
+            // IV-V1-2-1 削除終了
+            
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(SECT_TABLE_COLUMN_SIZE);
-            tableSrcListSect.setPixelHeight(JCTableEnum.ALL, 22);
+            // IV-V1-2-1 削除行
+            // tableSrcListSect.setPixelHeight(JCTableEnum.ALL, 22);
+            
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < SECT_TABLE_COLUMN_HEDAER.length; grouploop++) {
                 // カラムヘッダ行の生成
@@ -622,34 +744,61 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                     // カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    
+                    // IV-V1-2-1 追加開始
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
+                    
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
                     colRow.setCellStyleAt(cellStyle, rowloop);
                 }
+                
                 // カラムヘッダ行グループに追加する
                 columnHeader.addTableRow(colRow);
             }
+            // IV-V1-2-1 削除行
             // 列幅
-            int[] columnWidth = {20, 258, 66, 258};
+            // int[] columnWidth = {20, 258, 66, 258};
+            
+            // IV-V1-2-1 変更行
             // テーブルへヘッダ行の設定
-            tableSrcListSect.setColumnHeader(columnHeader, columnWidth);
+            // tableSrcListSect.setColumnHeader(columnHeader, columnWidth);
+            tableSrcListSect.setColumnHeader(columnHeader);
+            
+            // IV-V1-2-1 削除開始
             // カラムヘッダのスパン(マージ)を設定。
-            tableSrcListSect.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcListSect.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcListSect.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-            tableSrcListSect.addSpannedRange(new JCCellRange(0, 3, 1, 3));
-         }
-        // データが無いときは何もしない
-        ArrayList dataSect = createSectData();
-        if (dataSect == null) {
-            return tableSrcListSect;
+            // tableSrcListSect.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcListSect.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcListSect.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableSrcListSect.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            // IV-V1-2-1 削除終了
         }
+        // IV-V1-2-1 削除開始
+        // データが無いときは何もしない
+        // ArrayList dataSect = createSectData();
+        // if (dataSect == null) {
+        //     return tableSrcListSect;
+        // }
 
         // 詳細行を設定する
-        for (int detailloop = 0; detailloop < dataSect.size(); detailloop += 3) {
-            tableSrcListSect.addTableRowGroup(makeGroupSect(detailloop, dataSect));
-        }
+        // for (int detailloop = 0; detailloop < dataSect.size(); detailloop += 3) {
+        //     tableSrcListSect.addTableRowGroup(makeGroupSect(detailloop, dataSect));
+        // }
+        // IV-V1-2-1 削除終了
         return tableSrcListSect;
     }
 
@@ -661,21 +810,37 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
      */
     private BaseTable getTableSrcList() {
         if (tableSrcList == null) {
+            // IV-V1-2-1 削除開始
             // テーブルの生成
-            tableSrcList = new BaseTable();
+            // tableSrcList = new BaseTable();
             // テーブルサイズ10, 251, 856, 280
             // 高さ
-            tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            // tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            // IV-V1-2-1 削除終了
+          
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel model = new BaseTableDataModel();
+            tableSrcList = new BaseTable(model, tableSrcListColumnWidth);
+            // IV-V1-2-1 追加終了
+          
             tableSrcList.setLocation(10, 261);
-            tableSrcList.setSize(856, 280);
-            tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+            // IV-V1-2-1 変更行
+            // tableSrcList.setSize(856, 280);
+            tableSrcList.setSize(809, TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT);
+            
+            // IV-V1-2-1 削除開始
+            // tableSrcList.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
             // スクロールバー(縦)は「必要に応じて表示」に設定
-            tableSrcListSect.setVertSBDisplay(2);
+            // tableSrcListSect.setVertSBDisplay(2);
             // スクロールバー(横)は「非表示」に設定
-            tableSrcListSect.setHorizSBDisplay(0);
-
+            // tableSrcListSect.setHorizSBDisplay(0);
+            // IV-V1-2-1 削除終了
+            
             BaseTableRowGroup columnHeader = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-            tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            
+            // IV-V1-2-1 削除行
+            // tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+            
             // テーブルヘッダー作成
             for (int grouploop = 0; grouploop < TABLE_COLUMN_HEDAER.length; grouploop++) {
                 // カラムヘッダ行の生成
@@ -686,8 +851,23 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                     // カラムヘッダ行のセルスタイルの設定
                     BaseCellStyle cellStyle = new BaseCellStyle();
                     cellStyle.setEditable(false);
-
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    
+                    // IV-V1-2-1 追加開始
+                    // 行の高さを設定
+                    colRow.setHeight(TABLE_ROW_HEIGHT);
+                    
+                    if (grouploop == 0) {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true,
+                              false, true));
+                    } else {
+                        cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true,
+                              true, true));
+                    }
+                    cellStyle.setBackground(headerColor);
+                    // IV-V1-2-1 追加終了
+                     
+                    // IV-V1-2-1 削除行
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
 
                     cellStyle.setHorizontalAlignment(JLabel.CENTER);
                     cellStyle.setVerticalAlignment(JLabel.CENTER);
@@ -696,31 +876,41 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 // カラムヘッダ行グループに追加する
                 columnHeader.addTableRow(colRow);
             }
+            // IV-V1-2-1 削除行
             // 列幅
-            int[] columnWidth = {258, 66, 258 , 257};
+            // int[] columnWidth = {258, 66, 258 , 257};
+            
+            // IV-V1-2-1 変更行
             // テーブルへヘッダ行の設定
-            tableSrcList.setColumnHeader(columnHeader, columnWidth);
+            // tableSrcList.setColumnHeader(columnHeader, columnWidth);
+            tableSrcList.setColumnHeader(columnHeader);
 
+            // IV-V1-2-1 削除開始
             // カラムヘッダのスパン(マージ)を設定。
-            tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
-            tableSrcList.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 0, 1, 0));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 1, 1, 1));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 2, 1, 2));
+            // tableSrcList.addSpannedRange(new JCCellRange(0, 3, 1, 3));
+            // IV-V1-2-1 削除終了
+            
         }
+        // IV-V1-2-1 削除開始
         // データが無いときは何もしない
-        ArrayList equipData = createEquipData();
-        if (equipData == null) {
-            return tableSrcList;
-        }
+        // ArrayList equipData = createEquipData();
+        // if (equipData == null) {
+        //     return tableSrcList;
+        // }
 
         // 詳細行を設定する
-        ArrayList cellRowData = equipData;
-        int iSetCnt = cellRowData.size();
+        // ArrayList cellRowData = equipData;
+        // int iSetCnt = cellRowData.size();
 
-        for (int detailloop = 0; detailloop < iSetCnt; detailloop++) {
-            // セルの背景色は判別する
-            tableSrcList.addTableRowGroup(makeGroup(detailloop, cellRowData.get(detailloop)));
-        }
+        // for (int detailloop = 0; detailloop < iSetCnt; detailloop++) {
+               // セルの背景色は判別する
+        //     tableSrcList.addTableRowGroup(makeGroup(detailloop, cellRowData.get(detailloop)));
+        // }
+        // IV-V1-2-1 削除終了
+        
         return tableSrcList;
     }
 
@@ -735,11 +925,19 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
     private BaseTableRowGroup makeGroupSect(int grouploop, ArrayList dataSect) {
         // 行グループの単位を設定
         BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(SECT_TABLE_COLUMN_SIZE, 3, 0);
-        tableSrcListSect.setPixelHeight(JCTableEnum.ALL, 22);
+        // IV-V1-2-1 削除行
+        // tableSrcListSect.setPixelHeight(JCTableEnum.ALL, 22);
 
         BaseTableRow detailRow = new BaseTableRow(SECT_TABLE_COLUMN_SIZE);
         BaseTableRow detailRow1 = new BaseTableRow(SECT_TABLE_COLUMN_SIZE);
         BaseTableRow detailRow2 = new BaseTableRow(SECT_TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
+        
         // 一段目の行
         ArrayList newRowList = (ArrayList) dataSect.get(grouploop);
         // 二段目の行
@@ -763,6 +961,7 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
             // 三段目セルスタイルの生成
             BaseCellStyle cellStyle2 = new BaseCellStyle();
 
+
             // セルの編集不可に設定
             cellStyle.setEditable(false);
             cellStyle1.setEditable(false);
@@ -776,11 +975,12 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
             // 三段目データ格納
             detailRow2.setCellStyleAt(setSectCellStyle(3, rowloop, newRowList2.get(rowloop)), rowloop);
         }
+        
         // 行グループに行を設定
         detailRowGroup.addTableRow(detailRow);
         detailRowGroup.addTableRow(detailRow1);
         detailRowGroup.addTableRow(detailRow2);
-
+        
         // テーブルに行グループを設定
         return detailRowGroup;
     }
@@ -796,12 +996,22 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
     private BaseTableRowGroup makeGroup(int grouploop, Object cellRowData) {
         // 行グループの単位を設定
         BaseTableRowGroup detailRowGroup = new BaseTableRowGroup(TABLE_COLUMN_SIZE);
-        tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
+        // IV-V1-2-1 削除行
+        // tableSrcList.setPixelHeight(JCTableEnum.ALL, 22);
 
         BaseTableRow detailRow = new BaseTableRow(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow1 = new BaseTableRow(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow2 = new BaseTableRow(TABLE_COLUMN_SIZE);
         BaseTableRow detailRow3 = new BaseTableRow(TABLE_COLUMN_SIZE);
+        
+        // IV-V1-2-1 追加開始
+        detailRow.setHeight(TABLE_ROW_HEIGHT);
+        detailRow1.setHeight(TABLE_ROW_HEIGHT);
+        detailRow2.setHeight(TABLE_ROW_HEIGHT);
+        detailRow3.setHeight(TABLE_ROW_HEIGHT);
+        // IV-V1-2-1 追加終了
+        
+        
         ArrayList equipData = (ArrayList)cellRowData;
         // 一段目の行
         ArrayList newRowList = (ArrayList) equipData.get(0);
@@ -848,13 +1058,13 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
             // 四段目データ格納
             detailRow3.setCellStyleAt(setEquipCellStyle(4, rowloop, cellColor), rowloop);
         }
+        
         // 行グループに行を設定
         detailRowGroup.addTableRow(detailRow);
         detailRowGroup.addTableRow(detailRow1);
         detailRowGroup.addTableRow(detailRow2);
         detailRowGroup.addTableRow(detailRow3);
-
-       // テーブルに行グループを設定
+        // テーブルに行グループを設定
         return detailRowGroup;
     }
 
@@ -882,25 +1092,43 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
                  // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
+                
+                // IV-V1-2-1 追加行
+                cellStyle.setBackground(new Color(205, 205, 205));
                 if (row == 1) {
+                    // IV-V1-2-1 追加行
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, true, true, false, true));
+                    
+                    // IV-V1-2-1 削除開始
                     // セル線消し
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                    cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_RIGHT
-                            | JCTableEnum.BORDERSIDE_LEFT);
-                    cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
-
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_TOP | JCTableEnum.BORDERSIDE_RIGHT
+                    //        | JCTableEnum.BORDERSIDE_LEFT);
+                    // cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+                    // IV-V1-2-1 削除終了
+                    
                 } else if (row == 2) {
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                    cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT);
-                    cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
-
+                    // IV-V1-2-1 追加行
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, false, true));
+                    
+                    // IV-V1-2-1 削除開始
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_RIGHT | JCTableEnum.BORDERSIDE_LEFT);
+                    // cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+                    // IV-V1-2-1 削除終了
+                    
                 } else if (row == 3) {
+                    // IV-V1-2-1 追加行
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.RAISED, false, true, true, true));
+                    
+                    // IV-V1-2-1 削除開始
                     // セル線消し
-                    cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
-                    cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_RIGHT
-                            | JCTableEnum.BORDERSIDE_LEFT);
-                    cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+                    // cellStyle.setCellBorder(new JCCellBorder(JCTableEnum.BORDER_OUT));
+                    // cellStyle.setCellBorderSides(JCTableEnum.BORDERSIDE_BOTTOM | JCTableEnum.BORDERSIDE_RIGHT
+                    //         | JCTableEnum.BORDERSIDE_LEFT);
+                    // cellStyle.setBackground(BaseColorConstants.BACK_TABLE_COLUMN);
+                    // IV-V1-2-1 削除終了
+                    
                 }
 
                 break;
@@ -912,24 +1140,47 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
 
-                if (row == 0) {
+                // IV-V1-2-1 変更行
+                // if (row == 0) {
+                if (row == 1) {
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                    
+                    // IV-V1-2-1 削除行
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                   
+                // IV-V1-2-1 変更行   
+                // } else if (row == 1) {
+                } else if (row == 2) {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                  
+                  
+                    // IV-V1-2-1 削除行
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 } else if (row == 3) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                    
+                    // IV-V1-2-1 削除行
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
                 } else {
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 追加行
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
             case 2: // フロア
                 // 水平位置設定(中央)
@@ -938,25 +1189,48 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                
+                // IV-V1-2-1 変更行
+                // if (row == 0) {
+                if (row == 1) {
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                   
+                    // IV-V1-2-1 削除行
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                
+                // IV-V1-2-1 変更行
+                // } else if (row == 1) {
+                } else if (row == 2) {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                    
+                    // IV-V1-2-1 削除行
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                
                 } else if (row == 3) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                  
+                    // IV-V1-2-1 削除行
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
                 } else {
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 追加業
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
 
             case 3: // 設備・号器 資産管理会社   Ｂ系装置
@@ -966,29 +1240,52 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                
+                // IV-V1-2-1 変更行
+                // if (row == 0) {
+                if (row == 1) {
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                    
+                    // IV-V1-2-1 削除行
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                    
+                // IV-V1-2-1 変更行
+                // } else if (row == 1) {
+                } else if (row == 2) {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                    
+                    // IV-V1-2-1 削除行
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 } else if (row == 3) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                  
+                    // IV-V1-2-1 削除行
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
                 } else {
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 追加行
+                cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
             default:
                 break;
         }
+        
         return cellStyle;
     }
 
@@ -1013,33 +1310,55 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 cellStyle.setHorizontalAlignment(JLabel.LEFT);
                 // 垂直位置設定(中央)
                 cellStyle.setVerticalAlignment(JLabel.CENTER);
-
+                
                 if (judg.equals("0")) {
                     // セル背景色設定(水色）
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
+                // IV-V1-2-1 追加開始
+                } else {
+
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1 追加終了
 
                 // セル文字色設定
                 cellStyle.setForeground(ScreenColorConstants.CHAR_BASE);
-
-                if (row == 0) {
+                 
+                // IV-V1-2-1 削除行
+                // if (row == 0) {
+                  
+                    // IV-V1-2-1 削除行
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // IV-V1-2-1 変更行
+                // } else if (row == 1) {
+                if (row == 1) {
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                    // IV-V1-2-1 削除行  
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 } else if (row == 4) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                  
+                    // IV-V1-2-1 削除行  
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
                 } else {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                  
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
             case 1: // フロア
                 // 水平位置設定(左)
@@ -1052,27 +1371,48 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 if (judg.equals("0")) {
                     // セル背景色設定(水色）
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
-                }
-
-                if (row == 0) {
-                    // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
-                } else if (row == 4) {
-                    // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // IV-V1-2-1 追加開始
                 } else {
+                  
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                }
+                // IV-V1-2-1 追加終了
+
+                // IV-V1-2-1 削除開始
+                // if (row == 0) {           
+                    // 1行目は上側にセルボーダー有り。下側はなし。
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                // IV-V1-2-1 削除終了
+                
+                // IV-V1-2-1 変更行
+                // } else if (row == 1) {
+                if (row == 1) {
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                    // IV-V1-2-1 削除行  
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                } else if (row == 4) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                    
+                    // IV-V1-2-1 削除行  
+                    // 最終行のときは下側にセルボーダーを設定。
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                } else {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                  
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
             case 2: // 設備・号器 資産管理会社
                 // 水平位置設定(中央)
@@ -1085,27 +1425,45 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 if (judg.equals("0")) {
                     // セル背景色設定(水色）
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
+                // IV-V1-2-1 追加開始
+                } else {
+                  
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1 追加終了
 
                 if (row == 0) {
+                    // IV-V1-2-1 削除行
                     // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
                 } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                    // IV-V1-2-1 追加行  
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                  
+                    // IV-V1-2-1 削除行
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
                 } else if (row == 4) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                  
+                    // IV-V1-2-1 削除行  
                     // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
                 } else {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                  
                     // 以外は上下のセルボーダー無し
                     cellBorderSide = 0;
                 }
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //         | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
                 break;
 
             case 3: // Ｂ系装置
@@ -1119,31 +1477,52 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 if (judg.equals("0")) {
                     // セル背景色設定(水色）
                     cellStyle.setBackground(ScreenColorConstants.BACK_ACCOM_INFO_SPRE);
-                }
-
-                if (row == 0) {
-                    // 1行目は上側にセルボーダー有り。下側はなし。
-                    cellBorderSide = JCTableEnum.PLACE_TOP;
-                } else if (row == 1) {
-                  //セル線消し
-                    cellBorderSide = JCTableEnum.PLACE_BOTTOM;
-                } else if (row == 4) {
-                    // 最終行のときは下側にセルボーダーを設定。
-                    cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                // IV-V1-2-1 追加開始
                 } else {
-                    // 以外は上下のセルボーダー無し
-                    cellBorderSide = 0;
+                  
+                  cellStyle.setBackground(BaseColorConstants.BACK_TABLE_CELL);
                 }
+                // IV-V1-2-1 追加終了
+                
+                if (row == 0) {
+                    // IV-V1-2-1 削除行
+                    // 1行目は上側にセルボーダー有り。下側はなし。
+                    // cellBorderSide = JCTableEnum.PLACE_TOP;
+                } else if (row == 1) {
+                    // IV-V1-2-1 追加行
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, true, true, false, true));
+                  
+                    // IV-V1-2-1 削除行  
+                    //セル線消し
+                    // cellBorderSide = JCTableEnum.PLACE_BOTTOM;
+                } else if (row == 4) {
+                    // IV-V1-2-1 追加行 
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, true, true));
+                    
+                    // IV-V1-2-1 削除行
+                    // 最終行のときは下側にセルボーダーを設定。
+                    // cellBorderSide = JCTableEnum.BORDERSIDE_BOTTOM;
+                } else {
+                    // IV-V1-2-1 追加行   
+                    cellStyle.setBorder(new MyBevelBorder(BevelBorder.LOWERED, false, true, false, true));
+                  
+                    // IV-V1-2-1 削除行
+                    // 以外は上下のセルボーダー無し
+                    // cellBorderSide = 0;
+                }
+                // IV-V1-2-1 削除開始
                 // 左右のセルボーダー有り。
-                cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
-                        | JCTableEnum.BORDERSIDE_RIGHT;
+                // cellBorderSide = cellBorderSide | JCTableEnum.BORDERSIDE_LEFT
+                //      | JCTableEnum.BORDERSIDE_RIGHT;
                 // セルボーダーサイドを設定
-                cellStyle.setCellBorderSides(cellBorderSide);
-
+                // cellStyle.setCellBorderSides(cellBorderSide);
+                // IV-V1-2-1 削除終了
+                
                 break;
             default:
                 break;
         }
+        
         return cellStyle;
     }
 
@@ -1789,16 +2168,83 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
                 }
             }
             acRslt = rslt;
+            
+            // IV-V1-2-1 削除開始
             // 区間情報画面テーブルです。
-            BaseTable newtableSrcListBkup = getSectTableSrcList();
-            tableSrcListSect = newtableSrcListBkup;
+            // BaseTable newtableSrcListBkup = getSectTableSrcList();
+            // tableSrcListSect = newtableSrcListBkup;
+            // tableSrcListSectData = getSectTableSrcList();
             // 対象設備一覧画面テーブルです。
-            BaseTable newtableSrcList = getTableSrcList();
-            tableSrcList = newtableSrcList;
-            tableSrcListSect.repaint();
-            tableSrcList.repaint();
-
-            if (tableSrcListSect == null) {
+            // BaseTable newtableSrcList = getTableSrcList();
+            // tableSrcList = newtableSrcList;
+            // tableSrcListSect.repaint();
+            // tableSrcListSectData.repaint();
+            // tableSrcList.repaint();
+            // IV-V1-2-1 削除終了
+            
+            // IV-V1-2-1 追加開始
+            BaseTableDataModel tableSrcListSectModel = new BaseTableDataModel();
+            BaseTableDataModel tableSrcListModel = new BaseTableDataModel();
+            
+            tableSrcListSectData = new BaseTable(tableSrcListSectModel, tableSrcListSectColumnWidth);
+            tableSrcListData = new BaseTable(tableSrcListModel, tableSrcListColumnWidth);
+            
+            // データが無いときは何もしない
+            ArrayList dataSect = createSectData();
+            if (dataSect != null) {
+                // 詳細行を設定する
+                for (int detailloop = 0; detailloop < dataSect.size(); detailloop += 3) {
+                    tableSrcListSectData.addTableRowGroup(makeGroupSect(detailloop, dataSect));
+                }
+                tableSrcListSectData.setLocation(10, 60 + (SECT_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT));
+                tableSrcListSectData.setSize(tableSrcListSectHorSize, TABLE_ROW_HEIGHT * 6);
+                tableSrcListSectData.addMouseListener(new AccomInfoDetailMouseAdapter());
+                
+                panelMain.add(tableSrcListSectData);
+            }
+                     
+            
+            // データが無いときは何もしない
+            ArrayList equipData = createEquipData();
+            int tableSrcListDataVerSize = 0;
+            if (equipData != null) {
+                // 詳細行を設定する
+                ArrayList cellRowData = equipData;
+                int iSetCnt = cellRowData.size();
+                for (int detailloop = 0; detailloop < iSetCnt; detailloop++) {
+                    // セルの背景色は判別する
+                    tableSrcListData.addTableRowGroup(makeGroup(detailloop, cellRowData.get(detailloop)));
+                }
+                tableSrcListDataVerSize = (iSetCnt * 4) * TABLE_ROW_HEIGHT > 230 ? 230 : (iSetCnt * 4) * TABLE_ROW_HEIGHT;
+                tableSrcListData.setLocation(10, 261 + (SECT_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT));
+                tableSrcListData.setSize(tableSrcListHorSize, tableSrcListDataVerSize);
+                tableSrcListData.setAutoCreateRowSorter(false);
+                tableSrcListData.setUpdateSelectionOnSort(false);
+                
+                tableSrcListData.setRowSelectionAllowed(true);
+                tableSrcListData.setColumnSelectionAllowed(false);
+                tableSrcListData.addMouseListener(new AccomInfoDetailMouseAdapter());
+                tableSrcListData.setSelectionBackground(new Color(255,255,255));
+                tableSrcListDataSPane = new JScrollPane(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED , JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+                tableSrcListDataSPane.setLocation(10, 261 + (SECT_TABLE_COLUMN_HEDAER.length * TABLE_ROW_HEIGHT));
+                tableSrcListDataSPane.setSize(tableSrcListHorSize, tableSrcListDataVerSize);
+                tableSrcListDataSPane.setAutoscrolls(false);
+                
+                tableSrcListDataSPane.setViewportView(tableSrcListData);
+                tableSrcListDataSPane.getViewport().setBackground(BaseColorConstants.BACK_WIDGETS);
+                tableSrcListDataSPane.setBorder(new LineBorder(Color.BLACK, 0));
+                tableSrcListDataSPane.setVisible(true);
+                tableSrcListData.repaint();
+                panelMain.add(tableSrcListDataSPane, null);
+            }
+            panelMain.repaint();
+            // IV-V1-2-1 追加終了
+            
+            
+            
+            // IV-V1-2-1 変更行
+            // if (tableSrcListSect == null) {
+            if (tableSrcListSectData == null) { 
                 // 各ボタン非活性
                 buttonOutPut.setEnabled(false);
                 buttonCommSttn.setEnabled(false);
@@ -1863,6 +2309,110 @@ public class AccomInfoDetailCL extends AbstractMonitoringFrame {
             throw e;
         }
     }
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] エラーダイアログを出します。</p>
+     * <p>[詳 細] Exceptionを受け取りエラーダイアログを出します。</p>
+     * <p>[備 考] タイトルにエラーが起きた時間を出します。</p>
+     * <p>[履 歴] 2026/03/02 IV-V1-2-1 追加</p>
+     * @param e Exception（エラー）
+     */
+    private void setErrorMsgDlg(Exception e) {
+
+        // ダイアログを生成
+        dialog = BaseDialog.createDialog(this,
+                FUNCTION_NAME,
+                null,
+                DialogConstants.BUTTON_KIND_OK,
+                DialogConstants.MESSAGE_KIND_ERROR,
+                SYSTEM_ERROR_DIALOG);
+
+        // ダイアログを表示
+        dialog.showDialog();
+
+        // ログ出力
+        FatalErrorLogHelper logHelper = new FatalErrorLogHelper();
+        logHelper.setExecutorName(FUNCTION_NAME);
+        logHelper.setUserId((ClientCommonInfo.getInstance()).getUserId());
+        logHelper.setMessageId(SYSTEM_ERROR_LOG);
+        logHelper.setException(e);
+        logHelper.writeLog();
+    }
+    // IV-V1-2-1 追加終了
+    
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 収容情報詳細表示画面のマウスアダプタです。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
+     * <p>[履 歴] 2026/03/02 IV-V1-2-1 追加</p>
+     */
+    private class AccomInfoDetailMouseAdapter extends MouseAdapter { 
+
+        /**
+         * <p>[概 要] コンポーネント上でマウスがクリックされると呼び出されます。</p>
+         * <p>[詳 細] マウスのクリックされたX,Y座標から
+         *            テーブルのセルの行インデックス、列インデックスを取得し、
+         *        選択行を決定します。</p>
+         * <p>[備 考] 選択行を決定し、MaMaskTableRowGroupクラスを呼び出します。</p>
+         * 
+         * @param event マウスイベント
+         */
+        public void mouseClicked(MouseEvent event) {
+            // 右クリックされたとき
+            try {
+                // II-V1-4 変更行
+                if(event.getButton() == MouseEvent.BUTTON1) {
+                    // ポップアップメニューが表示されていたら消去する
+                    BaseTable table = (BaseTable) event.getComponent();
+                    
+                    // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
+                    Point pt = event.getPoint();
+                    int cpRow = table.rowAtPoint(pt);
+                    int cpColumn = table.columnAtPoint(pt);
+                    
+                    if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                        return;
+                    }
+                    
+                    // マウスクリックを通知する処理
+                    if (cpRow < table.getRowCount() && cpRow >= 0 &&
+                          cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                  
+                        Object value = table.getValueAt(cpRow, cpColumn);
+                  
+                        // クリックされたオブジェクトがボタンか否かを判定
+                        if (value instanceof JButton) {
+                            if(((JButton)value).isVisible()) {
+                                ((JButton)value).doClick();
+                            }
+                        }
+                 
+                        // テーブルからデータソースを取得
+                        BaseTableDataModel tableDataModel1 = (BaseTableDataModel) table.getBaseTableDataModel();
+                        // マウスでクリックされたテーブル行のインスタンスを取得
+                        IBaseTableRow tableRowGroup = tableDataModel1.getTableRowView(cpRow);
+
+                        // 行が所属する行グループを取得
+                        IBaseTableRowGroup group1 = tableRowGroup.getTableRowGroup();
+                        
+                        // IV-V1-2-1 課題９番対応中
+                        if (group1 != null && !group1.isSelected()) {
+                            table.setSelection(group1);
+                        }
+                    }
+                    // カーソルが変更されていなければ処理しない
+                    if (table.getCursor().getType() != Cursor.HAND_CURSOR) {
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                setErrorMsgDlg(e);
+            }
+        }
+    }
+    // IV-V1-2-1 追加終了
 }
 
 

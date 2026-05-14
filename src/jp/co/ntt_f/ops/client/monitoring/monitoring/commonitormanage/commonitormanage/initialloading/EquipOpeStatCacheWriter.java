@@ -13,9 +13,11 @@ import jp.co.ntt_f.ops.message.cs.termmanage.alarmpublishing.initialloadingactio
  * <p>[同 期] スレッド互換 - このクラスのインスタンスを安全に並行して
  *            使用するためには外部での同期が必要になります。</p>
  * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
- * <p>Copyright(c) 2005 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/18 IV-V1-2-3 変更。</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 大畑 康一
+ * @author 2026/03/18 金 スヒョン IV-V1-2-3 変更
  */
 final class EquipOpeStatCacheWriter extends AbstractAlarmCacheWriter {
 
@@ -73,6 +75,9 @@ final class EquipOpeStatCacheWriter extends AbstractAlarmCacheWriter {
             equipInfo.setUntenDt(engBO.getUntenDt());
             // 運転可能初期時間設定
             equipInfo.setUntenImTm(engBO.getUntenImTm());
+            // IV-V1-2-3 追加
+            // 資産管理会社名設定
+            equipInfo.setsSisnkaiNm(engBO.getSisnkaiNm());
 
             // 設備運転状態情報リストに格納
             equipInfoList.add(equipInfo);

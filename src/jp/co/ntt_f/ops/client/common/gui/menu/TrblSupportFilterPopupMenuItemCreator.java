@@ -21,11 +21,13 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  *            対象が <code>ITrblSupportFilterMenuTarget</code> の実装されていない
  *            インスタンスのときはメニューアイテム「故障対応サポート」を作成しません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2</p>
- * <p>[履 歴] 2009/08/19 v4-3-2 新規</p>
- * <p>Copyright(c) 2009 NTT FACILITIES. All rights reserved.</p>
+ * <p>[環 境] JDK 21.0.8</p>
+ * <p>[履 歴] 2009/08/19 v4-3-2 新規 <br>
+ *            2026/04/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2009,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2009/08/19 阿部 雄太 初版
+ * @author 2026/04/13 金 スヒョン IV-V1-2-1 変更
  * @see IBilInfoFilterMenuTarget
  */
 public final class TrblSupportFilterPopupMenuItemCreator implements
@@ -67,7 +69,9 @@ public final class TrblSupportFilterPopupMenuItemCreator implements
             // お客様端末であった場合には、メニューアイテム「故障対応サポート」を生成しない。
             if (target.canVisibleTrblSupport()) {
 
-                item = new BaseMenuItem("故障対応サポート");
+                // IV-V1-2-1 変更行
+                //item = new BaseMenuItem("故障対応サポート");
+                item = new BaseMenuItem("代替ユニット検索");
 
                 item.addActionListener(new ActionListener() {
 

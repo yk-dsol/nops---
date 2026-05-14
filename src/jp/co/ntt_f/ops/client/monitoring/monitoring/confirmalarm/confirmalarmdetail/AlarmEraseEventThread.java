@@ -7,7 +7,9 @@ import javax.swing.SwingUtilities;
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.control.AbstractMonitoringEventThread;
@@ -20,13 +22,15 @@ import jp.co.nttcom.parts.io.MessageHandlingHelper;
  * <p>[概 要] 警報消込機能のイベント処理を非同期で行う為のスレッドです。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry1.4.1</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2020/12/25 III-V2-2 新規作成
- *            2021/01/22 III-V2-2 SI故障-001 修正</p>
- * <p>Copyright(c) 2021 NTT FACILITIES. All rights reserved.</p>
+ *            2021/01/22 III-V2-2 SI故障-001 修正
+ *            2026/02/13 IV-V1-2-1 修正</p>
+ * <p>Copyright(c) 2021,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision$</p>
  * @author 2020/12/25 鈴木 蒼也 III-V2-2 新規追加
  * @author 2021/01/22 鈴木 蒼也 III-V2-2 SI故障-001 修正
+ * @author 2026/02/13 金 スヒョン IV-V1-2-1 修正
  */
 public final class AlarmEraseEventThread extends AbstractMonitoringEventThread  {
 

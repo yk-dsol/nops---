@@ -1,15 +1,22 @@
 package jp.co.ntt_f.ops.client.operation.equipinfoget.regintmeasdisp.regintmeasdisp;
 
+//IV-V1-2-1 追加行
+import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.util.ArrayList;
 import java.util.List;
-import com.klg.jclass.table.JCCellPosition;
-import com.klg.jclass.table.JCTableDataEvent;
-import com.klg.jclass.table.JCTableDataListener;
-import com.klg.jclass.table.JCTableEnum;
+
+import javax.swing.JScrollPane;
+
+//IV-V1-2-1 削除開始
+//import com.klg.jclass.table.JCCellPosition;
+//import com.klg.jclass.table.JCTableDataEvent;
+//import com.klg.jclass.table.JCTableDataListener;
+//import com.klg.jclass.table.JCTableEnum;
+//IV-V1-2-1 削除終了
 // v3_2-35 追加行
 import jp.co.ntt_f.ops.base.message.cs.ICsMessage;
 import jp.co.ntt_f.ops.base.util.log.ErrorLogHelper;
@@ -19,12 +26,21 @@ import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.base.util.log.WarningLogHelper;
 import jp.co.ntt_f.ops.base.util.misc.UserInfoUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
+import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseDialog;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFilterPopupMenu;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 削除開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableDataModel;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRow;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+//IV-V1-2-1 削除終了
+//IV-V1-2-1 追加開始
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRow;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+//IV-V1-2-1 追加終了
 // v3_2-35 追加開始
 import jp.co.ntt_f.ops.client.base.exception.ClientTimeoutException;
 import jp.co.ntt_f.ops.client.base.exception.ConnectException;
@@ -38,7 +54,8 @@ import jp.co.ntt_f.ops.client.common.gui.menu.BilInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.CADInfoDispFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoCP;
-import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.common.gui.menu.ComknowRgltInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoCP;
 import jp.co.ntt_f.ops.client.common.gui.menu.EquipInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.common.gui.menu.FixtimeMeasDispFuncCP;
@@ -99,7 +116,8 @@ import jp.co.ntt_f.ops.client.operation.equipinfoget.opestatinfodisp.opestatinfo
 import jp.co.ntt_f.ops.client.operation.equipinfoget.opestatinfodisp.opestatinfodisp.OpeStatInfoCP;
 import jp.co.ntt_f.ops.client.operation.equipinfoget.opestatinfodisp.opestatinfodisp.OpeStatInfoFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListCP;
-import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
+// IV-V1-2-1 削除行
+//import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.ContactListFilterPopupMenuItemCreator;
 import jp.co.ntt_f.ops.client.support.contact.contactlist.contactlist.IContactListFilterMenuTarget;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchCP;
 import jp.co.ntt_f.ops.client.support.eventhistory.eventhistorysrch.eventhistorysrch.EventHistorySrchFilterPopupMenuItemCreator;
@@ -149,7 +167,7 @@ import jp.co.nttf.sso.common.SSOConst;
  * <p>[詳 細] 定間隔計測画面の「テーブル」にマウスで右クリックされたときに
  * ポップアップメニューを表示させます。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] JavaSE8, Raspberry 1.4.1, JClass 6.5</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1, WebLogic 14.1.2</p>
  * <p>[履 歴] 2005/11/28 CWK2-0165PT 対応。</p>
  * <p>[履 歴] 2006/04/25 CWK2-0075SP 対応。</p>
  * <p>[履 歴] 2006/05/12 CWK2-0145FC 対応。</p>
@@ -164,7 +182,8 @@ import jp.co.nttf.sso.common.SSOConst;
  * <p>[履 歴] 2012/06/18 II-V1-5-7 変更。</p>
  * <p>[履 歴] 2017/05/26 III-V1-5-10 変更。</p>
  * <p>[履 歴] 2017/12/06 III-V1-5-11 変更。</p>
- * <p>Copyright(c) 2005,2017 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/02/24 IV-V1-2-1 変更</p>
+ * <p>Copyright(c) 2005,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.4 $</p>
  * @author 福井 紀隆
  * @author 2006/04/25 伊藤 正顕 CWK2-0075 SP 故障改修
@@ -180,6 +199,7 @@ import jp.co.nttf.sso.common.SSOConst;
  * @author 2012/06/18 林 範そく II-V1-5-7 変更
  * @author 2017/05/26 鈴木 蒼也 III-V1-5-10 変更
  * @author 2017/12/06 陳 ろ III-V1-5-11 変更
+ * @author 2012/06/25 竹村 昇丸 IV-V1-2-1 変更
  */
 final class RegIntMeasDispMouseAdapter extends MouseAdapter {
 
@@ -261,6 +281,13 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
      */
     private static final String[] MESSAGE_PARAM = {"端末", "業務サーバ"};
     // III-V1-5-11 追加終了
+    
+    //IV-V1-2-1 追加開始
+    /**
+     * 行列の境界値です。
+     */
+    private static final int ROW_COLUMN_ERROR = -999;
+    //IV-V1-2-1 追加終了 
 
     /**
      * 定間隔計測表示画面です。
@@ -296,35 +323,78 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
 
         // II-V1-4 変更行
         // if (event.getButton() == MouseEvent.BUTTON3) {
-        if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+        if (event.getButton() == MouseEvent.BUTTON3 || event.getButton() == MouseEvent.BUTTON1) {
             // マウスで右クリックされたとき
 
             if (event.getComponent() instanceof BaseTable) {
                 BaseTable table = (BaseTable) event.getComponent();
                 // マウスのクリックされたX,Y座標からテーブルのセルの行インデックス、列インデックスを取得
-                JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
-                int cpRow = cp.row;
-                int cpColumn = cp.column;
-                if (JCTableEnum.NOTFOUND == cpRow
-                    || JCTableEnum.NOTFOUND == cpColumn) {
+                //IV-V1-2-1 修正開始
+                //JCCellPosition cp = table.XYToCell(event.getX(), event.getY());
+                Point pt = event.getPoint();
+                //int cpRow = cp.row;
+                int cpRow = table.rowAtPoint(pt);
+                //int cpColumn = cp.column;
+                int cpColumn = table.columnAtPoint(pt);
+                //if (JCTableEnum.NOTFOUND == cpRow
+                //    || JCTableEnum.NOTFOUND == cpColumn) {
+                if (ROW_COLUMN_ERROR == cpRow || ROW_COLUMN_ERROR == cpColumn) {
+                //IV-V1-2-1 修正終了
                     return;
                 }
 
-                // テーブルからデータソースを取得
-                BaseTableDataModel tableDataModel = (BaseTableDataModel) table
-                    .getDataSource();
-                // マウスで右クリックされたテーブル行のインスタンスを取得
-                IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
-                // 行が所属する行グループを取得
-                IBaseTableRowGroup group = tableRow.getTableRowGroup();
-                if (group != null && group instanceof RegIntMeasDispTableRow) {
+                Object value = table.getValueAt(cpRow, cpColumn);
+                if (value instanceof BaseButton) {
+                    ((BaseButton) value).doClick();
+                }
 
-                    RegIntMeasDispTableRow regIntMeasDispTableRow = (RegIntMeasDispTableRow) group;
-                    // 対象オブジェクトを作成
-                    RegIntMeasDispFilterMenuTarget target = new RegIntMeasDispFilterMenuTarget(
+                // テーブルからデータソースを取得
+                //IV-V1-2-1 修正行
+                //BaseTableDataModel tableDataModel = (BaseTableDataModel) table
+                //    .getDataSource();
+                BaseTableDataModel tableDataModel = (BaseTableDataModel) table.getBaseTableDataModel();
+
+                if(cpRow < table.getRowCount() && cpRow >= 0 &&
+                    cpColumn < table.getColumnCount() && cpColumn >= 0) {
+                    List tableData = table.getSnapShotGroupRowList();
+                    ArrayList<IBaseTableRow> tableViewData = new ArrayList<>();
+                    int rowCount = 0;
+                    for (int viewRowGroupCount = 0; viewRowGroupCount < tableData.size(); viewRowGroupCount++){
+                        RegIntMeasDispTableRow viewGroup = (RegIntMeasDispTableRow) tableData.get(viewRowGroupCount);
+                        rowCount = viewGroup.getGroupRowCount();
+                        for (int rowNum = 0; rowNum < rowCount; rowNum++) {
+                            IBaseTableRow tableViewRow = viewGroup.getTableRow(rowNum);
+                            if (!tableViewRow.isHidden()) {
+                                tableViewData.add(tableViewRow);
+                            }
+                        }
+                    }
+                    // マウスで右クリックされたテーブル行のインスタンスを取得
+                    //IBaseTableRow tableRow = tableDataModel.getTableRow(cpRow);
+                    IBaseTableRow tableRow = (IBaseTableRow) tableViewData.get(cpRow);
+                    // 選択行のカウントを行グループの１行目に合わせる
+                    if (!(tableRow.getGroupRowIndex() == 0)) {
+                        cpRow = cpRow - (tableRow.getGroupRowIndex());
+                    }
+                    // 行が所属する行グループを取得
+                    IBaseTableRowGroup group = tableRow.getTableRowGroup();
+                    if (group != null && group instanceof RegIntMeasDispTableRow) {
+                        //IV-V1-2-1 追加行
+                        table.setSelectionFilter(group);
+
+                        RegIntMeasDispTableRow regIntMeasDispTableRow = (RegIntMeasDispTableRow) group;
+                        // 対象オブジェクトを作成
+                        RegIntMeasDispFilterMenuTarget target = new RegIntMeasDispFilterMenuTarget(
                         table, regIntMeasDispTableRow);
-                    // コンテキストメニューを表示
-                    menu.show(target, table, event.getX(), event.getY());
+
+                        JScrollPane regIntMeasDispSPane = regIntMeasDispCL.getSPane();
+                        regIntMeasDispSPane.setViewportView(table);
+
+                        if (event.getModifiers() == MouseEvent.BUTTON3_MASK) {
+                        // コンテキストメニューを表示
+                        menu.show(target, table, event.getX(), event.getY());
+                        }
+                    }
                 }
             }
         }
@@ -420,8 +490,9 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
         //CWK2-0305PT2 修正開始
 //        filterPopupMenu
 //            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator());
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(regIntMeasDispCL));
+        //IV-V1-2-1 削除行
+        //filterPopupMenu
+        //    .addFilterPopupMenuItemCreator(new ContactListFilterPopupMenuItemCreator(regIntMeasDispCL));
         //CWK2-0305PT2 修正終了
 
         // 「イベント履歴」
@@ -446,8 +517,9 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
             .addFilterPopupMenuItemCreator(new AlarmMaskFilterPopupMenuItemCreator());
 
         // 「周知連絡」
-        filterPopupMenu
-            .addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
+        //IV-V1-2-1 削除行
+        //filterPopupMenu
+        //    .addFilterPopupMenuItemCreator(new ComknowRgltInfoFilterPopupMenuItemCreator());
 
         // 「定時計測」
         filterPopupMenu
@@ -1954,6 +2026,11 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
             alarmMaskCP.setBillId(instBilInfoBO.getBillId());
             // 画面表示しているビルの県域支店ＣＤを設定
             alarmMaskCP.setEigyoCd(instBilInfoBO.getEigyoCd());
+
+            //IV-V1-2-1 追加開始
+            // 画面表示しているビルのＯＰＣ識別ＣＤを設定
+            alarmMaskCP.setOpcsbtCd(instBilInfoBO.getOpssbtCd());
+            //IV-V1-2-1 追加終了
             if (MHH.isDebug()) {
                 MHH.debug("保守支援WebB・警報マスク受取パラメータ：" + alarmMaskCP);
             }
@@ -2528,10 +2605,12 @@ final class RegIntMeasDispMouseAdapter extends MouseAdapter {
      * <p>[備 考] 特にありません。</p>
      * @return データモデルアダプタ
      */
-    TableDataAdapter createTableDataListener() {
+    //IV-V1-2-1 削除開始
+    //TableDataAdapter createTableDataListener() {
 
-        return new TableDataAdapter(menu);
-    }
+        //return new TableDataAdapter(menu);
+    //}
+    //IV-V1-2-1 削除終了
 
 }
 
@@ -2611,18 +2690,18 @@ class WindowFocusAdapter implements WindowFocusListener {
  * <p>$Revision: 1.4 $</p>
  * @author 福井 紀隆
  */
-
-class TableDataAdapter implements JCTableDataListener {
+//IV-V1-2-1 削除開始
+//class TableDataAdapter implements JCTableDataListener {
 
     /**
      * 履歴情報格納変数です。
      */
-    private static final String rcsid = "$Id: RegIntMeasDispMouseAdapter.java,v 1.4 2017/06/06 04:50:23 soya.suzuki Exp $";
+    //private static final String rcsid = "$Id: RegIntMeasDispMouseAdapter.java,v 1.4 2017/06/06 04:50:23 soya.suzuki Exp $";
 
     /**
      * コンテキストメニューです。
      */
-    private final BaseFilterPopupMenu menu;
+    //private final BaseFilterPopupMenu menu;
 
     /**
      * <p>[概 要] コンストラクタです。</p>
@@ -2630,10 +2709,10 @@ class TableDataAdapter implements JCTableDataListener {
      * <p>[備 考] 特にありません。</p>
      * @param newMenu コンテキストメニュー
      */
-    TableDataAdapter(BaseFilterPopupMenu newMenu) {
+    //TableDataAdapter(BaseFilterPopupMenu newMenu) {
 
-        menu = newMenu;
-    }
+        //menu = newMenu;
+    //}
 
     /**
      * <p>[概 要] テーブルデータモデルが変更されたことをリスナーに通知します。</p>
@@ -2642,17 +2721,17 @@ class TableDataAdapter implements JCTableDataListener {
      * <p>[備 考] 特にありません。</p>
      * @param tableDataEvent テーブルデータイベント
      */
-    public void dataChanged(JCTableDataEvent tableDataEvent) {
+    //public void dataChanged(JCTableDataEvent tableDataEvent) {
 
         // テーブルのデータが変更されたときにポップアップを表示している行と現在表示している行が
         // 同じとは限らないのでテーブルのデータが変更されたときはポップアップメニューを消去する。
 
-        if (menu != null && menu.isShowing()) {
-            menu.setVisible(false);
-        }
-    }
-}
-
+        //if (menu != null && menu.isShowing()) {
+        //    menu.setVisible(false);
+        //}
+    //}
+//}
+//IV-V1-2-1 削除終了
 /*
  * $Log: RegIntMeasDispMouseAdapter.java,v $
  * Revision 1.4  2017/06/06 04:50:23  soya.suzuki

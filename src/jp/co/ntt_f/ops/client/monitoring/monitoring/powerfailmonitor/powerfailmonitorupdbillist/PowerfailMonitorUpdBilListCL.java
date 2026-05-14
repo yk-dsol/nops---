@@ -5,28 +5,44 @@ import java.awt.event.ActionListener;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.List;
+// IV=V1-2-1 削除行
+//import javax.swing.BorderFactory;
 
-import javax.swing.BorderFactory;
+// IV-V1-2-1 追加開始
+import java.awt.Color;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
+import javax.swing.border.LineBorder;
+// IV-V1-2-1 追加終了
 
 import jp.co.ntt_f.ops.base.util.log.FatalErrorLogHelper;
 import jp.co.ntt_f.ops.base.util.log.MessageHandlerUtil;
 import jp.co.ntt_f.ops.client.base.control.ClientCommonInfo;
 import jp.co.ntt_f.ops.client.base.gui.adapter.CloseButtonActionAdapter;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseButton;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseCellStyle;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseCellStyle;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BaseFocusTraversalPolicy;
 import jp.co.ntt_f.ops.client.base.gui.widgets.BasePanel;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
-import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
-import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
-import jp.co.ntt_f.ops.client.base.util.ClientUtil;
+// IV-V1-2-1 変更開始
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTable;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.BaseTableCellInfo;
+//import jp.co.ntt_f.ops.client.base.gui.widgets.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTable;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.IBaseTableRowGroup;
+import jp.co.ntt_f.ops.client.base.gui.widgets.jtable.BaseTableDataModel;
+// IV-V1-2-1 変更終了
+// IV-V1-2-1 追加行
+import jp.co.ntt_f.ops.client.base.util.GraphicsUtil;
 import jp.co.ntt_f.ops.client.common.constants.BaseColorConstants;
 import jp.co.ntt_f.ops.client.common.constants.DialogConstants;
 import jp.co.ntt_f.ops.client.common.transitioncontrol.FrameFactory;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AbstractAsyncFrame;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.AsyncPowerfailEventParameters;
-import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
+// IV-V1-2-1 変更行
+//import jp.co.ntt_f.ops.client.monitoring.monitoring.base.IDoubleBufferedTableOwner;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringDialog;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.MonitoringEvent;
 import jp.co.ntt_f.ops.client.monitoring.monitoring.base.PowerfailConfirmedEventParameters;
@@ -40,24 +56,29 @@ import jp.co.ntt_f.ops.client.monitoring.monitoring.commonitormanage.commonitorm
 import jp.co.ntt_f.ops.client.monitoring.monitoring.powerfailmonitor.powerfailmonitorupdbillist.PowerfailMonitorUpdBilListRowGroup.FirstTableRow;
 import jp.co.nttcom.parts.io.MessageHandlingHelper;
 
-import com.klg.jclass.table.JCTableEnum;
+// IV-V1-2-1 削除行
+//import com.klg.jclass.table.JCTableEnum;
 
 /**
  * <p>[概 要] 設備監視システム 停電監視更新ビル一覧機能の画面です。</p>
  * <p>[詳 細] 特にありません。</p>
  * <p>[備 考] 特にありません。</p>
- * <p>[環 境] Java2SDK 1.4.2, Raspberry 1.3.7</p>
+ * <p>[環 境] JDK 21.0.8, Raspberry 1.4.1</p>
  * <p>[履 歴] 2007/01/16 v2_2-18 新規</p>
  * <p>[履 歴] 2007/03/05 CW22-0125 SI 修正</p>
  * <p>[履 歴] 2017/10/12 CWIII-0171 SI 修正。</p>
- * <p>Copyright(c) 2007 NTT FACILITIES. All rights reserved.</p>
+ * <p>[履 歴] 2026/03/13 IV-V1-2-1 変更。</p>
+ * <p>Copyright(c) 2007, 2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.1.1.1 $</p>
  * @author 2007/01/16 原口 雅則 初版
  * @author 2007/03/05 浅野 智博 CW22-0125 SI バグ修正
  * @author 2017/10/12 小池 弘幸 CWIII-0171 SI バグ修正
+ * @author 2026/03/13 石井 大樹 IV-V1-2-1 変更
  */
 public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
-    implements IDoubleBufferedTableOwner {
+    // IV-V1-2-1 削除行
+    //implements IDoubleBufferedTableOwner {
+                                        {
 
     /**
      * 履歴情報格納変数です。
@@ -99,6 +120,11 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
      * 停電監視更新ビル一覧画面の高さです。
      */
     private static final int WINDOW_HEIGHT = 495;
+    // IV-V1-2-1 追加行
+    /**
+     * テーブル表示用スクロールペインです。
+     */
+    private JScrollPane sPane = null;
     /**
      * テーブルの横幅です。
      */
@@ -162,7 +188,9 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
     /**
      * テーブルの全列合計の横幅です。
      */
-    private static final int CULUMN_WIDTH = WINDOW_WIDTH - 23;
+    // IV-V1-2-1 変更行
+    //private static final int CULUMN_WIDTH = WINDOW_WIDTH - 23;
+    private static final int CULUMN_WIDTH = WINDOW_WIDTH;
     //CWIII-0171 SI 追加終了
     /**
      * メインパネルです。
@@ -219,7 +247,9 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
 
         //CWIII-0171 SI 修正開始
         //super(true, false, 250);
-        super(true, false, WINDOW_WIDTH);
+        // IV-V1-2-1 変更行
+        //super(true, false, WINDOW_WIDTH);
+        super(true, false, WINDOW_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT);
         //CWIII-0171 SI 修正終了
         initialize();
     }
@@ -239,7 +269,10 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
         // 位置とサイズを設定
         //CWIII-0171 SI 修正開始
         //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, 250, 495));
-        this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, WINDOW_WIDTH, WINDOW_HEIGHT));
+        // IV-V1-2-1 変更行
+        //this.setBounds(ClientUtil.getKeepRectangle(FUNCTION_ID, WINDOW_WIDTH, WINDOW_HEIGHT));
+        this.setSize(WINDOW_WIDTH + GraphicsUtil.WINDOW_MARGIN_LEFT + GraphicsUtil.WINDOW_MARGIN_RIGHT, 
+        WINDOW_HEIGHT + GraphicsUtil.WINDOW_MARGIN_TOP + GraphicsUtil.WINDOW_MARGIN_BOTTOM);
         //CWIII-0171 SI 修正終了
         // コンテントペインを設定
         this.setContentPane(getPanelMain());
@@ -325,12 +358,45 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
             //tablePanel.setLocation(0, 0);
             //tablePanel.setSize(249, 420);
             tablePanel.setLocation(TABLE_LOC_X, TABLE_LOC_Y);
-            tablePanel.setSize(TABLE_WIDTH - 1, TABLE_HEIGHT);
+            // IV-V1-2-1 変更行
+            //tablePanel.setSize(TABLE_WIDTH - 1, TABLE_HEIGHT);
+            tablePanel.setSize(TABLE_WIDTH, TABLE_HEIGHT);
             //CWIII-0171 SI 修正終了
             tablePanel.setLayout(null);
             tablePanel.setBackground(BaseColorConstants.BACK_TABLE_CELL);
-            tablePanel.add(getTablePowerfailMonitorUpdBilList(), null);
-            tablePanel.add(getBufferTablePowerfailMonitorUpdBilList(), null);
+            // IV-V1-2-1 追加行
+            tablePanel.setBorder(new LineBorder(Color.WHITE, 1));
+            // IV-V1-2-1 削除開始
+            // tablePanel.add(getTablePowerfailMonitorUpdBilList(), null);
+            // tablePanel.add(getBufferTablePowerfailMonitorUpdBilList(), null);
+            // IV-V1-2-1 削除終了
+
+            // IV-V1-2-1 追加開始
+            // テーブル生成
+            getTablePowerfailMonitorUpdBilList();
+            getBufferTablePowerfailMonitorUpdBilList();
+
+            if (sPane == null) {
+                sPane = new JScrollPane(
+                        JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+                        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+                // tablePanel 内での配置を設定
+                sPane.setLocation(0, 0);
+                sPane.setSize(TABLE_WIDTH - 5, TABLE_HEIGHT);
+
+                sPane.setViewport(new JViewport());
+                sPane.getViewport().setBackground(BaseColorConstants.BACK_TABLE_CELL);
+                sPane.setBorder(new LineBorder(Color.BLACK, 0));
+                
+                sPane.setVisible(true);
+            }
+
+            // 初期表示は表示テーブルをviewportへ
+            sPane.setViewportView(tablePowerfailMonitorUpdBilList);
+
+            tablePanel.add(sPane, null);
+            // IV-V1-2-1 追加開始
         }
         return tablePanel;
     }
@@ -496,32 +562,47 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
      */
     private BaseTable createTable() {
 
-        BaseTable baseTable = new BaseTable();
+        // IV-V1-2-1 変更開始
+        //BaseTable baseTable = new BaseTable();
+        BaseTableDataModel model = new BaseTableDataModel();
+        int[] width = {CULUMN_WIDTH};
+        BaseTable baseTable = new BaseTable(model, width);
+        // IV-V1-2-1 変更終了
 
         //CWIII-0171 SI 修正開始
         //baseTable.setLocation(0, 0);
         //baseTable.setSize(250, 420);
-        baseTable.setLocation(TABLE_LOC_X, TABLE_LOC_Y);
+        // IV-V1-2-1 変更開始
+        //baseTable.setLocation(TABLE_LOC_X, TABLE_LOC_Y);
+        baseTable.setLocation(0, 0);
         baseTable.setSize(TABLE_WIDTH, TABLE_HEIGHT);
         //CWIII-0171 SI 修正終了
-        baseTable.setOpaque(false);
+        //baseTable.setOpaque(false);
+        baseTable.setOpaque(true);
+        // 背景色を設定
+        baseTable.setBackground(BaseColorConstants.BACK_TABLE_CELL);
+        // 行間を作成し、データ行を見やすくする
+        baseTable.setRowMargin(1);
+        // IV-V1-2-1 変更終了
 
-        // 垂直方向のスクロールバーは常時表示
-        baseTable.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
-        // 選択範囲の設定
-        baseTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
-        // セルタイプを設定
-        baseTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
-        // 枠線
-        baseTable.setBorder(BorderFactory.createEtchedBorder());
+        // IV-V1-2-1 削除開始
+        // // 垂直方向のスクロールバーは常時表示
+        // baseTable.setVertSBDisplay(JCTableEnum.SCROLLBAR_ALWAYS);
+        // // 選択範囲の設定
+        //baseTable.setSelectionPolicy(JCTableEnum.SELECT_NONE);
+        // // セルタイプを設定
+        // baseTable.getCellAreaHandler().setTableCellInfo(new BaseTableCellInfo());
+        // // 枠線
+        // baseTable.setBorder(BorderFactory.createEtchedBorder());
 
-        //CWIII-0171 SI 修正開始
-        //int[] width = {227};
-        int[] width = {CULUMN_WIDTH};
-        //CWIII-0171 SI 修正終了
+        // //CWIII-0171 SI 修正開始
+        // //int[] width = {227};
+        // int[] width = {CULUMN_WIDTH};
+        // //CWIII-0171 SI 修正終了
 
-        // テーブルにカラムヘッダーを設定
-        baseTable.setColumnHeader(null, width);
+        // // テーブルにカラムヘッダーを設定
+        // baseTable.setColumnHeader(null, width);
+        // IV-V1-2-1 削除終了
 
         return baseTable;
     }
@@ -542,6 +623,10 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
         visibleTable = getVisibleTable();
         hiddenTable = getHiddenTable();
 
+        // IV-V1-2-1 追加行
+        // バッファ側をクリアしてから詰め替える
+        hiddenTable.removeAllData();
+
         // バッファテーブルに行グループを全て追加
         hiddenTable.addTableRowGroups(newRowGroupList);
 
@@ -552,6 +637,12 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
 
                     visibleTable.setVisible(false);
                     hiddenTable.setVisible(true);
+
+                    // IV-V1-2-1 追加行
+                    // viewportに表示対象を載せ替える
+                    if (sPane != null) {
+                        sPane.setViewportView(hiddenTable);
+                    }
                 }
             });
         } catch (InterruptedException e) {
@@ -712,6 +803,9 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
         // デフォルトの表示順で並べ替え
         Collections.sort(snapShot, new PowerfailMonitorUpdBilListComparator());
 
+        // IV-V1-2-1 追加行
+        // バッファ側をクリアしてから詰め替える
+        hiddenTable.removeAllData();
         // バッファテーブルに行グループを全て追加
         hiddenTable.addTableRowGroups(snapShot);
 
@@ -722,7 +816,14 @@ public final class PowerfailMonitorUpdBilListCL extends AbstractAsyncFrame
                 public void run() {
                     visibleTable.setVisible(false);
                     hiddenTable.setVisible(true);
-                    hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+                    // IV-V1-2-1 削除行
+                    //hiddenTable.getVertSB().setValue(visibleTable.getVertSB().getValue());
+
+                    // IV-V1-2-1 追加行
+                    // ダブルバッファ切替時はviewportも必ず切替える
+                    if (sPane != null) {
+                        sPane.setViewportView(hiddenTable);
+                    }
                 }
             });
         } catch (InterruptedException e) {

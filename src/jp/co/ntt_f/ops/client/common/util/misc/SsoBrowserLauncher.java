@@ -53,8 +53,9 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  *            2012/06/18 II-V1-5-7 変更。<br>
  *            2017/05/19 III-V1-5-1 変更。<br>
  *            2017/11/30 III-V1-5-11 変更。<br>
- *            2020/02/04 III-V2-1 変更。</p>
- * <p>Copyright(c) 2004,2020 NTT FACILITIES. All rights reserved.</p>
+ *            2020/02/04 III-V2-1 変更。<br>
+ *            2026/03/06 IV-V1-2-1 対応。</p>
+ * <p>Copyright(c) 2004,2027 NTT Anode Energy Corporation. All rights reserved.</p>
  * <p>$Revision: 1.7 $</p>
  * @author 福井 紀隆
  * @author 2006/04/13 西村 正英 CWK2-0037SI4 対応
@@ -64,6 +65,7 @@ import jp.co.nttf.sso.wrapper.SSOFacade;
  * @author 2017/05/19 李 恵真 III-V1-5-1 変更
  * @author 2017/11/30 陳 ろ III-V1-5-11 変更
  * @author 2020/02/04 鈴木 蒼也 III-V2-1 変更
+ * @author 2026/03/06 久保田 萌実 IV-V1-2-1 対応
  */
 public final class SsoBrowserLauncher {
 
@@ -482,6 +484,23 @@ public final class SsoBrowserLauncher {
     private SsoBrowserLauncher() {
 
     }
+
+    // IV-V1-2-1 追加開始
+    /**
+     * <p>[概 要] 保守支援WebB・警報マスクを表示させます。</p>
+     * <p>[詳 細] 特にありません。</p>
+     * <p>[備 考] 特にありません。</p>
+     * @param billId ビルＩＤ
+     * @param eigyoCd 県域支店ＣＤ
+     * @param opssbtCd 県域支店ＣＤ
+     * @return ブラウザを起動した結果
+     */
+    public static int launchAlarmMask(String billId, int eigyoCd, int opssbtCd) {
+
+        return launchAlarmMask(billId, eigyoCd != NullValueConstants.INT_NULL
+            ? String.valueOf(eigyoCd) : null);
+    }
+    // IV-V1-2-1 追加終了
 
     /**
      * <p>[概 要] 保守支援WebB・警報マスクを表示させます。</p>
